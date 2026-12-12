@@ -1443,6 +1443,17 @@ export function getAllServices(lang = "en") {
       tags: isKo ? ["에너지", "피로", "누수"] : ["energy", "fatigue", "leak"],
     },
     {
+      href: "https://chess.funnyfunny.cloud/",
+      icon: "♟️",
+      title: isKo ? "말들이싸운다" : "Pieces Fight",
+      desc: isKo
+        ? "잡으면 한판 쇼가 나는 아레나 체스. 말이 직접 싸운다."
+        : "Arena chess where captures start a fight on the square.",
+      tags: isKo
+        ? ["체스", "게임", "아레나", "대국", "말들이싸운다"]
+        : ["chess", "game", "arena", "pieces", "fight"],
+    },
+    {
       href: "https://trip.funnyfunny.cloud/explore/",
       icon: "🗺️",
       title: isKo ? "풍경너머" : "Beyond the View",

@@ -315,12 +315,22 @@ export function HomeContent() {
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
+                    href="https://chess.funnyfunny.cloud/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-amp-service="말들이싸운다"
+                    data-amp-section="flagship"
+                    className="btn-coral text-[15px]"
+                  >
+                    ♟️ {t("chessFlagshipCta")}
+                  </a>
+                  <a
                     href="https://trip.funnyfunny.cloud/explore/"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-amp-service="풍경너머"
                     data-amp-section="flagship"
-                    className="btn-coral text-[15px]"
+                    className="rounded-[10px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-4 py-2.5 font-play text-[15px] text-[var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--ink)] transition-transform"
                   >
                     🗺️ {t("flagshipCta")}
                   </a>
@@ -355,33 +365,72 @@ export function HomeContent() {
                   </div>
                 )}
               </div>
-              {/* Flagship — 풍경너머 */}
-              <div className="ff-rise ff-rise-2 ml-auto max-w-md">
+              {/* Flagship — 말들이싸운다 + 풍경너머 */}
+              <div className="ff-rise ff-rise-2 ml-auto flex w-full max-w-md flex-col gap-4">
+                <a
+                  href="https://chess.funnyfunny.cloud/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-amp-service="말들이싸운다"
+                  data-amp-section="flagship-panel"
+                  className="ticket-panel ff-float block rotate-[1deg] no-underline text-inherit hover:rotate-0 transition-transform"
+                >
+                  <div className="awning-sm" />
+                  <div className="p-6">
+                    <div className="flex items-baseline justify-between font-latin text-[11px] font-bold tracking-[0.18em] text-[var(--muted-on-paper)]">
+                      <span>{t("chessFlagshipTag")}</span>
+                      <span className="rounded-[6px] border-[1.5px] border-[var(--ink)] bg-[var(--sun)] px-1.5 py-0.5 text-[10px] tracking-wider text-[var(--ink)]">{t("flagshipEyebrow")}</span>
+                    </div>
+                    <p className="font-display mt-4 text-[clamp(2rem,4vw,2.75rem)] leading-[.95] text-[var(--ink)]">{t("chessFlagshipTitle")}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted-on-paper)]">{t("chessFlagshipSubtitle")}</p>
+                    <div className="perf mt-5 pt-4 flex flex-wrap gap-2 text-[13px]">
+                      <span className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper-2)] px-2 py-1 font-play">♟️ {t("chessChipFight")}</span>
+                      <span className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper-2)] px-2 py-1 font-play">⚡ {t("chessChipRanked")}</span>
+                      <span className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--mint)] px-2 py-1 font-play text-white">🤖 {t("chessChipAi")}</span>
+                    </div>
+                    <p className="mt-5 font-play text-[15px] text-[var(--coral-deep)]">{t("chessFlagshipCta")} →</p>
+                  </div>
+                </a>
+                <div className="flex flex-wrap justify-end gap-2">
+                  {[
+                    { href: "https://chess.funnyfunny.cloud/", label: t("chessChipRanked") },
+                    { href: "https://chess.funnyfunny.cloud/", label: t("chessChipAi") },
+                    { href: "https://chess.funnyfunny.cloud/", label: t("chessChipFriend") },
+                  ].map((chip, i) => (
+                    <a
+                      key={`${chip.label}-${i}`}
+                      href={chip.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-amp-service="말들이싸운다"
+                      data-amp-section="flagship-theme"
+                      className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper)] px-2.5 py-1 font-play text-[12px] text-[var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_var(--ink)] transition-transform"
+                    >
+                      {chip.label}
+                    </a>
+                  ))}
+                </div>
+
                 <a
                   href="https://trip.funnyfunny.cloud/explore/"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-amp-service="풍경너머"
                   data-amp-section="flagship-panel"
-                  className="ticket-panel ff-float block rotate-[-1deg] no-underline text-inherit hover:rotate-0 transition-transform"
+                  className="ticket-panel block rotate-[-1deg] no-underline text-inherit hover:rotate-0 transition-transform"
                 >
                   <div className="awning-sm" />
-                  <div className="p-6">
+                  <div className="p-5">
                     <div className="flex items-baseline justify-between font-latin text-[11px] font-bold tracking-[0.18em] text-[var(--muted-on-paper)]">
                       <span>{t("flagshipTag")}</span>
                       <span className="rounded-[6px] border-[1.5px] border-[var(--ink)] bg-[var(--sun)] px-1.5 py-0.5 text-[10px] tracking-wider text-[var(--ink)]">{t("flagshipEyebrow")}</span>
                     </div>
-                    <p className="font-display mt-4 text-[clamp(2rem,4vw,2.75rem)] leading-[.95] text-[var(--ink)]">{t("flagshipTitle")}</p>
-                    <p className="mt-3 text-[15px] leading-relaxed text-[var(--muted-on-paper)]">{t("flagshipSubtitle")}</p>
-                    <div className="perf mt-5 pt-4 flex flex-wrap gap-2 text-[13px]">
-                      <span className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper-2)] px-2 py-1 font-play">🗺️ 지도</span>
-                      <span className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--paper-2)] px-2 py-1 font-play">⭐ 후기</span>
-                      <span className="rounded-[8px] border-[1.5px] border-[var(--ink)] bg-[var(--mint)] px-2 py-1 font-play text-white">📷 거리뷰</span>
-                    </div>
-                    <p className="mt-5 font-play text-[15px] text-[var(--coral-deep)]">{t("flagshipCta")} →</p>
+                    <p className="font-display mt-3 text-[clamp(1.6rem,3.2vw,2.1rem)] leading-[.95] text-[var(--ink)]">{t("flagshipTitle")}</p>
+                    <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted-on-paper)]">{t("flagshipSubtitle")}</p>
+                    <p className="mt-4 font-play text-[14px] text-[var(--coral-deep)]">{t("flagshipCta")} →</p>
                   </div>
                 </a>
-                <div className="mt-3 flex flex-wrap justify-end gap-2">
+                <div className="flex flex-wrap justify-end gap-2">
                   {[
                     { href: "https://trip.funnyfunny.cloud/explore/gangneung-trip/", label: t("flagshipChipGangneungTrip") },
                     { href: "https://trip.funnyfunny.cloud/explore/jeju-trip/", label: t("flagshipChipJejuTrip") },
