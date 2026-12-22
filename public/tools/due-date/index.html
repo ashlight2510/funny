@@ -1,50 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>만기일·N일 후 날짜 계산기 | FunnyFunny Cloud</title>
-    <meta name="description" content="기준일과 일수를 입력하면 N일 후 또는 N일 전 날짜를 계산합니다. 만기일·마감일 참고용." />
-    <meta property="og:title" content="만기일·N일 후 날짜 계산기 | FunnyFunny Cloud" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/due-date/" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/due-date/" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #0891b2; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0e7490 0%, #0891b2 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-item { display: flex; justify-content: space-between; padding: 8px 0; }
-      .result-item .v { font-weight: 700; color: var(--accent); }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>출산 예정일 계산기, 임신 주수와 남은 날 | FunnyFunny Cloud</title>
+  <meta name="description" content="마지막 월경 시작일과 주기로 출산 예정일과 임신 주수를 계산합니다. 임신 중기와 후기가 시작되는 날, 남은 날도 함께 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="출산 예정일 계산기, 임신 주수와 남은 날" />
+  <meta property="og:description" content="마지막 월경 시작일과 주기로 출산 예정일과 임신 주수를 계산합니다. 임신 중기와 후기가 시작되는 날, 남은 날도 함께 보세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/due-date/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/due-date/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"출산 예정일 계산기","url":"https://funnyfunny.cloud/tools/due-date/","description":"마지막 월경 시작일과 주기로 출산 예정일과 임신 주수를 계산합니다. 임신 중기와 후기가 시작되는 날, 남은 날도 함께 보세요.","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"월경 주기가 불규칙하면요?","acceptedAnswer":{"@type":"Answer","text":"이 계산은 빗나갈 수 있습니다. 초음파로 정한 예정일이 더 정확합니다."}},{"@type":"Question","name":"아기 크기 비교는 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"대략의 크기를 떠올리기 위한 재미있는 비유입니다. 성장은 검진에서 확인하세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -56,66 +29,33 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">📅</div>
-          <div>
-            <h1>만기일·N일 후 날짜 계산기</h1>
-            <p class="sub">기준일 ± N일 → 결과 날짜</p>
-          </div>
-        </div>
-      </header>
-      <div class="panel">
-        <h3>입력</h3>
-        <div class="field">
-          <label>기준일</label>
-          <input type="date" id="base" />
-        </div>
-        <div class="field">
-          <label>일수 (양수=이후, 음수=이전)</label>
-          <input type="number" id="days" value="30" />
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div class="result-item"><span>결과 날짜</span><span class="v" id="resultDate"></span></div>
-        </div>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>출산 예정일 계산기</h1>
+  <p class="lede">언제 만날 수 있을까요? 오늘 몇 주인지도 알려드려요.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="due-date" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <div class="f"><label for="lmp">마지막 월경 시작일</label><input type="date" id="lmp" name="lmp" value="2026-09-15"></div>
+      <div class="f"><label for="cycle">월경 주기</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="cycle" name="cycle" value="28"><span class="u" aria-hidden="true">일</span></div></div>
+      <div class="f"><label for="today">오늘</label><input type="date" id="today" name="today" value="2026-12-22" data-today></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">출산 예정일</p><p class="m-value">6월 22일 (화)</p><p class="m-note">2027년, 오늘로 임신 14주 0일</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.3500"></i><i class="c1" style="flex-grow:0.6500"></i></div><p class="m-key"><span class="c0">지나온 날 35%</span><span class="c1">남은 날 65%</span></p><dl><div><dt>남은 날</dt><dd>182일</dd></div><div><dt>임신 중기 시작 (14주)</dt><dd>2026년 12월 22일 (화)</dd></div><div><dt>임신 후기 시작 (28주)</dt><dd>2027년 3월 30일 (화)</dd></div></dl><dl class="m-total"><div><dt>지금 아기는 대략</dt><dd>아보카도만 해요 🥑</dd></div></dl></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/due-date-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/datecalc/">날짜 차이 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-    <script>
-      (function(){
-        var base = document.getElementById("base");
-        var days = document.getElementById("days");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var resultDate = document.getElementById("resultDate");
-        var t = new Date();
-        base.value = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0");
-        btnCalc.addEventListener("click", function(){
-          var b = new Date(base.value);
-          var d = parseInt(days.value, 10) || 0;
-          if (isNaN(b.getTime())) { result.classList.remove("show"); return; }
-          b.setDate(b.getDate() + d);
-          resultDate.textContent = b.getFullYear() + "-" + String(b.getMonth()+1).padStart(2,"0") + "-" + String(b.getDate()).padStart(2,"0");
-          result.classList.add("show");
-        });
-        document.getElementById("btnShare").addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ document.getElementById("tool-share-toast").textContent = "복사했어요"; document.getElementById("tool-share-toast").style.display = "inline"; setTimeout(function(){ document.getElementById("tool-share-toast").style.display = "none"; }, 1500); });
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/parental-leave/" data-next="parental-leave"><strong>🍼 육아휴직 급여 계산기</strong>휴직하면 통장에 얼마가 들어올까요? 달마다 나눠 보여드려요.</a></li><li><a href="/tools/datecalc/" data-next="datecalc"><strong>🗓️ 날짜 계산기</strong>며칠 사이인지, 며칠 뒤가 언제인지 바로 알려드려요.</a></li><li><a href="/tools/birth/" data-next="birth"><strong>🎂 만 나이 계산기</strong>만 나이와 다음 생일까지 남은 날을 알려드려요.</a></li></ul></section>
+  
+  <section><h2>임신 시기 나누기</h2><p>주수는 마지막 월경 시작일부터 셉니다.</p><div class="scroll"><table><thead><tr><th scope="col">시기</th><th scope="col">주수</th></tr></thead><tbody><tr><th scope="row">초기</th><td>0주~13주 6일</td></tr><tr><th scope="row">중기</th><td>14주~27주 6일</td></tr><tr><th scope="row">후기</th><td>28주부터</td></tr></tbody></table></div></section>
+  <section><h2>예정일은 이렇게 계산합니다</h2><p>마지막 월경 시작일에 280일을 더합니다. 주기가 28일보다 길거나 짧으면 그만큼 날짜를 옮깁니다. 실제 예정일은 병원에서 초음파로 확인한 날짜를 따르세요.</p><p>예정일에 딱 맞춰 태어나는 아기는 많지 않습니다. 앞뒤로 2주쯤 여유를 두고 준비하세요.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>월경 주기가 불규칙하면요?</summary><p>이 계산은 빗나갈 수 있습니다. 초음파로 정한 예정일이 더 정확합니다.</p></details><details><summary>아기 크기 비교는 정확한가요?</summary><p>대략의 크기를 떠올리기 위한 재미있는 비유입니다. 성장은 검진에서 확인하세요.</p></details></section>
+  <section class="src"><p>건강 정보를 어림해 보는 계산기이며 진단이나 처방을 대신하지 않습니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

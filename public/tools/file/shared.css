@@ -1,0 +1,32 @@
+/* 파일 도구 10개 공통 모양 */
+.k .drop{position:relative;display:grid;justify-items:center;gap:6px;padding:26px 18px;border:2.5px dashed var(--ink);border-radius:14px;background:var(--paper);text-align:center;cursor:pointer;transition:background .15s}
+.k .drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.k .drop .btn{pointer-events:none;min-width:200px;font-size:20px;min-height:56px}
+.k .drop p{margin:0;font-size:15px;color:var(--muted-on-paper)}
+.k .drop.over{background:var(--sun);border-style:solid}
+.k .drop:focus-within{outline:3px solid var(--sun);outline-offset:3px}
+.k .drop.small{padding:12px;grid-auto-flow:column;justify-content:center;align-items:center;gap:12px}.k .drop.small .btn{min-width:0;min-height:44px;font-size:16px;padding:6px 16px}
+.k .safe{margin:10px 0 0;font-size:14px;color:var(--muted-on-paper)}
+.k .link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:#b52d1b;font:400 16px var(--font-play);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.k .flist{list-style:none;margin:0;padding:0;display:grid}
+.k .fi{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.k .fi .pic{display:block;width:64px;height:64px;padding:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper-2);cursor:inherit}.k button.pic{cursor:pointer!important}
+.k .fi .pic img{display:block;width:100%;height:100%;object-fit:cover}.k .fi .ph{display:grid;place-items:center;height:100%;font:700 14px var(--font-latin)}
+.k .fi.on .pic{outline:3px solid var(--coral);outline-offset:1px}
+.k .fi .nm{display:block;font:500 16px/1.35 var(--font-body);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k .fi .sz,.k .fi .st,.k .fi .bad{display:block;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}.k .fi small{display:block;font-size:14px;line-height:1.45;color:var(--muted-on-paper)}
+.k .fi .bad{color:#a32413}.k .fi.error .pic{background:#ffe3dd;border-color:#a32413;color:#a32413}
+.k .fi.work .pic{animation:x-wait 1s ease-in-out infinite alternate}@keyframes x-wait{to{opacity:.45}}
+.k .fi .ac{display:flex;align-items:center}.k .fi .btn{min-height:44px;padding:6px 14px;font-size:16px}
+.k .del{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:17px;cursor:pointer;border-radius:8px}.k .del:hover{background:#ffe3dd}
+.k .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}.k .kv dt{color:var(--muted-on-paper)}.k .kv dd{margin:0;overflow-wrap:anywhere}
+.k .chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.k .chk input{flex:none;margin:0}
+.k .bar{margin:0}.k .bar i{transition:width .2s}
+.k .seg input:disabled+span{opacity:.45}
+.k .prose h3{margin-top:18px}
+.k .checker{background:repeating-conic-gradient(#e4dcc4 0 25%,#fffdf6 0 50%) 0/22px 22px}
+.k .empty{display:none}
+@media(min-width:820px){.k .empty:not([hidden]){display:grid;place-items:center;align-content:center;gap:14px;min-height:360px;padding:24px;border:2px solid var(--line);border-radius:14px;text-align:center;color:var(--muted-on-paper)}.k .empty svg{width:min(300px,80%);height:auto}.k .empty p{margin:0;max-width:34ch}}
+.k .f input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=file]):not([type=color]):not([type=image]):not([type=button]):not([type=reset]){border-color:var(--ink)!important}
+.k .more>summary::before,.k .side summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border:2px solid var(--ink);border-radius:7px;font:700 18px/1 var(--font-latin)}.k .more[open]>summary::before,.k .side details[open] summary::before{content:"−"}.k .more>summary::marker,.k .side summary::marker{content:""}
+.k .more>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font:400 17px var(--font-play)}

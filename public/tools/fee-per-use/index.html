@@ -1,48 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>이용당 수수료 | 연 회비÷이용 횟수 | FunnyFunny Cloud</title>
-  <meta name="description" content="연 회비와 연 이용 횟수를 입력하면 1회당 비용을 계산합니다." />
+  <title>헬스장 본전 계산기, 한 번 가는 데 얼마일까 | FunnyFunny Cloud</title>
+  <meta name="description" content="헬스장 회비나 비싼 물건을 몇 번 써야 본전인지 계산합니다. 한 번 쓸 때 드는 값과 하루 이용권, 대여료를 비교해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="헬스장 본전 계산기, 한 번 가는 데 얼마일까" />
+  <meta property="og:description" content="헬스장 회비나 비싼 물건을 몇 번 써야 본전인지 계산합니다. 한 번 쓸 때 드는 값과 하루 이용권, 대여료를 비교해 보세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/fee-per-use/" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/fee-per-use/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-  <style>
-    :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#0891b2;--border:#334155;}
-    *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-    .wrap{max-width:560px;margin:0 auto;padding:18px 14px 80px;}
-    .brand{display:flex;align-items:center;gap:12px;} .brand-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0e7490,#0891b2);display:grid;place-items:center;font-size:22px;}
-    h1{margin:0 0 6px;font-size:22px;font-weight:800;} .sub{margin:0;color:var(--muted);font-size:14px;}
-    .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;}
-    .panel h3{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--muted);}
-    .field{margin-bottom:14px;} .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
-    .field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;}
-    .btn{padding:12px 20px;border-radius:12px;border:none;font-weight:600;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;}
-    .result{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);} .result.show{display:block;}
-    .result-item{display:flex;justify-content:space-between;padding:8px 0;} .result-item .v{font-weight:700;color:var(--accent);}
-    .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; } .footer-links a{color:var(--accent);text-decoration:none;}
-    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);}
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <meta name="description" content="연 회비 ÷ 이용 횟수 → 1회당 비용." />
-    <meta property="og:title" content="이용당 수수료" />
-    <meta property="og:description" content="연 회비 ÷ 이용 횟수 → 1회당 비용." />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/fee-per-use/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="이용당 수수료" />
-    <meta name="twitter:description" content="연 회비 ÷ 이용 횟수 → 1회당 비용." />
-    <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"본전 계산기","url":"https://funnyfunny.cloud/tools/fee-per-use/","description":"헬스장 회비나 비싼 물건을 몇 번 써야 본전인지 계산합니다. 한 번 쓸 때 드는 값과 하루 이용권, 대여료를 비교해 보세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"캠핑 장비나 카메라도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 한 번에 산 물건을 고르고 대여료를 넣으면 사는 것과 빌리는 것을 비교할 수 있습니다."}},{"@type":"Question","name":"되팔 값은 어떻게 정하나요?","acceptedAnswer":{"@type":"Answer","text":"중고 거래 앱에서 비슷한 물건이 실제로 팔린 가격을 보세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -56,36 +29,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="wrap">
-    <header><div class="brand"><div class="brand-badge">🎫</div><div><h1>이용당 수수료</h1><p class="sub">연 회비 ÷ 연 이용 횟수 → 1회당 비용</p></div></div></header>
-    <div class="panel">
-      <h3>입력</h3>
-      <div class="field"><label>연 회비 (원)</label><input type="number" id="annual" min="0" step="1000" value="300000" /></div>
-      <div class="field"><label>연 이용 횟수 (회)</label><input type="number" id="uses" min="1" max="365" value="24" /></div>
-      <button type="button" class="btn" id="btnCalc">계산하기</button>
-      <div class="result" id="result">
-        <div class="result-item"><span>1회당 비용</span><span class="v" id="perUse"></span></div>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>본전 계산기</h1>
+  <p class="lede">한 달에 두 번 간 헬스장, 한 번에 얼마였을까요?</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="fee-per-use" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <fieldset class="f"><legend>어떤 돈인가요?</legend><div class="seg"><label><input type="radio" name="kind" value="month" checked><span>매달 내는 회비</span></label><label><input type="radio" name="kind" value="thing"><span>한 번에 산 물건</span></label></div></fieldset>
+      <div class="f"><label for="price">낸 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="70,000" data-money aria-describedby="d-price"><span class="u" aria-hidden="true">원</span></div><small id="h-price">7만원</small><small id="d-price">회비는 한 달 금액, 물건은 산 값</small><div class="chips"><button type="button" data-for="price" data-add="10000">+1만</button><button type="button" data-for="price" data-add="100000">+10만</button><button type="button" data-for="price" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="times">한 달에 몇 번 쓰나요?</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="times" name="times" value="4"><span class="u" aria-hidden="true">번</span></div></div>
+      <div data-show="kind=thing" hidden><div class="two"><div class="f"><label for="years">몇 년 쓸까요?</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="years" name="years" value="3"><span class="u" aria-hidden="true">년</span></div></div><div class="f"><label for="resell">되팔 때 받을 값</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="resell" name="resell" value="0" data-money><span class="u" aria-hidden="true">원</span></div></div></div></div>
+      <div class="f"><label for="once">한 번만 이용하면</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="once" name="once" value="15,000" data-money aria-describedby="d-once"><span class="u" aria-hidden="true">원</span></div><small id="h-once">1만 5,000원</small><small id="d-once">하루 이용권이나 대여료</small></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">한 번 쓰는 값</p><p class="m-value">17,500원</p><p class="m-note">그때그때 내는 편이 2,500원 싸요</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.8000"></i><i class="c1" style="flex-grow:0.2000"></i></div><p class="m-key"><span class="c0">쓴 횟수 80%</span><span class="c1">더 써야 할 횟수 20%</span></p><dl><div><dt>실제로 쓴 돈</dt><dd>70,000원</dd></div><div><dt>쓰는 횟수</dt><dd>4번</dd></div></dl><dl class="m-total"><div><dt>본전까지</dt><dd>한 달 5번</dd></div></dl></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
   </div>
-  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  <div class="footer-links"><a href="https://funnyfunny.cloud/guide/fee-per-use-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/gym-value/">헬스장 이용단가</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div>
-  <div id="tool-share-block"><button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button><span id="tool-share-toast" style="display:none;"></span></div>
-  <script>
-(function(){
-  function fmt(n){ return Math.round(n).toLocaleString() + "원"; }
-  var annual=document.getElementById("annual"), uses=document.getElementById("uses");
-  var btn=document.getElementById("btnCalc"), res=document.getElementById("result"), perEl=document.getElementById("perUse");
-  btn.addEventListener("click",function(){
-    var a=parseFloat(annual.value)||0, u=parseInt(uses.value,10)||1;
-    if(u<=0){ res.classList.remove("show"); return; }
-    perEl.textContent=fmt(a/u); res.classList.add("show");
-  });
-  document.getElementById("btnShare").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ var t=document.getElementById("tool-share-toast"); t.textContent="복사했어요"; t.style.display="inline"; setTimeout(function(){ t.style.display="none"; },1500); }); });
-})();
-  </script>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/subscription-yearly/" data-next="subscription-yearly"><strong>📺 구독료 계산기</strong>한 달 만원은 가볍지만 여섯 개가 모이면 다릅니다.</a></li><li><a href="/tools/installment/" data-next="installment"><strong>💳 할부 이자 계산기</strong>12개월로 나누면 부담이 없을까요? 더 내는 돈을 보여드려요.</a></li><li><a href="/tools/cigarette-cost/" data-next="cigarette-cost"><strong>🚭 금연 계산기</strong>끊은 날을 넣어 보세요.</a></li></ul></section>
+  
+  <section><h2>한 달 7만원 헬스장</h2><p>간 횟수로 나눈 값입니다.</p><div class="scroll"><table><thead><tr><th scope="col">한 달 횟수</th><th scope="col">한 번에</th></tr></thead><tbody><tr><th scope="row">1번</th><td>70,000원</td></tr><tr><th scope="row">2번</th><td>35,000원</td></tr><tr><th scope="row">4번</th><td>17,500원</td></tr><tr><th scope="row">8번</th><td>8,750원</td></tr><tr><th scope="row">12번</th><td>5,833원</td></tr><tr><th scope="row">20번</th><td>3,500원</td></tr></tbody></table></div></section>
+  <section><h2>본전보다 중요한 질문</h2><p>이미 낸 돈은 돌아오지 않습니다. 앞으로도 갈 마음이 없다면 본전 생각에 더 붙들고 있기보다 해지하는 편이 낫습니다. 계속 다닐 거라면 요일을 정해 두세요.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>캠핑 장비나 카메라도 되나요?</summary><p>네. 한 번에 산 물건을 고르고 대여료를 넣으면 사는 것과 빌리는 것을 비교할 수 있습니다.</p></details><details><summary>되팔 값은 어떻게 정하나요?</summary><p>중고 거래 앱에서 비슷한 물건이 실제로 팔린 가격을 보세요.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

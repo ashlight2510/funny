@@ -1,55 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>크몽·숨고 수수료 계산기 | 실수령액 계산 | FunnyFunny Cloud</title>
-    <meta name="description" content="크몽·숨고에서 받은 매출 기준 플랫폼 수수료와 실수령액을 계산합니다. 프리랜서 실수령 참고용 무료 계산기." />
-    <meta property="og:title" content="크몽·숨고 수수료 계산기 | 실수령액 계산 | FunnyFunny Cloud" />
-    <meta property="og:description" content="플랫폼 수수료·실수령액 계산. 크몽·숨고 참고용." />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/platformfee/" />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Platform+Fee" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/platformfee/" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1220'/><path d='M18 20h28v4H18zM18 30h20v4H18zM18 40h24v4H18z' fill='none' stroke='%2385a3ff' stroke-width='2'/><circle cx='46' cy='34' r='6' fill='%2310b981'/></svg>" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #818cf8; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input, .field select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; }
-      .btn:hover { filter: brightness(1.1); }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
-      .result-item:last-child { border-bottom: none; }
-      .result-item .v { font-size: 18px; font-weight: 700; color: var(--accent); }
-      .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>크몽 수수료 계산기, 정산금과 진짜 시급 확인하기 | FunnyFunny Cloud</title>
+  <meta name="description" content="거래 금액을 넣으면 크몽 서비스 이용료, 결제망 이용료, 부가세를 뺀 정산금이 나옵니다. 다른 플랫폼은 수수료율을 직접 넣어 계산하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="크몽 수수료 계산기, 정산금과 진짜 시급 확인하기" />
+  <meta property="og:description" content="거래 금액을 넣으면 크몽 서비스 이용료, 결제망 이용료, 부가세를 뺀 정산금이 나옵니다. 다른 플랫폼은 수수료율을 직접 넣어 계산하세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/platformfee/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/platformfee/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"크몽 수수료 계산기","url":"https://funnyfunny.cloud/tools/platformfee/","description":"거래 금액을 넣으면 크몽 서비스 이용료, 결제망 이용료, 부가세를 뺀 정산금이 나옵니다. 다른 플랫폼은 수수료율을 직접 넣어 계산하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"가격에 수수료를 얹으려면요?","acceptedAnswer":{"@type":"Answer","text":"받고 싶은 금액을 0.78 정도로 나누면 70만원 아래 거래의 판매가를 어림할 수 있습니다."}},{"@type":"Question","name":"숨고도 계산할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"숨고는 견적을 보낼 때 비용이 드는 방식이라 거래 비율로 떨어지지 않습니다. 쓴 비용을 거래 금액으로 나눠 직접 넣어 보세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -61,97 +29,34 @@
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">📊</div>
-          <div>
-            <h1>크몽·숨고 수수료 계산기</h1>
-            <p class="sub">플랫폼 수수료와 실수령액 계산 (참고용)</p>
-          </div>
-        </div>
-      </header>
-
-      <div class="panel">
-        <h3>매출·플랫폼</h3>
-        <div class="field">
-          <label>거래 금액 (원)</label>
-          <input type="number" id="amount" min="0" step="1000" placeholder="예: 500000" value="100000" />
-        </div>
-        <div class="field">
-          <label>플랫폼</label>
-          <select id="platform">
-            <option value="kmong">크몽 (구간별 수수료 16.4% / 9.4% / 4.4%)</option>
-            <option value="ssobo">숨고 (견적 포인트제, 대략 10~15% 부담 가정)</option>
-          </select>
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div class="result-item"><span>매출</span><span class="v" id="outAmount"></span></div>
-          <div class="result-item"><span>플랫폼 수수료</span><span class="v" id="outFee"></span></div>
-          <div class="result-item"><span>실수령 (예상)</span><span class="v" id="outNet"></span></div>
-        </div>
-        <p class="note" id="note">크몽: 70만원 이하 16.4%, 70만~200만 9.4%, 200만 초과 4.4% (거래당 구간 적용). 결제수수료·부가세 등은 별도입니다. 숨고: 견적당 포인트제라 거래액 %는 플랫폼 정책을 확인하세요.</p>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>크몽 수수료 계산기</h1>
+  <p class="lede">100만원짜리 일을 하면 통장에는 얼마가 들어올까요?</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="platformfee" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <fieldset class="f"><legend>플랫폼</legend><div class="seg"><label><input type="radio" name="mode" value="kmong" checked><span>크몽</span></label><label><input type="radio" name="mode" value="own"><span>수수료율 직접 넣기</span></label></div></fieldset>
+      <div class="f"><label for="amount">거래 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="amount" name="amount" value="1,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-amount">100만원</small><div class="chips"><button type="button" data-for="amount" data-add="100000">+10만</button><button type="button" data-for="amount" data-add="1000000">+100만</button><button type="button" data-for="amount" data-add="0">지우기</button></div></div>
+      <div data-show="mode=kmong"><div class="f"><label for="hours">작업 시간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="hours" name="hours" value="20" aria-describedby="d-hours"><span class="u" aria-hidden="true">시간</span></div><small id="d-hours">넣으면 진짜 시급을 알려드려요.</small></div></div>
+      <div data-show="mode=own" hidden><div class="f"><label for="rate">수수료율</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="rate" name="rate" value="10"><span class="u" aria-hidden="true">%</span></div></div><fieldset class="f"><legend>수수료에 부가세가 붙나요?</legend><div class="seg"><label><input type="radio" name="taxed" value="y" checked><span>붙어요</span></label><label><input type="radio" name="taxed" value="n"><span>포함이에요</span></label></div></fieldset></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">크몽 정산 예상액</p><p class="m-value">806,400원</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.8064"></i><i class="c1" style="flex-grow:0.1936"></i></div><p class="m-key"><span class="c0">내 몫 80.6%</span><span class="c1">수수료 19.4%</span></p><dl><div><dt>서비스 이용료</dt><dd>-143,000원</dd></div><div><dt>결제망 이용료 3.3%</dt><dd>-33,000원</dd></div><div><dt>수수료 부가세</dt><dd>-17,600원</dd></div></dl><dl class="m-total"><div><dt>실제로 떼인 비율</dt><dd>19.36%</dd></div></dl><p class="m-tip">작업에 20시간이 걸린다면 시간당 40,320원을 버는 셈이에요.</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/platformfee-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/tax/">세금 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-
-    <script>
-      (function(){
-        function fmt(n) { return Math.round(n).toLocaleString() + "원"; }
-        function kmongFee(amount) {
-          var fee = 0;
-          if (amount <= 700000) fee = amount * 0.164;
-          else if (amount <= 2000000) fee = 700000 * 0.164 + (amount - 700000) * 0.094;
-          else fee = 700000 * 0.164 + 1300000 * 0.094 + (amount - 2000000) * 0.044;
-          return fee;
-        }
-        var amount = document.getElementById("amount");
-        var platform = document.getElementById("platform");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var outAmount = document.getElementById("outAmount");
-        var outFee = document.getElementById("outFee");
-        var outNet = document.getElementById("outNet");
-        var btnShare = document.getElementById("btnShare");
-        var shareToast = document.getElementById("tool-share-toast");
-
-        btnCalc.addEventListener("click", function(){
-          var a = parseFloat(amount.value) || 0;
-          if (a <= 0) { result.classList.remove("show"); return; }
-          var fee, net;
-          if (platform.value === "kmong") {
-            fee = kmongFee(a);
-            net = a - fee;
-          } else {
-            fee = a * 0.15;
-            net = a - fee;
-          }
-          outAmount.textContent = fmt(a);
-          outFee.textContent = fmt(fee);
-          outNet.textContent = fmt(net);
-          result.classList.add("show");
-        });
-
-        btnShare.addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ shareToast.textContent = "복사했어요"; shareToast.style.display = "inline"; setTimeout(function(){ shareToast.style.display = "none"; }, 1500); });
-          try { if (window.amplitude) window.amplitude.track("share_click", { method: "copy", tool: "platformfee" }); } catch(e){}
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/tax/" data-next="tax"><strong>📄 프리랜서 세금 계산기</strong>3.3% 떼인 돈을 얼마나 돌려받을까요.</a></li><li><a href="/tools/vat/" data-next="vat"><strong>🧾 부가세 계산기</strong>금액 하나만 넣으면 공급가액과 부가세가 나뉩니다.</a></li><li><a href="/tools/margin-markup/" data-next="margin-markup"><strong>💹 마진 계산기</strong>얼마에 팔아야 남을까요? 수수료까지 빼고 계산해요.</a></li></ul></section>
+  
+  <section><h2>크몽 거래 금액별 정산금</h2><p>일반 분야 수수료 기준입니다.</p><div class="scroll"><table><thead><tr><th scope="col">거래 금액</th><th scope="col">떼이는 돈</th><th scope="col">정산금</th></tr></thead><tbody><tr><th scope="row">5만원</th><td>10,835원</td><td>39,165원</td></tr><tr><th scope="row">10만원</th><td>21,670원</td><td>78,330원</td></tr><tr><th scope="row">30만원</th><td>65,010원</td><td>234,990원</td></tr><tr><th scope="row">50만원</th><td>108,350원</td><td>391,650원</td></tr><tr><th scope="row">70만원</th><td>151,690원</td><td>548,310원</td></tr><tr><th scope="row">100만원</th><td>193,600원</td><td>806,400원</td></tr><tr><th scope="row">200만원</th><td>333,300원</td><td>1,666,700원</td></tr><tr><th scope="row">500만원</th><td>587,400원</td><td>4,412,600원</td></tr></tbody></table></div></section>
+  <section><h2>크몽 수수료는 이렇게 매깁니다</h2><p>70만원까지 16.4%, 70만원을 넘는 부분은 200만원까지 9.4%, 그 위는 4.4%입니다. 여기에 결제망 이용료 3.3%가 붙고, 두 수수료의 10%가 부가세로 더해집니다.</p><p>분야와 행사에 따라 요율이 다를 수 있으니 등록 전에 크몽 안내를 확인하세요.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>가격에 수수료를 얹으려면요?</summary><p>받고 싶은 금액을 0.78 정도로 나누면 70만원 아래 거래의 판매가를 어림할 수 있습니다.</p></details><details><summary>숨고도 계산할 수 있나요?</summary><p>숨고는 견적을 보낼 때 비용이 드는 방식이라 거래 비율로 떨어지지 않습니다. 쓴 비용을 거래 금액으로 나눠 직접 넣어 보세요.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인: <a href="https://kmong.com/support/expert-center/posts/751" rel="noopener">크몽 판매 수수료 정책</a></p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

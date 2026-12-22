@@ -1,51 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>연금·월 수령액 계산기 | 퇴직연금·개인연금 | FunnyFunny Cloud</title>
-    <meta name="description" content="연금 잔액·이자율·수령 기간을 입력하면 월 수령 가능액을 계산합니다. 무료 연금 월 수령 계산기." />
-    <meta property="og:title" content="연금·월 수령액 계산기 | FunnyFunny Cloud" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/pension-monthly/" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/pension-monthly/" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #0d9488; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-item { display: flex; justify-content: space-between; padding: 8px 0; }
-      .result-item .v { font-weight: 700; color: var(--accent); }
-      .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>노후 자금 계산기, 이 돈으로 몇 년을 살 수 있을까 | FunnyFunny Cloud</title>
+  <meta name="description" content="모아 둔 돈으로 매달 얼마씩 몇 년을 쓸 수 있는지 계산합니다. 기간을 정하면 한 달 금액이, 생활비를 정하면 버티는 기간이 나옵니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="노후 자금 계산기, 이 돈으로 몇 년을 살 수 있을까" />
+  <meta property="og:description" content="모아 둔 돈으로 매달 얼마씩 몇 년을 쓸 수 있는지 계산합니다. 기간을 정하면 한 달 금액이, 생활비를 정하면 버티는 기간이 나옵니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/pension-monthly/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/pension-monthly/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"노후 자금 계산기","url":"https://funnyfunny.cloud/tools/pension-monthly/","description":"모아 둔 돈으로 매달 얼마씩 몇 년을 쓸 수 있는지 계산합니다. 기간을 정하면 한 달 금액이, 생활비를 정하면 버티는 기간이 나옵니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"세금은 얼마나 떼나요?","acceptedAnswer":{"@type":"Answer","text":"연금계좌는 받는 나이와 금액에 따라 세금이 달라집니다. 이 계산에는 넣지 않았습니다."}},{"@type":"Question","name":"수익률은 얼마로 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"원금을 지키는 상품만 쓴다면 지금 예금 금리보다 낮게 넣어 보는 편이 안전합니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -57,75 +29,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">📊</div>
-          <div>
-            <h1>연금·월 수령액 계산기</h1>
-            <p class="sub">잔액·이자·수령 기간 → 월 수령 가능액</p>
-          </div>
-        </div>
-      </header>
-      <div class="panel">
-        <h3>입력</h3>
-        <div class="field">
-          <label>연금 잔액 (원)</label>
-          <input type="number" id="balance" min="1" step="1000000" value="100000000" />
-        </div>
-        <div class="row">
-          <div class="field">
-            <label>연 이자율 (%)</label>
-            <input type="number" id="rate" min="0" max="20" step="0.1" value="4" />
-          </div>
-          <div class="field">
-            <label>수령 기간 (개월)</label>
-            <input type="number" id="months" min="1" max="600" value="240" />
-          </div>
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div class="result-item"><span>월 수령액 (원리금 균등)</span><span class="v" id="monthly"></span></div>
-          <p class="note">원리금 균등 상환식. 퇴직연금·개인연금 실제 수령은 상품·세제에 따라 다릅니다. 참고용.</p>
-        </div>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>노후 자금 계산기</h1>
+  <p class="lede">모아 둔 돈을 월급처럼 나눠 쓰면 얼마일까요?</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="pension-monthly" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <fieldset class="f"><legend>무엇을 정할까요?</legend><div class="seg"><label><input type="radio" name="mode" value="years" checked><span>쓸 기간</span></label><label><input type="radio" name="mode" value="spend"><span>한 달 생활비</span></label></div></fieldset>
+      <div class="f"><label for="balance">모아 둔 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="balance" name="balance" value="300,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-balance">3억원</small><div class="chips"><button type="button" data-for="balance" data-add="10000000">+1천만</button><button type="button" data-for="balance" data-add="100000000">+1억</button><button type="button" data-for="balance" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="rate">연 수익률</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="rate" name="rate" value="3"><span class="u" aria-hidden="true">%</span></div></div>
+      <div data-show="mode=years"><div class="f"><label for="years">나눠 쓸 기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="years" name="years" value="25"><span class="u" aria-hidden="true">년</span></div></div></div>
+      <div data-show="mode=spend" hidden><div class="f"><label for="spend">한 달 생활비</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="spend" name="spend" value="2,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-spend">200만원</small><div class="chips"><button type="button" data-for="spend" data-add="100000">+10만</button><button type="button" data-for="spend" data-add="0">지우기</button></div></div></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">25년 동안 매달</p><p class="m-value">1,422,634원</p><dl><div><dt>모두 받는 돈</dt><dd>426,790,182원</dd></div><div><dt>이자로 생기는 돈</dt><dd>+126,790,182원</dd></div></dl><dl class="m-total"><div><dt>25년 뒤 그 돈의 지금 가치</dt><dd>867,139원</dd></div></dl><p class="m-tip">물가가 해마다 2% 오른다고 보고 계산했어요. 세금은 넣지 않았습니다.</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/pension-monthly-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/saving/">예금·적금 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-    <script>
-      (function(){
-        function fmt(n){ return Math.round(n).toLocaleString() + "원"; }
-        function PMT(r, n, pv){ if (r === 0) return pv / n; return pv * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1); }
-        var balance = document.getElementById("balance");
-        var rate = document.getElementById("rate");
-        var months = document.getElementById("months");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var monthlyEl = document.getElementById("monthly");
-        btnCalc.addEventListener("click", function(){
-          var pv = parseFloat(balance.value) || 0;
-          var r = (parseFloat(rate.value) || 0) / 100 / 12;
-          var n = parseInt(months.value, 10) || 1;
-          if (pv <= 0 || n <= 0) { result.classList.remove("show"); return; }
-          var pmt = PMT(r, n, -pv);
-          monthlyEl.textContent = fmt(pmt) + "/월";
-          result.classList.add("show");
-        });
-        document.getElementById("btnShare").addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ document.getElementById("tool-share-toast").textContent = "복사했어요"; document.getElementById("tool-share-toast").style.display = "inline"; setTimeout(function(){ document.getElementById("tool-share-toast").style.display = "none"; }, 1500); });
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/inflation/" data-next="inflation"><strong>🍜 돈의 가치 계산기</strong>통장의 숫자는 그대로인데 국수 그릇 수는 줄어듭니다.</a></li><li><a href="/tools/savings-goal/" data-next="savings-goal"><strong>🐷 목표 저축 계산기</strong>돼지 20마리를 채우면 목표 달성입니다.</a></li><li><a href="/tools/compound-interest/" data-next="compound-interest"><strong>⛄ 복리 계산기</strong>작은 눈덩이를 오래 굴리면 얼마나 커지는지 보세요.</a></li></ul></section>
+  
+  <section><h2>3억원을 나눠 쓰면</h2><p>연 3%로 굴리면서 매달 받는 금액입니다.</p><div class="scroll"><table><thead><tr><th scope="col">기간</th><th scope="col">한 달</th></tr></thead><tbody><tr><th scope="row">10년</th><td>2,896,822원</td></tr><tr><th scope="row">15년</th><td>2,071,745원</td></tr><tr><th scope="row">20년</th><td>1,663,793원</td></tr><tr><th scope="row">25년</th><td>1,422,634원</td></tr><tr><th scope="row">30년</th><td>1,264,812원</td></tr><tr><th scope="row">40년</th><td>1,073,953원</td></tr></tbody></table></div></section>
+  <section><h2>물가를 함께 보세요</h2><p>지금 한 달 150만원과 25년 뒤 150만원은 힘이 다릅니다. 결과에 물가가 해마다 2% 오를 때의 지금 가치를 함께 적었습니다. 국민연금처럼 물가를 따라 오르는 돈과 나눠 준비하면 든든합니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>세금은 얼마나 떼나요?</summary><p>연금계좌는 받는 나이와 금액에 따라 세금이 달라집니다. 이 계산에는 넣지 않았습니다.</p></details><details><summary>수익률은 얼마로 넣어야 하나요?</summary><p>원금을 지키는 상품만 쓴다면 지금 예금 금리보다 낮게 넣어 보는 편이 안전합니다.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

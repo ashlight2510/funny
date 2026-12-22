@@ -1,49 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>단가 계산기 | 총액·수량·단가 | FunnyFunny Cloud</title>
-    <meta name="description" content="총액·수량·단가 중 두 값을 입력하면 나머지를 계산합니다. 무료 단가·가격 계산기." />
-    <meta property="og:title" content="단가 계산기 | FunnyFunny Cloud" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/unit-price/" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/unit-price/" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #ca8a04; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #a16207 0%, #ca8a04 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #0b1220; }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-item { display: flex; justify-content: space-between; padding: 8px 0; }
-      .result-item .v { font-weight: 700; color: var(--accent); }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>단가 비교 계산기, 1+1과 대용량 중 싼 것은 | FunnyFunny Cloud</title>
+  <meta name="description" content="가격과 용량을 넣으면 100g, 100mL당 가격을 비교해 가장 싼 상품을 골라 드립니다. 1+1 행사와 대용량을 마트에서 바로 비교하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="단가 비교 계산기, 1+1과 대용량 중 싼 것은" />
+  <meta property="og:description" content="가격과 용량을 넣으면 100g, 100mL당 가격을 비교해 가장 싼 상품을 골라 드립니다. 1+1 행사와 대용량을 마트에서 바로 비교하세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/unit-price/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/unit-price/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"단가 비교 계산기","url":"https://funnyfunny.cloud/tools/unit-price/","description":"가격과 용량을 넣으면 100g, 100mL당 가격을 비교해 가장 싼 상품을 골라 드립니다. 1+1 행사와 대용량을 마트에서 바로 비교하세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"마트 가격표의 단위가격은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"100g이나 100mL처럼 같은 양으로 맞춘 가격입니다. 가격표 아래 작은 글씨로 적혀 있습니다."}},{"@type":"Question","name":"휴지는 어떻게 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"용량 칸에 한 롤의 길이(m), 개수 칸에 롤 수를 넣으면 됩니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -55,81 +29,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">🧮</div>
-          <div>
-            <h1>단가 계산기</h1>
-            <p class="sub">총액·수량·단가 중 두 값으로 나머지 계산</p>
-          </div>
-        </div>
-      </header>
-      <div class="panel">
-        <h3>입력 (두 칸만 채우면 나머지 계산)</h3>
-        <div class="field">
-          <label>총액 (원)</label>
-          <input type="number" id="total" min="0" step="1" placeholder="비우면 계산" />
-        </div>
-        <div class="field">
-          <label>수량</label>
-          <input type="number" id="qty" min="0" step="0.01" placeholder="비우면 계산" />
-        </div>
-        <div class="field">
-          <label>단가 (원)</label>
-          <input type="number" id="unit" min="0" step="0.01" placeholder="비우면 계산" />
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div class="result-item"><span>총액</span><span class="v" id="resTotal"></span></div>
-          <div class="result-item"><span>수량</span><span class="v" id="resQty"></span></div>
-          <div class="result-item"><span>단가</span><span class="v" id="resUnit"></span></div>
-        </div>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>단가 비교 계산기</h1>
+  <p class="lede">대용량이 늘 싼 건 아니에요. 마트에서 바로 비교해 보세요.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="unit-price" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <div class="two"><div class="f"><label for="pa">A 가격</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="pa" name="pa" value="5,980" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="qa">A 용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="qa" name="qa" value="500"><span class="u" aria-hidden="true">g·mL</span></div></div></div>
+      <div class="f"><label for="na">A 개수 (1+1이면 2)</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="na" name="na" value="2"><span class="u" aria-hidden="true">개</span></div></div>
+      <div class="two"><div class="f"><label for="pb">B 가격</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="pb" name="pb" value="9,900" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="qb">B 용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="qb" name="qb" value="1000"><span class="u" aria-hidden="true">g·mL</span></div></div></div>
+      <div class="f"><label for="nb">B 개수</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="nb" name="nb" value="1"><span class="u" aria-hidden="true">개</span></div></div>
+      <details class="more"><summary>C 상품도 비교할래요</summary><div><div class="two"><div class="f"><label for="pc">C 가격</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="pc" name="pc" value="0" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="qc">C 용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="qc" name="qc" value="0"><span class="u" aria-hidden="true">g·mL</span></div></div></div><div class="f"><label for="nc">C 개수</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="nc" name="nc" value="1"><span class="u" aria-hidden="true">개</span></div></div></div></details>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">가장 싼 것은</p><p class="m-value">A 상품</p><p class="m-note">B보다 39.6% 저렴해요</p><dl><div><dt>A 100단위(g·mL)당</dt><dd>598원</dd></div><div><dt>B 100단위(g·mL)당</dt><dd>990원</dd></div></dl><p class="m-tip">A만큼의 양을 B 가격으로 샀다면 3,920원을 더 냈을 거예요.</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/unit-price-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/discount/">할인 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-    <script>
-      (function(){
-        function fmtNum(n){ return Number(n).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
-        function fmtWon(n){ return Math.round(n).toLocaleString() + "원"; }
-        var total = document.getElementById("total");
-        var qty = document.getElementById("qty");
-        var unit = document.getElementById("unit");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var resTotal = document.getElementById("resTotal");
-        var resQty = document.getElementById("resQty");
-        var resUnit = document.getElementById("resUnit");
-        btnCalc.addEventListener("click", function(){
-          var t = parseFloat(total.value);
-          var q = parseFloat(qty.value);
-          var u = parseFloat(unit.value);
-          var filled = [t, q, u].filter(function(x){ return !isNaN(x) && x > 0; }).length;
-          if (filled !== 2) { result.classList.remove("show"); return; }
-          if (isNaN(t) || t <= 0) { t = q * u; }
-          else if (isNaN(q) || q <= 0) { q = t / u; }
-          else if (isNaN(u) || u <= 0) { u = t / q; }
-          resTotal.textContent = fmtWon(t);
-          resQty.textContent = fmtNum(q);
-          resUnit.textContent = fmtWon(u);
-          result.classList.add("show");
-        });
-        document.getElementById("btnShare").addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ document.getElementById("tool-share-toast").textContent = "복사했어요"; document.getElementById("tool-share-toast").style.display = "inline"; setTimeout(function(){ document.getElementById("tool-share-toast").style.display = "none"; }, 1500); });
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/discount/" data-next="discount"><strong>🏷️ 할인 계산기</strong>50% 할인에 10% 쿠폰이면 60% 할인일까요? 진짜 할인율을 보여드려요.</a></li><li><a href="/tools/percent-of/" data-next="percent-of"><strong>％ 퍼센트 계산기</strong>궁금한 모양을 고르고 숫자 두 개만 넣으세요.</a></li><li><a href="/tools/waste/" data-next="waste"><strong>🛒 낭비 지수 테스트</strong>30만원으로 월급날까지 버텨 보세요.</a></li></ul></section>
+  
+  <section><h2>행사별 진짜 할인율</h2><p>모두 필요한 만큼 살 때의 값입니다.</p><div class="scroll"><table><thead><tr><th scope="col">행사</th><th scope="col">한 개 가격</th></tr></thead><tbody><tr><th scope="row">1+1</th><td>50% 할인</td></tr><tr><th scope="row">2+1</th><td>33.3% 할인</td></tr><tr><th scope="row">3+1</th><td>25% 할인</td></tr><tr><th scope="row">두 번째 반값</th><td>25% 할인</td></tr></tbody></table></div></section>
+  <section><h2>대용량이 손해일 때</h2><p>단가가 싸도 다 쓰기 전에 상하면 비싼 물건이 됩니다. 채소나 우유는 버릴 양을 빼고 용량을 넣어 보세요. 휴지처럼 오래 두는 물건은 단가만 비교하면 됩니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>마트 가격표의 단위가격은 무엇인가요?</summary><p>100g이나 100mL처럼 같은 양으로 맞춘 가격입니다. 가격표 아래 작은 글씨로 적혀 있습니다.</p></details><details><summary>휴지는 어떻게 비교하나요?</summary><p>용량 칸에 한 롤의 길이(m), 개수 칸에 롤 수를 넣으면 됩니다.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

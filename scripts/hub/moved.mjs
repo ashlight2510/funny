@@ -13,4 +13,12 @@ const stub = (to, what) => { const u = `${SITE}/tools/${to}${to.includes("?") ? 
 `; };
 const has = (s) => fs.existsSync(path.join(ROOT, "public/tools", s.split("/")[0], "index.html"));
 for (const [dir, map] of [["tools", tools], ["guide", guides]]) for (const [from, to] of Object.entries(map)) { if (!has(to)) throw Error(`${from} → ${to}: 갈 곳이 없음`); if (tools[to]) throw Error(`${from} → ${to}: 두 번 이동`); const d = path.join(ROOT, "public", dir, from); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), stub(to, "페이지")); }
+// 새로 만든 앱에 남은 옛 하위 페이지(faq, 소개, 영어판 등)는 새 앱으로 넘긴다.
+const SPECIAL = { "day/widget.html": "day/embed.html", "day/widget-guide.html": "day/embed.html" }, walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])), base = path.join(ROOT, "public/tools"); let left = 0;
+for (const m of fs.readdirSync(path.join(ROOT, "scripts/hub/meta"))) for (const slug of Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/hub/meta", m), "utf8")))) for (const f of walk(path.join(base, slug))) {
+  const rel = path.relative(base, f); if (!f.endsWith(".html") || rel === `${slug}/index.html`) continue;
+  const t = fs.readFileSync(f, "utf8"); if (t.slice(0, 300).includes("data-ff-renewed") || t.includes('http-equiv="refresh"')) continue;
+  const to = SPECIAL[rel]; fs.writeFileSync(f, to ? stub(to, "페이지").replaceAll(`${to}/`, to) : stub(slug, "페이지")); left++;
+}
+console.log("old subpages", left);
 fs.writeFileSync(path.join(ROOT, "scripts/hub/moved.json"), JSON.stringify({ tools, guides }, null, 1) + "\n"); console.log("moved", Object.keys(tools).length, "tools,", Object.keys(guides).length, "guides");

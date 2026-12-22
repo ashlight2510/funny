@@ -1,7 +1,8 @@
-import { views, render, renderTable, korean } from "./views.js";
+import { views as money, render, renderTable, korean, sane } from "./views.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const form = $("#m-form"), out = $("#m-out"), slug = form.dataset.tool, KEY = "ff-money-carry";
 const raw = (s) => { const n = parseFloat(String(s).replace(/[^\d.]/g, "")); return Number.isFinite(n) ? n : 0; };
+const views = form.dataset.set === "calc" ? (await import("./calc.js")).calc : money;
 const fields = $$("input,select", form);
 const mini = $("#m-mini");
 let last = null, started = Date.now();
@@ -10,7 +11,7 @@ function read() {
   const v = {};
   for (const e of fields) {
     if (e.type === "radio") { if (e.checked) v[e.name] = e.value; }
-    else v[e.name] = e.type === "date" || e.tagName === "SELECT" ? e.value : raw(e.value);
+    else v[e.name] = e.type === "date" || e.type === "time" || e.tagName === "SELECT" ? e.value : raw(e.value);
   }
   return v;
 }
@@ -25,7 +26,7 @@ function update() {
   const v = read();
   for (const e of $$("[data-show]", form)) { const [k, list] = e.dataset.show.split("="); e.hidden = !list.split("|").includes(v[k]); }
   for (const e of fields) if (e.dataset.money !== undefined) { const h = $("#h-" + e.id); if (h) h.textContent = korean(raw(e.value)) || "0원"; }
-  last = views[slug](v);
+  last = sane(views[slug](v));
   out.innerHTML = render(last);
   mini.textContent = last ? `${last.label} ` : ""; if (last) mini.append(Object.assign(document.createElement("b"), { textContent: last.value }));
   const live = $("#m-schedule"); if (live) live.innerHTML = last?.table ? renderTable(last.table) : "";

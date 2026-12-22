@@ -1,50 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>체지방률 추정 | BMI·나이·성별 | FunnyFunny Cloud</title>
-  <meta name="description" content="BMI·나이·성별을 입력하면 대략적인 체지방률(%)을 추정합니다. Deurenberg 식 참고." />
+  <title>체지방률 계산기, 줄자로 재는 허리 목 둘레 측정법 | FunnyFunny Cloud</title>
+  <meta name="description" content="인바디 없이 줄자로 허리와 목 둘레를 재어 체지방률을 어림합니다. 지방 무게와 허리가 1cm 줄었을 때의 변화도 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="체지방률 계산기, 줄자로 재는 허리 목 둘레 측정법" />
+  <meta property="og:description" content="인바디 없이 줄자로 허리와 목 둘레를 재어 체지방률을 어림합니다. 지방 무게와 허리가 1cm 줄었을 때의 변화도 확인하세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/body-fat-est/" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/body-fat-est/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-  <style>
-    :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#be185d;--border:#334155;}
-    *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-    .wrap{max-width:560px;margin:0 auto;padding:18px 14px 80px;}
-    .brand{display:flex;align-items:center;gap:12px;} .brand-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#9d174d,#be185d);display:grid;place-items:center;font-size:22px;}
-    h1{margin:0 0 6px;font-size:22px;font-weight:800;} .sub{margin:0;color:var(--muted);font-size:14px;}
-    .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;}
-    .panel h3{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--muted);}
-    .field{margin-bottom:14px;} .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
-    .field input,.field select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-    .btn{padding:12px 20px;border-radius:12px;border:none;font-weight:600;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;}
-    .result{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);} .result.show{display:block;}
-    .result-item{display:flex;justify-content:space-between;padding:8px 0;} .result-item .v{font-weight:700;color:var(--accent);}
-    .note{font-size:12px;color:var(--muted);margin-top:12px;}
-    .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; } .footer-links a{color:var(--accent);text-decoration:none;}
-    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);}
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <meta name="description" content="BMI·나이·성별 → 체지방률 %." />
-    <meta property="og:title" content="체지방률 추정" />
-    <meta property="og:description" content="BMI·나이·성별 → 체지방률 %." />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/body-fat-est/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="체지방률 추정" />
-    <meta name="twitter:description" content="BMI·나이·성별 → 체지방률 %." />
-    <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"체지방률 계산기","url":"https://funnyfunny.cloud/tools/body-fat-est/","description":"인바디 없이 줄자로 허리와 목 둘레를 재어 체지방률을 어림합니다. 지방 무게와 허리가 1cm 줄었을 때의 변화도 확인하세요.","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"인바디와 값이 달라요.","acceptedAnswer":{"@type":"Answer","text":"재는 방식이 다릅니다. 인바디도 물을 마신 양에 따라 바뀝니다. 한 가지 방법으로 꾸준히 비교하세요."}},{"@type":"Question","name":"몇 %가 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"나이와 성별, 기준을 정한 기관에 따라 다릅니다. 건강이 걱정되면 검진에서 허리둘레와 혈액검사를 함께 확인하세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -58,39 +29,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="wrap">
-    <header><div class="brand"><div class="brand-badge">📉</div><div><h1>체지방률 추정</h1><p class="sub">BMI·나이·성별 → 대략적 체지방 %</p></div></div></header>
-    <div class="panel">
-      <h3>입력</h3>
-      <div class="row">
-        <div class="field"><label>BMI</label><input type="number" id="bmi" min="15" max="45" step="0.1" value="22" /></div>
-        <div class="field"><label>나이</label><input type="number" id="age" min="10" max="100" value="30" /></div>
-      </div>
-      <div class="field"><label>성별</label><select id="gender"><option value="m">남</option><option value="f">여</option></select></div>
-      <button type="button" class="btn" id="btnCalc">계산하기</button>
-      <div class="result" id="result">
-        <div class="result-item"><span>체지방률 추정 (%)</span><span class="v" id="bf"></span></div>
-        <p class="note">Deurenberg: (1.20×BMI)+(0.23×나이)−(10.8×성별)−5.4. 참고용이며 인바디 등과 다를 수 있습니다.</p>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>체지방률 계산기</h1>
+  <p class="lede">인바디가 없어도 줄자 하나면 어림할 수 있어요.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="body-fat-est" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <fieldset class="f"><legend>성별</legend><div class="seg"><label><input type="radio" name="sex" value="m" checked><span>남성</span></label><label><input type="radio" name="sex" value="f"><span>여성</span></label></div></fieldset>
+      <div class="two"><div class="f"><label for="cm">키</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="cm" name="cm" value="174"><span class="u" aria-hidden="true">cm</span></div></div><div class="f"><label for="kg">몸무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="kg" name="kg" value="74"><span class="u" aria-hidden="true">kg</span></div></div></div>
+      <div class="two"><div class="f"><label for="waist">허리 둘레</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="waist" name="waist" value="86" aria-describedby="d-waist"><span class="u" aria-hidden="true">cm</span></div><small id="d-waist">남성은 배꼽, 여성은 가장 가는 곳</small></div><div class="f"><label for="neck">목 둘레</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="neck" name="neck" value="38" aria-describedby="d-neck"><span class="u" aria-hidden="true">cm</span></div><small id="d-neck">목젖 바로 아래</small></div></div>
+      <div data-show="sex=f" hidden><div class="f"><label for="hip">엉덩이 둘레</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="hip" name="hip" value="95" aria-describedby="d-hip"><span class="u" aria-hidden="true">cm</span></div><small id="d-hip">가장 넓은 곳</small></div></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">줄자로 어림한 체지방률</p><p class="m-value">17.9%</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.1788"></i><i class="c1" style="flex-grow:0.8212"></i></div><p class="m-key"><span class="c0">지방 17.9%</span><span class="c1">나머지 82.1%</span></p><dl><div><dt>지방 무게</dt><dd>13.2kg</dd></div><div><dt>나머지 (근육, 뼈, 물)</dt><dd>60.8kg</dd></div></dl><dl class="m-total"><div><dt>허리 1cm 줄면</dt><dd>17.1%</dd></div></dl><p class="m-tip">실제와 3~4%포인트쯤 다를 수 있어요. 숫자 하나보다 같은 방법으로 잰 변화를 보세요.</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
   </div>
-  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  <div class="footer-links"><a href="https://funnyfunny.cloud/guide/body-fat-est-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/bmi-check/">BMI</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div>
-  <div id="tool-share-block"><button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button><span id="tool-share-toast" style="display:none;"></span></div>
-  <script>
-(function(){
-  var bmi=document.getElementById("bmi"), age=document.getElementById("age"), gender=document.getElementById("gender");
-  var btn=document.getElementById("btnCalc"), res=document.getElementById("result"), bfEl=document.getElementById("bf");
-  btn.addEventListener("click",function(){
-    var b=parseFloat(bmi.value)||0, a=parseInt(age.value,10)||25, g=gender.value;
-    var bf=(1.20*b)+(0.23*a)-(10.8*(g==="m"?1:0))-5.4; bf=Math.max(5,Math.min(50,bf));
-    bfEl.textContent=bf.toFixed(1)+"%"; res.classList.add("show");
-  });
-  document.getElementById("btnShare").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ var t=document.getElementById("tool-share-toast"); t.textContent="복사했어요"; t.style.display="inline"; setTimeout(function(){ t.style.display="none"; },1500); }); });
-})();
-  </script>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/bmi/" data-next="bmi"><strong>⚖️ BMI 계산기</strong>키와 몸무게로 내 자리를 지도에서 찾아요.</a></li><li><a href="/tools/tdee/" data-next="tdee"><strong>🍚 하루 칼로리 계산기</strong>내 몸은 하루에 밥 몇 공기를 쓸까요?</a></li><li><a href="/tools/one-rep-max/" data-next="one-rep-max"><strong>🏋️‍♂️ 1RM 계산기</strong>오늘 든 무게로 최대 무게를 알아보세요.</a></li></ul></section>
+  
+  
+  <section><h2>정확하게 재는 방법</h2><p>아침에 화장실을 다녀온 뒤 힘을 빼고 잽니다. 줄자는 바닥과 나란히, 살을 누르지 않게 두르세요. 두 번 재서 평균을 넣으면 좋습니다.</p></section>
+  <section><h2>미 해군 둘레 측정법</h2><p>키, 목, 허리 둘레의 관계로 체지방률을 어림하는 공식입니다. 근육이 아주 많거나 배만 나온 체형에서는 차이가 클 수 있습니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>인바디와 값이 달라요.</summary><p>재는 방식이 다릅니다. 인바디도 물을 마신 양에 따라 바뀝니다. 한 가지 방법으로 꾸준히 비교하세요.</p></details><details><summary>몇 %가 정상인가요?</summary><p>나이와 성별, 기준을 정한 기관에 따라 다릅니다. 건강이 걱정되면 검진에서 허리둘레와 혈액검사를 함께 확인하세요.</p></details></section>
+  <section class="src"><p>건강 정보를 어림해 보는 계산기이며 진단이나 처방을 대신하지 않습니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

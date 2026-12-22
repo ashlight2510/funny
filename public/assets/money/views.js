@@ -98,11 +98,13 @@ export const views = {
   },
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[x]));
+/** 계산할 수 없는 큰 값이 들어오면 결과 대신 안내를 보여준다. */
+export const sane = (r) => r && /NaN|∞|Infinity/.test(JSON.stringify(r)) ? null : r;
 export function render(r) {
   if (!r) return `<p class="m-label">값을 입력해 주세요</p><p class="m-value">0원</p><p class="m-note">비어 있거나 맞지 않는 항목이 있어요.</p>`;
   const row = ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`;
   let bar = "";
   if (r.bar) { const s = r.bar.reduce((a, b) => a + b[1], 0) || 1; bar = `<div class="m-bar" aria-hidden="true">${r.bar.map(([, n], i) => `<i class="c${i}" style="flex-grow:${(n / s).toFixed(4)}"></i>`).join("")}</div><p class="m-key">${r.bar.map(([k, n], i) => `<span class="c${i}">${k} ${pct(n / s * 100, 1)}</span>`).join("")}</p>`; }
-  return `<p class="m-label">${esc(r.label)}</p><p class="m-value">${esc(r.value)}</p>${r.note ? `<p class="m-note">${esc(r.note)}</p>` : ""}${r.warn ? `<p class="m-warn">${esc(r.warn)}</p>` : ""}${bar}<dl>${r.rows.map(row).join("")}</dl>${r.total ? `<dl class="m-total">${row(r.total)}</dl>` : ""}${r.tip ? `<p class="m-tip">${esc(r.tip)}</p>` : ""}`;
+  return `<p class="m-label">${esc(r.label)}</p><p class="m-value">${esc(r.value)}</p>${r.note ? `<p class="m-note">${esc(r.note)}</p>` : ""}${r.warn ? `<p class="m-warn">${esc(r.warn)}</p>` : ""}${bar}<dl>${r.rows.map(row).join("")}</dl>${r.total ? `<dl class="m-total">${row(r.total)}</dl>` : ""}${r.pile?.n > 0 ? `<p class="m-pile" aria-hidden="true">${r.pile.icon.repeat(Math.min(60, r.pile.n))}</p><p class="m-pk">${esc(r.pile.unit)}: ${r.pile.icon} ${r.pile.n.toLocaleString("ko-KR")}${r.pile.n > 60 ? " (60개까지만 그렸어요)" : ""}</p>` : ""}${r.tip ? `<p class="m-tip">${esc(r.tip)}</p>` : ""}`;
 }
 export const renderTable = (t) => `<table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;

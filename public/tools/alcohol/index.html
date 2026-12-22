@@ -1,130 +1,44 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>알코올 MBTI | FunnyFunny Cloud</title>
-    <meta name="description" content="음주 스타일 MBTI. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-
-    <!-- OG Tags -->
-    <meta property="og:title" content="알코올 MBTI | FunnyFunny Cloud" />
-    <meta property="og:description" content="음주 스타일 MBTI. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://dummyimage.com/1200x630/1f2937/f9fafb&text=Drinking+MBTI+Test"
-    />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="주량 MBTI 테스트" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="알코올 MBTI | FunnyFunny Cloud" />
-    <meta name="twitter:description" content="음주 스타일 MBTI. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta
-      name="twitter:image"
-      content="https://dummyimage.com/1200x630/1f2937/f9fafb&text=Drinking+MBTI+Test"
-    />
-
-    <!-- TailwindCSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css" />
-    <meta property="og:image:alt" content="Drinking MBTI Test" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%8D%BA%3C/text%3E%3C/svg%3E"
-    />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193"
-     crossorigin="anonymous"></script>
-    <!-- responsive-base -->
-    <style>
-      /* responsive-base */
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      img,
-      video,
-      canvas,
-      svg {
-        max-width: 100%;
-        height: auto;
-      }
-      table {
-        width: 100%;
-      }
-      pre,
-      code {
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-  <style>
-    .adsense-block {
-      margin: 16px 0;
-      display: flex;
-      justify-content: center;
-    }
-    .adsbygoogle {
-      display: block;
-      margin: 16px auto;
-        text-align: center;
-}
-    .lang-switch {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      display: inline-flex;
-      gap: 0;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      z-index: 100;
-      border: 1px solid rgba(139, 92, 246, 0.2);
-    }
-    .lang-switch button {
-      border: none;
-      background: transparent;
-      color: rgba(107, 114, 128, 0.6);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-width: 44px;
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-    .lang-switch button.active {
-      background: linear-gradient(135deg, #8b5cf6, #6366f1);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4);
-    }
-    .lang-switch button:not(.active):hover {
-      background: rgba(139, 92, 246, 0.1);
-      color: rgba(107, 114, 128, 0.9);
-    }
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/alcohol/" />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>술자리 유형 테스트: 나는 불판 지휘관일까, 귀가 요정일까 | FunnyFunny Cloud</title>
+  <meta name="description" content="단톡방 “오늘 한잔?”부터 다음 날 정산까지, 하룻밤을 따라가며 고르는 술자리 유형 테스트. 고를 때마다 3D 술상이 차려지고 끝나면 영수증이 나와요. 술을 안 마셔도 됩니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="술자리 유형 테스트: 나는 불판 지휘관일까, 귀가 요정일까" />
+  <meta property="og:description" content="단톡방 “오늘 한잔?”부터 다음 날 정산까지, 하룻밤을 따라가며 고르는 술자리 유형 테스트. 고를 때마다 3D 술상이 차려지고 끝나면 영수증이 나와요. 술을 안 마셔도 됩니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/alcohol/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/tools/alcohol/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/alcohol/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"술자리 유형 테스트","url":"https://funnyfunny.cloud/tools/alcohol/","description":"단톡방 “오늘 한잔?”부터 다음 날 정산까지, 하룻밤을 따라가며 고르는 술자리 유형 테스트. 고를 때마다 3D 술상이 차려지고 끝나면 영수증이 나와요. 술을 안 마셔도 됩니다.","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"술을 안 마셔도 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 마시는 양은 묻지 않고, 자리에서 어떻게 행동하는지만 봅니다. 콜라만 마시는 사람을 위한 유형도 있어요."}},{"@type":"Question","name":"결과는 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"대답마다 가까운 유형에 2점, 두 번째로 가까운 유형에 1점을 줍니다. 점수가 같으면 밤늦은 시간의 대답을 더 크게 봐요. 재미로 만든 분류이고 심리검사는 아닙니다."}},{"@type":"Question","name":"친구와 비교하려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"결과에서 ‘친구 부르기’를 누르면 내 유형이 담긴 링크가 만들어져요. 친구가 그 링크로 테스트를 끝내면 둘의 합석 결과가 나옵니다. 대답은 서버로 보내지 않아요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.al h1{font-size:clamp(26px,6vw,40px);margin:0}.al .lede{margin:2px 0 12px;font-size:15px}
+.al #bar{position:relative;height:clamp(210px,31vh,300px);border-radius:14px;overflow:hidden;background:#17384a;border:2px solid var(--ink)}
+.al #bar canvas{display:block;width:100%;height:100%}
+.al #clock{position:absolute;left:12px;top:10px;margin:0;padding:3px 12px;border-radius:7px;background:var(--sun);font:800 20px/1.5 var(--font-latin);z-index:2}
+.al #count{position:absolute;right:14px;top:14px;margin:0;color:var(--paper);font:500 15px var(--font-latin);z-index:2}
+.al #flat{position:absolute;inset:50px 12px 12px;margin:0;display:flex;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center;color:var(--paper)}
+.al #flat span{background:var(--ink);padding:4px 10px;border-radius:7px}
+.al #q{margin:16px 0 10px;font-size:23px}
+.al .opts{display:grid;gap:8px}.al .opts .btn{justify-content:flex-start;text-align:left;min-height:52px;background:var(--paper)}.al .opts .btn:hover{background:var(--sun)}
+.al #back{margin-top:8px;border:0;background:none;padding:8px 0;font-size:15px;text-decoration:underline}
+.al .friend{margin:0 0 12px;padding:10px 14px;border-radius:9px;background:var(--sun);font:400 17px/1.45 var(--font-play)}
+.al .rc{background:#fffdf6;border:0;padding:26px 22px 34px;filter:drop-shadow(0 2px 0 rgba(14,34,48,.3)) drop-shadow(0 0 1px var(--ink));clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),97.5% 100%,95% calc(100% - 10px),92.5% 100%,90% calc(100% - 10px),87.5% 100%,85% calc(100% - 10px),82.5% 100%,80% calc(100% - 10px),77.5% 100%,75% calc(100% - 10px),72.5% 100%,70% calc(100% - 10px),67.5% 100%,65% calc(100% - 10px),62.5% 100%,60% calc(100% - 10px),57.5% 100%,55% calc(100% - 10px),52.5% 100%,50% calc(100% - 10px),47.5% 100%,45% calc(100% - 10px),42.5% 100%,40% calc(100% - 10px),37.5% 100%,35% calc(100% - 10px),32.5% 100%,30% calc(100% - 10px),27.5% 100%,25% calc(100% - 10px),22.5% 100%,20% calc(100% - 10px),17.5% 100%,15% calc(100% - 10px),12.5% 100%,10% calc(100% - 10px),7.5% 100%,5% calc(100% - 10px),2.5% 100%,0 calc(100% - 10px));background:#fffdf6}
+.al .rcw{background:var(--ink);border-radius:14px;padding:18px}
+.al .rc h2{font-size:34px;margin:2px 0}.al .rc .t{text-align:center;border-bottom:2px dashed var(--ink);padding-bottom:14px;margin-bottom:12px}
+.al .rc dl{margin:0;display:grid;gap:5px;font:500 15px/1.5 var(--font-latin)}.al .rc dl div{display:flex;gap:12px}.al .rc dt{width:62px;flex:none;color:var(--muted-on-paper)}.al .rc dd{margin:0}
+.al .rc .sum{border-top:2px dashed var(--ink);margin-top:12px;padding-top:12px;text-align:center;font:400 19px/1.45 var(--font-play)}
+.al .pair{background:var(--mint);border-radius:14px;padding:18px 20px}.al .pair p{margin:0}
+@media(min-width:900px){.al #play{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}.al #bar{height:460px}.al #q{margin-top:6px;font-size:28px}}
+</style>
 </head>
-  <body
-    class="bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50 min-h-screen"
-  >
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -132,119 +46,70 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-<div class="lang-switch" role="tablist" aria-label="Language switcher">
-    <button type="button" data-lang="ko" class="active">KR</button>
-    <button type="button" data-lang="en">EN</button>
-  </div>
-  <div class="container mx-auto px-4 py-8 max-w-2xl">
-      <!-- Start Screen -->
-      <div id="startScreen" class="text-center">
-        <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-          <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4" data-i18n="title">
-            🍺 나의 주량 MBTI 테스트
-          </h1>
-          <p class="text-lg text-gray-600 mb-8" data-i18n="subtitle">
-            당신의 술자리 성향을 알아보는<br />재미있는 테스트입니다
-          </p>
-          <button
-            id="startBtn"
-            class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold py-4 px-8 rounded-xl text-lg hover:from-purple-600 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-lg"
-            data-i18n="startBtn"
-          >
-            테스트 시작하기
-          </button>
-        </div>
-      </div>
-
-      <!-- Quiz Screen -->
-      <div id="quizScreen" class="hidden">
-        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8">
-          <!-- Progress Bar -->
-          <div class="mb-6">
-            <div class="flex justify-between text-sm text-gray-600 mb-2">
-              <span id="progressText">질문 1 / 10</span>
-              <span id="progressPercent">10%</span>
-            </div>
-            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-              <div
-                id="progressBar"
-                class="bg-gradient-to-r from-purple-500 to-indigo-600 h-3 rounded-full transition-all duration-300"
-                style="width: 10%"
-              ></div>
-            </div>
-          </div>
-
-          <!-- Question -->
-          <h2
-            id="questionText"
-            class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center"
-          >
-            질문이 여기에 표시됩니다
-          </h2>
-
-          <!-- Choices -->
-          <div id="choicesContainer" class="space-y-4">
-            <!-- Choices will be injected here by JS -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Result Screen -->
-      <div id="resultScreen" class="hidden">
-        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 text-center">
-          <div id="resultContent">
-            <!-- Result will be injected here by JS -->
-          </div>
-
-          <div
-            id="resultActions"
-            class="mt-8 flex flex-col md:flex-row md:flex-wrap gap-3 md:justify-center"
-          >
-            <button
-              id="restartBtn"
-              class="result-action w-full md:flex-1 bg-gray-500 text-white font-bold px-6 rounded-xl hover:bg-gray-600 transition-all"
-              data-i18n="restartBtn"
-            >
-              다시하기
-            </button>
-            <button
-              id="shareBtn"
-              class="result-action w-full md:flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold px-6 rounded-xl hover:from-purple-600 hover:to-indigo-700 transition-all"
-              data-i18n="shareBtn"
-            >
-              결과 공유하기
-            </button>
-            <button
-              id="moreTestsBtn"
-              class="result-action w-full md:flex-1 bg-white border border-purple-100 text-purple-700 font-bold px-6 rounded-xl hover:bg-purple-50 hover:border-purple-200 transition-all"
-              data-i18n="moreTestsBtn"
-            >
-              더 많은 테스트 해보기
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <script src="script.js"></script>
-    
-<ins class="adsbygoogle"
-     style="display:block; text-align:center"
-     data-ad-client="ca-pub-1204894220949193"
-     data-ad-slot="5145068706"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/alcohol-mbti/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
+<main class="k">
+<div class="al">
+<h1>술자리 유형 테스트</h1><p class="lede">하룻밤을 따라가며 10번 고르면 상이 차려져요. 안 마시는 사람도 환영.</p>
+<p class="friend" id="friend" hidden></p>
+<div id="play"><div id="bar"><p id="clock">18:40</p><p id="count">1 / 10</p><p id="flat" hidden></p></div>
+<div><h2 id="q" tabindex="-1" aria-live="polite">단톡방에 “오늘 한잔?”이 떴어요</h2><div class="opts" id="opts"></div><button type="button" class="btn" id="back" hidden>앞 질문으로</button></div></div>
+<div id="result" hidden></div>
 </div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/bottle-spin/"><strong>🍾 병 돌리기</strong>다음 모임에서 바로 쓸 수 있는 3D 병 돌리기</a></li><li><a href="/tools/drink/"><strong>🍺 그때 마신 술, 지금 얼마?</strong>술값을 다른 데 썼다면 어땠을지 계산해요</a></li><li><a href="/tools/ego/"><strong>🪟 친구가 보는 나</strong>내가 고른 나와 친구가 고른 나를 겹쳐 봐요</a></li></ul></section>
+<section><h2>여덟 가지 유형</h2><ul class="next"><li class="panel" style="padding:14px 16px"><h3>🔥 불판 지휘관</h3>집게를 놓지 않는 사람</li><li class="panel" style="padding:14px 16px"><h3>🍢 안주 탐험가</h3>술은 거들 뿐, 본체는 안주</li><li class="panel" style="padding:14px 16px"><h3>🚇 1차 귀가 요정</h3>인사할 땐 이미 지하철</li><li class="panel" style="padding:14px 16px"><h3>🌙 심야 상담소장</h3>의자를 돌려 앉는 순간 상담 시작</li><li class="panel" style="padding:14px 16px"><h3>🎤 건배 사회자</h3>3초 정적을 못 견디는 사람</li><li class="panel" style="padding:14px 16px"><h3>🥤 논알콜 실세</h3>콜라로 제일 재밌게 노는 사람</li><li class="panel" style="padding:14px 16px"><h3>👀 구석자리 관찰자</h3>말은 적고 본 건 많다</li><li class="panel" style="padding:14px 16px"><h3>🧤 귀가 지킴이</h3>모두 집에 보내고 마지막에 가는 사람</li></ul></section>
+<section class="prose"><h2>권하지 않아도 재밌는 자리</h2><p>잔을 채워 주기 전에 “뭐 마실래?”라고 먼저 물어보세요. 물이나 음료도 건배가 됩니다. 마셨다면 양과 상관없이 운전대는 잡지 않기로 해요.</p><p>술 때문에 일이나 관계가 자꾸 힘들어진다면 가까운 중독관리통합지원센터나 정신건강 위기상담전화 <a href="tel:15770199">1577-0199</a>에서 상담할 수 있어요.</p></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>술을 안 마셔도 할 수 있나요?</summary><p>네. 마시는 양은 묻지 않고, 자리에서 어떻게 행동하는지만 봅니다. 콜라만 마시는 사람을 위한 유형도 있어요.</p></details><details><summary>결과는 어떻게 정해지나요?</summary><p>대답마다 가까운 유형에 2점, 두 번째로 가까운 유형에 1점을 줍니다. 점수가 같으면 밤늦은 시간의 대답을 더 크게 봐요. 재미로 만든 분류이고 심리검사는 아닙니다.</p></details><details><summary>친구와 비교하려면 어떻게 하나요?</summary><p>결과에서 ‘친구 부르기’를 누르면 내 유형이 담긴 링크가 만들어져요. 친구가 그 링크로 테스트를 끝내면 둘의 합석 결과가 나옵니다. 대답은 서버로 보내지 않아요.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">
+import { $, el, share, toast, calm } from "/assets/kit/kit.js?v=8a978e3a";
+const TYPES = {"host":{"n":"불판 지휘관","i":"🔥","s":"집게를 놓지 않는 사람","d":"예약, 주문, 굽기, 2차 동선까지 머릿속에 순서가 있어요. 당신이 자리에 앉는 순간 다들 메뉴판을 덮습니다. 정작 본인은 식은 고기를 먹고 있을 때가 많아요.","say":"지금 뒤집으면 안 돼. 30초만.","tip":"오늘은 집게를 한 번 넘겨 보세요. 조금 타도 맛있어요.","give":"주문과 불 조절을 맡고","does":"주문과 불 조절을 맡아요","good":"food","bad":"home"},"food":{"n":"안주 탐험가","i":"🍢","s":"술은 거들 뿐, 본체는 안주","d":"술집을 고르는 기준이 술이 아니라 계란찜의 높이예요. 메뉴판을 책처럼 읽고, 볶음밥 타이밍을 절대 놓치지 않습니다. 당신이 '여기 맛있다'고 하면 그 집은 단골집이 돼요.","say":"잠깐, 국물 남기지 마. 사리 넣을 거야.","tip":"먹기 전에 사진 한 장. 다음 약속 장소 고를 때 모두가 고마워해요.","give":"볶음밥 타이밍을 잡고","does":"볶음밥 타이밍을 잡아요","good":"host","bad":"sober"},"home":{"n":"1차 귀가 요정","i":"🚇","s":"인사할 땐 이미 지하철","d":"짧고 굵게 즐기고 사라져요. 의리가 없는 게 아니라 내일의 나와 한 약속을 지키는 중입니다. 다음 날 단톡방에서 제일 멀쩡한 사람도 당신이에요.","say":"나 화장실 좀. (그리고 집)","tip":"일어나기 10분 전에 말해 두면 붙잡는 사람이 줄어요.","give":"딱 좋을 때 끊어 주고","does":"딱 좋을 때 끊어 줘요","good":"sober","bad":"mc"},"talk":{"n":"심야 상담소장","i":"🌙","s":"의자를 돌려 앉는 순간 상담 시작","d":"시끄러운 자리에서도 한 사람의 표정을 봅니다. '사실은 말이야'가 나올 때까지 기다릴 줄 알아요. 다음 날 고맙다는 개인톡을 제일 많이 받는 사람이에요.","say":"그래서 걔한테는 말했어?","tip":"듣기만 하다 집에 오면 나만 무거워져요. 오늘은 내 얘기도 하나 꺼내세요.","give":"속 얘기를 꺼내게 하고","does":"속 얘기를 꺼내게 해요","good":"quiet","bad":"food"},"mc":{"n":"건배 사회자","i":"🎤","s":"3초 정적을 못 견디는 사람","d":"처음 보는 사람 둘 사이에 공통점을 만들어 내는 재주가 있어요. 건배사, 게임, 노래방 첫 곡이 모두 당신 몫입니다. 집에 돌아와 불을 켜면 갑자기 조용해져서 조금 허전하기도 해요.","say":"자자, 잔 비었어? 물이라도 들어!","tip":"정적도 자리의 일부예요. 한 번쯤 남이 웃길 차례를 주세요.","give":"어색한 3초를 지워 주고","does":"어색한 3초를 지워 줘요","good":"care","bad":"quiet"},"sober":{"n":"논알콜 실세","i":"🥤","s":"콜라로 제일 재밌게 노는 사람","d":"안 마시거나 거의 안 마시는데 제일 크게 웃어요. 어제 누가 무슨 말을 했는지 정확히 기억하는 유일한 사람이기도 합니다. 모두가 당신 앞에서는 말을 조심하게 될지도 몰라요.","say":"나 이거 다 기억한다?","tip":"'한 잔만'에는 이유를 대지 않아도 돼요. '나는 콜라가 좋아'면 충분합니다.","give":"마지막까지 또렷하게 기억하고","does":"마지막까지 또렷하게 기억해요","good":"care","bad":"talk"},"quiet":{"n":"구석자리 관찰자","i":"👀","s":"말은 적고 본 건 많다","d":"벽에 등을 기대고 테이블 전체를 봐요. 조용해서 심심한 줄 알지만 사실 제일 재밌게 보고 있습니다. 한 시간에 한 번 던지는 한마디가 그날의 명언이 돼요.","say":"근데 아까 그 얘기, 둘이 똑같은 말 한 거 아냐?","tip":"재밌었으면 말로 한 번 해 주세요. 표정만으로는 몰라요.","give":"한마디로 상황을 정리하고","does":"한마디로 상황을 정리해요","good":"talk","bad":"host"},"care":{"n":"귀가 지킴이","i":"🧤","s":"모두 집에 보내고 마지막에 가는 사람","d":"물잔이 비는 속도를 보고 있어요. 겉옷, 휴대폰, 택시 번호까지 챙깁니다. 다들 당신이 있으면 마음을 놓는데, 정작 당신은 편하게 풀어진 적이 별로 없어요.","say":"도착하면 톡해. 안 하면 전화한다.","tip":"다음 모임에서는 챙김 당번을 정해서 돌아가며 해 보세요.","give":"물과 택시를 챙기고","does":"물과 택시를 챙겨요","good":"mc","bad":"talk"}}, QS = [["18:40","단톡방에 “오늘 한잔?”이 떴어요",[["“어디? 내가 예약할게”","host","mc","menu","예약 전화"],["“거기 뭐가 맛있는데?”","food","quiet","menu","메뉴 검색"],["“좋지. 나 9시엔 일어난다”","home","sober","phone","귀가 예고"],["“왜, 무슨 일 있어?”","talk","care","phone","안부 확인"]]],["19:05","가게에 도착했어요. 어디 앉죠?",[["집게가 손에 잡히는 불판 앞","host","care","grill","집게 자리"],["등을 기댈 수 있는 구석 벽 쪽","quiet","home","cushion","구석 자리"],["양쪽이랑 다 떠들 수 있는 한가운데","mc","talk","mic","가운데 자리"],["물통이랑 앞접시 옆자리","care","food","water","물통 옆자리"]]],["19:15","첫 주문이 나왔어요",[["콜라 잔을 제일 먼저 든다","sober","mc","cola","콜라"],["건배보다 안주 상태부터 본다","food","host","stew","찌개"],["짧은 건배사를 이미 준비했다","mc","host","beer","건배사"],["한 모금 마시고 분위기를 살핀다","quiet","sober","beer","한 모금"]]],["20:10","옆 사람이 작게 한숨을 쉬었어요",[["“뭔데” 하고 의자를 돌린다","talk","quiet","soju","의자 돌리기"],["말없이 물잔을 채워 준다","care","talk","water","물 한 잔"],["제일 맛있는 조각을 올려 준다","food","care","skewer","맛있는 조각"],["지금이다. 게임을 시작한다","mc","food","dice","술 없는 게임"]]],["20:50","안주가 애매하게 남았어요",[["“볶음밥 되죠?”","food","host","rice","볶음밥"],["먹을 사람 손 들게 하고 하나 더 시킨다","host","food","stew","추가 주문"],["슬슬 가방을 무릎에 올린다","home","quiet","bag","가방 챙김"],["제로콜라를 한 병 더 시킨다","sober","home","cola","제로콜라"]]],["21:30","누가 외쳐요. “2차 갈 사람!”",[["“조용한 데로 가자. 얘기 좀 하게”","talk","quiet","candle","조용한 2차"],["이미 지하철 시간을 보고 있다","home","care","phone","막차 확인"],["노래방 첫 곡이 정해져 있다","mc","talk","mic","노래방 첫 곡"],["“커피면 갈게”","sober","talk","coffee","커피 2차"]]],["22:20","이야기가 꽤 깊어졌어요",[["“솔직히 말하면 나도 그랬어”","talk","mc","tissue","속 얘기"],["듣다가 한마디로 정리해 버린다","quiet","sober","candle","명언 한마디"],["누가 좀 취했는지 보고 있다","care","sober","water","상태 점검"],["남은 메뉴와 막차 시간을 계산한다","host","home","menu","동선 계산"]]],["23:10","이제 집에 갈 시간이에요",[["다 태워 보내고 마지막에 간다","care","host","taxi","택시 배웅"],["맨정신인 내가 택시 번호를 찍어 둔다","sober","care","taxi","번호판 사진"],["벌써 집. 씻고 누웠다","home","sober","cushion","이불 속"],["창밖을 보며 오늘 장면을 되감는다","quiet","talk","taxi","혼자 복기"]]],["다음 날","단톡방에 뭐라고 올리죠?",[["정산 금액과 계좌번호","host","care","receipt","깔끔한 정산"],["“다들 살아 있어? 해장은 했고?”","care","food","stew","생존 확인"],["제일 웃기게 나온 사진","mc","food","phone","흑역사 사진"],["단톡 말고 한 사람에게 “어제 얘기, 잘될 거야”","talk","home","tissue","개인톡"]]],["다음 주","또 보자는 연락이 왔어요",[["“저번 그 집, 못 먹은 메뉴 있잖아”","food","home","skewer","못 먹은 메뉴"],["“이번엔 낮에 볼까?”","sober","quiet","coffee","낮 약속"],["“셋이서만 조용히 보자”","quiet","talk","candle","셋이서만"],["“좋아. 일찍 시작해서 일찍 끝내자”","home","host","bag","이른 마감"]]]];
+function score(picks, QS) {
+  const s = {}, last = {}; picks.forEach((p, i) => { const [, a, b] = QS[i][2][p]; s[a] = (s[a] || 0) + 2; s[b] = (s[b] || 0) + 1; last[a] = i; });
+  return Object.entries(s).sort((x, y) => y[1] - x[1] || (last[y[0]] ?? -1) - (last[x[0]] ?? -1));
+}
+let picks = [], bar = null, busy = false; const f = new URLSearchParams(location.search).get("f"), friend = Object.hasOwn(TYPES, f) ? f : null;
+if (friend) { $("#friend").hidden = false; $("#friend").textContent = "친구는 " + TYPES[friend].i + " " + TYPES[friend].n + ((TYPES[friend].n.charCodeAt(TYPES[friend].n.length - 1) - 0xac00) % 28 ? "이에요" : "예요") + ". 둘이 앉으면 어떤 자리가 될까요?"; }
+import("/tools/alcohol/scene.js?v=fdb33972").then((m) => { bar = m.open($("#bar")); picks.forEach((p, i) => bar.add(QS[i][2][p][3], i)); }).catch(() => { $("#bar canvas")?.remove(); $("#flat").hidden = false; });
+function draw(focus) {
+  const i = picks.length, [t, q, o] = QS[i]; $("#clock").textContent = t; $("#count").textContent = (i + 1) + " / " + QS.length; $("#q").textContent = q; $("#back").hidden = !i;
+  $("#opts").replaceChildren(...o.map((x, k) => el("button", { type: "button", class: "btn", onclick: () => choose(k) }, x[0])));
+  $("#flat").replaceChildren(...picks.map((p, j) => el("span", {}, QS[j][2][p][4])));
+  if (focus) $("#q").focus({ preventScroll: true });
+}
+function choose(k) { if (busy) return; busy = true; const i = picks.length; picks.push(k); bar?.add(QS[i][2][k][3], i); setTimeout(() => { busy = false; picks.length === QS.length ? finish() : draw(true); }, calm ? 50 : i === 9 ? 900 : 380); }
+$("#back").onclick = () => { if (busy) return; picks.pop(); bar?.undo(picks.length); draw(true); };
+function finish() {
+  const rank = score(picks, QS), id = rank[0][0], t = TYPES[id], sub = TYPES[rank[1][0]]; bar?.party();
+  const link = location.origin + location.pathname + "?f=" + id;
+  $("#q").textContent = "상이 다 차려졌어요"; $("#clock").textContent = "마감"; $("#count").textContent = ""; $("#back").hidden = true;
+  $("#opts").replaceChildren(el("p", {}, "아래에서 영수증을 확인하세요."));
+  const rc = el("div", { class: "rcw" }, el("div", { class: "rc" }, el("div", { class: "t" }, el("span", {}, "오늘 밤 영수증"), el("h2", {}, t.i + " " + t.n), el("span", {}, t.s)), el("dl", {}, picks.map((p, i) => el("div", {}, el("dt", {}, QS[i][0]), el("dd", {}, QS[i][2][p][4])))), el("p", { class: "sum" }, "“" + t.say + "”")));
+  const side = el("div", { class: "stack" });
+  if (friend) { const g = TYPES[friend], tone = friend === id ? "같은 유형끼리 앉았네요. 말하지 않아도 다음 행동을 알아요. 대신 빈 역할은 둘이 나눠야 해요." : (t.good === friend || g.good === id) ? "서로 찾던 옆자리예요. 다음 약속은 오늘 잡으세요." : (t.bad === friend || g.bad === id) ? "즐기는 속도가 달라요. 끝나는 시간만 미리 정하면 둘 다 편해요." : "역할이 안 겹쳐서 편한 사이예요."; side.append(el("div", { class: "pair" }, el("h3", {}, "나 " + t.i + " + 친구 " + g.i + " " + g.n), el("p", {}, friend === id ? tone : "나는 " + t.give + ", 친구는 " + g.does + ". " + tone))); }
+  side.append(el("p", {}, t.d), el("p", {}, el("strong", {}, "두 번째로 가까운 모습: "), sub.i + " " + sub.n + ". " + sub.s + "."),
+    el("div", {}, el("p", {}, el("strong", {}, "옆자리에 앉히면 좋은 사람: "), TYPES[t.good].i + " " + TYPES[t.good].n), el("p", { style: "margin:0" }, el("strong", {}, "끝나는 시간을 미리 정할 사람: "), TYPES[t.bad].i + " " + TYPES[t.bad].n)), el("p", {}, el("strong", {}, "다음 모임에서: "), t.tip),
+    el("button", { type: "button", class: "btn main wide", onclick: () => share("나는 술자리에서 " + t.i + " " + t.n + ". " + t.s + ". 너랑 앉으면 어떤 자리일까?", link) }, "친구 부르기"),
+    el("div", { class: "row" }, el("button", { type: "button", class: "btn", onclick: () => save(t) }, "영수증 저장"), el("button", { type: "button", class: "btn", onclick: again }, "다시 하기")), el("p", { id: "toast", class: "toast", role: "status" }));
+  $("#result").replaceChildren(el("div", { class: "cols", style: "margin-top:24px" }, rc, side)); $("#result").hidden = false; $("#result").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+}
+function again() { picks = []; bar?.clear(); $("#result").hidden = true; draw(); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); }
+async function save(t) {
+  await Promise.all(['40px "Black Han Sans"', '40px "Jua"'].map((x) => document.fonts.load(x, t.n + t.s + t.say + "오늘밤영수증" + QS.flatMap((q) => q[2].map((o) => o[4])).join("")))).catch(() => {});
+  const W = 900, H = 1300, c = Object.assign(document.createElement("canvas"), { width: W, height: H }), g = c.getContext("2d");
+  g.fillStyle = "#0e2230"; g.fillRect(0, 0, W, H); g.fillStyle = "#fffdf6"; g.fillRect(70, 60, W - 140, H - 150); for (let x = 70; x < W - 70; x += 38) { g.beginPath(); g.moveTo(x, H - 91); g.lineTo(x + 19, H - 68); g.lineTo(x + 38, H - 91); g.fill(); }
+  const tx = (s, x, y, f, col = "#0e2230", a = "center") => { g.font = f; g.fillStyle = col; g.textAlign = a; g.fillText(s, x, y); }, J = '"Jua",sans-serif';
+  tx("오늘 밤 영수증", W / 2, 135, "34px " + J, "#4f4638"); tx(t.i + " " + t.n, W / 2, 235, '78px "Black Han Sans",sans-serif'); tx(t.s, W / 2, 300, "36px " + J, "#d93622");
+  g.strokeStyle = "#0e2230"; g.lineWidth = 3; g.setLineDash([12, 10]); for (const y of [345, 1040]) { g.beginPath(); g.moveTo(120, y); g.lineTo(W - 120, y); g.stroke(); }
+  picks.forEach((p, i) => { tx(QS[i][0], 130, 415 + i * 64, "34px " + J, "#4f4638", "left"); tx(QS[i][2][p][4], W - 130, 415 + i * 64, "38px " + J, "#0e2230", "right"); });
+  let size = 38; do g.font = size + "px " + J; while (g.measureText("“" + t.say + "”").width > 700 && --size); tx("“" + t.say + "”", W / 2, 1110, size + "px " + J); tx("funnyfunny.cloud/tools/alcohol", W / 2, 1172, "28px " + J, "#4f4638");
+  el("a", { href: c.toDataURL("image/png"), download: "술자리-영수증.png" }).click(); toast("영수증 그림을 저장했어요.");
+}
+draw();
+</script>
 </body>
 </html>

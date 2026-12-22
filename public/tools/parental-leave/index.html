@@ -1,51 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>출산휴가 급여 계산기 | 육아휴직 급여 참고 | FunnyFunny Cloud</title>
-    <meta name="description" content="월급·휴가 기간을 입력하면 출산휴가·육아휴직 급여 참고치를 계산합니다. 무료 출산휴가 급여 계산기." />
-    <meta property="og:title" content="출산휴가 급여 계산기 | FunnyFunny Cloud" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/parental-leave/" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/parental-leave/" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #db2777; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #be185d 0%, #db2777 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input, .field select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-item { display: flex; justify-content: space-between; padding: 8px 0; }
-      .result-item .v { font-weight: 700; color: var(--accent); }
-      .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>육아휴직 급여 계산기, 6+6 부모육아휴직과 출산휴가 | FunnyFunny Cloud</title>
+  <meta name="description" content="통상임금과 휴직 기간으로 육아휴직 급여를 달마다 계산합니다. 부모 함께 6+6, 한부모, 출산휴가 90일 급여도 비교할 수 있습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="육아휴직 급여 계산기, 6+6 부모육아휴직과 출산휴가" />
+  <meta property="og:description" content="통상임금과 휴직 기간으로 육아휴직 급여를 달마다 계산합니다. 부모 함께 6+6, 한부모, 출산휴가 90일 급여도 비교할 수 있습니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/parental-leave/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/parental-leave/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"육아휴직 급여 계산기","url":"https://funnyfunny.cloud/tools/parental-leave/","description":"통상임금과 휴직 기간으로 육아휴직 급여를 달마다 계산합니다. 부모 함께 6+6, 한부모, 출산휴가 90일 급여도 비교할 수 있습니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"통상임금이 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"기본급과 매달 고정으로 받는 수당입니다. 실적에 따라 달라지는 성과급이나 연장수당은 보통 들어가지 않습니다."}},{"@type":"Question","name":"2027년에 상한이 오르나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 12월 22일까지 오른다는 발표를 확인하지 못해 지금 기준으로 계산합니다. 신청 전에 고용24에서 확인하세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -57,79 +29,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">👶</div>
-          <div>
-            <h1>출산휴가·육아휴직 급여 계산기</h1>
-            <p class="sub">월급·휴가 기간으로 급여 참고 (고용보험 기준)</p>
-          </div>
-        </div>
-      </header>
-      <div class="panel">
-        <h3>입력</h3>
-        <div class="field">
-          <label>휴가 유형</label>
-          <select id="type">
-            <option value="birth">출산전후 휴가 (출산휴가)</option>
-            <option value="parental">육아휴직</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>휴가 전 평균 월급 (원) — 세전</label>
-          <input type="number" id="wage" min="0" step="10000" value="3000000" />
-        </div>
-        <div class="field">
-          <label>휴가 일수 (출산 90일 / 육아휴직은 총 일수)</label>
-          <input type="number" id="days" min="1" max="365" value="90" />
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div class="result-item"><span>일급 대략 (월급÷30)</span><span class="v" id="daily"></span></div>
-          <div class="result-item"><span>총 급여 참고 (일급×일수)</span><span class="v" id="total"></span></div>
-          <p class="note">실제 수급액은 고용보험 일급 상한·하한·지급률에 따릅니다. 고용노동부·회사 인사에 확인하세요.</p>
-        </div>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>육아휴직 급여 계산기</h1>
+  <p class="lede">휴직하면 통장에 얼마가 들어올까요? 달마다 나눠 보여드려요.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="parental-leave" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <fieldset class="f"><legend>어떤 휴가인가요?</legend><div class="seg"><label><input type="radio" name="mode" value="care" checked><span>육아휴직</span></label><label><input type="radio" name="mode" value="birth"><span>출산휴가</span></label></div></fieldset>
+      <div class="f"><label for="wage">한 달 통상임금 (세전)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="wage" name="wage" value="3,200,000" data-money aria-describedby="d-wage"><span class="u" aria-hidden="true">원</span></div><small id="h-wage">320만원</small><small id="d-wage">기본급과 매달 고정으로 받는 수당</small><div class="chips"><button type="button" data-for="wage" data-add="100000">+10만</button><button type="button" data-for="wage" data-add="0">지우기</button></div></div>
+      <div data-show="mode=care"><div class="f"><label for="months">휴직 기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="months" name="months" value="12"><span class="u" aria-hidden="true">개월</span></div></div><fieldset class="f"><legend>어떻게 쓰나요?</legend><div class="seg"><label><input type="radio" name="plan" value="solo" checked><span>일반</span></label><label><input type="radio" name="plan" value="both"><span>부모 함께 6+6</span></label><label><input type="radio" name="plan" value="single"><span>한부모</span></label></div></fieldset></div>
+      <div data-show="mode=birth" hidden><fieldset class="f"><legend>아기가 몇 명인가요?</legend><div class="seg"><label><input type="radio" name="twins" value="n" checked><span>한 명</span></label><label><input type="radio" name="twins" value="y"><span>쌍둥이 이상</span></label></div></fieldset></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">육아휴직 12개월 급여</p><p class="m-value">23,100,000원</p><p class="m-note">한 달 평균 1,925,000원</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.6016"></i><i class="c1" style="flex-grow:0.3984"></i></div><p class="m-key"><span class="c0">휴직 급여 60.2%</span><span class="c1">줄어드는 월급 39.8%</span></p><dl><div><dt>1~3개월</dt><dd>250만 · 250만 · 250만</dd></div><div><dt>4~6개월</dt><dd>200만 · 200만 · 200만</dd></div><div><dt>7개월부터</dt><dd>매달 1,600,000원</dd></div></dl><dl class="m-total"><div><dt>일할 때보다 줄어드는 돈</dt><dd>-15,300,000원</dd></div></dl></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/parental-leave-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/unemployment/">실업급여 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-    <script>
-      (function(){
-        function fmt(n){ return Math.round(n).toLocaleString() + "원"; }
-        var type = document.getElementById("type");
-        var wage = document.getElementById("wage");
-        var days = document.getElementById("days");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var dailyEl = document.getElementById("daily");
-        var totalEl = document.getElementById("total");
-        type.addEventListener("change", function(){ days.value = type.value === "birth" ? "90" : "180"; });
-        btnCalc.addEventListener("click", function(){
-          var w = parseFloat(wage.value) || 0;
-          var d = parseInt(days.value, 10) || 1;
-          if (w <= 0 || d <= 0) { result.classList.remove("show"); return; }
-          var daily = w / 30;
-          var total = daily * d;
-          dailyEl.textContent = fmt(daily) + "/일";
-          totalEl.textContent = fmt(total);
-          result.classList.add("show");
-        });
-        document.getElementById("btnShare").addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ document.getElementById("tool-share-toast").textContent = "복사했어요"; document.getElementById("tool-share-toast").style.display = "inline"; setTimeout(function(){ document.getElementById("tool-share-toast").style.display = "none"; }, 1500); });
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/due-date/" data-next="due-date"><strong>👶 출산 예정일 계산기</strong>언제 만날 수 있을까요? 오늘 몇 주인지도 알려드려요.</a></li><li><a href="/tools/salary-tax/" data-next="salary-tax"><strong>🧾 연봉 실수령액 계산기</strong>연봉을 넣으면 4대보험과 세금을 뺀 월급이 바로 나옵니다.</a></li><li><a href="/tools/annual-leave/" data-next="annual-leave"><strong>🏖️ 연차 계산기</strong>입사일을 넣으면 연차가 며칠 생겼는지, 다음 연차는 언제 생기는지 알려드려요.</a></li></ul></section>
+  
+  <section><h2>통상임금별 육아휴직 1년 급여</h2><p>일반 육아휴직 12개월 기준입니다.</p><div class="scroll"><table><thead><tr><th scope="col">통상임금</th><th scope="col">12개월 합계</th><th scope="col">한 달 평균</th></tr></thead><tbody><tr><th scope="row">200만원</th><td>21,600,000원</td><td>1,800,000원</td></tr><tr><th scope="row">250만원</th><td>23,100,000원</td><td>1,925,000원</td></tr><tr><th scope="row">300만원</th><td>23,100,000원</td><td>1,925,000원</td></tr><tr><th scope="row">400만원</th><td>23,100,000원</td><td>1,925,000원</td></tr></tbody></table></div></section>
+  <section><h2>달마다 상한이 다릅니다</h2><p>1~3개월은 통상임금 100%에 월 250만원까지, 4~6개월은 100%에 200만원까지, 7개월부터는 80%에 160만원까지입니다. 아이가 태어난 뒤 18개월 안에 부모가 모두 육아휴직을 쓰면 처음 6개월의 상한이 250만원에서 450만원까지 올라갑니다.</p></section>
+  <section><h2>출산휴가 급여</h2><p>출산전후휴가 급여의 상한은 90일에 660만원, 쌍둥이 이상은 120일에 880만원입니다. 이 고시는 2026년 12월 31일까지 유효하며, 2027년 금액은 아직 확인하지 못했습니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>통상임금이 무엇인가요?</summary><p>기본급과 매달 고정으로 받는 수당입니다. 실적에 따라 달라지는 성과급이나 연장수당은 보통 들어가지 않습니다.</p></details><details><summary>2027년에 상한이 오르나요?</summary><p>2026년 12월 22일까지 오른다는 발표를 확인하지 못해 지금 기준으로 계산합니다. 신청 전에 고용24에서 확인하세요.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인: <a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900589" rel="noopener">고용노동부고시 제2026-67호</a>, <a href="https://www.yugacrew.com/crewletter/parental-leave-pay-2027" rel="noopener">2027년 육아휴직 급여 정리</a></p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

@@ -1,97 +1,26 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>사교육 지옥도 | FunnyFunny Cloud</title>
-    <meta name="description" content="교육비 인생 시뮬레이터. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <link rel="stylesheet" href="style.css">
-    <meta property="og:image" content="https://dummyimage.com/1200x630/1f2937/f9fafb&text=Private+Education+Cost+Calculator" />
-    <meta property="og:image:alt" content="Private Education Cost Calculator" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E" />
-    <!-- responsive-base -->
-    <style>
-      /* responsive-base */
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      img,
-      video,
-      canvas,
-      svg {
-        max-width: 100%;
-        height: auto;
-      }
-      table {
-        width: 100%;
-      }
-      pre,
-      code {
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-  <style>
-    .lang-switch {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      display: inline-flex;
-      gap: 0;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(15, 15, 15, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      z-index: 100;
-    }
-    .lang-switch button {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-width: 44px;
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-    .lang-switch button.active {
-      background: #1a1a1a;
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    }
-    .lang-switch button:not(.active):hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.9);
-    }
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/edu/" />
-    <meta name="description" content="교육비 인생 시뮬레이터." />
-    <meta property="og:title" content="사교육 지옥도 | FunnyFunny Cloud" />
-    <meta property="og:description" content="교육비 인생 시뮬레이터. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/edu/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="사교육 지옥도 | FunnyFunny Cloud" />
-    <meta name="twitter:description" content="교육비 인생 시뮬레이터. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사교육비 계산기, 고3까지 학원비 총액과 전국 평균 | FunnyFunny Cloud</title>
+  <meta name="description" content="아이 학년과 한 달 학원비를 넣으면 고3까지 드는 돈을 학원 건물로 쌓아 보여 줘요. 2025년 초중고 사교육비 평균과 과목별 평균, 덜어서 저축했을 때 금액도 비교해요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="사교육비 계산기, 고3까지 학원비 총액과 전국 평균" />
+  <meta property="og:description" content="아이 학년과 한 달 학원비를 넣으면 고3까지 드는 돈을 학원 건물로 쌓아 보여 줘요. 2025년 초중고 사교육비 평균과 과목별 평균, 덜어서 저축했을 때 금액도 비교해요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/edu/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/edu/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"사교육비 계산기","url":"https://funnyfunny.cloud/tools/edu/","description":"아이 학년과 한 달 학원비를 넣으면 고3까지 드는 돈을 학원 건물로 쌓아 보여 줘요. 2025년 초중고 사교육비 평균과 과목별 평균, 덜어서 저축했을 때 금액도 비교해요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"한국 평균 사교육비는 얼마예요?","acceptedAnswer":{"@type":"Answer","text":"2025년 조사에서 학원이나 과외를 하는 학생은 한 달에 초등 51.2만원, 중학교 63.2만원, 고등학교 79.3만원을 썼어요. 안 하는 학생까지 넣으면 초등 43.3만원, 중학교 46.1만원, 고등학교 49.9만원이에요."}},{"@type":"Question","name":"초1부터 고3까지 모두 더하면요?","acceptedAnswer":{"@type":"Answer","text":"지금 금액이 12년 동안 그대로라고 보면, 사교육을 하는 학생 평균으로 약 8,816만원, 전체 학생 평균으로 약 6,574만원이에요."}},{"@type":"Question","name":"학년이 오르면 왜 금액이 커지나요?","acceptedAnswer":{"@type":"Answer","text":"'평균처럼 오르기'를 고르면, 전국 평균에서 초등보다 중학교가, 중학교보다 고등학교가 비싼 비율만큼 키워요. 우리 집 계획이 다르면 '지금 그대로'를 골라 주세요."}},{"@type":"Question","name":"평균보다 적게 쓰면 부족한 건가요?","acceptedAnswer":{"@type":"Answer","text":"아니에요. 이 숫자는 돈의 크기만 알려 줘요. 아이에게 무엇이 필요한지는 평균이 정해 줄 수 없어요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.k #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:16px}.k #toast:empty{display:none}
+.town{background:#bfe3f2;border:2px solid var(--ink);border-radius:14px;overflow:hidden}.town svg{display:block;width:100%;height:auto;max-height:560px}.fl{animation:up .5s cubic-bezier(.3,1.4,.5,1) backwards}@keyframes up{from{transform:translateY(-26px);opacity:0}}
+.kid{display:grid;grid-template-columns:1fr 1.25fr 44px;gap:10px;align-items:end}.kid button{height:50px;border:0;background:none;color:#8f1f10;font-size:15px;cursor:pointer}
+.sub{display:grid;gap:14px}.sub>div{display:grid;grid-template-columns:78px 116px 1fr;gap:10px;align-items:center}.sub input{min-height:46px!important}.sub .bar{height:20px;position:relative;overflow:visible}.sub .bar i{border-radius:4px;max-width:100%}.sub .bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -101,444 +30,64 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="lang-switch" role="tablist" aria-label="Language switcher">
-    <button type="button" data-lang="ko" class="active">KR</button>
-    <button type="button" data-lang="en">EN</button>
-  </div>
-  <div class="container">
-        <!-- 헤더 -->
-        <header class="header">
-            <h1 class="title" data-i18n="title">🎓 우리 집 사교육 지옥도 계산기</h1>
-            <p class="subtitle" data-i18n="subtitle">고3까지 지금처럼 쓰면 총 얼마?</p>
-            <p class="description" data-i18n="description">팩트 기반 인생 시뮬레이션. 부담 없이 계산해보세요.</p>
-        </header>
-
-        <!-- 입력 폼 섹션 -->
-        <section class="input-section" id="inputSection">
-            <div class="form-group">
-                <label for="childrenCount" data-i18n="labelChildrenCount">자녀 수</label>
-                <select id="childrenCount" class="input-select">
-                    <option value="1" data-i18n="optionChild1">1명</option>
-                    <option value="2" selected data-i18n="optionChild2">2명</option>
-                    <option value="3" data-i18n="optionChild3">3명</option>
-                    <option value="4" data-i18n="optionChild4">4명</option>
-                </select>
-            </div>
-
-            <div id="childrenInputs" class="children-inputs">
-                <!-- 자녀 입력 카드가 동적으로 생성됩니다 -->
-            </div>
-
-            <div class="form-group">
-                <label for="startAge" data-i18n="labelStartAge">사교육 시작 나이</label>
-                <input type="number" id="startAge" class="input-number" value="6" min="3" max="15">
-                <span class="input-hint" data-i18n="hintAge">세</span>
-            </div>
-
-            <div class="form-group">
-                <label for="endAge" data-i18n="labelEndAge">사교육 종료 나이</label>
-                <input type="number" id="endAge" class="input-number" value="18" min="15" max="20">
-                <span class="input-hint" data-i18n="hintAgeEnd">세 (고3 기준)</span>
-            </div>
-
-            <div class="options-section">
-                <h3 data-i18n="advancedModeTitle">고급 계산 모드</h3>
-                <div class="toggle-group">
-                    <label class="toggle-label">
-                        <input type="checkbox" id="includeVacationCost">
-                        <span data-i18n="optionVacation">방학 특강 비용 포함 (연 2회, 월비용의 50%)</span>
-                    </label>
-                </div>
-                <div class="toggle-group">
-                    <label class="toggle-label">
-                        <input type="checkbox" id="includeInflation">
-                        <span data-i18n="optionInflation">물가 상승률 반영 (연 3%)</span>
-                    </label>
-                </div>
-                <div class="toggle-group">
-                    <label class="toggle-label">
-                        <input type="checkbox" id="siblingDiscount">
-                        <span data-i18n="optionSiblingDiscount">형제 시너지 할인 (10% 할인, 2명 이상)</span>
-                    </label>
-                </div>
-            </div>
-
-            <button id="calculateBtn" class="btn-primary" data-i18n="btnCalculate">💰 계산하기</button>
-        </section>
-
-        <!-- 결과 섹션 -->
-        <section class="result-section" id="resultSection" style="display: none;">
-            <div class="result-main">
-                <h2 data-i18n="resultTitle">고3까지 예상 총 사교육비</h2>
-                <div class="total-cost" id="totalCost"></div>
-                <p class="result-description" data-i18n="resultDescription">현재 상황 기준으로 계산된 예상 비용입니다.</p>
-            </div>
-
-            <!-- 대체 시나리오 -->
-            <div class="scenario-box">
-                <h3 data-i18n="scenarioTitle">💡 이 비용으로 할 수 있는 것들</h3>
-                <div class="scenario-list" id="scenarioList">
-                    <!-- 동적으로 생성 -->
-                </div>
-            </div>
-
-            <!-- 공부 스타일 체크리스트 -->
-            <div class="checklist-box">
-                <h3 data-i18n="checklistTitle">📝 우리 아이 공부 스타일 체크리스트</h3>
-                <div class="checklist-content">
-                    <div class="checklist-item">
-                        <strong data-i18n="checklist1_title">자기주도 vs 외부주도</strong>
-                        <p data-i18n="checklist1_desc">혼자서도 학습 계획을 세우고 진행할 수 있나요? 아니면 학원/과외 시간이 아니면 공부를 시작하기 어려운가요?</p>
-                    </div>
-                    <div class="checklist-item">
-                        <strong data-i18n="checklist2_title">학습 스타일</strong>
-                        <p data-i18n="checklist2_desc">영상 강의가 효과적인가요? 교과서나 문제집 같은 텍스트 중심인가요? 아니면 설명을 듣고 필기하는 게 나을까요?</p>
-                    </div>
-                    <div class="checklist-item">
-                        <strong data-i18n="checklist3_title">집중 유지 시간</strong>
-                        <p data-i18n="checklist3_desc">한 번에 몇 분 동안 집중할 수 있나요? (초등: 20-30분, 중고등: 45-60분 기준)</p>
-                    </div>
-                    <div class="checklist-item">
-                        <strong data-i18n="checklist4_title">기억 스타일</strong>
-                        <p data-i18n="checklist4_desc">반복 학습이 효과적인가요? 문제를 많이 푸는 게 나을까요? 아니면 개념 설명을 듣는 게 이해가 잘 되나요?</p>
-                    </div>
-                </div>
-                <p class="checklist-note" data-i18n="checklistNote">💬 이 체크리스트는 참고용입니다. 전문 컨설팅이 아닙니다.</p>
-            </div>
-
-            <!-- 라이트 조언 -->
-            <div class="advice-box">
-                <h3 data-i18n="adviceTitle">💭 라이트 조언</h3>
-                <ul class="advice-list">
-                    <li data-i18n-html="advice1">사교육이 중요한 게 아니라 <strong>'총 시간 투자량 × 질'</strong>이 핵심입니다.</li>
-                    <li data-i18n="advice2">비용 대비 효율적인 과목부터 점검해보세요. 모든 과목에 동일한 비용을 투자할 필요는 없습니다.</li>
-                    <li data-i18n="advice3">자녀의 학습 스타일을 이해하면 더 효과적인 방법을 찾을 수 있습니다.</li>
-                    <li data-i18n="advice4">무료/저비용 대안도 많습니다. 공교육 자료, EBS, 유튜브 강의 등도 활용해보세요.</li>
-                </ul>
-            </div>
-
-
-            <button id="backBtn" class="btn-secondary" data-i18n="btnReset">다시 계산하기</button>
-        </section>
-
-        <!-- 푸터 -->
-        <footer class="footer">
-            <p data-i18n="footer1">본 계산기는 예상치이며, 실제 비용과는 다를 수 있습니다.</p>
-            <p data-i18n="footer2">전문 재무/교육 컨설팅이 아닙니다. 참고용으로만 사용해주세요.</p>
-        </footer>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-      // =========================
-      // i18n
-      // =========================
-      const translations = {
-        ko: {
-          metaTitle: "우리 집 사교육 지옥도 계산기 | 고3까지 지금처럼 쓰면 총 얼마?",
-          metaDescription: "자녀의 사교육비를 계산하고, 그 돈으로 할 수 있는 대체 시나리오를 확인해보세요.",
-          title: "🎓 우리 집 사교육 지옥도 계산기",
-          subtitle: "고3까지 지금처럼 쓰면 총 얼마?",
-          description: "팩트 기반 인생 시뮬레이션. 부담 없이 계산해보세요.",
-          labelChildrenCount: "자녀 수",
-          optionChild1: "1명",
-          optionChild2: "2명",
-          optionChild3: "3명",
-          optionChild4: "4명",
-          labelStartAge: "사교육 시작 나이",
-          labelEndAge: "사교육 종료 나이",
-          hintAge: "세",
-          hintAgeEnd: "세 (고3 기준)",
-          advancedModeTitle: "고급 계산 모드",
-          optionVacation: "방학 특강 비용 포함 (연 2회, 월비용의 50%)",
-          optionInflation: "물가 상승률 반영 (연 3%)",
-          optionSiblingDiscount: "형제 시너지 할인 (10% 할인, 2명 이상)",
-          btnCalculate: "💰 계산하기",
-          resultTitle: "고3까지 예상 총 사교육비",
-          resultDescription: "현재 상황 기준으로 계산된 예상 비용입니다.",
-          scenarioTitle: "💡 이 비용으로 할 수 있는 것들",
-          checklistTitle: "📝 우리 아이 공부 스타일 체크리스트",
-          checklistNote: "💬 이 체크리스트는 참고용입니다. 전문 컨설팅이 아닙니다.",
-          adviceTitle: "💭 라이트 조언",
-          advice1: "사교육이 중요한 게 아니라 <strong>'총 시간 투자량 × 질'</strong>이 핵심입니다.",
-          advice2: "비용 대비 효율적인 과목부터 점검해보세요. 모든 과목에 동일한 비용을 투자할 필요는 없습니다.",
-          advice3: "자녀의 학습 스타일을 이해하면 더 효과적인 방법을 찾을 수 있습니다.",
-          advice4: "무료/저비용 대안도 많습니다. 공교육 자료, EBS, 유튜브 강의 등도 활용해보세요.",
-          btnReset: "다시 계산하기",
-          footer1: "본 계산기는 예상치이며, 실제 비용과는 다를 수 있습니다.",
-          footer2: "전문 재무/교육 컨설팅이 아닙니다. 참고용으로만 사용해주세요.",
-          moreTestsBtn: "더 많은 테스트 해보기",
-          alertNoChildren: "자녀 정보를 올바르게 입력해주세요.",
-          alertAgeInvalid: "시작 나이는 종료 나이보다 작아야 합니다.",
-          childLabel: "👶 자녀 {index}",
-          labelChildAge: "나이",
-          labelChildCost: "월 사교육비",
-          hintWon: "원",
-          placeholderAge: "예: 10",
-          placeholderCost: "예: 500000",
-          scenarioTrip: "해외여행 (4인 가족)",
-          scenarioCar: "중형차 구매",
-          scenarioJeonse: "전세자금 (1억 기준)",
-          scenarioSP500: "S&P500 ETF 투자 (18년, 연 7%)",
-          scenarioTuition: "대학 등록금 (연 800만원 기준)",
-          scenarioMaintenance: "서울 아파트 관리비 (월 30만원)",
-          unitTimes: "번",
-          unitCars: "대",
-          unitSemesters: "학기",
-          unitYears: "년",
-          unitMonths: "개월",
-          checklist1_title: "자기주도 vs 외부주도",
-          checklist1_desc: "혼자서도 학습 계획을 세우고 진행할 수 있나요? 아니면 학원/과외 시간이 아니면 공부를 시작하기 어려운가요?",
-          checklist2_title: "학습 스타일",
-          checklist2_desc: "영상 강의가 효과적인가요? 교과서나 문제집 같은 텍스트 중심인가요? 아니면 설명을 듣고 필기하는 게 나을까요?",
-          checklist3_title: "집중 유지 시간",
-          checklist3_desc: "한 번에 몇 분 동안 집중할 수 있나요? (초등: 20-30분, 중고등: 45-60분 기준)",
-          checklist4_title: "기억 스타일",
-          checklist4_desc: "반복 학습이 효과적인가요? 문제를 많이 푸는 게 나을까요? 아니면 개념 설명을 듣는 게 이해가 잘 되나요?",
-          initialCost: "0원",
-        },
-        en: {
-          metaTitle: "Private Education Cost Calculator | How Much Will It Cost Until High School?",
-          metaDescription: "Calculate your child's private education costs and see alternative scenarios you could do with that money.",
-          title: "🎓 Private Education Cost Calculator",
-          subtitle: "How much will it cost until high school if we continue like this?",
-          description: "Fact-based life simulation. Calculate without burden.",
-          labelChildrenCount: "Number of Children",
-          optionChild1: "1 child",
-          optionChild2: "2 children",
-          optionChild3: "3 children",
-          optionChild4: "4 children",
-          labelStartAge: "Private Education Start Age",
-          labelEndAge: "Private Education End Age",
-          hintAge: "years old",
-          hintAgeEnd: "years old (high school 3rd grade)",
-          advancedModeTitle: "Advanced Calculation Mode",
-          optionVacation: "Include vacation special classes (2x per year, 50% of monthly cost)",
-          optionInflation: "Apply inflation rate (3% per year)",
-          optionSiblingDiscount: "Sibling synergy discount (10% discount, 2 or more)",
-          btnCalculate: "💰 Calculate",
-          resultTitle: "Estimated Total Private Education Cost Until High School",
-          resultDescription: "Estimated cost calculated based on current situation.",
-          scenarioTitle: "💡 What You Could Do With This Cost",
-          checklistTitle: "📝 My Child's Learning Style Checklist",
-          checklistNote: "💬 This checklist is for reference only. It is not professional consulting.",
-          adviceTitle: "💭 Light Advice",
-          advice1: "What matters is not private education, but <strong>'Total Time Investment × Quality'</strong>.",
-          advice2: "Check cost-effective subjects first. You don't need to invest the same amount in all subjects.",
-          advice3: "Understanding your child's learning style will help you find more effective methods.",
-          advice4: "There are many free/low-cost alternatives. Utilize public education materials, EBS, YouTube lectures, etc.",
-          btnReset: "Calculate Again",
-          footer1: "This calculator is an estimate and may differ from actual costs.",
-          footer2: "This is not professional financial/educational consulting. Use for reference only.",
-          moreTestsBtn: "Explore more tests",
-          alertNoChildren: "Please enter child information correctly.",
-          alertAgeInvalid: "Start age must be less than end age.",
-          childLabel: "👶 Child {index}",
-          labelChildAge: "Age",
-          labelChildCost: "Monthly Private Education Cost",
-          hintWon: "KRW",
-          placeholderAge: "e.g. 10",
-          placeholderCost: "e.g. 500000",
-          scenarioTrip: "Overseas Trip (4-person family)",
-          scenarioCar: "Mid-size Car Purchase",
-          scenarioJeonse: "Jeonse Deposit (100 million KRW basis)",
-          scenarioSP500: "S&P500 ETF Investment (18 years, 7% per year)",
-          scenarioTuition: "University Tuition (8 million KRW per year basis)",
-          scenarioMaintenance: "Seoul Apartment Maintenance Fee (300,000 KRW per month)",
-          unitTimes: "times",
-          unitCars: "cars",
-          unitSemesters: "semesters",
-          unitYears: "years",
-          unitMonths: "months",
-          checklist1_title: "Self-directed vs External-directed",
-          checklist1_desc: "Can your child make and follow a study plan alone? Or is it difficult to start studying unless it's academy/tutoring time?",
-          checklist2_title: "Learning Style",
-          checklist2_desc: "Are video lectures effective? Is it text-centered like textbooks or workbooks? Or is it better to listen to explanations and take notes?",
-          checklist3_title: "Focus Duration",
-          checklist3_desc: "How many minutes can your child focus at once? (Elementary: 20-30 min, Middle/High: 45-60 min standard)",
-          checklist4_title: "Memory Style",
-          checklist4_desc: "Is repetitive learning effective? Is it better to solve many problems? Or does listening to concept explanations help understanding?",
-          initialCost: "0 KRW",
-        },
-      };
-
-      const defaultLang = "ko";
-      const supportedLangs = ["ko", "en"];
-      let currentLang = defaultLang;
-
-      function t(key, vars = {}) {
-        const langTable = translations[currentLang] || translations.ko;
-        let template = langTable?.[key] ?? translations.ko?.[key] ?? key;
-        if (typeof template !== "string") return template;
-        Object.keys(vars).forEach((k) => {
-          template = template.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
-        });
-        return template;
-      }
-
-      function applyTranslations() {
-        document.title = t("metaTitle");
-        const descMeta = document.querySelector('meta[name="description"]');
-        if (descMeta) descMeta.setAttribute("content", t("metaDescription"));
-        document.documentElement.lang = currentLang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          el.textContent = t(el.dataset.i18n);
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          el.innerHTML = t(el.dataset.i18nHtml);
-        });
-        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-          el.placeholder = t(el.dataset.i18nPlaceholder);
-        });
-        // Update select options
-        const childrenCountSelect = document.getElementById('childrenCount');
-        if (childrenCountSelect) {
-          Array.from(childrenCountSelect.options).forEach(option => {
-            if (option.dataset.i18n) {
-              option.textContent = t(option.dataset.i18n);
-            }
-          });
-        }
-      }
-
-      function detectLang() {
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (supportedLangs.includes(paramLang)) return paramLang;
-        const stored = localStorage.getItem("preferredLang");
-        if (supportedLangs.includes(stored)) return stored;
-        const browserLang =
-          navigator.languages && navigator.languages.length
-            ? navigator.languages[0]
-            : navigator.language;
-        if (browserLang && browserLang.toLowerCase().startsWith("ko")) {
-          return "ko";
-        }
-        return defaultLang;
-      }
-
-      function setLang(lang, options = {}) {
-        const nextLang = supportedLangs.includes(lang) ? lang : defaultLang;
-        currentLang = nextLang;
-        window.currentLang = currentLang;
-        document.documentElement.lang = nextLang;
-        localStorage.setItem("preferredLang", nextLang);
-        document.querySelectorAll(".lang-switch button").forEach((button) => {
-          button.classList.toggle("active", button.dataset.lang === nextLang);
-        });
-        applyTranslations();
-        if (options.forceUpdate && typeof window.updateChildrenInputs === "function") {
-          window.updateChildrenInputs();
-        }
-        // 결과 섹션이 보이는 경우 결과를 다시 계산
-        const resultSection = document.getElementById('resultSection');
-        if (resultSection && resultSection.style.display !== 'none' && typeof window.showResults === "function") {
-          window.showResults();
-        } else {
-          // 결과 섹션이 보이지 않는 경우 초기값 업데이트
-          const totalCostEl = document.getElementById('totalCost');
-          if (totalCostEl && (!totalCostEl.textContent || totalCostEl.textContent === '0원' || totalCostEl.textContent === '0 KRW')) {
-            totalCostEl.textContent = t('initialCost');
-          }
-        }
-        if (options.updateUrl) {
-          const url = new URL(window.location.href);
-          url.searchParams.set("lang", nextLang);
-          window.history.replaceState({}, "", url);
-        }
-      }
-
-      document.querySelectorAll(".lang-switch button").forEach((button) => {
-        button.addEventListener("click", () => {
-          setLang(button.dataset.lang, { updateUrl: true, forceUpdate: true });
-        });
-      });
-
-      setLang(detectLang(), { updateUrl: false, forceUpdate: false });
-
-      // Make t() function and currentLang globally available for script.js
-      window.t = t;
-      window.currentLang = currentLang;
-      window.setLang = setLang;
-    </script>
-    <script>
-      (function () {
-        'use strict';
-        const targetUrl = 'https://funnyfunny.cloud/';
-        
-        function updateMoreTestsButton() {
-          const btn = document.getElementById('more-tests-btn');
-          if (!btn) return;
-          const t = window.t || ((key, vars = {}) => key);
-          btn.textContent = t('moreTestsBtn');
-        }
-        
-        function addMoreTestsButton() {
-          if (document.getElementById('more-tests-btn')) {
-            updateMoreTestsButton();
-            return;
-          }
-          
-          const moreBtn = document.createElement('button');
-          moreBtn.id = 'more-tests-btn';
-          moreBtn.type = 'button';
-          moreBtn.className = 'more-tests-btn';
-          
-          const t = window.t || ((key, vars = {}) => key);
-          moreBtn.textContent = t('moreTestsBtn');
-          
-          moreBtn.addEventListener('click', function () {
-            window.open(targetUrl, '_blank', 'noopener');
-          });
-          
-          // footer 위에 추가
-          const footer = document.querySelector('.footer');
-          const container = document.querySelector('.container');
-          
-          if (footer && footer.parentNode) {
-            footer.parentNode.insertBefore(moreBtn, footer);
-          } else if (container) {
-            container.appendChild(moreBtn);
-          }
-        }
-        
-        function init() {
-          function tryAddButton() {
-            const footer = document.querySelector('.footer');
-            if (footer || document.querySelector('.container')) {
-              addMoreTestsButton();
-            } else {
-              setTimeout(tryAddButton, 50);
-            }
-          }
-          
-          if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', tryAddButton);
-          } else {
-            tryAddButton();
-          }
-          
-          // 언어 변경 시 버튼 텍스트 업데이트
-          const originalSetLang = window.setLang;
-          if (originalSetLang) {
-            window.setLang = function(lang, options) {
-              originalSetLang(lang, options);
-              setTimeout(updateMoreTestsButton, 100);
-            };
-          }
-        }
-        
-        init();
-      })();
-    </script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/edu-hell/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
-</div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<main class="k">
+<h1>고3까지 학원비, 우리 집은 건물 몇 층?</h1>
+<p class="lede">지금 학원비를 고3까지 쌓아 봐요. 한 학년이 한 층이고, 돈이 많이 드는 해일수록 층이 높아요.</p>
+<div class="cols"><div class="panel stack">
+  <div class="stack" id="kids"></div><button class="btn" type="button" id="add">+ 아이 추가</button>
+  <fieldset><legend class="lab">학년이 오르면</legend><div class="seg"><label><input type="radio" name="g" value="avg" checked><span>평균처럼 오르기</span></label><label><input type="radio" name="g" value="flat"><span>지금 그대로</span></label></div></fieldset>
+  <div class="f"><label for="inf">해마다 학원비 인상 <b id="iv">0%</b></label><input type="range" id="inf" min="0" max="8" step="0.5" value="0"></div>
+</div><div class="stack">
+  <div class="dark" aria-live="polite"><p style="margin:0" id="r1">고3까지 모두</p><p class="big" id="r2"></p><p style="margin:0" id="r3"></p></div>
+  <div class="town" id="town" role="img"></div>
+  <button class="btn main wide" type="button" id="share">우리 집 건물 보내기</button>
+</div></div>
+<section><h2>조금 덜어서 아이 통장에 넣는다면</h2><div class="cols"><div class="panel stack"><div class="f"><label for="cut">학원비에서 덜기 <b id="cv">20%</b></label><input type="range" id="cut" min="0" max="100" step="5" value="20"></div><div class="f"><label for="rate">통장 금리 (1년) <b id="rv">2.5%</b></label><input type="range" id="rate" min="0" max="8" step="0.5" value="2.5"></div></div><div class="dark" aria-live="polite"><p style="margin:0">고3이 끝날 때 통장에는</p><p class="big" id="sv1"></p><p style="margin:0" id="sv2"></p></div></div></section>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>해마다 얼마나 들까</h2><div class="scroll"><table><thead><tr><th>학년</th><th>한 달</th><th>1년</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section><h2>과목별 평균과 비교</h2><p>한 달 학원비를 과목별로 적어 보세요. 검은 선이 그 과목 사교육을 하는 학생의 평균이에요.</p><div class="panel sub f" id="sub"><div><label for="s0" style="margin:0">영어</label><div class="in"><input id="s0" inputmode="numeric" placeholder="0" style="padding-right:46px!important"><span class="u" style="right:8px">만원</span></div><div class="bar"><i style="width:0"></i><u style="left:50%"></u></div></div><div><label for="s1" style="margin:0">수학</label><div class="in"><input id="s1" inputmode="numeric" placeholder="0" style="padding-right:46px!important"><span class="u" style="right:8px">만원</span></div><div class="bar"><i style="width:0"></i><u style="left:50%"></u></div></div><div><label for="s2" style="margin:0">국어</label><div class="in"><input id="s2" inputmode="numeric" placeholder="0" style="padding-right:46px!important"><span class="u" style="right:8px">만원</span></div><div class="bar"><i style="width:0"></i><u style="left:50%"></u></div></div><div><label for="s3" style="margin:0">사회·과학</label><div class="in"><input id="s3" inputmode="numeric" placeholder="0" style="padding-right:46px!important"><span class="u" style="right:8px">만원</span></div><div class="bar"><i style="width:0"></i><u style="left:50%"></u></div></div></div><div class="row" style="margin-top:12px"><p id="subt" style="flex:1 1 200px;margin:0" aria-live="polite"></p><button class="btn" type="button" id="usesub">첫째 학원비에 넣기</button></div></section>
+<section class="prose"><h2>학원을 정리할 때 묻기 좋은 말</h2><p>"이 학원에서 요즘 제일 재미있는 게 뭐야?" 대답이 바로 나오지 않는 학원부터 이야기해 보세요.</p><p>"한 달 쉬면 무엇이 제일 아쉬울까?" 끊을지 말지보다 쉬어 보는 쪽이 아이도 대답하기 쉬워요.</p><p>학교 방과후 수업이나 EBS처럼 돈이 적게 드는 방법으로 한 과목만 먼저 바꿔 보는 것도 좋아요.</p></section>
+<section class="src"><h2>평균과 출처</h2><div class="scroll"><table><thead><tr><th>2025년 한 달</th><th>사교육 하는 학생</th><th>전체 학생</th><th>참여율</th></tr></thead><tbody><tr><td>초등학교</td><td>51.2만원</td><td>43.3만원</td><td>84.4%</td></tr><tr><td>중학교</td><td>63.2만원</td><td>46.1만원</td><td>73.0%</td></tr><tr><td>고등학교</td><td>79.3만원</td><td>49.9만원</td><td>63.0%</td></tr></tbody></table></div><p style="margin-top:12px">국가데이터처와 교육부가 2026년 3월 12일에 발표한 2025년 초중고 사교육비조사 값이에요 (<a href="https://www.hankyung.com/article/202603126272Y" target="_blank" rel="noopener">보도 내용</a>, <a href="https://www.index.go.kr/unify/idx-info.do?idxCd=2697" target="_blank" rel="noopener">지표누리</a>). 유치원 나이는 이 조사에 없어서, 7살에서 초등으로 올라갈 때는 금액을 그대로 뒀어요. 2026-12-22에 확인했어요.</p></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>한국 평균 사교육비는 얼마예요?</summary><p>2025년 조사에서 학원이나 과외를 하는 학생은 한 달에 초등 51.2만원, 중학교 63.2만원, 고등학교 79.3만원을 썼어요. 안 하는 학생까지 넣으면 초등 43.3만원, 중학교 46.1만원, 고등학교 49.9만원이에요.</p></details><details><summary>초1부터 고3까지 모두 더하면요?</summary><p>지금 금액이 12년 동안 그대로라고 보면, 사교육을 하는 학생 평균으로 약 8,816만원, 전체 학생 평균으로 약 6,574만원이에요.</p></details><details><summary>학년이 오르면 왜 금액이 커지나요?</summary><p>'평균처럼 오르기'를 고르면, 전국 평균에서 초등보다 중학교가, 중학교보다 고등학교가 비싼 비율만큼 키워요. 우리 집 계획이 다르면 '지금 그대로'를 골라 주세요.</p></details><details><summary>평균보다 적게 쓰면 부족한 건가요?</summary><p>아니에요. 이 숫자는 돈의 크기만 알려 줘요. 아이에게 무엇이 필요한지는 평균이 정해 줄 수 없어요.</p></details></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/saving/"><strong>예적금 계산기</strong>아이 통장을 매달 얼마씩 채울까요</a></li><li><a href="/tools/savings-goal/"><strong>목표 저축</strong>모으고 싶은 돈까지 얼마나 걸릴까요</a></li><li><a href="/tools/birth/"><strong>만 나이 계산기</strong>초등 입학은 몇 년에 할까요</a></li></ul></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">
+import{$,$$,el,korean,share,store,toast}from"/assets/kit/kit.js?v=8a978e3a";
+const AVG={"e":[51.2,43.3,84.4],"m":[63.2,46.1,73],"h":[79.3,49.9,63]},GR=["7살 (유치원)","초1","초2","초3","초4","초5","초6","중1","중2","중3","고1","고2","고3"],SUBJ=[["영어",28.1],["수학",27],["국어",18.5],["사회·과학",16.6]],lv=g=>g<7?"e":g<10?"m":"h",COL={k:"#ff8a78",e:"#ffb81c",m:"#16b892",h:"#2aa9e0"};
+// 학년별 비용. c: 지금 한 달(만원), g: 지금 학년. 새 학년마다 12개월씩 센다.
+function plan(c,g,grow,inf){const out=[];for(let k=g;k<=12;k++){const m=c*(grow?AVG[lv(k)][0]/AVG[lv(g)][0]:1)*(1+inf/100)**(k-g);out.push({g:k,m,y:m*12})}return out}
+// 덜어 낸 돈을 매달 말 넣고 월복리로 굴린 값
+function save(p,cut,r){let b=0,paid=0;for(const x of p)for(let i=0;i<12;i++){b=b*(1+r/1200)+x.m*cut/100;paid+=x.m*cut/100}return[b,paid]}
+window.__edu={plan,save};
+let K=[{g:3,c:50}];const sv=store.get("ff_edu");if(Array.isArray(sv?.K)&&sv.K.length)K=sv.K.slice(0,4).map(x=>({g:Math.min(12,Math.max(0,Math.trunc(+x.g)||0)),c:Math.min(9999,Math.max(0,+x.c||0))}));
+if(sv){$("#inf").value=+sv.inf||0;const r=$('[name=g][value="'+(sv.grow?"avg":"flat")+'"]');r.checked=true;(sv.s||[]).forEach((v,i)=>{if($("#s"+i)&&+v)$("#s"+i).value=+v})}
+const NM=["첫째","둘째","셋째","넷째"],man=n=>korean(Math.round(n)*1e4);
+function kids(){$("#kids").replaceChildren(...K.map((k,i)=>el("div",{class:"kid"},el("div",{class:"f"},el("label",{for:"g"+i},(K.length>1?NM[i]+" ":"")+"학년"),el("select",{id:"g"+i,onchange(e){k.g=+e.target.value;draw()}},...GR.map((n,j)=>el("option",{value:j,selected:j===k.g},n)))),el("div",{class:"f"},el("label",{for:"c"+i},"한 달 학원비"),el("div",{class:"in"},el("input",{id:"c"+i,inputmode:"numeric",value:k.c||"",placeholder:"0",oninput(e){e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);k.c=+e.target.value||0;draw()}}),el("span",{class:"u"},"만원"))),K.length>1?el("button",{type:"button","aria-label":NM[i]+" 지우기",onclick(){K.splice(i,1);kids();draw(true)}},"삭제"):el("span"))));$("#add").hidden=K.length>=4}
+$("#add").onclick=()=>{K.push({g:1,c:30});kids();draw(true)};
+let R={};
+function town(P,anim){const max=Math.max(...P.map(p=>p.reduce((a,x)=>a+x.m,0)),1),n=P.length,bw=n===1?170:n===2?136:n===3?104:82,gap=n>2?14:34,W=400,x0=(W-(n*bw+(n-1)*gap))/2,s=[];
+ // 층 높이는 한 달 금액에 비례. 가장 높은 건물이 화면에 맞게 줄어든다.
+ const H=Math.max(250,Math.min(470,70+Math.max(...P.map(p=>p.length))*30)),scale=(H-20)/max,G=H+66;
+ s.push('<circle cx="352" cy="42" r="20" fill="#ffb81c"/><path d="M20 50q6-16 22-12 8-16 24-6 16-2 16 18z" fill="#fffdf6"/>');
+ P.forEach((p,i)=>{const x=x0+i*(bw+gap);let y=G;if(!p.some(f=>f.m>0)){s.push('<path d="M'+x+" "+(G-46)+"h"+bw+"v46h-"+bw+'z" fill="#a9e3d3" stroke="#0e2230" stroke-width="2.5"/><text x="'+(x+bw/2)+'" y="'+(G-17)+'" text-anchor="middle" font-family="Jua" font-size="17" fill="#0e2230">놀이터</text>');return}
+  p.forEach((f,j)=>{const h=Math.max(3,f.m*scale),c=f.g===0?COL.k:COL[lv(f.g)];y-=h;s.push('<g class="'+(anim?"fl":"")+'" style="animation-delay:'+j*50+'ms"><rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+c+'" stroke="#0e2230" stroke-width="2.5"/>');if(h>17){const k=n>2?2:n>1?2:3,ww=n>2?13:18;for(let w=0;w<k;w++)s.push('<rect x="'+(x+bw-10-(w+1)*(ww+5))+'" y="'+(y+h/2-Math.min(8,h*.3))+'" width="'+ww+'" height="'+Math.min(16,h*.6)+'" fill="#fffdf6" stroke="#0e2230" stroke-width="1.5"/>');s.push('<text x="'+(x+9)+'" y="'+(y+h/2+6)+'" font-family="Jua" font-size="17" fill="#0e2230">'+(f.g?GR[f.g]:"7살")+"</text>")}s.push("</g>")});
+  s.push('<g class="'+(anim?"fl":"")+'" style="animation-delay:'+p.length*50+'ms"><rect x="'+(x+bw*.16)+'" y="'+(y-30)+'" width="'+bw*.68+'" height="24" fill="#ff4b33" stroke="#0e2230" stroke-width="2.5"/><path d="M'+(x+bw*.3)+" "+(y-6)+"v6M"+(x+bw*.7)+" "+(y-6)+'v6" stroke="#0e2230" stroke-width="3"/><text x="'+(x+bw/2)+'" y="'+(y-12)+'" text-anchor="middle" font-family="Jua" font-size="16" fill="#fffdf6">'+(n>1?NM[i]+" 빌딩":"우리 집 학원")+"</text></g>")});
+ s.push('<rect y="'+G+'" width="400" height="22" fill="#0e2230"/><path d="M0 '+(G+11)+'H400" stroke="#ffb81c" stroke-width="2" stroke-dasharray="16 12"/>');$("#town").innerHTML='<svg viewBox="0 0 400 '+(G+22)+'">'+s.join("")+"</svg>"}
+function draw(anim){const grow=$("[name=g]:checked").value==="avg",inf=+$("#inf").value,P=K.map(k=>plan(k.c,k.g,grow,inf)),tot=P.flat().reduce((a,x)=>a+x.y,0),fl=P.map(p=>p.length),A=K.reduce((a,k)=>a+plan(AVG[lv(k.g)][0],k.g,true,0).reduce((b,x)=>b+x.y,0),0);
+ $("#iv").textContent=inf+"%";$("#r2").textContent=man(tot);$("#r3").textContent=tot?(K.length>1?"건물 "+K.length+"채, 모두 "+fl.reduce((a,b)=>a+b,0)+"층이에요. ":fl[0]+"층짜리 건물이에요. ")+"사교육을 하는 학생의 전국 평균만큼 쓰면 "+man(A)+"이에요.":"학원비가 0원이면 건물 대신 놀이터가 생겨요.";
+ $("#town").setAttribute("aria-label","학년마다 한 층씩 쌓은 학원 건물, 합계 "+man(tot));town(P,anim);
+ const Y={};P.forEach((p,i)=>p.forEach((x,j)=>(Y[j]||=[]).push([K.length>1?NM[i]+" "+GR[x.g]:GR[x.g],x.m,x.y])));$("#tb").replaceChildren(...Object.values(Y).map(r=>el("tr",{},el("td",{},r.map(x=>x[0]).join(", ")),el("td",{},man(r.reduce((a,x)=>a+x[1],0))),el("td",{},man(r.reduce((a,x)=>a+x[2],0))))),el("tr",{},el("td",{},el("b",{},"합계")),el("td",{}),el("td",{},el("b",{},man(tot)))));
+ const cut=+$("#cut").value,r=+$("#rate").value,S=P.map(p=>save(p,cut,r)),b=S.reduce((a,x)=>a+x[0],0),pd=S.reduce((a,x)=>a+x[1],0),m0=K.reduce((a,k)=>a+k.c,0)*cut/100;$("#cv").textContent=cut+"%";$("#rv").textContent=r+"%";$("#sv1").textContent=man(b);$("#sv2").textContent="지금은 한 달에 "+man(m0)+"씩 넣는 셈이에요. 넣은 돈 "+man(pd)+"에 이자 "+man(b-pd)+"이 붙어요. 세금은 빼지 않았어요."+(K.length>1?" 아이마다 고3이 끝날 때의 금액을 더했어요.":"");
+ const s=SUBJ.map((x,i)=>+$("#s"+i).value||0),st=s.reduce((a,b)=>a+b,0);SUBJ.forEach(([,a],i)=>{$$("#sub .bar i")[i].style.width=Math.min(100,s[i]/a*50)+"%"});const over=SUBJ.map(([n,a],i)=>[n,s[i]-a]).filter((x,i)=>s[i]).sort((a,b)=>b[1]-a[1])[0];$("#subt").textContent=st?"합계 "+st+"만원이에요."+(over?over[1]>0?" 평균보다 많이 쓰는 과목 중 1위: "+over[0]:" 적은 과목은 모두 평균 이하예요.":""):"";$("#usesub").disabled=!st;
+ R={tot,fl,st};store.set("ff_edu",{K,grow,inf,s})}
+$$("[name=g],#inf,#cut,#rate").forEach(e=>e.oninput=()=>draw());$$("#sub input").forEach(e=>e.oninput=()=>{e.value=e.value.replace(/\D/g,"").slice(0,4);draw()});
+$("#usesub").onclick=()=>{K[0].c=Math.min(9999,R.st);kids();draw(true);$("#kids").scrollIntoView({block:"center"});toast("첫째 학원비를 "+R.st+"만원으로 바꿨어요.")};
+$("#share").onclick=()=>share("우리 집은 고3까지 "+R.fl.reduce((a,b)=>a+b,0)+"층짜리 학원 건물을 짓는 중이야. 너희 집은 몇 층?");kids();draw(true);
+</script>
 </body>
 </html>

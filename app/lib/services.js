@@ -1,3 +1,4 @@
+import { CATALOG, GONE } from "./catalog.js";
 import { EGG_SLUGS, eggTests } from "./eggTests.js";
 import { ENABLE_FLOW } from "./features.js";
 
@@ -10,6 +11,20 @@ function withoutHiddenHubItems(list) {
     if (item?.slug === "flow-community") return false;
     return true;
   });
+}
+
+const gone = new Set(GONE);
+/** 합쳐진 앱은 빼고, 새로 만든 앱은 새 이름과 설명으로 보여준다. 목록에 없던 새 앱은 끝에 더한다. */
+function renewed(isKo, list) {
+  const seen = new Set(), out = [];
+  for (const item of list) {
+    const slug = hrefToSlug(item.href);
+    if (gone.has(slug) || seen.has(slug)) continue;
+    seen.add(slug);
+    out.push(isKo && CATALOG[slug] ? { ...item, ...CATALOG[slug] } : item);
+  }
+  for (const [slug, c] of Object.entries(CATALOG)) if (!seen.has(slug)) out.push({ href: `https://funnyfunny.cloud/tools/${slug}/`, ...c, tags: [] });
+  return out;
 }
 
 export function getSeoGuides(lang = "en") {
@@ -425,76 +440,6 @@ export function getSeoGuides(lang = "en") {
   { slug: "present-value-how", emoji: "📐", title: isKo ? "현재가치 계산기 가이드" : "Present Value How-To", desc: isKo ? "미래 금액·할인율로 현재가치(PV) 계산." : "Future amount, discount rate → PV." },
   { slug: "daily-prorated-how", emoji: "📋", title: isKo ? "일할 계산기 가이드" : "Daily Prorated How-To", desc: isKo ? "월급·출근일·총 근무일로 일할 금액 계산." : "Monthly pay, days worked → prorated pay." },
   { slug: "target-yield-how", emoji: "📈", title: isKo ? "목표 수익률 계산기 가이드" : "Target Yield How-To", desc: isKo ? "원금·목표 금액·기간으로 필요 연환산 수익률 계산." : "Principal, target, period → required annual yield %." },
-  { slug: "compound-interest-how", emoji: "💰", title: isKo ? "복리 이자 계산기 가이드" : "Compound Interest How-To", desc: isKo ? "원금·연이자·기간으로 만기액 계산." : "Principal, rate, years → maturity." },
-  { slug: "loan-remaining-how", emoji: "📉", title: isKo ? "대출 잔액 계산기 가이드" : "Loan Remaining How-To", desc: isKo ? "N회 상환 후 잔액 계산." : "Remaining balance after N payments." },
-  { slug: "break-even-how", emoji: "⚖️", title: isKo ? "손익분기점 계산기 가이드" : "Break-Even How-To", desc: isKo ? "고정비·변동비·단가로 손익분기 개수." : "Break-even quantity from costs and price." },
-  { slug: "cagr-how", emoji: "📈", title: isKo ? "CAGR 계산기 가이드" : "CAGR How-To", desc: isKo ? "시작·종료·기간으로 연평균 성장률." : "CAGR from start, end, years." },
-  { slug: "roi-how", emoji: "📊", title: isKo ? "ROI 계산기 가이드" : "ROI How-To", desc: isKo ? "투자금·수익으로 ROI % 계산." : "ROI % from investment and return." },
-  { slug: "subscription-yearly-how", emoji: "📅", title: isKo ? "구독 연간 비용 가이드" : "Subscription Yearly How-To", desc: isKo ? "월 구독료 연 환산." : "Monthly to yearly subscription cost." },
-  { slug: "fuel-cost-how", emoji: "⛽", title: isKo ? "주유 비용 계산기 가이드" : "Fuel Cost How-To", desc: isKo ? "거리·연비·리터당으로 주유 비용." : "Fuel cost from distance and efficiency." },
-  { slug: "emergency-fund-how", emoji: "🛡️", title: isKo ? "비상금 목표 가이드" : "Emergency Fund How-To", desc: isKo ? "월 지출×N개월 목표 비상금." : "Target emergency fund from monthly expense." },
-  { slug: "mortgage-monthly-how", emoji: "🏠", title: isKo ? "주담대 월 상환액 가이드" : "Mortgage Monthly How-To", desc: isKo ? "대출금·이자·기간으로 월 상환액." : "Monthly mortgage payment calculation." },
-  { slug: "fee-per-use-how", emoji: "🎫", title: isKo ? "이용당 수수료 가이드" : "Fee per Use How-To", desc: isKo ? "연 회비÷이용 횟수 1회당 비용." : "Cost per use from annual fee." },
-  { slug: "doubling-time-how", emoji: "⏱️", title: isKo ? "72법칙·배증 기간 가이드" : "72 Rule How-To", desc: isKo ? "연 수익률로 2배 걸리는 년수." : "Years to double from annual rate." },
-  { slug: "pension-lump-how", emoji: "🏦", title: isKo ? "퇴직연금 일시금 vs 연금 가이드" : "Pension Lump vs Annuity How-To", desc: isKo ? "일시금·연금 단순 비교." : "Lump sum vs annuity comparison." },
-  { slug: "child-cost-how", emoji: "👶", title: isKo ? "자녀 양육비 추정 가이드" : "Child Cost How-To", desc: isKo ? "월 예산·기간으로 연/총 양육비." : "Child cost estimate from monthly budget." },
-  { slug: "pet-cost-how", emoji: "🐕", title: isKo ? "반려동물 월 비용 가이드" : "Pet Cost How-To", desc: isKo ? "종류·사료·기타 월 비용 추정." : "Monthly pet cost estimate." },
-  { slug: "wedding-cost-how", emoji: "💒", title: isKo ? "결혼 예산 추정 가이드" : "Wedding Cost How-To", desc: isKo ? "하객·식대·기타 총 예산 참고." : "Wedding budget from guests and items." },
-  { slug: "business-days-how", emoji: "📆", title: isKo ? "영업일 계산 가이드" : "Business Days How-To", desc: isKo ? "두 날짜 사이 영업일(주말 제외)." : "Business days between dates." },
-  { slug: "countdown-how", emoji: "⏳", title: isKo ? "D-day 카운트다운 가이드" : "Countdown How-To", desc: isKo ? "목표일까지 D-day 계산." : "D-day countdown to target." },
-  { slug: "week-number-how", emoji: "📅", title: isKo ? "주차 계산기 가이드" : "Week Number How-To", desc: isKo ? "날짜가 그해 몇 주차인지." : "Week number of the year." },
-  { slug: "add-days-how", emoji: "➕", title: isKo ? "날짜에 일수 더하기 가이드" : "Add Days How-To", desc: isKo ? "기준일+N일 결과 날짜." : "Base date + N days." },
-  { slug: "time-between-how", emoji: "⏱️", title: isKo ? "두 시각 사이 가이드" : "Time Between How-To", desc: isKo ? "시작·종료 시각 경과 시간." : "Elapsed time between times." },
-  { slug: "work-hours-how", emoji: "🕐", title: isKo ? "근무시간 계산 가이드" : "Work Hours How-To", desc: isKo ? "출근·퇴근 근무 시간." : "Work hours from clock in/out." },
-  { slug: "meeting-cost-how", emoji: "👥", title: isKo ? "회의 비용 계산 가이드" : "Meeting Cost How-To", desc: isKo ? "인원×시간×시급 회의 비용." : "Meeting cost from people and time." },
-  { slug: "age-diff-how", emoji: "🎂", title: isKo ? "나이 차이 계산 가이드" : "Age Diff How-To", desc: isKo ? "두 생년월일 나이 차이." : "Age difference from two births." },
-  { slug: "protein-goal-how", emoji: "🥩", title: isKo ? "단백질 목표량 가이드" : "Protein Goal How-To", desc: isKo ? "체중·활동으로 일일 단백질 g." : "Daily protein from weight, activity." },
-  { slug: "water-intake-how", emoji: "💧", title: isKo ? "하루 물 권장량 가이드" : "Water Intake How-To", desc: isKo ? "체중·활동으로 일일 물 ml." : "Daily water from weight, activity." },
-  { slug: "bmr-only-how", emoji: "🔥", title: isKo ? "BMR 계산기 가이드" : "BMR How-To", desc: isKo ? "키·몸무게·나이·성별 기초대사량." : "BMR from height, weight, age, gender." },
-  { slug: "one-rep-max-how", emoji: "🏋️", title: isKo ? "1RM 추정 가이드" : "1RM How-To", desc: isKo ? "무게·반복으로 1RM 추정." : "1RM from weight and reps." },
-  { slug: "pace-calc-how", emoji: "🏃", title: isKo ? "페이스 계산기 가이드" : "Pace Calc How-To", desc: isKo ? "거리·시간으로 km당 페이스." : "Pace per km from distance, time." },
-  { slug: "calorie-burn-how", emoji: "🔥", title: isKo ? "운동 칼로리 소모 가이드" : "Calorie Burn How-To", desc: isKo ? "종류·시간·체중 소모 kcal." : "Calorie burn from activity, time, weight." },
-  { slug: "sleep-debt-how", emoji: "😴", title: isKo ? "수면 부채 가이드" : "Sleep Debt How-To", desc: isKo ? "권장 대비 부족 수면 시간." : "Sleep debt vs recommended." },
-  { slug: "bmi-range-how", emoji: "📊", title: isKo ? "BMI 구간 설명 가이드" : "BMI Range How-To", desc: isKo ? "BMI 값 구간 설명." : "BMI value to category." },
-  { slug: "ideal-weight-how", emoji: "⚖️", title: isKo ? "이상 체중 범위 가이드" : "Ideal Weight How-To", desc: isKo ? "키·성별 Broca·BMI 범위." : "Ideal weight range from height, gender." },
-  { slug: "body-fat-est-how", emoji: "📉", title: isKo ? "체지방률 추정 가이드" : "Body Fat Est How-To", desc: isKo ? "BMI·나이·성별 체지방률 추정." : "Body fat % from BMI, age, gender." },
-  { slug: "coffee-yearly-how", emoji: "☕", title: isKo ? "연간 커피 비용 가이드" : "Coffee Yearly How-To", desc: isKo ? "잔당·주 횟수 연 비용." : "Per cup, weekly → yearly." },
-  { slug: "delivery-yearly-how", emoji: "🛵", title: isKo ? "배달비 모아보기 가이드" : "Delivery Yearly How-To", desc: isKo ? "1회·월 횟수 월/연 비용." : "Per order, monthly → cost." },
-  { slug: "ott-total-how", emoji: "📺", title: isKo ? "OTT 구독 합계 가이드" : "OTT Total How-To", desc: isKo ? "넷플·디즈니 등 월 합계." : "OTT monthly total." },
-  { slug: "gym-value-how", emoji: "💪", title: isKo ? "헬스장 이용당 단가 가이드" : "Gym Value How-To", desc: isKo ? "월 회비÷이용 일수 1회당." : "Monthly fee ÷ days." },
-  { slug: "lunch-cost-how", emoji: "🍱", title: isKo ? "월 점심비 가이드" : "Lunch Cost How-To", desc: isKo ? "1인당·출근일 월 점심비." : "Per person, days → monthly." },
-  { slug: "cigarette-cost-how", emoji: "🚬", title: isKo ? "담배 비용 가이드" : "Cigarette Cost How-To", desc: isKo ? "갑당·일 소비량 월/연." : "Per pack, daily → cost." },
-  { slug: "alcohol-monthly-how", emoji: "🍺", title: isKo ? "음주 비용 가이드" : "Alcohol Monthly How-To", desc: isKo ? "1회·월 횟수 월/연." : "Per occasion, monthly → cost." },
-  { slug: "snack-cost-how", emoji: "🍪", title: isKo ? "간식 비용 가이드" : "Snack Cost How-To", desc: isKo ? "일 평균·일수 비용." : "Daily average, days → cost." },
-  { slug: "phone-compare-how", emoji: "📱", title: isKo ? "요금제 비교 가이드" : "Phone Compare How-To", desc: isKo ? "데이터·통화 월 예상 참고." : "Data, voice → monthly estimate." },
-  { slug: "car-depreciation-how", emoji: "🚗", title: isKo ? "차량 감가상각 가이드" : "Car Depreciation How-To", desc: isKo ? "구입가·연식·감가율 가치." : "Purchase, years, rate → value." },
-  { slug: "book-budget-how", emoji: "📚", title: isKo ? "독서 예산 가이드" : "Book Budget How-To", desc: isKo ? "권당·월 n권 월/연 예산." : "Per book, monthly → budget." },
-  { slug: "study-hours-how", emoji: "📖", title: isKo ? "목표 학습시간 가이드" : "Study Hours How-To", desc: isKo ? "시험일·총 시간 일일 권장." : "Exam days, total → daily." },
-  { slug: "percent-change-how", emoji: "📊", title: isKo ? "퍼센트 변화 가이드" : "Percent Change How-To", desc: isKo ? "이전·현재 → 증감 %." : "Before, after → change %." },
-  { slug: "percent-of-how", emoji: "%", title: isKo ? "A의 B% 가이드" : "Percent Of How-To", desc: isKo ? "전체·비율 → 해당 금액." : "Total, rate → amount." },
-  { slug: "reverse-percent-how", emoji: "↩️", title: isKo ? "역산 퍼센트 가이드" : "Reverse Percent How-To", desc: isKo ? "결과·비율 → 원래 값." : "Result, rate → original." },
-  { slug: "margin-markup-how", emoji: "📐", title: isKo ? "마진 vs 마크업 가이드" : "Margin vs Markup How-To", desc: isKo ? "원가·판가 → 마진/마크업 %." : "Cost, price → margin/markup %." },
-  { slug: "split-percent-how", emoji: "✂️", title: isKo ? "비율 N빵 가이드" : "Split by Ratio How-To", desc: isKo ? "총액·비율 → 각 금액." : "Total, ratio → each." },
-  { slug: "tax-bracket-how", emoji: "🧾", title: isKo ? "세율 구간 가이드" : "Tax Bracket How-To", desc: isKo ? "과세소득 → 구간별 세율 참고." : "Taxable income → brackets." },
-  { slug: "allocation-how", emoji: "🥧", title: isKo ? "자산 배분 가이드" : "Allocation How-To", desc: isKo ? "총액·비율% → 항목별." : "Total, % → per item." },
-  { slug: "growth-rate-how", emoji: "📈", title: isKo ? "성장률 계산 가이드" : "Growth Rate How-To", desc: isKo ? "전기·당기 → 성장률 %." : "Prev, current → growth %." },
-  { slug: "area-convert-how", emoji: "📐", title: isKo ? "면적 변환 가이드" : "Area Convert How-To", desc: isKo ? "㎡·평·sqft·ha 변환." : "m², pyeong, sqft, ha." },
-  { slug: "volume-convert-how", emoji: "🧪", title: isKo ? "부피 변환 가이드" : "Volume Convert How-To", desc: isKo ? "L·mL·gal·cc 변환." : "L, mL, gal, cc." },
-  { slug: "speed-convert-how", emoji: "🚗", title: isKo ? "속도 변환 가이드" : "Speed Convert How-To", desc: isKo ? "km/h·m/s·mph 변환." : "km/h, m/s, mph." },
-  { slug: "data-size-how", emoji: "💾", title: isKo ? "데이터 용량 가이드" : "Data Size How-To", desc: isKo ? "KB·MB·GB·TB 변환." : "KB, MB, GB, TB." },
-  { slug: "timezone-diff-how", emoji: "🌍", title: isKo ? "시간대 차이 가이드" : "Timezone Diff How-To", desc: isKo ? "UTC offset 차이." : "Two offsets → diff." },
-  { slug: "pressure-convert-how", emoji: "🔧", title: isKo ? "압력 변환 가이드" : "Pressure Convert How-To", desc: isKo ? "Pa·bar·psi·atm 변환." : "Pa, bar, psi, atm." },
-  { slug: "energy-convert-how", emoji: "⚡", title: isKo ? "에너지 변환 가이드" : "Energy Convert How-To", desc: isKo ? "kcal·kJ·Wh 변환." : "kcal, kJ, Wh." },
-  { slug: "loan-payoff-date-how", emoji: "📅", title: isKo ? "대출 상환 완료일 가이드" : "Loan Payoff Date How-To", desc: isKo ? "월 상환·잔액 → 완료일." : "Monthly, balance → date." },
-  { slug: "solar-payback-how", emoji: "☀️", title: isKo ? "태양광 회수 가이드" : "Solar Payback How-To", desc: isKo ? "설치비·연 절감 → 년수." : "Cost, saving → years." },
-  { slug: "carbon-footprint-how", emoji: "🌱", title: isKo ? "탄소발자국 가이드" : "Carbon Footprint How-To", desc: isKo ? "이동·전기 → CO2 kg." : "Travel, electricity → CO2." },
-  { slug: "habit-streak-how", emoji: "🔥", title: isKo ? "습관 연속 일수 가이드" : "Habit Streak How-To", desc: isKo ? "시작일·오늘 → 연속일." : "Start, today → streak." },
-  { slug: "dice-how", emoji: "🎲", title: isKo ? "주사위 뽑기 가이드" : "Dice How-To", desc: isKo ? "n면체·개수 → 랜덤." : "Sides, count → random." },
-  { slug: "marathon-pace-how", emoji: "🏃", title: isKo ? "마라톤 페이스 가이드" : "Marathon Pace How-To", desc: isKo ? "목표 시간·거리 → pace." : "Target time, dist → pace." },
-  { slug: "readability-how", emoji: "📖", title: isKo ? "글 난이도 가이드" : "Readability How-To", desc: isKo ? "텍스트 → 독해 수준." : "Text → reading level." },
-  { slug: "battery-life-how", emoji: "🔋", title: isKo ? "배터리 수명 비용 가이드" : "Battery Life Cost How-To", desc: isKo ? "기기 가격·년수 → 연 비용." : "Price, years → annual." },
-  { slug: "discount-stack-how", emoji: "🏷️", title: isKo ? "할인 중첩 가이드" : "Discount Stack How-To", desc: isKo ? "정가·할인% → 최종가." : "Price, discount % → final." },
-  { slug: "rent-ratio-how", emoji: "🏠", title: isKo ? "월세 부담비율 가이드" : "Rent Ratio How-To", desc: isKo ? "월소득·월세 → 부담률 %." : "Income, rent → burden %." },
   {
     slug: "today-well-done",
     emoji: "🌱",
@@ -729,7 +674,7 @@ export function getSeoGuides(lang = "en") {
 export function getAllServices(lang = "en") {
   const isKo = lang === "ko";
 
-  return withoutHiddenHubItems([
+  return renewed(isKo, withoutHiddenHubItems([
     {
       href: "https://today.funnyfunny.cloud",
       icon: "🌱",
@@ -2421,7 +2366,7 @@ export function getAllServices(lang = "en") {
         ? ["스도쿠", "퍼즐", "게임", "두뇌"]
         : ["sudoku", "puzzle", "game", "brain"],
     },
-  ]);
+  ]));
 }
 
 /** Path 이식 SEO: subdomain href → path slug (1:1). 예외는 HREF_TO_SLUG로. */

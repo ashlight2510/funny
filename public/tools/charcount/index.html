@@ -1,58 +1,28 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>글자 수 세기 | 공백 포함·제외, 단어 수, 바이트 | FunnyFunny Cloud</title>
-    <meta name="description" content="자기소개서, 논문, 과제용 글자 수·단어 수·바이트를 실시간으로 세어 드립니다. 공백 포함/제외 선택 가능. 무료 글자 수 세기 도구." />
-    <meta property="og:title" content="글자 수 세기 | 공백 포함·제외, 단어 수, 바이트 | FunnyFunny Cloud" />
-    <meta property="og:description" content="자기소개서·논문·과제용 글자 수, 단어 수, 바이트 실시간 집계. 공백 포함/제외 선택. 무료." />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/charcount/" />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Character+Counter" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/charcount/" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1220'/><path d='M16 22h32v4H16zM16 32h24v4H16zM16 42h28v4H16z' stroke='%2385a3ff' fill='none' stroke-width='2'/></svg>" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #818cf8; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #059669 0%, #10b981 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      textarea { width: 100%; min-height: 180px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 15px; line-height: 1.6; resize: vertical; }
-      textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(129,140,248,0.2); }
-      .opts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
-      .opts label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
-      .opts input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-      .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-      .stat { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-      .stat .n { font-size: 24px; font-weight: 800; color: var(--accent); display: block; }
-      .stat .l { font-size: 12px; color: var(--muted); margin-top: 4px; }
-      .goal-wrap { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .goal-wrap input { width: 80px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; text-align: center; }
-      .goal-bar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px; }
-      .goal-bar-inner { height: 100%; background: linear-gradient(90deg, #059669, #10b981); border-radius: 999px; transition: width 0.2s; }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      .footer-links a:hover { text-decoration: underline; }
-      body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-      .btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; cursor: pointer; }
-      .btn:hover { background: #334155; }
-    </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>글자수 세기 | 공백 포함·제외, 바이트, 자소서 글자 수 | FunnyFunny Cloud</title>
+  <meta name="description" content="글을 쓰는 동안 공백 포함과 제외 글자 수, 바이트, 원고지 매수를 바로 세요. 자기소개서 문항별 제한을 정하면 남은 글자와 넘친 부분을 보여 드리고, 원고지로도 볼 수 있어요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="글자수 세기 | 공백 포함·제외, 바이트, 자소서 글자 수" />
+  <meta property="og:description" content="글을 쓰는 동안 공백 포함과 제외 글자 수, 바이트, 원고지 매수를 바로 세요. 자기소개서 문항별 제한을 정하면 남은 글자와 넘친 부분을 보여 드리고, 원고지로도 볼 수 있어요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/charcount/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/charcount/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"글자 수 세기","url":"https://funnyfunny.cloud/tools/charcount/","description":"글을 쓰는 동안 공백 포함과 제외 글자 수, 바이트, 원고지 매수를 바로 세요. 자기소개서 문항별 제한을 정하면 남은 글자와 넘친 부분을 보여 드리고, 원고지로도 볼 수 있어요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공백 제외는 무엇을 빼나요?","acceptedAnswer":{"@type":"Answer","text":"빈칸, 탭, 줄바꿈을 모두 빼고 셉니다."}},{"@type":"Question","name":"이모지는 몇 글자로 세나요?","acceptedAnswer":{"@type":"Answer","text":"이모지는 보이는 모양 하나를 한 글자로 셉니다. 사이트에 따라 두 글자 이상으로 세는 곳도 있어요. 한글 2바이트 방식에는 원래 이모지가 없어서, 여기서는 하나를 2바이트로 셉니다."}},{"@type":"Question","name":"원고지 매수는 어떻게 세나요?","acceptedAnswer":{"@type":"Answer","text":"글자 수를 200으로 나누지 않고, 200자 원고지에 실제로 옮겨 적었을 때의 장수를 셉니다. 문단 첫 칸을 비우고 숫자와 영어 소문자는 한 칸에 두 자씩 넣어요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+  <link rel="stylesheet" href="/tools/file/shared.css?v=70e99d06" />
+  <style>.k .f textarea#t{min-height:300px;font:400 18px/1.8 var(--font-body);resize:vertical}.nums{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.nums>div{padding:10px 0;border-bottom:1px solid rgba(255,246,222,.25)}.nums b{display:block;font:800 clamp(28px,7vw,40px)/1.1 var(--font-latin);font-variant-numeric:tabular-nums}.nums .hot b{color:var(--sun)}.nums small{font-size:14px;line-height:1.4;display:block}.nums .sm b{font-size:22px}
+.goal .bar{height:18px;border:2px solid var(--ink);border-radius:6px;background:var(--paper-2)}.goal .bar i{background:var(--mint)}.goal.over .bar i{background:var(--coral)}.goal strong{font:400 22px/1.4 var(--font-play)}.cut{max-height:130px;overflow:auto;padding:12px 14px;border-radius:9px;background:#ffe3dd;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}.cut mark{background:none;color:#a32413;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.qs{display:flex;gap:8px;overflow-x:auto;padding:3px}.qs button{flex:none;min-height:46px;padding:4px 14px;border:2px solid var(--ink);border-radius:10px 10px 0 0;border-bottom-width:4px;background:var(--paper-2);font:400 16px var(--font-play);color:var(--ink);cursor:pointer}.qs [aria-current=true]{background:var(--sun)}
+.gk{display:grid;gap:18px;justify-items:center;background:#d8cfb4;border:2px solid var(--ink);border-radius:14px;padding:16px;max-height:720px;overflow:auto}.gk canvas{width:100%;max-width:820px;height:auto;display:block}.words{display:flex;flex-wrap:wrap;gap:8px}.words span{padding:4px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper-2);font-size:16px}
+.mini{display:none}@media(max-width:819px){.mini{display:flex;gap:16px;justify-content:space-between;position:sticky;top:0;z-index:4;padding:9px 14px;border-radius:9px;background:var(--ink);color:var(--paper);font-size:14px}.mini b{margin-left:6px;color:var(--sun);font:800 19px var(--font-latin)}.k .f textarea#t{min-height:230px}.cols>.stack:first-child>.row{display:grid;grid-template-columns:1fr 1fr}#quick .btn{flex:1 1 0;padding:8px 4px}.two-up{display:flex;flex-direction:column}.side{order:0}}</style>
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -60,118 +30,31 @@
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">📝</div>
-          <div>
-            <h1>글자 수 세기</h1>
-            <p class="sub">자기소개서·논문·과제용 글자 수, 단어 수, 바이트 실시간 집계</p>
-          </div>
-        </div>
-      </header>
-
-      <div class="panel">
-        <h3>텍스트 입력</h3>
-        <div class="opts">
-          <label><input type="checkbox" id="includeSpaces" checked /> 공백 포함</label>
-        </div>
-        <textarea id="textInput" placeholder="여기에 글을 입력하거나 붙여넣으세요. 실시간으로 글자 수·단어 수·바이트가 집계됩니다."></textarea>
-      </div>
-
-      <div class="panel">
-        <h3>집계 결과</h3>
-        <div class="stats">
-          <div class="stat"><span class="n" id="numChars">0</span><span class="l">글자 수</span></div>
-          <div class="stat"><span class="n" id="numWords">0</span><span class="l">단어 수</span></div>
-          <div class="stat"><span class="n" id="numBytes">0</span><span class="l">바이트(UTF-8)</span></div>
-          <div class="stat"><span class="n" id="numLines">0</span><span class="l">줄 수</span></div>
-        </div>
-        <div class="goal-wrap">
-          <label>목표 글자 수 <input type="number" id="goalChars" min="0" placeholder="예: 500" value="" /> 자</label>
-          <div class="goal-bar"><div class="goal-bar-inner" id="goalBar" style="width:0%"></div></div>
-          <div id="goalText" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/charcount-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-
-    <script>
-      (function(){
-        var textInput = document.getElementById("textInput");
-        var includeSpaces = document.getElementById("includeSpaces");
-        var numChars = document.getElementById("numChars");
-        var numWords = document.getElementById("numWords");
-        var numBytes = document.getElementById("numBytes");
-        var numLines = document.getElementById("numLines");
-        var goalChars = document.getElementById("goalChars");
-        var goalBar = document.getElementById("goalBar");
-        var goalText = document.getElementById("goalText");
-        var btnShare = document.getElementById("btnShare");
-        var shareToast = document.getElementById("tool-share-toast");
-
-        function countWords(s) {
-          var t = s.replace(/\s+/g, " ").trim();
-          if (!t) return 0;
-          return t.split(" ").length;
-        }
-
-        function update() {
-          var raw = textInput.value || "";
-          var withSpaces = raw.length;
-          var withoutSpaces = raw.replace(/\s/g, "").length;
-          var chars = includeSpaces.checked ? withSpaces : withoutSpaces;
-          var words = countWords(raw);
-          var bytes = new TextEncoder().encode(raw).length;
-          var lines = raw ? (raw.split(/\r?\n/).length) : 0;
-
-          numChars.textContent = chars.toLocaleString();
-          numWords.textContent = words.toLocaleString();
-          numBytes.textContent = bytes.toLocaleString();
-          numLines.textContent = lines.toLocaleString();
-
-          var goal = parseInt(goalChars.value, 10);
-          if (goal > 0) {
-            var pct = Math.min(100, Math.round((chars / goal) * 100));
-            goalBar.style.width = pct + "%";
-            goalText.textContent = chars + " / " + goal + "자 (" + pct + "%)";
-          } else {
-            goalBar.style.width = "0%";
-            goalText.textContent = "";
-          }
-        }
-
-        textInput.addEventListener("input", update);
-        textInput.addEventListener("paste", function(){ setTimeout(update, 0); });
-        includeSpaces.addEventListener("change", update);
-        goalChars.addEventListener("input", update);
-
-        btnShare.addEventListener("click", function(){
-          var u = location.href;
-          if (navigator.clipboard) navigator.clipboard.writeText(u).then(function(){ shareToast.textContent = "복사했어요"; shareToast.style.display = "inline"; setTimeout(function(){ shareToast.style.display = "none"; }, 1500); });
-          try { if (window.amplitude) window.amplitude.track("share_click", { method: "copy", tool: "charcount" }); } catch(e){}
-        });
-
-        update();
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<main class="k">
+<h1>글자 수 세기</h1>
+<div class="cols two-up"><div class="stack">
+<div class="qs" id="qs"></div>
+<div class="mini" id="mini" aria-hidden="true"></div>
+<div class="f"><label for="t" class="sr">글</label><textarea id="t" spellcheck="false" placeholder="여기에 쓰거나 붙여넣으세요. 바로 세어 드려요."></textarea></div>
+<div class="row"><button class="btn main" id="copy" type="button">글 복사</button><button class="btn" id="tidy" type="button">빈칸 정리</button><button class="btn" id="undo" type="button" disabled>되돌리기</button><button class="btn" id="wipe" type="button">지우기</button></div>
+<label class="chk"><input type="checkbox" id="keep">이 기기에 저장해 두고 이어 쓰기</label><p class="hint" style="margin-top:0">글은 서버로 보내지 않아요. 켜면 이 브라우저에만 저장합니다. 여럿이 쓰는 컴퓨터에서는 끄세요.</p></div>
+<div class="stack side">
+<div class="dark"><div class="nums" id="nums" aria-live="off"></div></div>
+<div class="panel goal stack" id="goal"><div class="two"><div class="f"><label for="lim">글자 제한</label><input id="lim" type="number" inputmode="numeric" min="0" placeholder="예: 700"></div><div class="f"><label for="unit">세는 기준</label><select id="unit"><option value="all">공백 포함</option><option value="no">공백 제외</option><option value="euc">바이트 (한글 2)</option><option value="utf">바이트 (한글 3)</option></select></div></div>
+<div class="row" id="quick"></div><div id="goalOut" hidden><strong id="left" role="status"></strong><div class="bar"><i id="gb"></i></div></div><div class="cut" id="cut" hidden></div></div>
+<div class="f"><label for="nl">줄바꿈 세는 법</label><select id="nl"><option value="1">1자, 1바이트</option><option value="2">1자, 2바이트</option><option value="0">세지 않기</option></select></div></div></div>
+<div class="sec stack" style="margin-top:36px"><h2>내 글을 원고지에 옮기면</h2><div class="gk" id="gk"></div><div class="row"><button class="btn" id="gkSave" type="button">원고지 그림 저장</button><button class="btn" id="gkSend" type="button">원고지 보내기</button></div><p class="hint" id="gkNote"></p>
+<div id="rep" hidden><h3>자주 되풀이한 말</h3><div class="words" id="words"></div></div><p class="hint" id="long" hidden></p></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section class="prose"><h2>한글 한 글자는 몇 바이트인가요</h2><div class="scroll"><table><thead><tr><th scope="col">글자</th><th scope="col">EUC-KR</th><th scope="col">UTF-8</th></tr></thead><tbody><tr><td>한글 (가)</td><td>2바이트</td><td>3바이트</td></tr><tr><td>영문, 숫자, 빈칸</td><td>1바이트</td><td>1바이트</td></tr><tr><td>줄바꿈</td><td>1 또는 2바이트</td><td>1 또는 2바이트</td></tr></tbody></table></div><p style="margin-top:14px">채용 사이트나 생활기록부처럼 바이트로 제한하는 곳은 저마다 세는 법이 달라요. 안내문에 "한글 2바이트"라고 적혀 있으면 한글 2, "한글 3바이트"라고 적혀 있으면 한글 3을 고르세요.</p></section><section class="prose"><h2>자기소개서는 이렇게 맞춰 보세요</h2><p>위쪽의 문항 탭에 문항을 나눠 쓰고 제한을 따로 정하세요. 넘친 글자는 빨간 글씨로 어디부터인지 보여 드려요. '빈칸 정리'를 누르면 두 칸 띄어쓰기와 불필요한 빈 줄이 없어져서 몇 글자를 벌 수 있습니다.</p><p>제출하는 사이트의 글자 수와 다르면 대개 줄바꿈 때문이에요. 줄바꿈 세는 법을 바꿔서 맞춰 보세요.</p></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/ocr/"><strong>사진에서 글자 뽑기</strong>종이 글이나 캡처를 글자로 바꿔요.</a></li><li><a href="/tools/hwp/"><strong>한글 파일 열기</strong>한글 문서의 글자를 꺼내요.</a></li><li><a href="/tools/imtranslate/"><strong>이미지 번역기</strong>사진 속 외국어를 한국어로 바꿔요.</a></li></ul></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>공백 제외는 무엇을 빼나요?</summary><p>빈칸, 탭, 줄바꿈을 모두 빼고 셉니다.</p></details><details><summary>이모지는 몇 글자로 세나요?</summary><p>이모지는 보이는 모양 하나를 한 글자로 셉니다. 사이트에 따라 두 글자 이상으로 세는 곳도 있어요. 한글 2바이트 방식에는 원래 이모지가 없어서, 여기서는 하나를 2바이트로 셉니다.</p></details><details><summary>원고지 매수는 어떻게 세나요?</summary><p>글자 수를 200으로 나누지 않고, 200자 원고지에 실제로 옮겨 적었을 때의 장수를 셉니다. 문단 첫 칸을 비우고 숫자와 영어 소문자는 한 칸에 두 자씩 넣어요.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<noscript><p style="padding:16px">이 도구는 자바스크립트를 켜야 쓸 수 있어요.</p></noscript><script type="module" src="/tools/charcount/app.js?v=cc297ce4"></script>
 </body>
 </html>

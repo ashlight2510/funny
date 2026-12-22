@@ -1,50 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>1RM 추정 | 무게·반복 횟수 | FunnyFunny Cloud</title>
-  <meta name="description" content="들어올린 무게와 반복 횟수를 입력하면 1RM(1회 최대)을 추정합니다." />
+  <title>1RM 계산기, 벤치프레스 최대 무게와 훈련 중량 | FunnyFunny Cloud</title>
+  <meta name="description" content="들어 올린 무게와 횟수로 한 번 들 수 있는 최대 무게를 계산합니다. 근육 키우기, 힘 기르기에 맞는 훈련 중량까지 알려드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="1RM 계산기, 벤치프레스 최대 무게와 훈련 중량" />
+  <meta property="og:description" content="들어 올린 무게와 횟수로 한 번 들 수 있는 최대 무게를 계산합니다. 근육 키우기, 힘 기르기에 맞는 훈련 중량까지 알려드립니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/one-rep-max/" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/one-rep-max/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-  <style>
-    :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#dc2626;--border:#334155;}
-    *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-    .wrap{max-width:560px;margin:0 auto;padding:18px 14px 80px;}
-    .brand{display:flex;align-items:center;gap:12px;} .brand-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#b91c1c,#dc2626);display:grid;place-items:center;font-size:22px;}
-    h1{margin:0 0 6px;font-size:22px;font-weight:800;} .sub{margin:0;color:var(--muted);font-size:14px;}
-    .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;}
-    .panel h3{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--muted);}
-    .field{margin-bottom:14px;} .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
-    .field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-    .btn{padding:12px 20px;border-radius:12px;border:none;font-weight:600;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;}
-    .result{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);} .result.show{display:block;}
-    .result-item{display:flex;justify-content:space-between;padding:8px 0;} .result-item .v{font-weight:700;color:var(--accent);}
-    .note{font-size:12px;color:var(--muted);margin-top:12px;}
-    .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; } .footer-links a{color:var(--accent);text-decoration:none;}
-    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);}
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <meta name="description" content="무게·반복 횟수 → 1회 최대 추정." />
-    <meta property="og:title" content="1RM 추정" />
-    <meta property="og:description" content="무게·반복 횟수 → 1회 최대 추정." />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/one-rep-max/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="1RM 추정" />
-    <meta name="twitter:description" content="무게·반복 횟수 → 1회 최대 추정." />
-    <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"1RM 계산기","url":"https://funnyfunny.cloud/tools/one-rep-max/","description":"들어 올린 무게와 횟수로 한 번 들 수 있는 최대 무게를 계산합니다. 근육 키우기, 힘 기르기에 맞는 훈련 중량까지 알려드립니다.","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"초보자도 1RM을 재야 하나요?","acceptedAnswer":{"@type":"Answer","text":"직접 한 번에 최대로 들어 볼 필요는 없습니다. 8회쯤 바르게 든 무게로 계산하면 됩니다."}},{"@type":"Question","name":"얼마나 자주 올려야 하나요?","acceptedAnswer":{"@type":"Answer","text":"정한 횟수를 바른 자세로 두 번 연속 채우면 2.5kg을 올려 보세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -58,37 +29,32 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="wrap">
-    <header><div class="brand"><div class="brand-badge">🏋️</div><div><h1>1RM 추정</h1><p class="sub">무게·반복 횟수 → 1회 최대 추정</p></div></div></header>
-    <div class="panel">
-      <h3>입력</h3>
-      <div class="row">
-        <div class="field"><label>들어올린 무게 (kg)</label><input type="number" id="weight" min="1" step="0.5" value="60" /></div>
-        <div class="field"><label>반복 횟수 (회)</label><input type="number" id="reps" min="1" max="30" value="10" /></div>
-      </div>
-      <button type="button" class="btn" id="btnCalc">계산하기</button>
-      <div class="result" id="result">
-        <div class="result-item"><span>1RM 추정 (Epley)</span><span class="v" id="rm"></span></div>
-        <p class="note">Epley: 무게 × (1 + 반복/30). 참고용이며 동작·피로도에 따라 다릅니다.</p>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>1RM 계산기</h1>
+  <p class="lede">오늘 든 무게로 최대 무게를 알아보세요. 고양이로도 세어 드려요.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="one-rep-max" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <div class="two"><div class="f"><label for="w">든 무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="w" name="w" value="60"><span class="u" aria-hidden="true">kg</span></div></div><div class="f"><label for="r">든 횟수</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="r" name="r" value="8"><span class="u" aria-hidden="true">회</span></div></div></div>
+      <div class="f"><label for="kg">내 몸무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="kg" name="kg" value="70"><span class="u" aria-hidden="true">kg</span></div></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">한 번 들 수 있는 최대 무게</p><p class="m-value">75.2kg</p><p class="m-note">내 몸무게의 1.07배</p><dl><div><dt>힘 기르기 (3~5회)</dt><dd>65~70kg</dd></div><div><dt>근육 키우기 (8~12회)</dt><dd>52.5~60kg</dd></div><div><dt>지구력 (15회 이상)</dt><dd>45kg 아래</dd></div></dl><dl class="m-total"><div><dt>몸풀기 시작 무게</dt><dd>30kg</dd></div></dl><p class="m-pile" aria-hidden="true">🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱</p><p class="m-pk">4.5kg짜리 고양이를 드는 셈: 🐱 17</p><p class="m-tip">최대 무게에 직접 도전할 때는 안전바를 걸고 봐 주는 사람과 함께 하세요.</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
   </div>
-  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  <div class="footer-links"><a href="https://funnyfunny.cloud/guide/one-rep-max-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/pace-calc/">페이스</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div>
-  <div id="tool-share-block"><button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button><span id="tool-share-toast" style="display:none;"></span></div>
-  <script>
-(function(){
-  var weight=document.getElementById("weight"), reps=document.getElementById("reps");
-  var btn=document.getElementById("btnCalc"), res=document.getElementById("result"), rmEl=document.getElementById("rm");
-  btn.addEventListener("click",function(){
-    var w=parseFloat(weight.value)||0, r=parseInt(reps.value,10)||1;
-    var rm=w*(1+r/30); rmEl.textContent=rm.toFixed(1)+" kg"; res.classList.add("show");
-  });
-  document.getElementById("btnShare").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ var t=document.getElementById("tool-share-toast"); t.textContent="복사했어요"; t.style.display="inline"; setTimeout(function(){ t.style.display="none"; },1500); }); });
-})();
-  </script>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/tdee/" data-next="tdee"><strong>🍚 하루 칼로리 계산기</strong>내 몸은 하루에 밥 몇 공기를 쓸까요?</a></li><li><a href="/tools/body-fat-est/" data-next="body-fat-est"><strong>📏 체지방률 계산기</strong>인바디가 없어도 줄자 하나면 어림할 수 있어요.</a></li><li><a href="/tools/calorie-burn/" data-next="calorie-burn"><strong>🏃 운동 칼로리 계산기</strong>라면 한 그릇을 걸어서 태우려면 몇 분이 걸릴까요?</a></li></ul></section>
+  
+  <section><h2>60kg을 몇 번 들었나요?</h2><p>횟수별 최대 무게입니다.</p><div class="scroll"><table><thead><tr><th scope="col">횟수</th><th scope="col">1RM</th></tr></thead><tbody><tr><th scope="row">1회</th><td>60.0kg</td></tr><tr><th scope="row">3회</th><td>64.8kg</td></tr><tr><th scope="row">5회</th><td>68.8kg</td></tr><tr><th scope="row">8회</th><td>75.2kg</td></tr><tr><th scope="row">10회</th><td>80.0kg</td></tr><tr><th scope="row">12회</th><td>85.2kg</td></tr></tbody></table></div></section>
+  <section><h2>두 공식의 평균입니다</h2><p>엡리와 브르지키 공식으로 구한 값을 평균 냈습니다. 10회 아래로 힘껏 들었을 때 가장 잘 맞습니다. 훈련 무게는 원판에 맞춰 2.5kg 단위로 반올림했습니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>초보자도 1RM을 재야 하나요?</summary><p>직접 한 번에 최대로 들어 볼 필요는 없습니다. 8회쯤 바르게 든 무게로 계산하면 됩니다.</p></details><details><summary>얼마나 자주 올려야 하나요?</summary><p>정한 횟수를 바른 자세로 두 번 연속 채우면 2.5kg을 올려 보세요.</p></details></section>
+  <section class="src"><p>건강 정보를 어림해 보는 계산기이며 진단이나 처방을 대신하지 않습니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

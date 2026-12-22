@@ -1,269 +1,44 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" data-ff-renewed="1">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>마음 컨디션 체크 · 기운 회복 가이드</title>
-  <meta name="description" content="진단이 아닌, 오늘의 마음을 정리하고 기운을 회복하는 짧은 체크와 응원. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-  
-  <!-- OG -->
-  <meta property="og:title" content="마음 컨디션 체크 · 기운 회복 가이드" />
-  <meta property="og:description" content="진단이 아닌, 오늘의 마음을 정리하고 기운을 회복하는 짧은 체크와 응원. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-  <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Mind+Condition+Check" />
+  <title>오늘 마음 날씨 체크: 우울한 날 지금 할 수 있는 작은 행동 | FunnyFunny Cloud</title>
+  <meta name="description" content="이유 없이 우울하고 가라앉는 날, 점수를 매기는 검사 대신 창밖 날씨로 마음을 골라 보세요. 오늘 할 수 있는 작은 행동 세 가지와 가까운 사람에게 보낼 한 줄, 1분 숨 고르기를 드려요." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://melancholy.funnyfunny.cloud/" />
-  
-  <!-- Favicon (SVG) -->
-  <link rel="icon" href="data:image/svg+xml,
-  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-    <rect width='100' height='100' rx='20' fill='%230b1220'/>
-    <text x='50' y='62' font-size='52' text-anchor='middle' fill='white'>🌙</text>
-  </svg>">
-  <style>
-    :root{
-      --bg1:#fff8f8;
-      --bg2:#f3f0ff;
-      --card:#ffffff;
-      --text:#1b1b1f;
-      --muted:#666671;
-      --line:#e9e7f3;
-      --accent:#6b6eff;
-      --accent2:#f4c2c2;
-      --shadow: 0 16px 60px rgba(20, 20, 40, .10);
-      --r: 22px;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(900px 520px at 15% 10%, rgba(244,194,194,.55), transparent 60%),
-        radial-gradient(900px 520px at 85% 15%, rgba(107,110,255,.22), transparent 60%),
-        linear-gradient(180deg, var(--bg1), var(--bg2));
-      min-height:100vh;
-      overflow-x:hidden;
-    }
-    .wrap{
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 28px 18px 80px;
-    }
-    header{
-      text-align:center;
-      margin-bottom:32px;
-      position:relative;
-    }
-    .langSwitch{
-      position:absolute;
-      top:0;
-      right:0;
-    }
-    .langSwitch button{
-      padding:6px 12px;
-      font-size:12px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.7);
-      border-radius:8px;
-      cursor:pointer;
-    }
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 12px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,.55);
-      border-radius: 999px;
-      color:var(--muted);
-      font-size:12px;
-      margin-bottom:12px;
-      backdrop-filter: blur(10px);
-    }
-    h1{
-      margin:0 0 12px;
-      font-size: 24px;
-      letter-spacing: -0.3px;
-      line-height: 1.25;
-    }
-    .sub{
-      color:var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-      margin-top: 8px;
-      max-width: 64ch;
-      margin-left:auto;
-      margin-right:auto;
-    }
-    .card{
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      box-shadow: var(--shadow);
-      padding: 32px 28px;
-      backdrop-filter: blur(14px);
-      margin-bottom:24px;
-    }
-    .progressBar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:20px;
-    }
-    .progressText{
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .progressBarInner{
-      width:100%;
-      height:8px;
-      background:rgba(107,110,255,.15);
-      border-radius:999px;
-      margin-top:8px;
-      overflow:hidden;
-    }
-    .progressBarFill{
-      height:100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      border-radius:999px;
-      transition: width .3s ease;
-    }
-    .questionTitle{
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      line-height: 1.4;
-      margin-top:15px;
-      margin-bottom:24px;
-      text-align:center;
-    }
-    .choices{
-      display:grid;
-      gap:12px;
-    }
-    .choice{
-      padding: 18px 20px;
-      border:2px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255,255,255,.9);
-      cursor:pointer;
-      transition: all .2s ease;
-      text-align:center;
-      font-size:16px;
-      font-weight:500;
-      color:var(--text);
-    }
-    .choice:hover{
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: rgba(107,110,255,.08);
-      box-shadow: 0 4px 12px rgba(107,110,255,.15);
-    }
-    .result{
-      display:none;
-      animation: fadeUp .22s ease both;
-    }
-    .result.show{ display:block; }
-    @keyframes fadeUp{
-      from{opacity:0; transform: translateY(8px);}
-      to{opacity:1; transform: translateY(0);}
-    }
-    .resultGrid{
-      display:grid; gap:20px;
-      margin-top: 8px;
-    }
-    .kicker{ color: var(--accent); font-weight: 750; font-size: 12px; margin-bottom:8px; }
-    .bigMsg{
-      font-size: 18px;
-      line-height: 1.5;
-      letter-spacing: -0.25px;
-      margin: 8px 0 0;
-    }
-    .muted{ color: var(--muted); font-size: 14px; line-height: 1.65; margin-top:8px; }
-    .needList{ display:grid; gap:10px; margin-top: 10px; }
-    .needItem{
-      display:flex; gap:10px; align-items:flex-start;
-      padding: 12px;
-      border:1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.62);
-      cursor:pointer;
-      user-select:none;
-    }
-    .needItem input{ margin-top:3px; }
-    .actions{
-      display:grid; gap:10px;
-      margin-top: 10px;
-    }
-    .act{
-      padding: 12px;
-      border:1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.62);
-      display:flex; justify-content:space-between; align-items:center; gap:10px;
-    }
-    .act span{ font-weight: 700; letter-spacing:-0.1px; }
-    .copyBox{
-      margin-top: 10px;
-      padding: 12px;
-      border:1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255,255,255,.62);
-    }
-    .quote{
-      font-size: 16px;
-      line-height: 1.6;
-      letter-spacing: -0.2px;
-      margin: 0;
-    }
-    .copyBtns{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 10px; }
-    .footerNote{
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-    .btnRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; justify-content:center;}
-    button{
-      appearance:none;
-      border: 2px solid var(--line);
-      background: rgba(255,255,255,.7);
-      color: var(--text);
-      border-radius: 16px;
-      padding: 12px 18px;
-      cursor:pointer;
-      transition: transform .08s ease, background .2s ease, border-color .2s ease;
-      font-weight: 650;
-      letter-spacing: -0.1px;
-      font-size:15px;
-    }
-    button:hover{ transform: translateY(-1px); border-color: rgba(107,110,255,.35); }
-    button.primary{
-      background: linear-gradient(135deg, rgba(107,110,255,.18), rgba(244,194,194,.28));
-      border-color: rgba(107,110,255,.25);
-    }
-    button.ghost{
-      background: rgba(255,255,255,.45);
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .glow0{ background: rgba(255,255,255,.55); }
-    .glow1{ background: rgba(255,255,255,.62); }
-    .glow2{ background: rgba(255,255,255,.70); }
-    .glow3{ background: rgba(255,255,255,.78); }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/melancholy/" />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <meta property="og:title" content="오늘 마음 날씨 체크: 우울한 날 지금 할 수 있는 작은 행동" />
+  <meta property="og:description" content="이유 없이 우울하고 가라앉는 날, 점수를 매기는 검사 대신 창밖 날씨로 마음을 골라 보세요. 오늘 할 수 있는 작은 행동 세 가지와 가까운 사람에게 보낼 한 줄, 1분 숨 고르기를 드려요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/melancholy/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/tools/melancholy/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/melancholy/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"오늘 마음 날씨","url":"https://funnyfunny.cloud/tools/melancholy/","description":"이유 없이 우울하고 가라앉는 날, 점수를 매기는 검사 대신 창밖 날씨로 마음을 골라 보세요. 오늘 할 수 있는 작은 행동 세 가지와 가까운 사람에게 보낼 한 줄, 1분 숨 고르기를 드려요.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"우울증 검사인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 점수를 매기지 않고 진단도 하지 않아요. 오늘 상태에 이름을 붙이고 지금 할 수 있는 작은 행동을 고르는 페이지입니다."}},{"@type":"Question","name":"언제 도움을 받는 게 좋을까요?","acceptedAnswer":{"@type":"Answer","text":"가라앉은 기분이나 흥미가 없는 상태가 2주 넘게 이어지거나, 먹고 자고 일하는 게 힘들어졌다면 정신건강의학과나 가까운 정신건강복지센터에 이야기해 보세요. 죽고 싶다는 생각이 든다면 기다리지 말고 109로 전화하세요."}},{"@type":"Question","name":"생리 전마다 많이 힘들어요","acceptedAnswer":{"@type":"Answer","text":"매달 되풀이되고 일상이 어려울 정도라면 참을 일이 아니에요. 언제 심해지는지 달력에 적어 산부인과나 정신건강의학과에 보여 주면 상담에 도움이 됩니다."}},{"@type":"Question","name":"고른 내용이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"저장하지 않아요. 서버로 보내지도, 이 기기에 남기지도 않습니다. 창을 닫으면 사라져요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.me h1{font-size:clamp(26px,6vw,42px);margin-bottom:10px}
+.me .room{border-radius:16px;overflow:hidden;border:2px solid var(--ink);background:#33505f;transition:background 1.2s}.me .room svg{display:block;width:100%;height:auto}
+.me .room[data-warm="1"]{background:#5c6a62}.me .room[data-warm="2"]{background:#96805a}.me .room[data-warm="3"]{background:#d9a24c}
+.me .obj{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}.me .obj.on{opacity:1;transform:none}
+.me .sky{transition:fill 1s}.me .w{opacity:0;transition:opacity .9s}.me .w.on{opacity:1}
+.me .drop{animation:me-r .9s linear infinite}@keyframes me-r{from{transform:translateY(-60px)}to{transform:translateY(60px)}}
+.me .bolt{animation:me-b 4.5s steps(1) infinite}@keyframes me-b{0%,84%,92%,100%{opacity:0}85%,90%{opacity:1}}
+.me .mist{animation:me-m 9s ease-in-out infinite alternate}@keyframes me-m{to{transform:translateX(38px)}}
+.me .steam{animation:me-s 3s ease-in-out infinite}@keyframes me-s{50%{transform:translateY(-5px);opacity:.4}}
+.me h2{font-size:23px;margin:16px 0 10px}
+.me .wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.me .wx button{min-height:72px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font:400 17px/1.3 var(--font-play);color:var(--ink);cursor:pointer}.me .wx i{display:block;font-style:normal;font-size:25px;line-height:1.25}
+.me .wx button:hover,.me .chips button:hover{background:#ffeebd}
+.me .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.me .chips button{min-height:48px;padding:6px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font:400 17px/1.3 var(--font-play);color:var(--ink);cursor:pointer}.me .chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.me .sayw{font:400 19px/1.55 var(--font-play);margin:16px 0}
+.me .acts{list-style:none;padding:0;margin:0;display:grid;gap:8px}.me .acts label{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;min-height:60px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);cursor:pointer;font:400 17px/1.4 var(--font-play)}.me .acts input{width:26px;height:26px}.me .acts label:has(:checked){background:#d6f3ea}
+.me .msg{background:#ffe27a;border-radius:16px 16px 4px 16px;padding:14px 18px;font:400 18px/1.5 var(--font-play);margin:0 0 10px}
+.me .help{border:2px solid var(--ink);border-radius:14px;background:#d6f3ea;padding:16px 18px;margin:18px 0}.me .help p{margin:0 0 10px}.me .help a{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;margin-top:8px;border-radius:10px;background:var(--ink);color:var(--paper);text-decoration:none}.me .help a b{font:800 20px var(--font-latin);color:var(--sun);white-space:nowrap}
+.me #sos{margin-top:14px}
+.me dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#17384a;color:var(--paper)}.me dialog[open]{display:grid;place-content:center;justify-items:center;gap:26px;text-align:center}.me .lung{width:220px;height:220px;border-radius:50%;background:#2aa9e0;display:grid;place-items:center;font:400 26px var(--font-play);color:var(--ink);transform:scale(.55);transition:transform 4s ease-in-out}.me .lung.in{transform:scale(1)}.me .lung.out{transition-duration:6s}.me .lung span{background:var(--paper);border-radius:9px;padding:4px 14px}
+</style>
 </head>
-
 <body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
@@ -272,448 +47,57 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="wrap">
-    <header>
-      <div class="langSwitch">
-        <button onclick="window.location.href='en.html'">🇺🇸 English</button>
-      </div>
-      <div class="pill">🌙 진단이 아닌, 오늘의 마음 정리</div>
-      <h1>마음 컨디션 체크 · 기운 회복 가이드</h1>
-      <div class="sub">
-        짧은 질문으로 오늘의 상태를 정리하고, 지금 가능한 행동 3가지와 응원 문장을 드려요.
-        (의료 진단/치료 목적이 아닙니다)
-      </div>
-    </header>
-
-    <div id="questionCard" class="card">
-      <div class="progressBar">
-        <span class="progressText" id="progressText">질문 1 / 1</span>
-      </div>
-      <div class="progressBarInner">
-        <div class="progressBarFill" id="progressBarFill" style="width:0%"></div>
-      </div>
-      <div id="questionContent"></div>
-    </div>
-
-    <!-- Result -->
-    <div class="result" id="result">
-      <div class="resultGrid">
-        <div class="card glow0" id="cardInterpret">
-          <div class="kicker">해석</div>
-          <div class="bigMsg" id="interpretTitle"></div>
-          <div class="muted" id="interpretBody"></div>
-        </div>
-
-        <div class="card glow0" id="cardNeeds">
-          <div class="kicker">오늘 나에게 필요한 것</div>
-          <div class="muted">체크할수록 화면이 조금 더 밝아져요. 오늘은 "허락"을 주는 게 목표예요.</div>
-          <div class="needList" id="needList"></div>
-        </div>
-
-        <div class="card glow0" id="cardActions">
-          <div class="kicker">지금 가능한 행동 3가지</div>
-          <div class="muted">거창한 목표 말고, 오늘 가능한 최소 단위로만 추천해요.</div>
-          <div class="actions" id="actionsList"></div>
-        </div>
-
-        <div class="card glow0" id="cardQuote">
-          <div class="kicker">오늘의 문장</div>
-          <div class="copyBox">
-            <p class="quote" id="quoteText">버튼을 누르면 문장이 나와요.</p>
-            <div class="copyBtns">
-              <button class="primary" onclick="genQuote()">💌 오늘의 문장 받기</button>
-              <button onclick="copyQuote()">📋 복사</button>
-              <button class="ghost" onclick="restart()">↻ 다시하기</button>
-            </div>
-          </div>
-          <div class="footerNote" id="supportNote"></div>
-        </div>
-
-        <div class="card glow0" id="cardPartner" style="display:none">
-          <div class="kicker">주변인에게 보여주기</div>
-          <div class="bigMsg">"해결" 말고 "공감"이 가장 도움이 돼요.</div>
-          <div class="muted" id="partnerText"></div>
-          <div class="copyBtns">
-            <button onclick="copyPartner()">📋 이 문장들 복사</button>
-          </div>
-        </div>
-
-        <div class="footerNote">
-          ※ 이 서비스는 의료 진단/치료 목적이 아닙니다. <br/>
-          만약 매달 반복되고 일상에 큰 지장이 있거나, 자신이 너무 힘들다는 생각이 강해진다면
-          산부인과/정신건강의학과 상담이 큰 도움이 될 수 있어요.
-        </div>
-      </div>
-    </div>
-  </div>
-
-<script>
-  // -----------------------------
-  // State
-  // -----------------------------
-  const state = {
-    flow: null,        // 'mood' | 'pms'
-    gender: null,      // 'female' | 'male' | 'na'
-    symptoms: new Set(),
-    cycle: null,       // 7 | 14 | 0 | null
-    sleep: null,       // 0 | 1 | 2
-    crave: null,       // 0 | 1 | 2
-    score: 0,
-    severity: 'low'    // low | mid | high
-  };
-
-  // 질문 배열
-  const QUESTIONS = [];
-  let currentQuestionIndex = 0;
-
-  function buildQuestions(){
-    QUESTIONS.length = 0;
-    
-    // Q0: 시작 선택
-    QUESTIONS.push({
-      id: 'start',
-      text: '오늘은 어떤 쪽이 더 가까워요?',
-      options: [
-        { text: '🌙 그냥 좀 우울해요', value: 'mood' },
-        { text: '🌸 생리 전이라 더 힘들어요', value: 'pms' }
-      ]
-    });
-
-    // Q1: 성별
-    QUESTIONS.push({
-      id: 'gender',
-      text: '성별을 선택해주세요',
-      options: [
-        { text: '나는 여성', value: 'female' },
-        { text: '나는 남성', value: 'male' },
-        { text: '말하고 싶지 않아요', value: 'na' }
-      ]
-    });
-
-    // Q2-Q9: 증상들 (단일 선택으로 변경)
-    const SYMPTOMS = [
-      { id:'sad', label:'이유 없이 슬픔/공허감이 올라온다', w:2 },
-      { id:'irrit', label:'평소보다 예민하거나 짜증이 늘었다', w:2 },
-      { id:'tired', label:'기운이 빠지고 무기력하다', w:2 },
-      { id:'cry', label:'눈물이 많아졌다', w:2 },
-      { id:'alone', label:'혼자 있고 싶고 연락이 부담스럽다', w:1 },
-      { id:'focus', label:'집중이 잘 안 된다', w:1 },
-      { id:'anx', label:'불안이 늘었다', w:2 },
-      { id:'body', label:'몸이 붓거나 가슴/배가 불편하다', w:1 }
-    ];
-
-    SYMPTOMS.forEach(s => {
-      QUESTIONS.push({
-        id: `symptom_${s.id}`,
-        text: `최근 3일 동안 "${s.label}"은 어떤가요?`,
-        options: [
-          { text: '그렇다', value: s.id, weight: s.w },
-          { text: '아니다', value: null, weight: 0 }
-        ]
-      });
-    });
-
-    // Q10: 생리 시작 (PMS 플로우일 때만)
-    QUESTIONS.push({
-      id: 'cycle',
-      text: '생리 시작이 가까운가요?',
-      options: [
-        { text: '1주 이내', value: 7 },
-        { text: '2주 이내', value: 14 },
-        { text: '잘 모르겠어요', value: 0 }
-      ],
-      conditional: (state) => state.flow === 'pms'
-    });
-
-    // Q11: 수면
-    QUESTIONS.push({
-      id: 'sleep',
-      text: '요즘 수면은 어떤 편인가요?',
-      options: [
-        { text: '많이 잔다 / 자꾸 졸리다', value: 1 },
-        { text: '잠이 줄었다 / 뒤척인다', value: 2 },
-        { text: '비슷하다', value: 0 }
-      ]
-    });
-
-    // Q12: 식욕
-    QUESTIONS.push({
-      id: 'crave',
-      text: '당이 당기거나 폭식이 있었나요?',
-      options: [
-        { text: '자주 있었다', value: 2 },
-        { text: '가끔 있었다', value: 1 },
-        { text: '거의 없다', value: 0 }
-      ]
-    });
-  }
-
-  const NEEDS = [
-    '오늘은 생산성(성과)에 대한 기대를 낮춰도 괜찮아요',
-    '중요한 결정/큰 약속은 가능한 미뤄도 돼요',
-    '자기비난 대신 "지금은 컨디션의 영향"이라고 말해주기',
-    '혼자 있고 싶으면 그 욕구를 존중해도 괜찮아요',
-    '말로 정리하기 힘들면, 조용히 쉬어도 충분해요'
-  ];
-
-  const ACTION_BANK = {
-    low: [
-      '따뜻한 물/차 한 잔 마시기',
-      '창문 열고 햇빛 3~5분 받기',
-      '가벼운 스트레칭 60초만'
-    ],
-    mid: [
-      '10분 산책 또는 계단 천천히 오르기',
-      '카페인/술 오늘만 줄이기',
-      '샤워 후 바로 눕기(핸드폰은 잠깐 내려두기)'
-    ],
-    high: [
-      '오늘 일정 1개만 줄이기(최소 하나)',
-      '따뜻한 음식/단백질 간단히 챙기기',
-      '신뢰하는 사람에게 "지금 좀 힘들어" 한 줄 보내기'
-    ]
-  };
-
-  const QUOTES = {
-    mood: {
-      low: [
-        '오늘의 나는 고장 난 게 아니라, 잠시 지친 상태일 뿐이에요.',
-        '지금의 감정은 "이상함"이 아니라 "신호"일 수 있어요. 천천히 다뤄도 돼요.'
-      ],
-      mid: [
-        '지금은 버티는 능력이 아니라, 나를 덜 몰아붙이는 능력이 필요한 날이에요.',
-        '괜찮아지려고 애쓰는 것 자체가 이미 잘하고 있는 거예요.'
-      ],
-      high: [
-        '오늘은 크게 잘하려고 하지 않아도 돼요. 살아내는 것만으로 충분해요.',
-        '지금의 감정이 오래 머물지 않도록, 도움을 받는 것도 좋은 선택이에요.'
-      ]
-    },
-    pms: {
-      low: [
-        '이 시기는 몸의 리듬 때문에 예민해질 수 있어요. 네 잘못이 아니에요.',
-        '지금은 "호르몬의 계절" 같은 때예요. 잠깐 흐린 날이라고 생각해도 돼요.'
-      ],
-      mid: [
-        '배란 후~생리 전엔 기분을 잡아주는 신호가 줄어들 수 있어요. 흔한 일이에요.',
-        '지금은 해결보다 안정이 먼저예요. 오늘은 가볍게만 가도 돼요.'
-      ],
-      high: [
-        '이 시기 우울감이 크면 PMDD처럼 치료가 도움이 되는 경우도 있어요. 혼자만의 문제가 아니에요.',
-        '지금의 나는 약한 게 아니라, 몸이 신호를 크게 보내는 중일 수 있어요.'
-      ]
-    }
-  };
-
-  const PARTNER_SCRIPT = [
-    '"왜 그래?" 대신 → "그럴 수 있겠다. 지금 많이 힘들겠다"',
-    '조언/해결책보다 → 판단 없이 들어주기("응… 그랬구나")',
-    '짧은 체크인: "오늘 컨디션 어때?" "답 늦어도 괜찮아"',
-    '예민함을 개인적으로 받아들이지 않기(사랑이 식어서가 아님)',
-    '혼자 있고 싶을 땐 존중하기: "기다릴게. 필요하면 말해줘"'
-  ];
-
-  // -----------------------------
-  // Question rendering
-  // -----------------------------
-  function getActiveQuestions(){
-    buildQuestions();
-    return QUESTIONS.filter(q => {
-      if(q.conditional && !q.conditional(state)) return false;
-      return true;
-    });
-  }
-
-  function renderQuestion(){
-    const activeQuestions = getActiveQuestions();
-    const totalQuestions = activeQuestions.length;
-    
-    if(currentQuestionIndex >= totalQuestions){
-      showResult();
-      return;
-    }
-
-    const question = activeQuestions[currentQuestionIndex];
-    const questionNum = currentQuestionIndex + 1;
-    const progress = (questionNum / totalQuestions) * 100;
-
-    document.getElementById('progressText').textContent = `질문 ${questionNum} / ${totalQuestions}`;
-    document.getElementById('progressBarFill').style.width = `${progress}%`;
-
-    const contentEl = document.getElementById('questionContent');
-    contentEl.innerHTML = `
-      <div class="questionTitle">${question.text}</div>
-      <div class="choices">
-        ${question.options.map((opt, idx) => {
-          const valueStr = opt.value === null ? 'null' : String(opt.value);
-          const weightStr = String(opt.weight || 0);
-          return `
-          <div class="choice" onclick="handleAnswer('${valueStr}', ${weightStr}, '${question.id}')">
-            ${opt.text}
-          </div>
-        `}).join('')}
-      </div>
-    `;
-
-    document.getElementById('questionCard').style.display = 'block';
-    document.getElementById('result').classList.remove('show');
-  }
-
-  function handleAnswer(value, weight, questionId){
-    // 상태 저장
-    if(questionId === 'start'){
-      state.flow = value;
-    } else if(questionId === 'gender'){
-      state.gender = value;
-    } else if(questionId === 'cycle'){
-      state.cycle = parseInt(value, 10);
-    } else if(questionId === 'sleep'){
-      state.sleep = parseInt(value, 10);
-    } else if(questionId === 'crave'){
-      state.crave = parseInt(value, 10);
-    } else if(questionId.startsWith('symptom_')){
-      const symptomId = questionId.replace('symptom_', '');
-      if(value && value !== 'null'){
-        state.symptoms.add(symptomId);
-      }
-    }
-
-    // 다음 질문으로 자동 이동
-    currentQuestionIndex++;
-    setTimeout(() => {
-      renderQuestion();
-    }, 150);
-  }
-
-  // -----------------------------
-  // Scoring & Result
-  // -----------------------------
-  function showResult(){
-    const SYMPTOMS_DATA = [
-      { id:'sad', w:2 },
-      { id:'irrit', w:2 },
-      { id:'tired', w:2 },
-      { id:'cry', w:2 },
-      { id:'alone', w:1 },
-      { id:'focus', w:1 },
-      { id:'anx', w:2 },
-      { id:'body', w:1 }
-    ];
-
-    // Compute score
-    let score = 0;
-    for(const sid of state.symptoms){
-      const item = SYMPTOMS_DATA.find(x=>x.id===sid);
-      if(item) score += item.w;
-    }
-    score += (state.sleep || 0);
-    score += (state.crave || 0);
-
-    if(state.flow === 'pms' && state.cycle === 7) score += 1;
-
-    state.score = score;
-    if(score <= 6) state.severity = 'low';
-    else if(score <= 12) state.severity = 'mid';
-    else state.severity = 'high';
-
-    // URL 파라미터로 상태 전달하고 result.html로 이동
-    const params = new URLSearchParams({
-      flow: state.flow || 'mood',
-      severity: state.severity,
-      score: state.score.toString()
-    });
-    if(state.gender) params.set('gender', state.gender);
-    if(state.cycle !== null) params.set('cycle', state.cycle.toString());
-    if(state.sleep !== null) params.set('sleep', state.sleep.toString());
-    if(state.crave !== null) params.set('crave', state.crave.toString());
-    
-    window.location.href = `result.html?${params.toString()}`;
-  }
-
-  function updateGlow(){
-    const checked = document.querySelectorAll('input[data-need="1"]:checked').length;
-    const level = Math.min(3, checked);
-    const ids = ['cardInterpret','cardNeeds','cardActions','cardQuote','cardPartner'];
-    ids.forEach(id=>{
-      const el = document.getElementById(id);
-      if(!el) return;
-      el.classList.remove('glow0','glow1','glow2','glow3');
-      el.classList.add(`glow${level}`);
-    });
-  }
-
-  function genQuote(){
-    const bank = QUOTES[state.flow || 'mood'][state.severity || 'low'];
-    const q = bank[Math.floor(Math.random()*bank.length)];
-    document.getElementById('quoteText').textContent = q;
-  }
-
-  async function copyQuote(){
-    const text = document.getElementById('quoteText').textContent.trim();
-    if(!text) return;
-    try{
-      await navigator.clipboard.writeText(text);
-      toast('복사했어요!');
-    }catch(e){
-      prompt('아래 문장을 복사하세요:', text);
-    }
-  }
-
-  async function copyPartner(){
-    const lines = [
-      '주변인에게 부탁하고 싶은 방식',
-      ...PARTNER_SCRIPT.map(s=>`- ${s}`),
-      '- 추천 문장: "지금은 네 잘못 아니야" / "말 없어도 괜찮아" / "내가 여기 있어"'
-    ].join('\n');
-    try{
-      await navigator.clipboard.writeText(lines);
-      toast('복사했어요!');
-    }catch(e){
-      prompt('아래 내용을 복사하세요:', lines);
-    }
-  }
-
-  function restart(){
-    state.flow = null;
-    state.gender = null;
-    state.symptoms = new Set();
-    state.cycle = null;
-    state.sleep = null;
-    state.crave = null;
-    state.score = 0;
-    state.severity = 'low';
-    currentQuestionIndex = 0;
-    renderQuestion();
-    toast('처음으로 돌아왔어요.');
-  }
-
-  let tmr = null;
-  function toast(msg){
-    let el = document.getElementById('toast');
-    if(!el){
-      el = document.createElement('div');
-      el.id = 'toast';
-      el.style.cssText = 'position:fixed; left:50%; bottom:20px; transform:translateX(-50%); padding:10px 14px; border:1px solid rgba(255,255,255,.6); background:rgba(30,30,40,.75); color:white; border-radius:999px; backdrop-filter:blur(10px); box-shadow:0 12px 40px rgba(0,0,0,.18); font-size:13px; z-index:9999; opacity:0; transition:opacity .15s ease;';
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.style.opacity = '1';
-    clearTimeout(tmr);
-    tmr = setTimeout(()=>{ el.style.opacity='0'; }, 1200);
-  }
-
-  // Initial render
-  buildQuestions();
-  renderQuestion();
-</script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/melancholy/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
-</div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<main class="k">
+<div class="me"><h1>오늘 마음 날씨</h1><div class="cols"><div><div class="room" id="room" data-warm="0"><svg viewBox="0 0 400 210" role="img" aria-label="창문이 있는 방"><defs><clipPath id="win"><rect x="112" y="18" width="176" height="126" rx="4"/></clipPath></defs>
+<rect x="104" y="10" width="192" height="142" rx="8" fill="#fff6de"/><g clip-path="url(#win)"><rect class="sky" id="sky" x="112" y="18" width="176" height="126" fill="#8fb4c4"/><path d="M112 144v-24l22-10 20 12 26-18 30 20 24-12 30 14 24-10v28z" fill="#17384a" opacity=".55"/>
+<g class="w" data-w="sun cloud"><circle cx="240" cy="54" r="21" fill="#ffb81c"/></g><g class="w" data-w="cloud gray rain storm" fill="#fffdf6"><path d="M138 74a15 15 0 0 1 4-29 21 21 0 0 1 39-3 16 16 0 0 1 5 32z"/></g><g class="w" data-w="gray rain storm" fill="#dbe3e6"><path d="M196 66a17 17 0 0 1 4-33 24 24 0 0 1 45-3 18 18 0 0 1 5 36z"/><path d="M158 48a13 13 0 0 1 4-25 19 19 0 0 1 34-2 13 13 0 0 1 4 27z"/></g>
+<g class="w" data-w="rain storm" stroke="#e8f6fd" stroke-width="2.5" stroke-linecap="round"><path class="drop" style="animation-delay:-0.00s" d="M120 88l-4 13"/><path class="drop" style="animation-delay:-0.37s" d="M130.6 117l-4 13"/><path class="drop" style="animation-delay:-0.74s" d="M141.2 106l-4 13"/><path class="drop" style="animation-delay:-0.21s" d="M151.8 95l-4 13"/><path class="drop" style="animation-delay:-0.58s" d="M162.4 124l-4 13"/><path class="drop" style="animation-delay:-0.05s" d="M173 113l-4 13"/><path class="drop" style="animation-delay:-0.42s" d="M183.6 102l-4 13"/><path class="drop" style="animation-delay:-0.79s" d="M194.2 91l-4 13"/><path class="drop" style="animation-delay:-0.26s" d="M204.8 120l-4 13"/><path class="drop" style="animation-delay:-0.63s" d="M215.39999999999998 109l-4 13"/><path class="drop" style="animation-delay:-0.10s" d="M226 98l-4 13"/><path class="drop" style="animation-delay:-0.47s" d="M236.6 127l-4 13"/><path class="drop" style="animation-delay:-0.84s" d="M247.2 116l-4 13"/><path class="drop" style="animation-delay:-0.31s" d="M257.79999999999995 105l-4 13"/><path class="drop" style="animation-delay:-0.68s" d="M268.4 94l-4 13"/><path class="drop" style="animation-delay:-0.15s" d="M279 123l-4 13"/></g><g class="w" data-w="storm"><path class="bolt" d="M214 62l-14 28h13l-9 30 28-38h-14l10-20z" fill="#ffb81c"/></g>
+<g class="w" data-w="fog" fill="#fffdf6" opacity=".9"><rect class="mist" style="animation-delay:-0s" x="70" y="36" width="210" height="15" rx="7" opacity="0.85"/><rect class="mist" style="animation-delay:-2.5s" x="79" y="62" width="210" height="15" rx="7" opacity="0.75"/><rect class="mist" style="animation-delay:-5s" x="88" y="88" width="210" height="15" rx="7" opacity="0.6499999999999999"/><rect class="mist" style="animation-delay:-7.5s" x="97" y="114" width="210" height="15" rx="7" opacity="0.5499999999999999"/></g></g>
+<path d="M200 14v134M108 82h184" stroke="#fff6de" stroke-width="7"/><rect x="92" y="150" width="216" height="11" rx="3" fill="#8a5a34"/><rect y="188" width="400" height="22" fill="#0e2230" opacity=".35"/>
+<g class="obj" data-o="lamp"><path d="M40 188h36M58 188V104" stroke="#0e2230" stroke-width="6" stroke-linecap="round"/><path d="M34 108l12-34h24l12 34z" fill="#ffb81c"/><path d="M34 108h48l26 80H8z" fill="#ffe27a" opacity=".32"/></g>
+<g class="obj" data-o="tea"><g class="steam" stroke="#fffdf6" stroke-width="3" fill="none" stroke-linecap="round"><path d="M126 126q-5-7 0-13M137 126q-5-7 0-13"/></g><path d="M116 132h30v13q0 6-6 6h-18q-6 0-6-6z" fill="#ff4b33"/><path d="M146 136q10 0 8 7t-9 4" fill="none" stroke="#ff4b33" stroke-width="4"/></g>
+<g class="obj" data-o="plant"><path d="M258 134h28l-4 17h-20z" fill="#ff4b33"/><path d="M272 134q-2-22-18-26 1 20 18 26M272 134q0-28 16-34 4 24-16 34M272 134q-1-20 0-40" fill="#16b892" stroke="#0f8f70" stroke-width="2.5"/></g>
+<g class="obj" data-o="blanket"><path d="M302 190q-4-44 18-52h42q20 6 20 52z" fill="#8a5a34"/><path d="M306 190q0-30 20-34h32q20 4 20 34z" fill="#16b892"/><path d="M322 157v33M342 156v34M360 157v33" stroke="#0f8f70" stroke-width="4"/></g>
+<g class="obj" data-o="cat"><path d="M176 200q-4-32 24-34 28 2 26 34z" fill="#f0a04b"/><circle cx="184" cy="170" r="15" fill="#f0a04b"/><path d="M171 163l1-15 11 8zM197 163l-1-15-11 8z" fill="#f0a04b"/><path d="M177 171q3 3 6 0M187 171q3 3 6 0" stroke="#0e2230" stroke-width="2" fill="none"/><path d="M224 198q22 0 18-20" stroke="#f0a04b" stroke-width="8" fill="none" stroke-linecap="round"/></g></svg></div>
+<div id="note"></div></div><div id="flow" aria-live="polite"></div></div>
+<button type="button" class="btn wide" id="sos">지금 많이 힘들어요</button><div class="help" id="help" hidden><p>말로 정리되지 않아도 괜찮아요. “힘들어서 전화했어요” 한마디면 됩니다. 두 곳 모두 24시간 받아요. 지금 당장 위험하다면 <a href="tel:119" style="display:inline;padding:0;background:none;color:#8f1f10;font-weight:700">119</a>에 전화하세요.</p><a href="tel:109"><b>109</b> 자살예방 상담전화</a><a href="tel:15770199"><b>1577-0199</b> 정신건강 위기상담전화</a></div>
+<dialog id="br" aria-label="1분 숨 고르기"><div class="lung" id="lung"><span id="lt">준비</span></div><p id="lc">어깨를 내리고 원을 따라 숨 쉬어요</p><button type="button" class="btn" id="bx">그만할래요</button></dialog><p id="toast" class="toast" role="status"></p></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/lazy/"><strong>🛏️ 기운만큼만</strong>씻기도 힘든 날, 할 일을 아주 작게 줄여요</a></li><li><a href="/tools/need/"><strong>💌 지금 나에게 필요한 한마디</strong>오늘 듣고 싶은 말을 골라 보세요</a></li><li><a href="/tools/rest/"><strong>📝 휴식 신청서</strong>쉴 이유를 적으면 고양이 부장이 승인해요</a></li></ul></section>
+<section class="prose"><h2>이름을 붙이면 조금 멀어져요</h2><p>“나는 우울해” 대신 “오늘은 비가 오네”라고 말해 보세요. 날씨는 내가 아니라 내 위를 지나가는 것이니까요. 비가 온다고 당신이 비인 건 아니에요. 그리고 비 오는 날에 할 수 있는 일과 못 하는 일이 다른 건 당연합니다.</p></section>
+<section class="prose"><h2>옆 사람이 힘들어할 때</h2><p>“힘내” 대신 “밥은 먹었어?”나 “지금 갈까, 아니면 혼자 있을래?”처럼 고를 수 있는 질문을 해 보세요. 죽고 싶다는 말을 들었다면 혼자 감당하지 말고 함께 109에 전화하세요. 가족이나 친구도 상담받을 수 있어요.</p></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>우울증 검사인가요?</summary><p>아니요. 점수를 매기지 않고 진단도 하지 않아요. 오늘 상태에 이름을 붙이고 지금 할 수 있는 작은 행동을 고르는 페이지입니다.</p></details><details><summary>언제 도움을 받는 게 좋을까요?</summary><p>가라앉은 기분이나 흥미가 없는 상태가 2주 넘게 이어지거나, 먹고 자고 일하는 게 힘들어졌다면 정신건강의학과나 가까운 정신건강복지센터에 이야기해 보세요. 죽고 싶다는 생각이 든다면 기다리지 말고 109로 전화하세요.</p></details><details><summary>생리 전마다 많이 힘들어요</summary><p>매달 되풀이되고 일상이 어려울 정도라면 참을 일이 아니에요. 언제 심해지는지 달력에 적어 산부인과나 정신건강의학과에 보여 주면 상담에 도움이 됩니다.</p></details><details><summary>고른 내용이 저장되나요?</summary><p>저장하지 않아요. 서버로 보내지도, 이 기기에 남기지도 않습니다. 창을 닫으면 사라져요.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">
+import { $, $$, el, share, copy, calm } from "/assets/kit/kit.js?v=8a978e3a";
+const WX = [["sun","맑음","☀️"],["cloud","구름 조금","🌤️"],["gray","잔뜩 흐림","☁️"],["fog","안개","🌫️"],["rain","비","🌧️"],["storm","천둥번개","⛈️"]], SAY = {"sun":"맑은 날도 기록할 만해요. 오늘 뭐가 좋았는지 하나만 기억해 두세요.","cloud":"대체로 괜찮은데 뭔가 걸리는 날이네요. 구름이 있어도 낮은 낮이에요.","gray":"무거운 하늘이네요. 이유를 못 찾아도 괜찮아요. 흐린 날에는 원래 이유가 없을 때도 많아요.","fog":"앞이 잘 안 보이는 날이네요. 안개 속에서는 멀리 말고 바로 앞 한 걸음만 보면 돼요.","rain":"비가 오고 있군요. 그치게 하려고 애쓰지 말고, 젖지 않을 자리부터 만들어 봐요.","storm":"많이 요란한 날이네요. 지금은 버티는 것만으로 충분해요. 중요한 결정은 비가 지나간 뒤로 미뤄도 됩니다."}, BODY = [["nosleep","잠을 설쳤어요"],["sleepy","자꾸 졸려요"],["noeat","입맛이 없어요"],["eat","계속 먹게 돼요"],["heavy","몸이 무거워요"],["pms","생리 전이에요"]], NEED = [["quiet","조용히 있기"],["with","누가 옆에 있기"],["move","조금 움직이기"],["cry","실컷 울기"],["laugh","피식 웃기"]], ACT = {"body":{"nosleep":["오늘 밤은 잠들려고 애쓰지 말고 누워서 눈만 감기","lamp"],"sleepy":["알람 맞추고 20분만 눈 붙이기","blanket"],"noeat":["뜯기만 하면 되는 것 한입. 두유, 바나나, 요거트","tea"],"eat":["먹는 나를 혼내지 않기. 물 한 잔만 곁에 두기","tea"],"heavy":["누운 채로 발목만 천천히 열 번 돌리기","blanket"],"pms":["배에 따뜻한 것 올리고 오늘 약속 하나 줄이기","blanket"]},"need":{"quiet":["알림을 한 시간만 끄기","lamp"],"with":["아래 한 줄을 편한 사람에게 보내기","cat"],"move":["신발만 신고 현관 앞까지 나갔다 오기","plant"],"cry":["휴지 옆에 두고 슬픈 노래 한 곡 틀기","lamp"],"laugh":["볼 때마다 웃는 영상 딱 하나 다시 보기","cat"]},"wx":{"sun":["지금 하늘 사진 한 장 찍어 두기","plant"],"cloud":["걸리는 일을 종이에 한 줄만 적기","plant"],"gray":["불 하나 더 켜고 창문 3분 열기","lamp"],"fog":["다음에 할 일 딱 하나만 소리 내어 말하기","plant"],"rain":["제일 편한 옷으로 갈아입기","blanket"],"storm":["발바닥이 바닥에 닿는 느낌을 열까지 세기","tea"]},"extra":[["숨 고르기 1분 (누르면 시작돼요)","tea","breath"],["따뜻한 물 한 컵 두 손으로 쥐기","tea"],["화분이나 창밖 초록색 하나 찾아보기","plant"]]}, MSG = {"quiet":"나 오늘 마음 날씨가 좀 흐려. 답장 안 해도 되고, 그냥 알고만 있어 줘.","with":"나 오늘 좀 가라앉아 있어. 시간 되면 10분만 통화할 수 있어?","move":"나 오늘 좀 처져서 그러는데 잠깐 같이 걸을래? 말은 안 해도 돼.","cry":"나 오늘 좀 울고 싶은 날이야. 해결 안 해 줘도 돼. 들어만 줘.","laugh":"나 오늘 기운이 없어. 웃긴 거 하나만 보내 줘."};
+const SKY = { sun: "#8fd6f7", cloud: "#a9dcf2", gray: "#9fb0b8", fog: "#c3ced2", rain: "#7f9aa8", storm: "#4f6674" }; let w = "", body = [], need = "";
+const flow = $("#flow"), sky = (k) => { $("#sky").setAttribute("fill", SKY[k] || "#8fb4c4"); $$(".w").forEach((g) => g.classList.toggle("on", !!k && g.dataset.w.split(" ").includes(k))); };
+const top = () => scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+function s1() { w = ""; body = []; need = ""; sky(""); $("#room").dataset.warm = 0; $$(".obj").forEach((o) => o.classList.remove("on")); $("#note").replaceChildren(); flow.replaceChildren(el("h2", { style: "margin-top:0" }, "지금 창밖은 어떤 날씨인가요?"), el("div", { class: "wx" }, WX.map(([k, n, i]) => el("button", { type: "button", onclick: () => { w = k; sky(k); s2(); } }, el("i", { "aria-hidden": "true" }, i), n)))); }
+function s2() {
+  $("#note").replaceChildren(el("p", { class: "sayw" }, SAY[w]));
+  const chips = (list, on, multi) => el("div", { class: "chips" }, list.map(([k, n]) => el("button", { type: "button", "aria-pressed": "false", onclick: (e) => { const b = e.currentTarget; if (!multi) $$("button", b.parentNode).forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", on(k)); go.disabled = !need; } }, n)));
+  const go = el("button", { type: "button", class: "btn main wide", disabled: true, onclick: s3 }, "작은 행동 세 가지 받기");
+  flow.replaceChildren(el("h2", { style: "margin-top:0" }, "몸은 어때요?"), el("p", { class: "hint", style: "margin:-6px 0 10px" }, "해당되는 게 없으면 넘어가도 돼요."), chips(BODY, (k) => { body = body.includes(k) ? body.filter((x) => x !== k) : [...body, k]; return body.includes(k); }, true), el("h2", {}, "지금 뭐가 있으면 좋겠어요?"), chips(NEED, (k) => { need = k; return true; }), go, el("button", { type: "button", class: "btn wide", style: "margin-top:8px", onclick: s1 }, "날씨 다시 고르기"));
+}
+function s3() {
+  const acts = [ACT.wx[w], body.length ? ACT.body[body[0]] : ACT.extra[0], ACT.need[need]]; const seen = new Set(), use = []; for (const a of acts) { let o = a[1]; if (seen.has(o)) o = ["lamp", "tea", "plant", "blanket", "cat"].find((x) => !seen.has(x)); seen.add(o); use.push([a[0], o, a[2] === "breath"]); }
+  let n = 0; const end = el("p", { class: "sayw", role: "status" }, "순서대로 안 해도 돼요. 하나만 해도 방이 조금 밝아져요.");
+  const extra = el("button", { type: "button", class: "btn wide", onclick: breathe }, "1분 숨 고르기");
+  flow.replaceChildren(el("h2", { style: "margin-top:0" }, "오늘은 이 정도만"), el("ul", { class: "acts" }, use.map(([t, o, br]) => el("li", {}, el("label", {}, el("input", { type: "checkbox", onchange: (e) => { const c = e.target.checked; if (br && c) breathe(); n += c ? 1 : -1; $('.obj[data-o="' + o + '"]').classList.toggle("on", c); $("#room").dataset.warm = n; end.textContent = ["순서대로 안 해도 돼요. 하나만 해도 방이 조금 밝아져요.", "하나 했네요. 여기서 멈춰도 오늘은 충분해요.", "방에 온기가 돌아요. 비가 와도 안은 따뜻할 수 있어요.", "셋 다 했어요. 이제 정말 쉬어도 돼요."][n]; } }), el("span", {}, t))))), end, ...(body.length ? [extra] : []),
+    el("h2", {}, "가까운 사람에게 보낼 한 줄"), el("p", { class: "msg" }, MSG[need]), el("div", { class: "row" }, el("button", { type: "button", class: "btn main", onclick: () => copy(MSG[need], "문장을 복사했어요. 붙여 넣어 보내세요.") }, "한 줄 복사"), el("button", { type: "button", class: "btn", onclick: s1 }, "다시 고르기")), el("button", { type: "button", class: "btn wide", style: "margin-top:8px", onclick: () => share("오늘 내 마음 날씨는 " + WX.find((x) => x[0] === w)[2] + " " + WX.find((x) => x[0] === w)[1] + ". 너는 오늘 어때?") }, "친구 마음 날씨 물어보기"));
+  if (["rain", "storm", "fog", "gray"].includes(w) || need === "cry") $("#help").hidden = false; top();
+}
+let bt = 0; function breathe() { const d = $("#br"), L = $("#lung"); d.showModal(); let n = 0; const go = (i) => { if (!d.open) return; if (n >= 6 && !i) { $("#lt").textContent = "잘했어요"; $("#lc").textContent = "숨이 조금 길어졌으면 그걸로 됐어요"; $("#bx").textContent = "닫기"; return; } L.className = "lung " + (i ? "out" : "in"); $("#lt").textContent = i ? "내쉬고" : "들이쉬고"; $("#lc").textContent = (n + 1) + " / 6"; if (i) n++; bt = setTimeout(() => go(!i), i ? 6000 : 4000); }; $("#bx").textContent = "그만할래요"; $("#lt").textContent = "준비"; L.className = "lung"; bt = setTimeout(() => go(0), 1200); }
+$("#bx").onclick = () => $("#br").close(); $("#br").addEventListener("close", () => clearTimeout(bt));
+$("#sos").onclick = () => { $("#help").hidden = false; $("#help").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
+s1();
+</script>
 </body>
 </html>

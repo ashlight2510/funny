@@ -1,271 +1,35 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>N빵 계산기 — 1인당 비용 계산</title>
-    <meta name="description" content="장소, 인원, 총액 입력으로 1인당 비용 계산·복사. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111827'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='Segoe UI,Roboto,sans-serif' font-size='32' fill='%23f6f7fb'%3EN%3C/text%3E%3C/svg%3E"
-    />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/n/" />
-    <meta property="og:title" content="N빵 계산기 — 1인당 비용 계산" />
-    <meta property="og:description" content="장소, 인원, 총액 입력으로 1인당 비용 계산·복사. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta property="og:url" content="https://n.funnyfunny.cloud" />
-    <meta property="og:site_name" content="n.funnyfunny.cloud" />
-    <meta
-      property="og:image"
-      content="https://dummyimage.com/1200x630/0b1220/ffffff&amp;text=N+BBANG"
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="N빵 계산기 — 1인당 비용 계산" />
-    <meta name="twitter:description" content="장소, 인원, 총액 입력으로 1인당 비용 계산·복사. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta name="twitter:domain" content="n.funnyfunny.cloud" />
-    <meta
-      name="keywords"
-      content="N빵, 계산기, split bill, funnyfunny.cloud, 나눔 계산"
-    />
-    <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#111827" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193"
-      crossorigin="anonymous"
-    ></script>
-    <style>
-      body {
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        margin: 0;
-        background: radial-gradient(circle at top, #e0e4ff, #f6f7fb);
-        min-height: 100vh;
-      }
-      .wrap {
-        max-width: 560px;
-        margin: 0 auto;
-        padding: 24px;
-      }
-      .card {
-        background: linear-gradient(180deg, #ffffff, #fdfefe);
-        border-radius: 20px;
-        padding: 28px;
-        box-shadow: 0 12px 30px rgba(17, 24, 39, 0.12);
-        border: 1px solid #eef0f7;
-      }
-      h1 {
-        margin: 0 0 8px;
-        font-size: 22px;
-      }
-      p.desc {
-        margin: 0 0 18px;
-        color: #555;
-        line-height: 1.4;
-        letter-spacing: -0.01em;
-      }
-      label {
-        display: block;
-        font-size: 13px;
-        color: #333;
-        margin: 14px 0 6px;
-      }
-      input,
-      select {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 12px 12px;
-        border: 1px solid #d9dbe3;
-        border-radius: 12px;
-        font-size: 16px;
-        outline: none;
-        background: #fff;
-        min-height: 48px;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      select {
-        padding-right: 44px;
-        background: #fff
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237b8cff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-          no-repeat right 14px center;
-        background-size: 12px 8px;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-      input:focus,
-      select:focus {
-        border-color: #7b8cff;
-        box-shadow: 0 0 0 3px rgba(123, 140, 255, 0.18);
-      }
-      .row {
-        display: flex;
-        gap: 10px;
-        align-items: flex-end;
-      }
-      .row > div {
-        flex: 1;
-      }
-      .result {
-        margin-top: 18px;
-        padding: 14px;
-        border-radius: 12px;
-        background: #f2f4ff;
-        border: 1px solid #e0e5ff;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .money {
-        font-size: 28px;
-        font-weight: 800;
-        letter-spacing: -0.5px;
-      }
-      .meta {
-        color: #444;
-        font-size: 13px;
-        line-height: 1.4;
-      }
-      .btns {
-        display: flex;
-        gap: 10px;
-        margin-top: 12px;
-        flex-wrap: wrap;
-        align-items: stretch;
-      }
-      .btns button {
-        flex: 1;
-        min-width: 140px;
-      }
-      button {
-        border: 0;
-        border-radius: 12px;
-        padding: 12px 14px;
-        font-size: 15px;
-        cursor: pointer;
-        font-weight: 600;
-        background: linear-gradient(135deg, #111827, #1f2937);
-        color: #fff;
-        box-shadow: 0 10px 20px rgba(17, 24, 39, 0.25);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-      button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 14px 24px rgba(17, 24, 39, 0.25);
-      }
-      button.secondary {
-        background: #e5e7eb;
-        color: #111827;
-        box-shadow: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
-      }
-      .toast {
-        margin-top: 10px;
-        font-size: 13px;
-        color: #0f766e;
-        display: none;
-      }
-      .error {
-        margin-top: 10px;
-        font-size: 13px;
-        color: #b91c1c;
-        display: none;
-      }
-      .domain-note {
-        margin-top: 10px;
-        font-size: 12px;
-        color: #6b7280;
-        display: flex;
-        justify-content: center;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      .domain-note a {
-        color: inherit;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      footer {
-        margin-top: 14px;
-        font-size: 12px;
-        color: #666;
-        text-align: center;
-      }
-      .extra-actions {
-        margin-top: 18px;
-        text-align: center;
-      }
-      .button-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        min-width: 210px;
-        padding: 12px 18px;
-        border-radius: 12px;
-        border: 0;
-        background: #e5e7eb;
-        color: #111827;
-        font-size: 15px;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .button-link:hover {
-        background: #d1d5db;
-      }
-      .service-guide {
-        margin-top: 26px;
-        padding: 18px 20px;
-        border-radius: 16px;
-        background: #111827;
-        color: #f7fafc;
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-      }
-      .service-guide h2 {
-        margin: 0 0 10px;
-        font-size: 16px;
-        letter-spacing: -0.02em;
-      }
-      .service-guide ol {
-        margin: 0;
-        padding-left: 20px;
-        font-size: 13px;
-        line-height: 1.6;
-        color: #d1d5db;
-      }
-      .service-guide a {
-        color: #7dd3fc;
-        text-decoration: underline;
-      }
-      .ad-container {
-        margin-top: 24px;
-        text-align: center;
-      }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "N빵 계산기",
-        "description": "N빵 계산기에서 음식점 이름, 인원, 총금액 입력 후 1인당 금액을 빠르게 계산하고 funnyfunny.cloud에서 공유하세요.",
-        "url": "https://n.funnyfunny.cloud",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "funnyfunny.cloud",
-          "url": "https://funnyfunny.cloud"
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N빵 계산기, 1차 2차 술값 따로 더치페이 정산 | FunnyFunny Cloud</title>
+  <meta name="description" content="모임 비용을 1차, 2차로 나누고 술 안 마신 사람이나 늦게 온 사람은 비율을 다르게 정산해요. 누가 누구에게 얼마 보낼지 정리해 단톡방 글과 링크로 보내세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="N빵 계산기, 1차 2차 술값 따로 더치페이 정산" />
+  <meta property="og:description" content="모임 비용을 1차, 2차로 나누고 술 안 마신 사람이나 늦게 온 사람은 비율을 다르게 정산해요. 누가 누구에게 얼마 보낼지 정리해 단톡방 글과 링크로 보내세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/n/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/n/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"N빵 정산기","url":"https://funnyfunny.cloud/tools/n/","description":"모임 비용을 1차, 2차로 나누고 술 안 마신 사람이나 늦게 온 사람은 비율을 다르게 정산해요. 누가 누구에게 얼마 보낼지 정리해 단톡방 글과 링크로 보내세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"술 안 마신 사람은 어떻게 빼요?","acceptedAnswer":{"@type":"Answer","text":"\"술값 따로\" 버튼을 누르면 술값만 다른 영수증으로 나뉘어요. 그 영수증에서 안 마신 사람 이름을 눌러 '빠짐'으로 바꾸면 돼요."}},{"@type":"Question","name":"10원 단위가 안 맞으면 누가 부담해요?","acceptedAnswer":{"@type":"Answer","text":"보내는 사람 금액을 고른 단위로 반올림하고, 남거나 모자란 몇 원은 그 차수를 결제한 사람이 맞춰요."}},{"@type":"Question","name":"링크를 받은 친구는 무엇을 보나요?","acceptedAnswer":{"@type":"Answer","text":"모임 이름, 차수별 금액, 누가 누구에게 얼마를 보낼지가 보여요. 계좌번호는 링크에 넣지 않고 복사하는 글에만 넣어요."}},{"@type":"Question","name":"입력한 이름이 서버로 가나요?","acceptedAnswer":{"@type":"Answer","text":"가지 않아요. 내용은 이 기기에 저장하고, 공유 링크에서는 주소의 # 뒤에 담겨서 서버로 전송되지 않아요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.k #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:16px}.k #toast:empty{display:none}
+.ppl{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:9px;background:var(--paper-2);font:400 16px var(--font-play);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip small{font:600 14px var(--font-body);margin:0;color:inherit}.chip[data-w="0"]{background:transparent;border-style:dashed;text-decoration:line-through;color:#5b5346}.chip[data-w="0.5"]{background:#d9f0fb}.chip[data-w="1"]{background:var(--mint)}.chip[data-w="2"]{background:var(--sun)}
+.addp{display:flex;gap:8px}.addp input{flex:1;min-width:0}.addp .btn{flex:none}
+.round{border-top:2px dashed var(--ink);padding-top:18px}.round header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.round header input{flex:1;min-width:0;border:0!important;border-bottom:1.5px solid var(--ink)!important;border-radius:0!important;background:none!important;font:400 20px var(--font-play)!important;padding:4px 0!important;min-height:44px}
+.del{min-height:44px;min-width:44px;border:0;background:none;color:#8f1f10;font-size:15px;cursor:pointer}
+.rcpt{background:#fff;border:0;padding:30px 20px 40px;--z:9px;position:relative;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.rw{filter:drop-shadow(0 0 1px #0e2230) drop-shadow(0 0 1px #0e2230) drop-shadow(0 5px 0 rgba(14,34,48,.16))}.rcpt h2{text-align:center;margin:0}.rcpt .sub{text-align:center;font-size:15px;margin-bottom:14px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.ln span:last-child{font:600 16px var(--font-latin);white-space:nowrap}.cut{border-top:1.5px dashed var(--ink);margin:12px 0}
+.send{list-style:none;margin:0;padding:0;display:grid;gap:8px}.send li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:12px 14px;border-radius:10px;background:var(--sun)}.send b{font:800 22px var(--font-latin)}.send li.me{outline:3px solid var(--coral)}
+.send label{display:flex;gap:8px;align-items:center;min-height:36px;width:100%;font-size:15px}.send li.done{background:rgba(22,184,146,.25)}.send li.done b{text-decoration:line-through}
+</style>
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -273,476 +37,82 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <div class="card">
-        <h1 id="mainTitle">N빵 계산기</h1>
-        <p class="desc" id="pageDescription">
-          음식점 이름 / 인원 / 총금액 입력 → 1인당 금액을 계산하고 바로
-          복사하세요.
-        </p>
-
-        <div class="row">
-          <div>
-            <label for="language" id="languageLabel">언어</label>
-            <select id="language">
-              <option value="ko">한국어</option>
-              <option value="en">English</option>
-            </select>
-          </div>
-        </div>
-
-        <label for="store" id="storeLabel">음식점 이름</label>
-        <input id="store" placeholder="예: 홍콩반점" autocomplete="off" />
-
-        <div class="row">
-          <div>
-            <label for="people" id="peopleLabel">몇 명</label>
-            <input id="people" inputmode="numeric" placeholder="예: 3" />
-          </div>
-          <div>
-            <label for="price" id="priceLabel">총 가격(원)</label>
-            <input id="price" inputmode="numeric" placeholder="예: 45,800" />
-          </div>
-        </div>
-
-        <div class="row">
-          <div>
-            <label for="roundUnit" id="roundLabel">반올림 단위</label>
-            <select id="roundUnit">
-              <option value="1">1원</option>
-              <option value="10">10원</option>
-              <option value="100">100원</option>
-            </select>
-          </div>
-          <div>
-            <label>&nbsp;</label>
-            <button id="resetBtn" class="secondary" style="width: 100%">
-              초기화
-            </button>
-          </div>
-        </div>
-
-        <div class="result" id="resultBox" aria-live="polite">
-          <div class="money" id="perPerson">—</div>
-          <div class="meta" id="detail">입력하면 자동으로 계산돼요.</div>
-
-          <div class="btns">
-            <button id="copyTextBtn">문장 복사</button>
-            <button id="copyNumBtn" class="secondary">숫자만 복사</button>
-          </div>
-
-          <div class="toast" id="toast">복사 완료!</div>
-          <div class="error" id="error">값을 다시 확인해 주세요.</div>
-        </div>
-        <div class="ad-container">
-          <!-- 실제 AdSense 슬롯 ID로 data-ad-slot을 교체하세요. -->
-          <ins
-            class="adsbygoogle"
-            style="display:block"
-            data-ad-client="ca-pub-1204894220949193"
-            data-ad-slot="1234567890"
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          ></ins>
-          <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-        <div class="extra-actions">
-          <a
-            class="button-link"
-            id="otherServiceBtn"
-            href="https://funnyfunny.cloud"
-            target="_blank"
-            rel="noopener noreferrer"
-            >다른 서비스 보기</a
-          >
-        </div>
-
-        <section
-          class="service-guide"
-          id="serviceGuide"
-          aria-label="서비스 안내"
-        >
-          <h2 id="guideTitle">funnyfunny.cloud에서 한 번에</h2>
-          <ol id="guideSteps">
-            <li>
-              이 N빵 계산기가 funnyfunny.cloud 목록으로 추가되어 언제든 접속할
-              수 있어요.
-            </li>
-            <li>
-              음식점 이름, 인원, 총 가격을 채우고 반올림 옵션을 고르면
-              실시간으로 금액이 나옵니다.
-            </li>
-            <li>문장 복사 버튼으로 공유하거나 숫자만 복사해서 붙여넣으세요.</li>
-            <li>
-              언어 선택을 변경하면 안내문과 버튼 텍스트가 영어로 바뀌며 복사할
-              요약도 영어입니다.
-            </li>
-            <li>
-              다른 서비스로 이동하려면 위 버튼 또는
-              <a href="https://funnyfunny.cloud">funnyfunny.cloud</a>을
-              눌러주세요.
-            </li>
-          </ol>
-        </section>
-
-        <footer id="tipText">
-          팁: 가격에 쉼표(,)가 있어도 자동으로 처리돼요.
-        </footer>
-      </div>
-    </div>
-
-    <script>
-      const $ = (id) => document.getElementById(id);
-      const SERVICE_DOMAIN = "n.funnyfunny.cloud";
-
-      const translations = {
-        ko: {
-          documentTitle: "N빵 계산기",
-          title: "N빵 계산기",
-          desc: "음식점 이름, 인원, 총금액 입력하면 바로 1인당 금액을 계산하고 복사할 수 있어요.",
-          languageLabel: "언어",
-          storeLabel: "음식점 이름",
-          storePlaceholder: "예: 홍콩반점",
-          peopleLabel: "몇 명",
-          peoplePlaceholder: "예: 3",
-          priceLabel: "총 가격(원)",
-          pricePlaceholder: "예: 45,800",
-          roundLabel: "반올림 단위",
-          roundOptions: [
-            { value: "1", text: "1원" },
-            { value: "10", text: "10원" },
-            { value: "100", text: "100원" },
-            { value: "0", text: "없음" },
-          ],
-          detailDefault: "입력하면 자동으로 계산돼요.",
-          tip: "팁: 가격에 쉼표(,)가 있어도 자동으로 처리돼요.",
-          copySentence: "문장 복사",
-          copyNumber: "숫자만 복사",
-          reset: "초기화",
-          domainLabel: "서비스 도메인",
-          otherService: "다른 서비스 보기",
-          toast: "복사 완료!",
-          domainCopySuffix: "서비스 도메인",
-          shareLabel: "N빵",
-          peopleSuffix: "명",
-          totalLabel: "총",
-          remainderLabel: "잔액",
-          serviceGuideLabel: "서비스 안내",
-          guideTitle: "funnyfunny.cloud에서 한 번에",
-          guideSteps: [
-            "이 N빵 계산기가 funnyfunny.cloud 목록으로 추가되어 언제든 접속할 수 있어요.",
-            "음식점 이름, 인원, 총 가격을 채우고 반올림 옵션을 고르면 실시간으로 금액이 나옵니다.",
-            "문장 복사 버튼으로 공유하거나 숫자만 복사해서 붙여넣으세요.",
-            "언어 선택을 변경하면 안내문과 버튼 텍스트가 영어로 바뀌며 복사할 요약도 영어입니다.",
-            '다른 서비스로 이동하려면 위 버튼 또는 <a href="https://funnyfunny.cloud">funnyfunny.cloud</a>을 눌러주세요.',
-          ],
-          errors: {
-            copySentence: "복사할 내용이 없어요. 값을 입력해 주세요.",
-            copyNumber: "복사할 숫자가 없어요. 값을 입력해 주세요.",
-            people: "인원은 1 이상이어야 해요.",
-            total: "총 금액을 숫자로 입력해 주세요.",
-          },
-        },
-        en: {
-          documentTitle: "Split Bill Calculator",
-          title: "Split bill calculator",
-          desc: "Enter restaurant name, number of people, and total to instantly calculate each person's share and copy the summary.",
-          languageLabel: "Language",
-          storeLabel: "Restaurant",
-          storePlaceholder: "Ex: Hong Kong Ban-jeom",
-          peopleLabel: "People",
-          peoplePlaceholder: "Ex: 3",
-          priceLabel: "Total price (₩)",
-          pricePlaceholder: "Ex: 45,800",
-          roundLabel: "Rounding unit",
-          roundOptions: [
-            { value: "1", text: "1 won" },
-            { value: "10", text: "10 won" },
-            { value: "100", text: "100 won" },
-            { value: "0", text: "None" },
-          ],
-          detailDefault: "Fill out the inputs to calculate automatically.",
-          tip: "Tip: The price accepts comma separators automatically.",
-          copySentence: "Copy sentence",
-          copyNumber: "Copy number only",
-          reset: "Reset",
-          domainLabel: "Service domain",
-          otherService: "View other services",
-          toast: "Copied!",
-          domainCopySuffix: "Service domain",
-          shareLabel: "Split bill",
-          peopleSuffix: "ppl",
-          totalLabel: "total",
-          remainderLabel: "Change",
-          serviceGuideLabel: "Service guide",
-          guideTitle: "Ready on funnyfunny.cloud",
-          guideSteps: [
-            "This split bill calculator joined the funnyfunny.cloud directory, so you can access it anytime.",
-            "Fill in restaurant name, people, and total price, then choose a rounding option to see the live result.",
-            "Use the sentence copy button to share or copy numbers only for quick pasting.",
-            "Switch the language dropdown to translate the labels and the copied summary into English.",
-            'Jump to other services via the button above or visit <a href="https://funnyfunny.cloud">funnyfunny.cloud</a> directly.',
-          ],
-          errors: {
-            copySentence: "Nothing to copy. Please enter values.",
-            copyNumber: "No number to copy. Please enter values.",
-            people: "People must be at least 1.",
-            total: "Enter the total price as a number.",
-          },
-        },
-      };
-
-      let currentLang = "ko";
-
-      const storeEl = $("store");
-      const peopleEl = $("people");
-      const priceEl = $("price");
-      const roundUnitEl = $("roundUnit");
-      const languageEl = $("language");
-
-      const storeLabelEl = $("storeLabel");
-      const peopleLabelEl = $("peopleLabel");
-      const priceLabelEl = $("priceLabel");
-      const roundLabelEl = $("roundLabel");
-      const languageLabelEl = $("languageLabel");
-
-      const perPersonEl = $("perPerson");
-      const detailEl = $("detail");
-      const toastEl = $("toast");
-      const errorEl = $("error");
-      const domainLabelEl = $("domainLabel");
-      const otherServiceBtn = $("otherServiceBtn");
-      const tipEl = $("tipText");
-      const descEl = $("pageDescription");
-      const titleEl = $("mainTitle");
-      const metaDescriptionEl = document.querySelector(
-        'meta[name="description"]'
-      );
-      const serviceGuideEl = $("serviceGuide");
-
-      const copyTextBtn = $("copyTextBtn");
-      const copyNumBtn = $("copyNumBtn");
-      const resetBtn = $("resetBtn");
-      const guideTitleEl = $("guideTitle");
-      const guideStepsEl = $("guideSteps");
-
-      const getTranslation = () => translations[currentLang];
-
-      function parseNumber(str) {
-        if (!str) return NaN;
-        const cleaned = String(str).replace(/[^\d]/g, "");
-        return cleaned ? Number(cleaned) : NaN;
-      }
-
-      function formatWon(n) {
-        if (!Number.isFinite(n)) return "0원";
-        const hasFraction = !Number.isInteger(n);
-        const options = hasFraction
-          ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
-          : undefined;
-        return n.toLocaleString("ko-KR", options) + "원";
-      }
-
-      function roundToUnit(value, unit) {
-        if (unit === 0) return value;
-        return Math.round(value / unit) * unit;
-      }
-
-      function buildText(store, people, total, per, remainder) {
-        const t = getTranslation();
-        const namePart = store ? `${store} ` : "";
-        const remPart =
-          remainder === 0
-            ? ""
-            : ` (${t.remainderLabel} ${formatWon(remainder)})`;
-        return `${namePart}${t.shareLabel}: ${formatWon(per)} (${people}${
-          t.peopleSuffix
-        }, ${t.totalLabel} ${formatWon(total)})${remPart}`;
-      }
-
-      function showToast() {
-        toastEl.textContent = getTranslation().toast;
-        toastEl.style.display = "block";
-        setTimeout(() => (toastEl.style.display = "none"), 1200);
-      }
-
-      function showError(msg) {
-        errorEl.textContent = msg || "값을 다시 확인해 주세요.";
-        errorEl.style.display = "block";
-      }
-
-      function hideError() {
-        errorEl.style.display = "none";
-      }
-
-      function calcAndRender() {
-        hideError();
-        const t = getTranslation();
-
-        const store = storeEl.value.trim();
-        const people = parseNumber(peopleEl.value);
-        const total = parseNumber(priceEl.value);
-        const unit = Number(roundUnitEl.value);
-
-        if (!Number.isFinite(people) || people <= 0) {
-          perPersonEl.textContent = "—";
-          detailEl.textContent = t.errors.people;
-          return;
-        }
-        if (!Number.isFinite(total) || total < 0) {
-          perPersonEl.textContent = "—";
-          detailEl.textContent = t.errors.total;
-          return;
-        }
-
-        const raw = total / people;
-        const per = roundToUnit(raw, unit);
-        const remainder = unit === 0 ? 0 : total - per * people;
-
-        perPersonEl.textContent = formatWon(per);
-        detailEl.textContent = buildText(store, people, total, per, remainder);
-      }
-
-      function applyLanguage(lang) {
-        if (!translations[lang]) lang = "ko";
-        currentLang = lang;
-        const t = getTranslation();
-        document.title = t.documentTitle;
-        titleEl.textContent = t.title;
-        descEl.textContent = t.desc;
-        languageLabelEl.textContent = t.languageLabel;
-        storeLabelEl.textContent = t.storeLabel;
-        peopleLabelEl.textContent = t.peopleLabel;
-        priceLabelEl.textContent = t.priceLabel;
-        roundLabelEl.textContent = t.roundLabel;
-        storeEl.placeholder = t.storePlaceholder;
-        peopleEl.placeholder = t.peoplePlaceholder;
-        priceEl.placeholder = t.pricePlaceholder;
-        resetBtn.textContent = t.reset;
-        copyTextBtn.textContent = t.copySentence;
-        copyNumBtn.textContent = t.copyNumber;
-        tipEl.textContent = t.tip;
-        if (domainLabelEl) {
-          domainLabelEl.textContent = t.domainLabel;
-        }
-        otherServiceBtn.textContent = t.otherService;
-        toastEl.textContent = t.toast;
-        const prevUnit = roundUnitEl.value;
-        roundUnitEl.innerHTML = t.roundOptions
-          .map(
-            (option) =>
-              `<option value="${option.value}">${option.text}</option>`
-          )
-          .join("");
-        roundUnitEl.value = t.roundOptions.some(
-          (option) => option.value === prevUnit
-        )
-          ? prevUnit
-          : t.roundOptions[0].value;
-        detailEl.textContent = t.detailDefault;
-        if (metaDescriptionEl) {
-          metaDescriptionEl.setAttribute("content", t.desc);
-        }
-        guideTitleEl.textContent = t.guideTitle;
-        guideStepsEl.innerHTML = t.guideSteps
-          .map((item) => `<li>${item}</li>`)
-          .join("");
-        if (serviceGuideEl) {
-          serviceGuideEl.setAttribute("aria-label", t.serviceGuideLabel);
-        }
-        languageEl.value = lang;
-      }
-
-      async function copyToClipboard(text) {
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast();
-        } catch (e) {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showToast();
-        }
-      }
-
-      copyTextBtn.addEventListener("click", () => {
-        const t = getTranslation();
-        const text = detailEl.textContent.trim();
-        if (!text || text === t.detailDefault)
-          return showError(t.errors.copySentence);
-        copyToClipboard(`${text} • ${t.domainCopySuffix} ${SERVICE_DOMAIN}`);
-      });
-
-      copyNumBtn.addEventListener("click", () => {
-        const t = getTranslation();
-        const money = perPersonEl.textContent.trim();
-        if (!money || money === "—") return showError(t.errors.copyNumber);
-        const numOnly = money.replace(/[^\d]/g, "");
-        copyToClipboard(numOnly);
-      });
-
-      resetBtn.addEventListener("click", () => {
-        storeEl.value = "";
-        peopleEl.value = "";
-        priceEl.value = "";
-        roundUnitEl.value = "1";
-        hideError();
-        perPersonEl.textContent = "—";
-        detailEl.textContent = getTranslation().detailDefault;
-      });
-
-      ["input", "change"].forEach((evt) => {
-        storeEl.addEventListener(evt, calcAndRender);
-        peopleEl.addEventListener(evt, calcAndRender);
-        priceEl.addEventListener(evt, calcAndRender);
-        roundUnitEl.addEventListener(evt, calcAndRender);
-      });
-
-      languageEl.addEventListener("change", (event) => {
-        applyLanguage(event.target.value);
-        calcAndRender();
-      });
-
-      const params = new URLSearchParams(location.search);
-      if (params.get("name")) storeEl.value = params.get("name");
-      if (params.get("people")) peopleEl.value = params.get("people");
-      if (params.get("price")) priceEl.value = params.get("price");
-      if (params.get("unit")) roundUnitEl.value = params.get("unit");
-      if (params.get("lang") && supportedLangs.includes(params.get("lang"))) {
-        currentLang = params.get("lang");
-      } else {
-        const stored = localStorage.getItem("preferredLang");
-        if (stored && supportedLangs.includes(stored)) {
-          currentLang = stored;
-        } else {
-          const browserLang =
-            navigator.languages && navigator.languages.length
-              ? navigator.languages[0]
-              : navigator.language;
-          if (browserLang && browserLang.toLowerCase().startsWith("ko")) {
-            currentLang = "ko";
-          } else {
-            currentLang = "ko"; // defaultLang
-          }
-        }
-      }
-
-      applyLanguage(currentLang);
-      calcAndRender();
-    </script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/nbang-calculator-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
+<main class="k">
+<h1>N빵 정산기</h1>
+<p class="lede">1차, 2차, 술 안 마신 사람까지 한 번에 나눠요. 누가 누구에게 얼마를 보내면 되는지 바로 나와요.</p>
+<p class="hint" id="shared" hidden>공유받은 정산이에요. 아래에서 내 이름을 눌러 보세요.</p>
+<div class="cols">
+<div class="panel stack" id="edit">
+  <div class="f"><label for="ttl">모임 이름</label><input id="ttl" maxlength="24" placeholder="금요일 회식"></div>
+  <div class="f"><label for="nm">누가 갔나요?</label><form class="addp" id="pf"><input id="nm" maxlength="60" placeholder="이름 (쉼표로 여러 명)"><button class="btn">추가</button></form></div>
+  <div class="ppl" id="ppl"></div>
+  <div id="rounds" class="stack"></div>
+  <div class="row"><button class="btn" type="button" id="addr">+ 다음 차수</button><button class="btn" type="button" id="adds">+ 술값 따로</button></div>
+  <fieldset><legend class="lab">보내는 금액 단위</legend><div class="seg"><label><input type="radio" name="unit" value="1"><span>1원</span></label><label><input type="radio" name="unit" value="10" checked><span>10원</span></label><label><input type="radio" name="unit" value="100"><span>100원</span></label><label><input type="radio" name="unit" value="1000"><span>1,000원</span></label></div></fieldset>
 </div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<div class="stack" id="out">
+  <div class="rw"><div class="rcpt" id="rcpt" aria-live="polite"></div></div>
+  <div class="f"><label for="acc">받을 계좌 (복사 글에만 들어가요)</label><input id="acc" maxlength="60" placeholder="은행 이름과 계좌번호" autocomplete="off"><small>저장하지 않아요.</small></div>
+  <button class="btn main wide" id="copy" type="button">단톡방에 붙일 글 복사</button>
+  <div class="row"><button class="btn" id="share" type="button">정산 링크 보내기</button><button class="btn" id="reset" type="button">새로 만들기</button></div>
+</div></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>지난 모임</h2><p>링크를 보내거나 글을 복사하면 이 기기에 저장돼요. 같은 사람들로 바로 다시 시작할 수 있어요.</p><ul class="next" id="hist"></ul></section>
+<section class="prose"><h2>덜 어색한 정산을 위해</h2><p><b>반만 먹은 사람은 '반만'으로.</b> 늦게 왔거나 조금만 먹은 사람은 이름을 눌러 비율을 바꿔 보세요. 이름을 누를 때마다 똑같이, 두 배, 빠짐, 반만 순서로 바뀌어요.</p><p><b>결제한 사람이 여러 명이어도 괜찮아요.</b> 1차는 민지가, 2차는 준호가 냈다면 서로 주고받을 돈을 상계해서 송금 횟수를 줄여요.</p></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>술 안 마신 사람은 어떻게 빼요?</summary><p>"술값 따로" 버튼을 누르면 술값만 다른 영수증으로 나뉘어요. 그 영수증에서 안 마신 사람 이름을 눌러 '빠짐'으로 바꾸면 돼요.</p></details><details><summary>10원 단위가 안 맞으면 누가 부담해요?</summary><p>보내는 사람 금액을 고른 단위로 반올림하고, 남거나 모자란 몇 원은 그 차수를 결제한 사람이 맞춰요.</p></details><details><summary>링크를 받은 친구는 무엇을 보나요?</summary><p>모임 이름, 차수별 금액, 누가 누구에게 얼마를 보낼지가 보여요. 계좌번호는 링크에 넣지 않고 복사하는 글에만 넣어요.</p></details><details><summary>입력한 이름이 서버로 가나요?</summary><p>가지 않아요. 내용은 이 기기에 저장하고, 공유 링크에서는 주소의 # 뒤에 담겨서 서버로 전송되지 않아요.</p></details></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/bottle-spin/"><strong>병 돌리기</strong>정산 전에 한 명 정해 볼까요</a></li><li><a href="/tools/discount/"><strong>할인 계산기</strong>할인 받은 뒤 값을 바로 확인해요</a></li><li><a href="/tools/commute/"><strong>출퇴근 계산기</strong>내가 길에서 보내는 돈과 시간</a></li></ul></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">
+import{$,$$,el,won,share,copy,store,toast}from"/assets/kit/kit.js?v=8a978e3a";
+const LAB={0:"빠짐",0.5:"반만",1:"똑같이",2:"두 배"},CYC={1:2,2:0,0:.5,.5:1};
+let S={t:"",u:10,p:["나","민지","준호","서연"],r:[{n:"1차",a:120000,y:0,w:[1,1,1,1]}]},me=-1,done=new Set();
+// 차수마다 낼 돈을 단위로 반올림하고 차이는 결제한 사람이 맞춘 뒤, 큰 금액끼리 상계한다.
+function settle(S){const n=S.p.length,bal=Array(n).fill(0),use=Array(n).fill(0);
+ for(const r of S.r){const W=r.w.reduce((a,b)=>a+b,0);if(!(r.a>0)||!W)continue;let sum=0;r.w.forEach((w,i)=>{if(i===r.y||!w)return;const s=Math.min(Math.round(r.a*w/W/S.u)*S.u,Math.floor((r.a-sum)/S.u)*S.u);use[i]+=s;bal[i]-=s;sum+=s});use[r.y]+=r.a-sum;bal[r.y]+=sum}
+ const T=[],b=bal.slice();for(;;){// 딱 맞는 짝을 먼저 없앤다
+  let f=-1,t=-1;for(let i=0;i<n&&f<0;i++)if(b[i]<0)for(let j=0;j<n;j++)if(b[j]===-b[i]){f=i;t=j;break}
+  if(f<0){let lo=0,hi=0;for(let i=1;i<n;i++){if(b[i]<b[lo])lo=i;if(b[i]>b[hi])hi=i}if(b[lo]>=0)break;f=lo;t=hi}
+  const a=Math.min(-b[f],b[t]);b[f]+=a;b[t]-=a;T.push([f,t,a])}
+ return{use,T}}
+window.__settle=settle;
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+function clean(o){const p=(Array.isArray(o?.p)?o.p:[]).slice(0,30).map(x=>String(x).slice(0,12)).filter(Boolean);if(p.length<2)return null;
+ return{t:String(o.t||"").slice(0,24),u:[1,10,100,1000].includes(+o.u)?+o.u:10,p,r:(Array.isArray(o.r)?o.r:[]).slice(0,12).map(r=>({n:String(r?.n||"").slice(0,20),a:Math.min(1e10,Math.max(0,Math.round(+r?.a)||0)),y:Math.min(p.length-1,Math.max(0,Math.trunc(+r?.y)||0)),w:p.map((_,i)=>[0,.5,1,2].includes(+r?.w?.[i])?+r.w[i]:1)}))}}
+function people(){$("#ppl").replaceChildren(...S.p.map((n,i)=>el("button",{class:"chip",type:"button","aria-label":n+" 빼기",onclick(){if(S.p.length<3)return toast("두 명은 있어야 나눌 수 있어요.");S.p.splice(i,1);S.r.forEach(r=>{r.w.splice(i,1);if(r.y===i)r.y=0;else if(r.y>i)r.y--});all()}},n,el("small",{},"×"))))}
+function rounds(){$("#rounds").replaceChildren(...S.r.map((r,k)=>{const chips=el("div",{class:"ppl"});const dr=()=>chips.replaceChildren(...S.p.map((n,i)=>el("button",{class:"chip",type:"button","data-w":String(r.w[i]),"aria-label":n+" "+LAB[r.w[i]],onclick(){r.w[i]=CYC[r.w[i]];dr();chips.children[i].focus();out()}},n,el("small",{},LAB[r.w[i]]))));dr();
+ const amt=el("input",{id:"a"+k,inputmode:"numeric",value:r.a?r.a.toLocaleString():"",placeholder:"0",oninput(e){const v=e.target.value.replace(/[^0-9]/g,"").slice(0,10);r.a=+v||0;e.target.value=v?(+v).toLocaleString():"";out()}});
+ return el("section",{class:"round"},el("header",{},el("input",{value:r.n,maxlength:20,"aria-label":"영수증 이름",oninput(e){r.n=e.target.value;out()}}),S.r.length>1&&el("button",{class:"del",type:"button",onclick(){S.r.splice(k,1);all()}},"삭제")),
+ el("div",{class:"two"},el("div",{class:"f"},el("label",{for:"a"+k},"총금액"),el("div",{class:"in"},amt,el("span",{class:"u"},"원"))),el("div",{class:"f"},el("label",{for:"y"+k},"결제한 사람"),el("select",{id:"y"+k,onchange(e){r.y=+e.target.value;out()}},...S.p.map((n,i)=>el("option",{value:i,selected:i===r.y},n))))),
+ el("p",{class:"hint",style:"margin:10px 0 6px"},"이름을 누르면 비율이 바뀌어요"),chips)}))}
+function out(){const{use,T}=settle(S),tot=S.r.reduce((a,r)=>a+(r.w.some(Boolean)?r.a:0),0);
+ $("#rcpt").replaceChildren(el("h2",{},S.t||"정산서"),el("p",{class:"sub"},S.p.length+"명, 총 "+won(tot)),
+ ...S.r.map(r=>el("div",{class:"ln"},el("span",{},(r.n||"영수증")+" ("+S.p[r.y]+" 결제"+(r.w.some(Boolean)?"":", 나눌 사람 없음")+")"),el("span",{},won(r.a)))),el("div",{class:"cut"}),
+ ...S.p.map((n,i)=>el("div",{class:"ln"},el("span",{},n+(use[i]?"":" (안 냄)")),el("span",{},won(use[i])))),el("div",{class:"cut"}),el("h3",{},T.length?"송금 "+T.length+"번이면 끝나요":"보낼 돈이 없어요"),
+ el("ul",{class:"send"},...T.map(([f,t,a],i)=>{const key=f+">"+t+a;return el("li",{class:[f===me&&"me",done.has(key)&&"done"].filter(Boolean).join(" ")||null},el("span",{},S.p[f]+" → "+S.p[t]),el("b",{},won(a)),el("label",{},el("input",{type:"checkbox",checked:done.has(key),onchange(e){e.target.checked?done.add(key):done.delete(key);e.target.closest("li").classList.toggle("done",e.target.checked)}}),"보냈어요"))})));
+ if(!shared)store.set("ff_n_draft",S)}
+const all=()=>{people();rounds();out()};
+const text=()=>{const{use,T}=settle(S);return["["+(S.t||"정산")+"]",...S.r.filter(r=>r.a).map(r=>(r.n||"영수증")+" "+won(r.a)+" ("+S.p[r.y]+" 결제)"),"",...S.p.map((n,i)=>n+": "+won(use[i])),"",...(T.length?T.map(([f,t,a])=>"👉 "+S.p[f]+" → "+S.p[t]+" "+won(a)):["보낼 돈 없음"]),$("#acc").value.trim()&&"\n받을 계좌: "+$("#acc").value.trim()].filter(x=>x!==false&&x!=="").join("\n")};
+const link=()=>location.origin+location.pathname+"#s="+enc(S);
+function keep(){const h=store.get("ff_n_hist",[]).filter(x=>JSON.stringify(x.s)!==JSON.stringify(S));h.unshift({d:Date.now(),s:JSON.parse(JSON.stringify(S))});store.set("ff_n_hist",h.slice(0,8));hist()}
+function hist(){const h=store.get("ff_n_hist",[]).map(x=>({d:x.d,s:clean(x.s)})).filter(x=>x.s);$("#hist").replaceChildren(...(h.length?h.map(x=>el("li",{},el("button",{class:"btn wide",type:"button",style:"display:block;text-align:left;height:100%",onclick(){S={...x.s,t:"",r:[{n:"1차",a:0,y:0,w:x.s.p.map(()=>1)}]};done.clear();all();scrollTo({top:0});toast("같은 사람들로 새 정산을 열었어요.")}},el("strong",{style:"display:block"},x.s.t||"정산"),el("span",{class:"hint"},new Date(x.d).toLocaleDateString("ko-KR")+" · "+x.s.p.join(", "))))):[el("li",{class:"hint"},"아직 없어요.")]))}
+let shared=false;const m=/^#s=(.+)/.exec(location.hash),q=new URLSearchParams(location.search);
+try{const c=m?clean(dec(m[1])):null;if(c){S=c;shared=true}else if(m)toast("링크가 잘려서 내용을 읽지 못했어요.")}catch{toast("링크가 잘려서 내용을 읽지 못했어요.")}
+if(!shared){const pp=Math.min(30,Math.trunc(+q.get("people")));if(pp>=2){S={t:(q.get("name")||"").slice(0,24),u:[1,10,100].includes(+q.get("unit"))?+q.get("unit"):10,p:Array.from({length:pp},(_,i)=>i?"친구"+i:"나"),r:[{n:"1차",a:Math.min(1e10,Math.max(0,+(q.get("price")||"").replace(/,/g,"")||0)),y:0,w:Array(pp).fill(1)}]}}else S=clean(store.get("ff_n_draft"))||S}
+else{$("#shared").hidden=false;$("#shared").after(el("div",{class:"ppl",style:"margin-bottom:20px"},...S.p.map((n,i)=>el("button",{class:"chip",type:"button",onclick(){me=i;const{T}=settle(S),mine=T.filter(x=>x[0]===i);out();toast("");$("#shared").textContent=mine.length?n+"님이 보낼 돈: "+mine.map(x=>S.p[x[1]]+"에게 "+won(x[2])).join(", "):n+"님은 보낼 돈이 없어요.";$("#shared").style.cssText="font-size:20px;color:#0e2230;background:#ffb81c;padding:14px;border-radius:10px"}},n))));if(innerWidth<820)$("#edit").before($("#out"))}
+$("#ttl").value=S.t;$('[name=unit][value="'+S.u+'"]').checked=true;
+$("#ttl").oninput=e=>{S.t=e.target.value;out()};$$("[name=unit]").forEach(x=>x.onchange=()=>{S.u=+x.value;out()});
+$("#pf").onsubmit=e=>{e.preventDefault();const v=$("#nm").value.split(/[,\n]+/).map(x=>x.trim().slice(0,12)).filter(Boolean);for(const x of v){if(S.p.length>=30){toast("30명까지 넣을 수 있어요.");break}let k=x,c=2;while(S.p.includes(k))k=x+c++;S.p.push(k);S.r.forEach(r=>r.w.push(1))}$("#nm").value="";all();$("#nm").focus()};
+const add=n=>{if(S.r.length>=12)return toast("12개까지 만들 수 있어요.");S.r.push({n,a:0,y:0,w:S.p.map(()=>1)});all();$("#a"+(S.r.length-1)).focus()};
+$("#addr").onclick=()=>add(S.r.filter(r=>/차$/.test(r.n)).length+1+"차");$("#adds").onclick=()=>add("술값");
+$("#copy").onclick=()=>{copy(text(),"복사했어요. 단톡방에 붙여 넣으세요.");keep()};$("#share").onclick=()=>{share((S.t||"우리 모임")+" 정산이에요. 이름을 누르면 보낼 돈이 나와요.",link());keep()};
+$("#reset").onclick=()=>{S={t:"",u:S.u,p:S.p,r:[{n:"1차",a:0,y:0,w:S.p.map(()=>1)}]};$("#ttl").value="";shared=false;history.replaceState(null,"",location.pathname);done.clear();me=-1;$("#shared").hidden=true;const c=$("#shared + .ppl");if(c)c.remove();all()};
+all();hist();
+</script>
 </body>
 </html>

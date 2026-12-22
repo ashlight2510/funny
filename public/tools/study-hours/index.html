@@ -1,49 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>목표 학습시간 | 시험일·필요 총 시간 | FunnyFunny Cloud</title>
-  <meta name="description" content="시험일까지 일수와 필요 총 학습 시간을 입력하면 일일 권장 학습 시간을 계산합니다." />
+  <title>시험 공부 계획 계산기, 하루 몇 쪽씩 봐야 할까 | FunnyFunny Cloud</title>
+  <meta name="description" content="시험일과 남은 분량을 넣으면 하루에 몇 쪽, 몇 시간을 공부해야 하는지 나옵니다. 복습 날을 비워 두고 하루 미루면 늘어나는 양도 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="시험 공부 계획 계산기, 하루 몇 쪽씩 봐야 할까" />
+  <meta property="og:description" content="시험일과 남은 분량을 넣으면 하루에 몇 쪽, 몇 시간을 공부해야 하는지 나옵니다. 복습 날을 비워 두고 하루 미루면 늘어나는 양도 보세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/study-hours/" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/study-hours/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-  <style>
-    :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#7c3aed;--border:#334155;}
-    *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-    .wrap{max-width:560px;margin:0 auto;padding:18px 14px 80px;}
-    .brand{display:flex;align-items:center;gap:12px;} .brand-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#6d28d9,#7c3aed);display:grid;place-items:center;font-size:22px;}
-    h1{margin:0 0 6px;font-size:22px;font-weight:800;} .sub{margin:0;color:var(--muted);font-size:14px;}
-    .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;}
-    .panel h3{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--muted);}
-    .field{margin-bottom:14px;} .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
-    .field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-    .btn{padding:12px 20px;border-radius:12px;border:none;font-weight:600;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;}
-    .result{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);} .result.show{display:block;}
-    .result-item{display:flex;justify-content:space-between;padding:8px 0;} .result-item .v{font-weight:700;color:var(--accent);}
-    .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; } .footer-links a{color:var(--accent);text-decoration:none;}
-    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);}
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <meta name="description" content="시험일·필요 총 시간 → 일일 권장." />
-    <meta property="og:title" content="목표 학습시간" />
-    <meta property="og:description" content="시험일·필요 총 시간 → 일일 권장." />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/study-hours/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="목표 학습시간" />
-    <meta name="twitter:description" content="시험일·필요 총 시간 → 일일 권장." />
-    <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"공부 계획 계산기","url":"https://funnyfunny.cloud/tools/study-hours/","description":"시험일과 남은 분량을 넣으면 하루에 몇 쪽, 몇 시간을 공부해야 하는지 나옵니다. 복습 날을 비워 두고 하루 미루면 늘어나는 양도 보세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"강의로 공부하면 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"전체 분량에 강의 수, 한 시간에 보는 양에 한 시간 동안 들을 강의 수를 넣으세요."}},{"@type":"Question","name":"속도를 모르겠어요.","acceptedAnswer":{"@type":"Answer","text":"오늘 30분만 공부해 보고 본 쪽수에 2를 곱하세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -57,36 +29,36 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="wrap">
-    <header><div class="brand"><div class="brand-badge">📖</div><div><h1>목표 학습시간</h1><p class="sub">시험일·필요 총 시간 → 일일 권장</p></div></div></header>
-    <div class="panel">
-      <h3>입력</h3>
-      <div class="row">
-        <div class="field"><label>시험일까지 (일)</label><input type="number" id="days" min="1" value="30" /></div>
-        <div class="field"><label>필요 총 학습 시간 (시간)</label><input type="number" id="total" min="0" step="0.5" value="60" /></div>
-      </div>
-      <button type="button" class="btn" id="btnCalc">계산하기</button>
-      <div class="result" id="result">
-        <div class="result-item"><span>일일 권장 학습 (시간)</span><span class="v" id="daily"></span></div>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>공부 계획 계산기</h1>
+  <p class="lede">시험까지 하루 몇 쪽이면 될까요? 미루면 얼마나 늘까요?</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="study-hours" data-set="calc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <div class="f"><label for="today">오늘</label><input type="date" id="today" name="today" value="2026-12-22" data-today></div>
+      <div class="f"><label for="exam">시험일</label><input type="date" id="exam" name="exam" value="2027-04-10"></div>
+      <div class="two"><div class="f"><label for="total">전체 분량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="total" name="total" value="900"><span class="u" aria-hidden="true">쪽</span></div></div><div class="f"><label for="done">끝낸 분량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="done" name="done" value="120"><span class="u" aria-hidden="true">쪽</span></div></div></div>
+      <div class="two"><div class="f"><label for="speed">한 시간에 보는 양</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="speed" name="speed" value="8"><span class="u" aria-hidden="true">쪽</span></div></div><div class="f"><label for="week">일주일에 공부하는 날</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="week" name="week" value="5"><span class="u" aria-hidden="true">일</span></div></div></div>
+      <div class="f"><label for="review">마지막 복습일</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="review" name="review" value="7"><span class="u" aria-hidden="true">일</span></div></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">공부하는 날마다</p><p class="m-value">12쪽</p><p class="m-note">하루 1시간 24분, 시험까지 D-109</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.1333"></i><i class="c1" style="flex-grow:0.8667"></i></div><p class="m-key"><span class="c0">끝낸 분량 13.3%</span><span class="c1">남은 분량 86.7%</span></p><dl><div><dt>진도 나가는 날</dt><dd>70일</dd></div><div><dt>복습하는 날</dt><dd>7일</dd></div><div><dt>남은 분량</dt><dd>780쪽</dd></div></dl><dl class="m-total"><div><dt>하루 미루면</dt><dd>날마다 0.2쪽씩 늘어요</dd></div></dl><p class="m-pile" aria-hidden="true">🍅🍅🍅</p><p class="m-pk">25분 집중 토마토, 하루에: 🍅 3</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
   </div>
-  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  <div class="footer-links"><a href="https://funnyfunny.cloud/guide/study-hours-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/book-budget/">독서 예산</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div>
-  <div id="tool-share-block"><button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button><span id="tool-share-toast" style="display:none;"></span></div>
-  <script>
-(function(){
-  var days=document.getElementById("days"), total=document.getElementById("total");
-  var btn=document.getElementById("btnCalc"), res=document.getElementById("result"), dailyEl=document.getElementById("daily");
-  btn.addEventListener("click",function(){
-    var d=parseInt(days.value,10)||1, t=parseFloat(total.value)||0;
-    dailyEl.textContent=(t/d).toFixed(1)+"시간"; res.classList.add("show");
-  });
-  document.getElementById("btnShare").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ var t=document.getElementById("tool-share-toast"); t.textContent="복사했어요"; t.style.display="inline"; setTimeout(function(){ t.style.display="none"; },1500); }); });
-})();
-  </script>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/day/" data-next="day"><strong>💕 디데이 계산기</strong>100일, 200일, 1주년을 한 번에 봐요.</a></li><li><a href="/tools/delay-type/" data-next="delay-type"><strong>⏳ 미루기 유형 테스트</strong>내가 일을 미루는 이유를 찾아보세요.</a></li><li><a href="/tools/spelling-test/" data-next="spelling-test"><strong>✏️ 맞춤법 테스트</strong>며칠일까요, 몇일일까요.</a></li></ul></section>
+  
+  
+  <section><h2>복습 날을 먼저 비워 두세요</h2><p>진도만 나가다 시험을 맞으면 앞부분을 잊습니다. 마지막 일주일은 새 내용을 넣지 않고 틀린 것만 다시 보도록 계산에서 뺐습니다.</p></section>
+  <section><h2>하루를 25분으로 쪼개기</h2><p>25분 집중하고 5분 쉬는 것을 토마토 하나로 셉니다. 결과에 하루 토마토 수를 그려 두었습니다. 처음에는 두 개만 채워도 충분합니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>강의로 공부하면 어떻게 넣나요?</summary><p>전체 분량에 강의 수, 한 시간에 보는 양에 한 시간 동안 들을 강의 수를 넣으세요.</p></details><details><summary>속도를 모르겠어요.</summary><p>오늘 30분만 공부해 보고 본 쪽수에 2를 곱하세요.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
+</main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>
