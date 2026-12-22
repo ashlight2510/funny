@@ -30,6 +30,7 @@ export function page(o) {
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="${ver("/assets/kit/kit.css")}" />${o.head ? "\n" + o.head : ""}
+  <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
