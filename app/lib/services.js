@@ -1464,6 +1464,15 @@ export function getAllServices(lang = "en") {
         ? ["여행", "지도", "로드뷰", "강릉카페", "제주여행", "서울카페"]
         : ["travel", "map", "streetview", "cafes", "beaches"],
     },
+    { href: "https://funnyfunny.cloud/tools/order-random/", icon: "🏁", title: isKo ? "구슬 레이스" : "Marble Race", desc: isKo ? "이름표 단 구슬이 달려 순서와 당첨자를 정해요." : "Marbles race to pick an order or a winner.", tags: isKo ? ["순서", "추첨", "구슬"] : ["marble", "race", "picker"] },
+    { href: "https://funnyfunny.cloud/tools/dinner-picker/", icon: "🕹️", title: isKo ? "오늘 뭐 먹지? 인형뽑기" : "Dinner Claw Machine", desc: isKo ? "집게로 캡슐을 뽑으면 오늘 메뉴가 나와요." : "Grab a capsule to get today's menu.", tags: isKo ? ["메뉴", "점심", "인형뽑기"] : ["food", "claw"] },
+    { href: "https://funnyfunny.cloud/tools/spin-wheel/", icon: "🎡", title: isKo ? "3D 돌림판" : "3D Spin Wheel", desc: isKo ? "항목을 적고 돌리면 하나를 뽑아요." : "Add items and spin to pick one.", tags: isKo ? ["돌림판", "룰렛", "추첨"] : ["wheel", "roulette"] },
+    { href: "https://funnyfunny.cloud/tools/lottery-six/", icon: "🔮", title: isKo ? "3D 로또 추첨기" : "3D Lotto Machine", desc: isKo ? "공 45개를 섞어 번호 6개를 뽑아요." : "Mix 45 balls and draw six numbers.", tags: isKo ? ["로또", "번호"] : ["lotto", "numbers"] },
+    { href: "https://funnyfunny.cloud/tools/coin-flip/", icon: "🪙", title: isKo ? "3D 동전 던지기" : "3D Coin Flip", desc: isKo ? "앞이냐 뒤냐, 5개까지 한 번에 던져요." : "Heads or tails, up to five coins.", tags: isKo ? ["동전", "앞뒤"] : ["coin", "flip"] },
+    { href: "https://funnyfunny.cloud/tools/tarot-single/", icon: "🃏", title: isKo ? "3D 타로" : "3D Tarot", desc: isKo ? "펼쳐진 카드에서 직접 골라 보는 무료 타로." : "Pick your own cards from the spread.", tags: isKo ? ["타로", "운세"] : ["tarot", "fortune"] },
+    { href: "https://funnyfunny.cloud/tools/fortune-cookie/", icon: "🥠", title: isKo ? "3D 포춘쿠키" : "3D Fortune Cookie", desc: isKo ? "바삭 깨면 오늘의 한마디가 나와요." : "Crack it open for today's message.", tags: isKo ? ["포춘쿠키", "운세"] : ["cookie", "fortune"] },
+    { href: "https://funnyfunny.cloud/tools/bottle-spin/", icon: "🍾", title: isKo ? "3D 병 돌리기" : "3D Spin the Bottle", desc: isKo ? "병이 가리킨 사람이 진실 또는 도전!" : "The bottle picks truth or dare.", tags: isKo ? ["술게임", "진실게임"] : ["party", "bottle"] },
+    { href: "https://funnyfunny.cloud/tools/timer-bomb/", icon: "💣", title: isKo ? "3D 폭탄 돌리기" : "3D Bomb Party", desc: isKo ? "단어를 말하고 넘기세요. 언제 터질지 몰라요." : "Say a word and pass before it blows.", tags: isKo ? ["술게임", "폭탄"] : ["party", "bomb"] },
     {
       href: "https://funnyfunny.cloud/tools/arcade/",
       icon: "🎰",
@@ -2556,7 +2565,7 @@ export function getAllServices(lang = "en") {
     { href: "https://funnyfunny.cloud/tools/solar-payback/", icon: "☀️", title: isKo ? "태양광 회수 기간" : "Solar Payback", desc: isKo ? "설치비·연 절감액 → 회수 년수." : "Cost, annual saving → years.", tags: isKo ? ["태양광", "회수"] : ["solar", "payback"] },
     { href: "https://funnyfunny.cloud/tools/carbon-footprint/", icon: "🌱", title: isKo ? "탄소발자국" : "Carbon Footprint", desc: isKo ? "이동·전기 사용 → CO2 추정 kg." : "Travel, electricity → CO2 kg.", tags: isKo ? ["탄소", "CO2"] : ["carbon", "footprint"] },
     { href: "https://funnyfunny.cloud/tools/habit-streak/", icon: "🔥", title: isKo ? "습관 연속 일수" : "Habit Streak", desc: isKo ? "시작일·오늘 → 연속 일수." : "Start, today → streak days.", tags: isKo ? ["습관", "연속"] : ["habit", "streak"] },
-    { href: "https://funnyfunny.cloud/tools/dice/", icon: "🎲", title: isKo ? "주사위 뽑기" : "Dice", desc: isKo ? "n면체·개수 → 랜덤 결과." : "Sides, count → random.", tags: isKo ? ["주사위", "랜덤"] : ["dice", "random"] },
+    { href: "https://funnyfunny.cloud/tools/dice/", icon: "🎲", title: isKo ? "3D 주사위" : "3D Dice", desc: isKo ? "1개부터 6개까지 굴리고 합계를 알려줘요." : "Roll up to six dice and get the total.", tags: isKo ? ["주사위", "랜덤"] : ["dice", "random"] },
     { href: "https://funnyfunny.cloud/tools/marathon-pace/", icon: "🏃", title: isKo ? "마라톤 목표 페이스" : "Marathon Pace", desc: isKo ? "목표 시간·거리 → km당 pace." : "Target time, distance → pace.", tags: isKo ? ["마라톤", "페이스"] : ["marathon", "pace"] },
     { href: "https://funnyfunny.cloud/tools/readability/", icon: "📖", title: isKo ? "글 난이도" : "Readability", desc: isKo ? "텍스트 → 대략적 독해 수준." : "Text → reading level.", tags: isKo ? ["가독성", "난이도"] : ["readability", "text"] },
     { href: "https://funnyfunny.cloud/tools/battery-life/", icon: "🔋", title: isKo ? "배터리 수명 비용" : "Battery Life Cost", desc: isKo ? "기기 가격·예상 사용 년수 → 연 비용." : "Price, years → annual cost.", tags: isKo ? ["배터리", "비용"] : ["battery", "cost"] },
@@ -2940,7 +2949,6 @@ const CALCULATOR_SLUGS = [
   "solar-payback",
   "carbon-footprint",
   "habit-streak",
-  "dice",
   "marathon-pace",
   "readability",
   "battery-life",
@@ -2984,6 +2992,16 @@ const TEST_SLUGS = [
 
 /** 게임·랜덤 뽑기 — 복사형 툴은 /tools/arcade/ 로 통합 */
 const GAME_SLUGS = [
+  "order-random",
+  "dinner-picker",
+  "spin-wheel",
+  "lottery-six",
+  "dice",
+  "coin-flip",
+  "tarot-single",
+  "fortune-cookie",
+  "bottle-spin",
+  "timer-bomb",
   "arcade",
 ];
 

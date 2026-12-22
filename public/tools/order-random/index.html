@@ -3,13 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redirecting… | FunnyFunny Cloud</title>
-  <meta name="robots" content="noindex,follow" />
-  <link rel="canonical" href="https://funnyfunny.cloud/tools/arcade/?m=order-random" />
-  <meta http-equiv="refresh" content="0;url=https://funnyfunny.cloud/tools/arcade/?m=order-random" />
-  <script>location.replace("https://funnyfunny.cloud/tools/arcade/?m=order-random");</script>
+  <title>구슬 레이스 추첨 | 3D 순서 정하기·당첨자 뽑기 | FunnyFunny Cloud</title>
+  <meta name="description" content="이름을 넣으면 구슬이 3D 코스를 달려 순서를 정합니다. 1등 당첨이나 꼴찌 당첨을 고르고, 발표 순서와 간식 내기, 이벤트 추첨에 무료로 쓰세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="구슬 레이스 추첨 | 3D 순서 정하기·당첨자 뽑기" />
+  <meta property="og:description" content="이름을 넣으면 구슬이 3D 코스를 달려 순서를 정합니다. 1등 당첨이나 꼴찌 당첨을 고르고, 발표 순서와 간식 내기, 이벤트 추첨에 무료로 쓰세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/order-random/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/order-random.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ffb81c" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/order-random/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <link rel="modulepreload" href="/assets/play/marble-H5TD4GYK.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-4YFW5CYK.js" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"구슬 레이스","url":"https://funnyfunny.cloud/tools/order-random/","description":"이름을 넣으면 구슬이 3D 코스를 달려 순서를 정합니다. 1등 당첨이나 꼴찌 당첨을 고르고, 발표 순서와 간식 내기, 이벤트 추첨에 무료로 쓰세요.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"몇 명까지 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"30명까지 넣을 수 있습니다. 같은 이름을 두 번 적으면 구슬도 두 개가 되어 당첨 확률이 올라갑니다."}},{"@type":"Question","name":"결과가 공정한가요?","acceptedAnswer":{"@type":"Answer","text":"출발 자리는 암호용 난수로 섞고, 그다음은 구슬끼리 부딪히는 물리 계산으로 정해집니다. 특정 이름에 유리한 설정은 없습니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=fc108425" />
 </head>
 <body>
-  <p><a href="https://funnyfunny.cloud/tools/arcade/?m=order-random">뽑기통으로 이동</a></p>
+<!-- ff-ticket-chrome -->
+<div class="ff-awning" data-ff-ticket-chrome="1"></div>
+<div class="ff-chrome" data-ff-ticket-chrome="1">
+  <a class="ff-brand" href="https://funnyfunny.cloud/">FUNNYFUNNY <span>CLOUD</span></a>
+  <div class="ff-links">
+    <a href="https://funnyfunny.cloud/calculators/">계산기</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
+    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/">홈</a>
+  </div>
+</div>
+<main class="p" style="--stage:#ffb81c;--on:#0e2230">
+  <div class="booth">
+    <div class="top"><h1>구슬 레이스</h1><button type="button" id="mute">소리 켜짐</button></div>
+    <div id="stage" data-game="order-random">
+      <p id="nogl" hidden>이 브라우저에서는 3D 화면을 켤 수 없어요. <a href="/tools/arcade/">뽑기통</a>에서 가볍게 뽑아 보세요.</p>
+      <ol id="ranks" aria-label="도착 순서" hidden></ol>
+      <div id="res" role="status" hidden></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <p id="hint"></p>
+    <button type="button" id="go">출발!</button>
+    <fieldset data-seg><legend>당첨 방식</legend><div class="seg"><label><input type="radio" name="mode" value="first" data-lock checked><span>1등이 당첨</span></label><label><input type="radio" name="mode" value="last" data-lock><span>꼴찌가 당첨</span></label></div></fieldset>
+    <div class="names"><label for="names">참가자 <span id="ncount"></span></label><textarea id="names" rows="5" data-store="ff-play-names" data-max="30" data-unit="명" data-lock spellcheck="false">민지
+현우
+서연
+준호
+지우
+도윤</textarea><small>한 줄에 하나씩, 최대 30명. 이 기기에만 저장돼요.</small><label class="ck"><input type="checkbox" id="withnames">공유할 때 목록도 함께 보내기</label></div>
+    <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
+    <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <div class="txt">
+    <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/spin-wheel/" style="--c:#1b86b8;--t:#fff6de"><strong>🎡 3D 돌림판</strong>항목을 적고 돌리면 바늘이 하나를 골라요.</a></li><li><a href="/tools/bottle-spin/" style="--c:#0e2f40;--t:#fff6de"><strong>🍾 3D 병 돌리기</strong>병이 가리킨 사람이 진실 또는 도전!</a></li><li><a href="/tools/timer-bomb/" style="--c:#e5452f;--t:#fff6de"><strong>💣 3D 폭탄 돌리기</strong>단어를 말하고 넘기세요. 언제 터질지 몰라요.</a></li></ul></section>
+    <section><h2>이렇게 해요</h2><p>참가자 이름을 한 줄에 하나씩 적으면 이름마다 구슬이 하나씩 생깁니다. 출발을 누르면 핀과 회전 막대를 지나 결승선까지 굴러가요.</p><p>출발 위치는 매번 무작위로 섞입니다. 도착한 순서는 화면 왼쪽에 쌓이니 발표 순서를 정할 때 그대로 쓰면 됩니다.</p></section>
+    <section><h2>이럴 때 써 보세요</h2><ul><li>커피 내기: 꼴찌가 당첨으로 두고 한 판</li><li>발표 순서: 모두 도착할 때까지 기다렸다가 순위 그대로</li><li>경품 추첨: 화면을 공유하고 함께 보기</li></ul></section>
+    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>몇 명까지 넣을 수 있나요?</summary><p>30명까지 넣을 수 있습니다. 같은 이름을 두 번 적으면 구슬도 두 개가 되어 당첨 확률이 올라갑니다.</p></details><details><summary>결과가 공정한가요?</summary><p>출발 자리는 암호용 난수로 섞고, 그다음은 구슬끼리 부딪히는 물리 계산으로 정해집니다. 특정 이름에 유리한 설정은 없습니다.</p></details></section>
+  </div>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
+<script type="module" src="/assets/play/marble-H5TD4GYK.js"></script>
 </body>
 </html>

@@ -3,13 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redirecting… | FunnyFunny Cloud</title>
-  <meta name="robots" content="noindex,follow" />
-  <link rel="canonical" href="https://funnyfunny.cloud/tools/arcade/?m=dinner-picker" />
-  <meta http-equiv="refresh" content="0;url=https://funnyfunny.cloud/tools/arcade/?m=dinner-picker" />
-  <script>location.replace("https://funnyfunny.cloud/tools/arcade/?m=dinner-picker");</script>
+  <title>오늘 뭐 먹지? 3D 인형뽑기 메뉴 추천 | FunnyFunny Cloud</title>
+  <meta name="description" content="집게를 직접 움직여 캡슐을 뽑으면 오늘의 메뉴가 나옵니다. 한식, 중식, 일식, 양식, 야식 중에서 고르고 점심과 저녁 메뉴 고민을 끝내세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="오늘 뭐 먹지? 3D 인형뽑기 메뉴 추천" />
+  <meta property="og:description" content="집게를 직접 움직여 캡슐을 뽑으면 오늘의 메뉴가 나옵니다. 한식, 중식, 일식, 양식, 야식 중에서 고르고 점심과 저녁 메뉴 고민을 끝내세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/dinner-picker/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/dinner-picker.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ffd98a" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/dinner-picker/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <link rel="modulepreload" href="/assets/play/claw-AR25BC5Q.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-4YFW5CYK.js" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"오늘 뭐 먹지? 인형뽑기","url":"https://funnyfunny.cloud/tools/dinner-picker/","description":"집게를 직접 움직여 캡슐을 뽑으면 오늘의 메뉴가 나옵니다. 한식, 중식, 일식, 양식, 야식 중에서 고르고 점심과 저녁 메뉴 고민을 끝내세요.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"집게가 헛잡기도 하나요?","acceptedAnswer":{"@type":"Answer","text":"캡슐에서 너무 멀면 빈손으로 올라옵니다. 캡슐 가까이에서 내리면 반드시 잡습니다."}},{"@type":"Question","name":"메뉴는 몇 가지인가요?","acceptedAnswer":{"@type":"Answer","text":"다섯 종류를 합쳐 50가지가 넘습니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=fc108425" />
 </head>
 <body>
-  <p><a href="https://funnyfunny.cloud/tools/arcade/?m=dinner-picker">뽑기통으로 이동</a></p>
+<!-- ff-ticket-chrome -->
+<div class="ff-awning" data-ff-ticket-chrome="1"></div>
+<div class="ff-chrome" data-ff-ticket-chrome="1">
+  <a class="ff-brand" href="https://funnyfunny.cloud/">FUNNYFUNNY <span>CLOUD</span></a>
+  <div class="ff-links">
+    <a href="https://funnyfunny.cloud/calculators/">계산기</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
+    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/">홈</a>
+  </div>
+</div>
+<main class="p" style="--stage:#ffd98a;--on:#0e2230">
+  <div class="booth">
+    <div class="top"><h1>오늘 뭐 먹지? 인형뽑기</h1><button type="button" id="mute">소리 켜짐</button></div>
+    <div id="stage" data-game="dinner-picker">
+      <p id="nogl" hidden>이 브라우저에서는 3D 화면을 켤 수 없어요. <a href="/tools/arcade/">뽑기통</a>에서 가볍게 뽑아 보세요.</p>
+      <div id="res" role="status" hidden></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <p id="hint">화살표를 꾹 눌러 집게를 움직이세요</p>
+    <div class="pad"><button type="button" data-dir="left" aria-label="집게 왼쪽" data-lock>◀</button><button type="button" data-dir="up" aria-label="집게 뒤로" data-lock>▲</button><button type="button" data-dir="down" aria-label="집게 앞으로" data-lock>▼</button><button type="button" data-dir="right" aria-label="집게 오른쪽" data-lock>▶</button></div>
+    <button type="button" id="go">집게 내리기</button>
+    <fieldset data-seg><legend>음식 종류</legend><div class="seg"><label><input type="radio" name="cat" value="전체" data-lock checked><span>전체</span></label><label><input type="radio" name="cat" value="한식" data-lock><span>한식</span></label><label><input type="radio" name="cat" value="중식" data-lock><span>중식</span></label><label><input type="radio" name="cat" value="일식" data-lock><span>일식</span></label><label><input type="radio" name="cat" value="양식" data-lock><span>양식</span></label><label><input type="radio" name="cat" value="야식" data-lock><span>야식</span></label></div></fieldset>
+    <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
+    <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <div class="txt">
+    <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/spin-wheel/" style="--c:#1b86b8;--t:#fff6de"><strong>🎡 3D 돌림판</strong>항목을 적고 돌리면 바늘이 하나를 골라요.</a></li><li><a href="/tools/fortune-cookie/" style="--c:#16a583;--t:#0e2230"><strong>🥠 3D 포춘쿠키</strong>바삭 깨면 오늘의 한마디가 나와요.</a></li><li><a href="/tools/order-random/" style="--c:#ffb81c;--t:#0e2230"><strong>🏁 구슬 레이스</strong>이름표를 단 구슬이 굴러가며 순서를 정해요.</a></li></ul></section>
+    <section><h2>이렇게 해요</h2><p>화살표를 눌러 집게를 캡슐 위로 옮기고 집게 내리기를 누르세요. 컴퓨터에서는 방향키로 움직입니다.</p><p>캡슐 안에 든 메뉴는 열릴 때 정해집니다. 음식 종류를 바꾸면 그 안에서만 나와요.</p></section>
+    <section><h2>이럴 때 써 보세요</h2><ul><li>점심시간: 팀에서 한 명씩 뽑고 다수결</li><li>야식: 야식으로 바꾸고 단 한 번만</li><li>데이트: 각자 하나씩 뽑아 하나는 메인, 하나는 후식</li></ul></section>
+    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>집게가 헛잡기도 하나요?</summary><p>캡슐에서 너무 멀면 빈손으로 올라옵니다. 캡슐 가까이에서 내리면 반드시 잡습니다.</p></details><details><summary>메뉴는 몇 가지인가요?</summary><p>다섯 종류를 합쳐 50가지가 넘습니다.</p></details></section>
+  </div>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
+<script type="module" src="/assets/play/claw-AR25BC5Q.js"></script>
 </body>
 </html>

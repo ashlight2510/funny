@@ -3,47 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>주사위 뽑기 | n면체·개수 → 랜덤 결과 | FunnyFunny Cloud</title>
-  <meta name="description" content="n면체 주사위와 개수를 입력하면 랜덤 결과를 뽑습니다." />
+  <title>주사위 굴리기 | 3D 주사위 1~6개·20면체 | FunnyFunny Cloud</title>
+  <meta name="description" content="3D 주사위를 최대 6개까지 굴리고 합계를 바로 확인하세요. 6면체, 8면체, 12면체, 20면체를 지원해 보드게임과 TRPG에 쓸 수 있습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="주사위 굴리기 | 3D 주사위 1~6개·20면체" />
+  <meta property="og:description" content="3D 주사위를 최대 6개까지 굴리고 합계를 바로 확인하세요. 6면체, 8면체, 12면체, 20면체를 지원해 보드게임과 TRPG에 쓸 수 있습니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/dice/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/dice.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f7f68" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/dice/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <link rel="modulepreload" href="/assets/play/dice-T7WFHM7E.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-4YFW5CYK.js" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-  <style>
-    :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#db2777;--border:#334155;}
-    *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-    .wrap{max-width:560px;margin:0 auto;padding:18px 14px 80px;}
-    .brand{display:flex;align-items:center;gap:12px;} .brand-badge{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#be185d,#db2777);display:grid;place-items:center;font-size:22px;}
-    h1{margin:0 0 6px;font-size:22px;font-weight:800;} .sub{margin:0;color:var(--muted);font-size:14px;}
-    .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;}
-    .panel h3{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--muted);}
-    .field{margin-bottom:14px;} .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
-    .field input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-size:14px;}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-    .btn{padding:12px 20px;border-radius:12px;border:none;font-weight:600;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;}
-    .result{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);} .result.show{display:block;}
-    .result-item .v{font-weight:700;color:var(--accent);font-size:18px;}
-    .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; } .footer-links a{color:var(--accent);text-decoration:none;}
-    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);}
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <meta name="description" content="n면체·개수 → 랜덤 결과." />
-    <meta property="og:title" content="주사위 뽑기" />
-    <meta property="og:description" content="n면체·개수 → 랜덤 결과." />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/dice/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="주사위 뽑기" />
-    <meta name="twitter:description" content="n면체·개수 → 랜덤 결과." />
-    <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/94a3b8&text=FunnyFunny+Cloud" />
-
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 주사위","url":"https://funnyfunny.cloud/tools/dice/","description":"3D 주사위를 최대 6개까지 굴리고 합계를 바로 확인하세요. 6면체, 8면체, 12면체, 20면체를 지원해 보드게임과 TRPG에 쓸 수 있습니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"숫자가 고르게 나오나요?","acceptedAnswer":{"@type":"Answer","text":"결과는 버튼을 누를 때 브라우저의 암호용 난수로 정합니다. 누구도 미리 알거나 바꿀 수 없어요."}},{"@type":"Question","name":"두 개를 던지면 어떤 합이 잘 나오나요?","acceptedAnswer":{"@type":"Answer","text":"6면체 두 개라면 7이 가장 자주 나옵니다. 36가지 중 6가지라 약 16.7%입니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=fc108425" />
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -52,44 +29,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <a class="ff-brand" href="https://funnyfunny.cloud/">FUNNYFUNNY <span>CLOUD</span></a>
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
-    <a href="https://funnyfunny.cloud/tests/">테스트</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="wrap">
-    <header><div class="brand"><div class="brand-badge">🎲</div><div><h1>주사위 뽑기</h1><p class="sub">n면체·개수 → 랜덤 결과</p></div></div></header>
-    <div class="panel">
-      <h3>입력</h3>
-      <div class="row">
-        <div class="field"><label>면 수 (예: 6)</label><input type="number" id="sides" value="6" min="2" max="100" /></div>
-        <div class="field"><label>개수</label><input type="number" id="count" value="1" min="1" max="20" /></div>
-      </div>
-      <button type="button" class="btn" id="btnCalc">던지기</button>
-      <div class="result" id="result">
-        <div class="result-item"><span>결과</span><span class="v" id="out"></span></div>
-        <div class="result-item"><span>합계</span><span class="v" id="sum"></span></div>
-      </div>
+<main class="p" style="--stage:#0f7f68;--on:#fff6de">
+  <div class="booth">
+    <div class="top"><h1>3D 주사위</h1><button type="button" id="mute">소리 켜짐</button></div>
+    <div id="stage" data-game="dice">
+      <p id="nogl" hidden>이 브라우저에서는 3D 화면을 켤 수 없어요. <a href="/tools/arcade/">뽑기통</a>에서 가볍게 뽑아 보세요.</p>
+      <div id="res" role="status" hidden></div>
     </div>
   </div>
-  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-  <div class="footer-links"><a href="https://funnyfunny.cloud/guide/dice-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div>
-  <div id="tool-share-block"><button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button><span id="tool-share-toast" style="display:none;"></span></div>
-  <script>
-(function(){
-  function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
-  var sides=document.getElementById("sides"), count=document.getElementById("count");
-  var btn=document.getElementById("btnCalc"), res=document.getElementById("result"), outEl=document.getElementById("out"), sumEl=document.getElementById("sum");
-  btn.addEventListener("click",function(){
-    var s=parseInt(sides.value,10)||6, c=parseInt(count.value,10)||1; s=Math.max(2,Math.min(100,s)); c=Math.max(1,Math.min(20,c));
-    var arr=[]; for(var i=0;i<c;i++) arr.push(randInt(1,s));
-    outEl.textContent=arr.join(", "); sumEl.textContent=arr.reduce(function(a,b){ return a+b; },0); res.classList.add("show");
-  });
-  document.getElementById("btnShare").addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ var t=document.getElementById("tool-share-toast"); t.textContent="복사했어요"; t.style.display="inline"; setTimeout(function(){ t.style.display="none"; },1500); }); });
-})();
-  </script>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  <div class="ctl">
+    <p id="hint"></p>
+    <button type="button" id="go">던지기</button>
+    <fieldset data-seg><legend>주사위 개수</legend><div class="seg"><label><input type="radio" name="count" value="1" data-lock><span>1</span></label><label><input type="radio" name="count" value="2" data-lock checked><span>2</span></label><label><input type="radio" name="count" value="3" data-lock><span>3</span></label><label><input type="radio" name="count" value="4" data-lock><span>4</span></label><label><input type="radio" name="count" value="5" data-lock><span>5</span></label><label><input type="radio" name="count" value="6" data-lock><span>6</span></label></div></fieldset><fieldset data-seg><legend>면 수</legend><div class="seg"><label><input type="radio" name="sides" value="6" data-lock checked><span>6면</span></label><label><input type="radio" name="sides" value="8" data-lock><span>8면</span></label><label><input type="radio" name="sides" value="12" data-lock><span>12면</span></label><label><input type="radio" name="sides" value="20" data-lock><span>20면</span></label></div></fieldset>
+    <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
+    <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <div class="txt">
+    <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/coin-flip/" style="--c:#d93f2a;--t:#fff6de"><strong>🪙 3D 동전 던지기</strong>앞이냐 뒤냐, 5개까지 한 번에 던져요.</a></li><li><a href="/tools/spin-wheel/" style="--c:#1b86b8;--t:#fff6de"><strong>🎡 3D 돌림판</strong>항목을 적고 돌리면 바늘이 하나를 골라요.</a></li><li><a href="/tools/order-random/" style="--c:#ffb81c;--t:#0e2230"><strong>🏁 구슬 레이스</strong>이름표를 단 구슬이 굴러가며 순서를 정해요.</a></li></ul></section>
+    <section><h2>이렇게 해요</h2><p>개수와 면 수를 고르고 던지기를 누르세요. 컴퓨터에서는 스페이스바로도 던질 수 있습니다.</p><p>최근 결과 10개가 아래에 남아서 보드게임 중에 지난 값을 확인하기 좋아요.</p></section>
+    <section><h2>이럴 때 써 보세요</h2><ul><li>보드게임 주사위를 잃어버렸을 때</li><li>TRPG: 20면체 하나로 판정하기</li><li>술자리: 같은 숫자가 나오면 한 번 더</li></ul></section>
+    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>숫자가 고르게 나오나요?</summary><p>결과는 버튼을 누를 때 브라우저의 암호용 난수로 정합니다. 누구도 미리 알거나 바꿀 수 없어요.</p></details><details><summary>두 개를 던지면 어떤 합이 잘 나오나요?</summary><p>6면체 두 개라면 7이 가장 자주 나옵니다. 36가지 중 6가지라 약 16.7%입니다.</p></details></section>
+  </div>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
+<script type="module" src="/assets/play/dice-T7WFHM7E.js"></script>
 </body>
 </html>

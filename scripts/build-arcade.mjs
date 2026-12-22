@@ -27,6 +27,9 @@ const UTIL_SLUGS = extractArrayLiteral("UTIL_SLUGS", servicesSrc);
 const coinIdx = CALCULATOR_SLUGS.indexOf("coin-flip");
 if (coinIdx < 0) throw new Error("coin-flip not found in CALCULATOR_SLUGS");
 
+// 3D 게임으로 독립한 페이지(scripts/play). 리다이렉트 스텁으로 덮어쓰지 않는다.
+const STANDALONE = new Set(["order-random", "dinner-picker", "spin-wheel", "lottery-six", "coin-flip", "tarot-single", "fortune-cookie", "bottle-spin", "timer-bomb"]);
+
 const ARCADE_SLUGS = [
   ...new Set([
     ...CALCULATOR_SLUGS.slice(coinIdx),
@@ -34,7 +37,7 @@ const ARCADE_SLUGS = [
     ...TEST_SLUGS.filter((s) => /^test-\d+$/.test(s)),
     ...UTIL_SLUGS,
   ]),
-].sort();
+].filter((s) => !STANDALONE.has(s)).sort();
 
 fs.writeFileSync(
   path.join(ROOT, "scripts", "arcade-slugs.json"),

@@ -3,13 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redirecting… | FunnyFunny Cloud</title>
-  <meta name="robots" content="noindex,follow" />
-  <link rel="canonical" href="https://funnyfunny.cloud/tools/arcade/?m=lottery-six" />
-  <meta http-equiv="refresh" content="0;url=https://funnyfunny.cloud/tools/arcade/?m=lottery-six" />
-  <script>location.replace("https://funnyfunny.cloud/tools/arcade/?m=lottery-six");</script>
+  <title>로또 번호 생성기 | 3D 추첨기로 번호 뽑기 | FunnyFunny Cloud</title>
+  <meta name="description" content="공 45개가 실제로 섞이는 3D 추첨기로 로또 번호 6개를 뽑으세요. 한 번에 5게임까지 번호를 만들 수 있는 무료 로또 번호 생성기입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="로또 번호 생성기 | 3D 추첨기로 번호 뽑기" />
+  <meta property="og:description" content="공 45개가 실제로 섞이는 3D 추첨기로 로또 번호 6개를 뽑으세요. 한 번에 5게임까지 번호를 만들 수 있는 무료 로또 번호 생성기입니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/lottery-six/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/lottery-six.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#17384a" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/lottery-six/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <link rel="modulepreload" href="/assets/play/lottery-EHLCBFO4.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-4YFW5CYK.js" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 로또 추첨기","url":"https://funnyfunny.cloud/tools/lottery-six/","description":"공 45개가 실제로 섞이는 3D 추첨기로 로또 번호 6개를 뽑으세요. 한 번에 5게임까지 번호를 만들 수 있는 무료 로또 번호 생성기입니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"당첨 확률이 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 어떤 번호를 골라도 1등 확률은 약 814만 분의 1로 같습니다. 재미로만 즐겨 주세요."}},{"@type":"Question","name":"복권을 살 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"번호만 만들어 줍니다. 판매는 하지 않아요. 복권은 만 19세 이상만 살 수 있습니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=fc108425" />
 </head>
 <body>
-  <p><a href="https://funnyfunny.cloud/tools/arcade/?m=lottery-six">뽑기통으로 이동</a></p>
+<!-- ff-ticket-chrome -->
+<div class="ff-awning" data-ff-ticket-chrome="1"></div>
+<div class="ff-chrome" data-ff-ticket-chrome="1">
+  <a class="ff-brand" href="https://funnyfunny.cloud/">FUNNYFUNNY <span>CLOUD</span></a>
+  <div class="ff-links">
+    <a href="https://funnyfunny.cloud/calculators/">계산기</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
+    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/">홈</a>
+  </div>
+</div>
+<main class="p" style="--stage:#17384a;--on:#fff6de">
+  <div class="booth">
+    <div class="top"><h1>3D 로또 추첨기</h1><button type="button" id="mute">소리 켜짐</button></div>
+    <div id="stage" data-game="lottery-six">
+      <p id="nogl" hidden>이 브라우저에서는 3D 화면을 켤 수 없어요. <a href="/tools/arcade/">뽑기통</a>에서 가볍게 뽑아 보세요.</p>
+      <div id="res" role="status" hidden></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <p id="hint"></p>
+    <button type="button" id="go">추첨 시작</button>
+    <ul id="games" aria-label="추첨한 번호"></ul>
+    <fieldset data-seg><legend>만들 게임 수</legend><div class="seg"><label><input type="radio" name="games" value="1" data-lock checked><span>1게임</span></label><label><input type="radio" name="games" value="3" data-lock><span>3게임</span></label><label><input type="radio" name="games" value="5" data-lock><span>5게임</span></label></div></fieldset>
+    <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
+    <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <div class="txt">
+    <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/fortune-cookie/" style="--c:#16a583;--t:#0e2230"><strong>🥠 3D 포춘쿠키</strong>바삭 깨면 오늘의 한마디가 나와요.</a></li><li><a href="/tools/tarot-single/" style="--c:#102b3a;--t:#fff6de"><strong>🃏 3D 타로</strong>펼쳐진 22장 중 마음이 가는 카드를 골라요.</a></li><li><a href="/tools/dice/" style="--c:#0f7f68;--t:#fff6de"><strong>🎲 3D 주사위</strong>1개부터 6개까지 굴리고 합계를 알려줘요.</a></li></ul></section>
+    <section><h2>이렇게 해요</h2><p>추첨 시작을 누르면 공이 섞이고 여섯 개가 차례로 나옵니다. 5게임을 고르면 나머지 번호도 한꺼번에 보여드려요.</p><p>모든 번호가 나올 확률은 같습니다. 지난 회차 번호는 다음 결과에 영향을 주지 않아요.</p></section>
+    <section><h2>이럴 때 써 보세요</h2><ul><li>토요일 저녁 가족이 한 게임씩 뽑기</li><li>친구 생일에 행운 번호 선물하기</li></ul></section>
+    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>당첨 확률이 올라가나요?</summary><p>아니요. 어떤 번호를 골라도 1등 확률은 약 814만 분의 1로 같습니다. 재미로만 즐겨 주세요.</p></details><details><summary>복권을 살 수 있나요?</summary><p>번호만 만들어 줍니다. 판매는 하지 않아요. 복권은 만 19세 이상만 살 수 있습니다.</p></details></section>
+  </div>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
+<script type="module" src="/assets/play/lottery-EHLCBFO4.js"></script>
 </body>
 </html>

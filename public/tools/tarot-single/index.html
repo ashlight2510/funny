@@ -3,13 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redirecting… | FunnyFunny Cloud</title>
-  <meta name="robots" content="noindex,follow" />
-  <link rel="canonical" href="https://funnyfunny.cloud/tools/arcade/?m=tarot-single" />
-  <meta http-equiv="refresh" content="0;url=https://funnyfunny.cloud/tools/arcade/?m=tarot-single" />
-  <script>location.replace("https://funnyfunny.cloud/tools/arcade/?m=tarot-single");</script>
+  <title>무료 타로 카드 뽑기 | 오늘의 타로·과거 현재 미래 | FunnyFunny Cloud</title>
+  <meta name="description" content="펼쳐진 3D 타로 카드에서 직접 골라 보세요. 오늘의 카드 한 장 또는 과거, 현재, 미래 세 장으로 보는 무료 타로입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="무료 타로 카드 뽑기 | 오늘의 타로·과거 현재 미래" />
+  <meta property="og:description" content="펼쳐진 3D 타로 카드에서 직접 골라 보세요. 오늘의 카드 한 장 또는 과거, 현재, 미래 세 장으로 보는 무료 타로입니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/tarot-single/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/tarot-single.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#102b3a" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/tarot-single/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <link rel="modulepreload" href="/assets/play/tarot-H6LEIHE2.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-4YFW5CYK.js" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 타로","url":"https://funnyfunny.cloud/tools/tarot-single/","description":"펼쳐진 3D 타로 카드에서 직접 골라 보세요. 오늘의 카드 한 장 또는 과거, 현재, 미래 세 장으로 보는 무료 타로입니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"죽음 카드가 나오면 나쁜가요?","acceptedAnswer":{"@type":"Answer","text":"보통 한 시기가 끝나고 새로 시작한다는 뜻으로 읽습니다."}},{"@type":"Question","name":"얼마나 맞나요?","acceptedAnswer":{"@type":"Answer","text":"타로는 앞일을 맞히는 도구가 아닙니다. 지금 고민을 다르게 바라보는 놀이로 즐겨 주세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=fc108425" />
 </head>
 <body>
-  <p><a href="https://funnyfunny.cloud/tools/arcade/?m=tarot-single">뽑기통으로 이동</a></p>
+<!-- ff-ticket-chrome -->
+<div class="ff-awning" data-ff-ticket-chrome="1"></div>
+<div class="ff-chrome" data-ff-ticket-chrome="1">
+  <a class="ff-brand" href="https://funnyfunny.cloud/">FUNNYFUNNY <span>CLOUD</span></a>
+  <div class="ff-links">
+    <a href="https://funnyfunny.cloud/calculators/">계산기</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
+    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/">홈</a>
+  </div>
+</div>
+<main class="p" style="--stage:#102b3a;--on:#fff6de">
+  <div class="booth">
+    <div class="top"><h1>3D 타로</h1><button type="button" id="mute">소리 켜짐</button></div>
+    <div id="stage" data-game="tarot-single">
+      <p id="nogl" hidden>이 브라우저에서는 3D 화면을 켤 수 없어요. <a href="/tools/arcade/">뽑기통</a>에서 가볍게 뽑아 보세요.</p>
+      <div id="res" role="status" hidden></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <p id="hint"></p>
+    <button type="button" id="go">카드 섞기</button><button type="button" id="auto" class="ghost" hidden>대신 골라 주세요</button>
+    <ul id="reading" aria-live="polite" aria-label="카드 풀이"></ul>
+    <fieldset data-seg><legend>보는 방법</legend><div class="seg"><label><input type="radio" name="mode" value="1" data-lock checked><span>오늘의 카드 1장</span></label><label><input type="radio" name="mode" value="3" data-lock><span>과거·현재·미래 3장</span></label></div></fieldset>
+    <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
+    <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <div class="txt">
+    <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/fortune-cookie/" style="--c:#16a583;--t:#0e2230"><strong>🥠 3D 포춘쿠키</strong>바삭 깨면 오늘의 한마디가 나와요.</a></li><li><a href="/tools/lottery-six/" style="--c:#17384a;--t:#fff6de"><strong>🔮 3D 로또 추첨기</strong>공 45개를 섞어 번호 여섯 개를 뽑아요.</a></li><li><a href="/tools/coin-flip/" style="--c:#d93f2a;--t:#fff6de"><strong>🪙 3D 동전 던지기</strong>앞이냐 뒤냐, 5개까지 한 번에 던져요.</a></li></ul></section>
+    <section><h2>이렇게 해요</h2><p>카드를 섞으면 메이저 아르카나 22장이 뒤집힌 채 펼쳐집니다. 끌리는 카드를 누르면 앞면과 풀이가 나와요.</p><p>세 장을 고르면 차례대로 과거, 현재, 미래를 뜻합니다.</p></section>
+    <section><h2>이럴 때 써 보세요</h2><ul><li>아침에 한 장 뽑고 저녁에 맞았는지 보기</li><li>친구와 서로의 카드를 풀이해 주기</li></ul></section>
+    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>죽음 카드가 나오면 나쁜가요?</summary><p>보통 한 시기가 끝나고 새로 시작한다는 뜻으로 읽습니다.</p></details><details><summary>얼마나 맞나요?</summary><p>타로는 앞일을 맞히는 도구가 아닙니다. 지금 고민을 다르게 바라보는 놀이로 즐겨 주세요.</p></details></section>
+  </div>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
+<script type="module" src="/assets/play/tarot-H6LEIHE2.js"></script>
 </body>
 </html>

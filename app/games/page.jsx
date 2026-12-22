@@ -16,9 +16,9 @@ const QUICK_MODES = [
 ];
 
 export const metadata = {
-  title: "뽑기통 · 무료 랜덤 뽑기 | 음식·주사위·운세·닉네임",
+  title: "3D 무료 게임·랜덤 뽑기 | 구슬 레이스·돌림판·타로",
   description:
-    "오늘 뭐 먹지, 주사위, 포춘 쿠키, 매직 8볼, 닉네임·MBTI 등 랜덤 뽑기를 한곳 뽑기통에서. 모드를 고르고 한 번 뽑으세요.",
+    "구슬 레이스, 돌림판, 인형뽑기, 타로, 폭탄 돌리기까지 설치 없이 바로 하는 3D 무료 게임과 랜덤 뽑기 모음입니다.",
   keywords: [
     "뽑기통",
     "랜덤 뽑기",
@@ -45,8 +45,7 @@ const itemListJsonLd = {
   "@type": "ItemList",
   name: "뽑기통 · 무료 랜덤 뽑기",
   description: "음식·주사위·운세 등 랜덤 뽑기 통합",
-  numberOfItems: 1,
-  itemListElement: [
+    itemListElement: [
     {
       "@type": "ListItem",
       position: 1,
@@ -57,7 +56,7 @@ const itemListJsonLd = {
 };
 
 export default function GamesPage() {
-  const tools = getGames("ko");
+  const tools = getGames("ko").filter((t) => hrefToSlug(t.href) !== "arcade");
   return (
     <div className="ink-bg min-h-screen">
       <script
@@ -85,10 +84,38 @@ export default function GamesPage() {
           고민은 넣고, <span className="text-[var(--sun)]">답은 뽑고.</span>
         </p>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-[var(--muted-on-ink)]">
-          흩어져 있던 복사형 뽑기 툴을 하나로 모았습니다. 오늘 뭐 먹지·저녁
-          룰렛, 주사위·동전, 포춘·매직 8볼, 닉네임·MBTI·타로까지 — 모드만
-          고르고 한 번 뽑으세요.
+          설치 없이 바로 하는 3D 뽑기 게임입니다. 내기, 순서 정하기, 점심 메뉴 고민까지 버튼 한 번으로 끝내세요.
         </p>
+
+        {tools.length > 0 && (
+          <section className="mt-10">
+            <h2 className="font-play text-[27px] text-[var(--paper)]">
+              3D로 <span className="text-[var(--sun)]">놀기</span>
+            </h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {tools.map((t) => {
+                const slug = hrefToSlug(t.href);
+                const path = getToolPath(slug);
+                return (
+                  <li key={slug}>
+                    <a
+                      href={path}
+                      className="block rounded-[14px] bg-[var(--ink-2)] border-[1.5px] border-[var(--paper)]/25 p-4 transition hover:border-[var(--sun)] hover:-translate-y-0.5"
+                    >
+                      <span className="text-lg mr-2">{t.icon}</span>
+                      <span className="font-play text-[var(--paper)]">
+                        {t.title}
+                      </span>
+                      <p className="mt-1 text-sm text-[var(--muted-on-ink)] line-clamp-2">
+                        {t.desc}
+                      </p>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-10">
           <a
@@ -132,36 +159,6 @@ export default function GamesPage() {
             ))}
           </p>
         </section>
-
-        {tools.length > 0 && (
-          <section className="mt-14">
-            <h2 className="font-play text-[27px] text-[var(--paper)]">
-              등록된 <span className="text-[var(--sun)]">게임</span>
-            </h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {tools.map((t) => {
-                const slug = hrefToSlug(t.href);
-                const path = getToolPath(slug);
-                return (
-                  <li key={slug}>
-                    <a
-                      href={path}
-                      className="block rounded-[14px] bg-[var(--ink-2)] border-[1.5px] border-[var(--paper)]/25 p-4 transition hover:border-[var(--sun)] hover:-translate-y-0.5"
-                    >
-                      <span className="text-lg mr-2">{t.icon}</span>
-                      <span className="font-play text-[var(--paper)]">
-                        {t.title}
-                      </span>
-                      <p className="mt-1 text-sm text-[var(--muted-on-ink)] line-clamp-2">
-                        {t.desc}
-                      </p>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
 
         <p className="mt-12 border-t border-[var(--paper)]/15 pt-6 text-sm text-[var(--muted-on-ink)]">
           <a href="/" className="link-sun">
