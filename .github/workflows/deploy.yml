@@ -69,3 +69,14 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           cname: funnyfunny.cloud
+
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Tell Naver and Bing which pages changed (IndexNow)
+        run: node scripts/hub/indexnow.mjs

@@ -4,7 +4,7 @@ import fs from "node:fs"; import path from "node:path"; import { ROOT } from "..
 const w = (s) => s.trim().split(/\s+/);
 export const SHELVES = [
   { id: "play", page: "games", name: "골라 주는 3D 놀이", line: "못 정하겠을 때 구슬과 집게에게 맡기세요", slugs: w("arcade order-random dinner-picker spin-wheel lottery-six dice coin-flip timer-bomb bottle-spin") },
-  { id: "games", page: "games", name: "한 판만 하는 게임", line: "설치 없이 바로 시작해요", slugs: w("run neox downy charm tet sudoku solhwatu time reaction-test color-random random-flag first-letter news typing rps murim ghost-server") },
+  { id: "games", page: "games", name: "한 판만 하는 게임", line: "설치 없이 바로 시작해요", slugs: w("eraser duel run neox downy charm tet sudoku solhwatu time reaction-test color-random random-flag first-letter news typing rps murim ghost-server") },
   { id: "party", page: "games", name: "여럿이 모였을 때", line: "휴대폰 한 대면 됩니다", slugs: w("ladder team-split charade-word mafia-role secret-santa balance scoreboard couple-name nickname-gen korean-name chat flow") },
   { id: "egg", page: "tests", name: "알 깨기 테스트", line: "답할 때마다 알에 금이 가고, 마지막에 동물이 태어나요", slugs: w("office-animal chat-style travel-type spending-type investor-type fight-style dessert-love sleep-type delay-type friend-role burnout-test kkondae-test homebody-test nunchi-test money-quiz spelling-test dogam") },
   { id: "me", page: "tests", name: "나와 친구 알아보기", line: "혼자 해도 되고 보내서 같이 해도 돼요", slugs: w("ego alcohol soccer senseyear human inlaw average baby beauty hand soul maldives") },
