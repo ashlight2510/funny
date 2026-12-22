@@ -1,52 +1,23 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>퇴직금 계산기 | 예상 퇴직금 계산 | FunnyFunny Cloud</title>
-    <meta name="description" content="평균임금·근속연수를 입력하면 예상 퇴직금을 계산합니다. 1년 이상 근무 시 30일분×재직연수. 무료 퇴직금 계산기." />
-    <meta property="og:title" content="퇴직금 계산기 | 예상 퇴직금 계산 | FunnyFunny Cloud" />
-    <meta property="og:description" content="평균임금·근속연수로 예상 퇴직금 계산. 1년당 30일분. 참고용." />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/severance/" />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Severance+Calculator" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/severance/" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1220'/><path d='M20 18h24v4H20zM20 28h20v4H20zM20 38h28v4H20z' fill='none' stroke='%2385a3ff' stroke-width='2'/><circle cx='46' cy='32' r='8' fill='%23059669'/></svg>" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #059669; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #047857 0%, #10b981 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input, .field select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-big { font-size: 26px; font-weight: 800; color: var(--accent); margin: 12px 0; }
-      .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: #10b981; text-decoration: none; }
-      body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>퇴직금 계산기 | 세후 퇴직금·퇴직소득세까지 | FunnyFunny Cloud</title>
+  <meta name="description" content="입사일과 퇴사일, 월급만 넣으면 퇴직금과 퇴직소득세, 세후 실수령액을 계산합니다. 상여금과 연차수당을 포함한 1일 평균임금도 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="퇴직금 계산기 | 세후 퇴직금·퇴직소득세까지" />
+  <meta property="og:description" content="입사일과 퇴사일, 월급만 넣으면 퇴직금과 퇴직소득세, 세후 실수령액을 계산합니다. 상여금과 연차수당을 포함한 1일 평균임금도 확인하세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/severance/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/severance/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"퇴직금 계산기","url":"https://funnyfunny.cloud/tools/severance/","description":"입사일과 퇴사일, 월급만 넣으면 퇴직금과 퇴직소득세, 세후 실수령액을 계산합니다. 상여금과 연차수당을 포함한 1일 평균임금도 확인하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 언제 받나요?","acceptedAnswer":{"@type":"Answer","text":"퇴직한 날부터 14일 안에 받아야 합니다. 서로 합의하면 날짜를 늦출 수 있습니다."}},{"@type":"Question","name":"아르바이트도 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"1년 이상 일했고 4주 평균 1주 소정근로시간이 15시간 이상이면 아르바이트도 받습니다."}},{"@type":"Question","name":"IRP로 받으면 세금이 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"IRP 계좌로 받으면 퇴직소득세를 바로 떼지 않고, 돈을 찾을 때까지 미룹니다. 이 계산기는 바로 세금을 낼 때의 금액입니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=07dbeeb2" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -58,97 +29,34 @@
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">🏦</div>
-          <div>
-            <h1>퇴직금 계산기</h1>
-            <p class="sub">평균임금·근속연수로 예상 퇴직금 계산 (1년당 30일분)</p>
-          </div>
-        </div>
-      </header>
-
-      <div class="panel">
-        <h3>입력</h3>
-        <div class="field">
-          <label>퇴직 전 3개월 총 임금 (원)</label>
-          <input type="number" id="wage3m" min="0" step="10000" placeholder="예: 15000000" value="15000000" />
-        </div>
-        <div class="field">
-          <label>위 3개월 일수 (일)</label>
-          <input type="number" id="days3m" min="1" max="92" placeholder="예: 92" value="92" />
-        </div>
-        <div class="row">
-          <div class="field">
-            <label>근속 연수 (년)</label>
-            <input type="number" id="years" min="0" max="50" value="5" />
-          </div>
-          <div class="field">
-            <label>근속 개월 (0~11)</label>
-            <input type="number" id="months" min="0" max="11" value="0" />
-          </div>
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div>1일 평균임금</div>
-          <div class="result-big" id="dailyWage"></div>
-          <div>예상 퇴직금</div>
-          <div class="result-big" id="severance"></div>
-        </div>
-        <p class="note">퇴직금 = 1일 평균임금 × 30일 × (재직일수÷365). 1년 미만·4주 평균 15시간 미만 등은 대상이 아닐 수 있습니다. 정확한 계산은 고용노동부 퇴직금 계산기를 이용하세요.</p>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>퇴직금 계산기</h1>
+  <p class="lede">입사일, 퇴사일, 월급만 있으면 됩니다. 퇴직소득세를 뺀 실제 받을 돈까지 보여드려요.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="severance" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <div class="two"><div class="f"><label for="start">입사일</label><input type="date" id="start" name="start" value="2022-03-02"></div><div class="f"><label for="end">퇴사일</label><input type="date" id="end" name="end" value="2027-03-02" aria-describedby="d-end"><small id="d-end">마지막으로 일한 날의 다음 날</small></div></div>
+      <div class="f"><label for="wageMonthly">월급 (세전)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="wageMonthly" name="wageMonthly" value="3,500,000" data-money aria-describedby="d-wageMonthly"><span class="u" aria-hidden="true">원</span></div><small id="h-wageMonthly">350만원</small><small id="d-wageMonthly">퇴직 전 3개월 평균으로 넣으세요.</small><div class="chips"><button type="button" data-for="wageMonthly" data-add="100000">+10만</button><button type="button" data-for="wageMonthly" data-add="1000000">+100만</button><button type="button" data-for="wageMonthly" data-add="0">지우기</button></div></div>
+      <details class="more"><summary>상여금·연차수당이 있어요</summary><div><div class="f"><label for="bonus">최근 1년 상여금</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="bonus" name="bonus" value="0" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="leavePay">최근 1년 연차수당</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="leavePay" name="leavePay" value="0" data-money aria-describedby="d-leavePay"><span class="u" aria-hidden="true">원</span></div><small id="d-leavePay">전년도 미사용 연차로 받은 수당</small></div></div></details>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">세금 떼고 받는 퇴직금</p><p class="m-value">17,337,739원</p><p class="m-note">세전 1,750만 9,589원</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.9902"></i><i class="c1" style="flex-grow:0.0098"></i></div><p class="m-key"><span class="c0">실수령 99%</span><span class="c1">세금 1%</span></p><dl><div><dt>재직일수</dt><dd>1,826일</dd></div><div><dt>1일 평균임금</dt><dd>116,667원</dd></div><div><dt>세전 퇴직금</dt><dd>17,509,589원</dd></div><div><dt>퇴직소득세(지방세 포함)</dt><dd>-171,850원</dd></div></dl><dl class="m-total"><div><dt>하루 더 다니면</dt><dd>+9,589원</dd></div></dl></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/severance-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/tax/">세금 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-
-    <script>
-      (function(){
-        function fmt(n) { return Math.round(n).toLocaleString() + "원"; }
-        var wage3m = document.getElementById("wage3m");
-        var days3m = document.getElementById("days3m");
-        var years = document.getElementById("years");
-        var months = document.getElementById("months");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var dailyWageEl = document.getElementById("dailyWage");
-        var severanceEl = document.getElementById("severance");
-        var btnShare = document.getElementById("btnShare");
-        var shareToast = document.getElementById("tool-share-toast");
-
-        btnCalc.addEventListener("click", function(){
-          var w = parseFloat(wage3m.value) || 0;
-          var d = parseInt(days3m.value, 10) || 90;
-          var y = parseInt(years.value, 10) || 0;
-          var m = parseInt(months.value, 10) || 0;
-          if (w <= 0 || d <= 0) { result.classList.remove("show"); return; }
-          var daily = w / d;
-          var totalDays = y * 365 + m * 30;
-          if (totalDays < 365) { result.classList.remove("show"); return; }
-          var pay = daily * 30 * (totalDays / 365);
-          dailyWageEl.textContent = fmt(daily);
-          severanceEl.textContent = fmt(pay);
-          result.classList.add("show");
-        });
-
-        btnShare.addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ shareToast.textContent = "복사했어요"; shareToast.style.display = "inline"; setTimeout(function(){ shareToast.style.display = "none"; }, 1500); });
-          try { if (window.amplitude) window.amplitude.track("share_click", { method: "copy", tool: "severance" }); } catch(e){}
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/unemployment/" data-next="unemployment"><strong>📋 실업급여 계산기</strong>월급과 고용보험 가입 기간을 넣으면 하루 얼마를 며칠 동안 받는지 알려드려요.</a></li><li><a href="/tools/annual-leave/" data-next="annual-leave"><strong>🏖️ 연차 계산기</strong>입사일을 넣으면 연차가 며칠 생겼는지, 다음 연차는 언제 생기는지 알려드려요.</a></li><li><a href="/tools/saving/" data-next="saving"><strong>🐷 예금 적금 이자 계산기</strong>세금을 뺀 진짜 이자를 계산합니다.</a></li></ul></section>
+  
+  <section><h2>월급·근속연수별 세전 퇴직금</h2><p>상여금과 연차수당이 없고 3개월 일수가 92일일 때의 금액입니다.</p><div class="scroll"><table><thead><tr><th scope="col">월급</th><th scope="col">1년</th><th scope="col">3년</th><th scope="col">5년</th><th scope="col">10년</th></tr></thead><tbody><tr><th scope="row">250만원</th><td>2,445,652원</td><td>7,336,957원</td><td>12,228,261원</td><td>24,456,522원</td></tr><tr><th scope="row">300만원</th><td>2,934,783원</td><td>8,804,348원</td><td>14,673,913원</td><td>29,347,826원</td></tr><tr><th scope="row">350만원</th><td>3,423,913원</td><td>10,271,739원</td><td>17,119,565원</td><td>34,239,130원</td></tr><tr><th scope="row">400만원</th><td>3,913,043원</td><td>11,739,130원</td><td>19,565,217원</td><td>39,130,435원</td></tr><tr><th scope="row">500만원</th><td>4,891,304원</td><td>14,673,913원</td><td>24,456,522원</td><td>48,913,043원</td></tr></tbody></table></div></section>
+  <section><h2>퇴직금 계산 방법</h2><p>퇴직금은 1일 평균임금 × 30일 × 재직일수 ÷ 365입니다. 1일 평균임금은 퇴직 전 3개월 임금을 그 기간의 날짜 수로 나눈 값입니다. 최근 1년 상여금과 연차수당은 12분의 3만 더합니다.</p><p>평균임금이 통상임금보다 적으면 통상임금으로 계산해야 합니다. 퇴직 직전에 휴직했거나 무급휴가를 썼다면 이 계산기보다 많이 나올 수 있어요.</p></section>
+  <section><h2>퇴사일을 하루 바꾸면</h2><p>재직 364일이면 퇴직금이 없고 365일이면 약 한 달 치가 생깁니다. 1년에 가깝다면 퇴사일부터 확인하세요.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>퇴직금은 언제 받나요?</summary><p>퇴직한 날부터 14일 안에 받아야 합니다. 서로 합의하면 날짜를 늦출 수 있습니다.</p></details><details><summary>아르바이트도 받을 수 있나요?</summary><p>1년 이상 일했고 4주 평균 1주 소정근로시간이 15시간 이상이면 아르바이트도 받습니다.</p></details><details><summary>IRP로 받으면 세금이 어떻게 되나요?</summary><p>IRP 계좌로 받으면 퇴직소득세를 바로 떼지 않고, 돈을 찾을 때까지 미룹니다. 이 계산기는 바로 세금을 낼 때의 금액입니다.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인 · <a href="https://funnyfunny.cloud/guide/severance-how/">사용 가이드</a></p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=f4997817"></script>
 </body>
 </html>

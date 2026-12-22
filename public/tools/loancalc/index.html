@@ -1,56 +1,23 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>대출 이자·상환 계산기 | 원리금 균등·원금 균등 | FunnyFunny Cloud</title>
-    <meta name="description" content="대출원금, 연이자율, 기간을 입력하면 월 상환액·총 이자·총 상환액을 계산합니다. 원리금 균등·원금 균등 상환 방식 지원. 무료 대출 이자 계산기." />
-    <meta property="og:title" content="대출 이자·상환 계산기 | 원리금 균등·원금 균등 | FunnyFunny Cloud" />
-    <meta property="og:description" content="대출 이자·월 상환액·총 상환액 계산. 원리금 균등·원금 균등. 무료." />
-    <meta property="og:url" content="https://funnyfunny.cloud/tools/loancalc/" />
-    <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Loan+Calculator" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/loancalc/" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1220'/><path d='M20 18h24v4H20zM20 28h18v4H20zM20 38h24v4H20z' fill='none' stroke='%2385a3ff' stroke-width='2'/><circle cx='44' cy='32' r='8' fill='%2310b981'/></svg>" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-    <style>
-      :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #818cf8; --border: #334155; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-      .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 80px; }
-      header { margin-bottom: 20px; }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #047857 0%, #059669 100%); display: grid; place-items: center; font-size: 22px; }
-      h1 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
-      .sub { margin: 0; color: var(--muted); font-size: 14px; }
-      .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-      .panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .field { margin-bottom: 14px; }
-      .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-      .field input, .field select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 14px; }
-      .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--accent); color: #fff; }
-      .btn:hover { filter: brightness(1.1); }
-      .result { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-      .result.show { display: block; }
-      .result-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
-      .result-item:last-child { border-bottom: none; }
-      .result-item .v { font-size: 18px; font-weight: 700; color: var(--accent); }
-      .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
-      .footer-links { max-width: 560px; margin: 16px auto; padding: 0 14px; text-align: center; font-size: 14px; }
-.footer-links a { color: var(--accent, #818cf8); text-decoration: none; }
-      .footer-links a { color: var(--accent); text-decoration: none; }
-      body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-      .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    </style>
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>대출 이자 계산기 | 월 상환액·원리금균등·거치기간 | FunnyFunny Cloud</title>
+  <meta name="description" content="대출 원금과 금리, 기간으로 월 상환액과 총 이자를 계산합니다. 원리금균등·원금균등·만기일시를 비교하고 매달 더 갚을 때 아끼는 이자도 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="대출 이자 계산기 | 월 상환액·원리금균등·거치기간" />
+  <meta property="og:description" content="대출 원금과 금리, 기간으로 월 상환액과 총 이자를 계산합니다. 원리금균등·원금균등·만기일시를 비교하고 매달 더 갚을 때 아끼는 이자도 확인하세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/loancalc/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/loancalc/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"대출 이자 계산기","url":"https://funnyfunny.cloud/tools/loancalc/","description":"대출 원금과 금리, 기간으로 월 상환액과 총 이자를 계산합니다. 원리금균등·원금균등·만기일시를 비교하고 매달 더 갚을 때 아끼는 이자도 확인하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"은행 금액과 조금 다른 이유는 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"은행은 실제 날짜 수로 이자를 계산하거나 원 단위를 다르게 처리합니다. 첫 회차 이자도 대출 실행일에 따라 달라집니다."}},{"@type":"Question","name":"거치 기간을 두면 손해인가요?","acceptedAnswer":{"@type":"Answer","text":"처음 내는 돈은 줄지만 총 이자가 늘고, 거치가 끝난 뒤 매달 갚을 돈도 커집니다."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=07dbeeb2" />
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -62,122 +29,35 @@
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="wrap">
-      <header>
-        <div class="brand">
-          <div class="brand-badge">💰</div>
-          <div>
-            <h1>대출 이자·상환 계산기</h1>
-            <p class="sub">원리금 균등·원금 균등으로 월 상환액과 총 이자 계산</p>
-          </div>
-        </div>
-      </header>
-
-      <div class="panel">
-        <h3>대출 조건</h3>
-        <div class="field">
-          <label>대출 원금 (원)</label>
-          <input type="number" id="principal" min="1" step="100000" placeholder="예: 300000000" value="100000000" />
-        </div>
-        <div class="row">
-          <div class="field">
-            <label>연 이자율 (%)</label>
-            <input type="number" id="rate" min="0" max="30" step="0.01" placeholder="예: 4.5" value="4.5" />
-          </div>
-          <div class="field">
-            <label>대출 기간 (개월)</label>
-            <input type="number" id="months" min="1" max="600" placeholder="예: 360" value="360" />
-          </div>
-        </div>
-        <div class="field">
-          <label>상환 방식</label>
-          <select id="type">
-            <option value="equal">원리금 균등 (매월 동일 상환액)</option>
-            <option value="principal">원금 균등 (매월 원금 동일, 이자 감소)</option>
-          </select>
-        </div>
-        <button type="button" class="btn" id="btnCalc">계산하기</button>
-        <div class="result" id="result">
-          <div class="result-item"><span>월 상환액</span><span class="v" id="monthlyPay"></span></div>
-          <div class="result-item"><span>총 이자</span><span class="v" id="totalInterest"></span></div>
-          <div class="result-item"><span>총 상환액</span><span class="v" id="totalPay"></span></div>
-        </div>
-        <p class="note">참고용입니다. 실제 대출 조건은 금융사에 확인하세요.</p>
-      </div>
+<div id="m-mini" aria-hidden="true" hidden></div>
+<main class="m">
+  <h1>대출 이자 계산기</h1>
+  <p class="lede">매달 갚을 돈과 총 이자를 보여드려요. 매달 조금 더 갚으면 이자가 얼마나 줄어드는지도 확인할 수 있습니다.</p>
+  <div class="m-calc">
+    <form id="m-form" data-tool="loancalc" autocomplete="off">
+      <p id="m-carried" hidden></p>
+      <div class="f"><label for="principal">대출 원금</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="principal" name="principal" value="200,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-principal">2억원</small><div class="chips"><button type="button" data-for="principal" data-add="10000000">+1,000만</button><button type="button" data-for="principal" data-add="100000000">+1억</button><button type="button" data-for="principal" data-add="0">지우기</button></div></div>
+      <div class="two"><div class="f"><label for="rate">연 이자율</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="rate" name="rate" value="4.5"><span class="u" aria-hidden="true">%</span></div></div><div class="f"><label for="years">대출 기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="years" name="years" value="30"><span class="u" aria-hidden="true">년</span></div></div></div>
+      <fieldset class="f"><legend>상환 방식</legend><div class="seg"><label><input type="radio" name="type" value="equal" checked><span>원리금균등</span></label><label><input type="radio" name="type" value="principal"><span>원금균등</span></label><label><input type="radio" name="type" value="bullet"><span>만기일시</span></label></div></fieldset>
+      <div data-show="type=equal|principal"><div class="two"><div class="f"><label for="grace">거치 기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="grace" name="grace" value="0" aria-describedby="d-grace"><span class="u" aria-hidden="true">년</span></div><small id="d-grace">이자만 내는 기간</small></div><div class="f"><label for="extra">매달 더 갚을 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="extra" name="extra" value="100,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-extra">10만원</small></div></div></div>
+    </form>
+    <div class="m-side">
+      <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">매달 갚을 돈</p><p class="m-value">1,013,371원</p><p class="m-note">30년 동안 이자만 1억 6,481만 3,423원</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.5482"></i><i class="c1" style="flex-grow:0.4518"></i></div><p class="m-key"><span class="c0">원금 54.8%</span><span class="c1">이자 45.2%</span></p><dl><div><dt>대출 원금</dt><dd>200,000,000원</dd></div><div><dt>총 이자</dt><dd>164,813,423원</dd></div><div><dt>마지막 달</dt><dd>1,013,371원</dd></div></dl><dl class="m-total"><div><dt>총 상환액</dt><dd>364,813,423원</dd></div></dl><p class="m-tip">매달 10만원 더 갚으면 이자 3,174만 5,466원을 아끼고 5년 먼저 끝나요. 중도상환수수료는 뺀 값입니다.</p></div>
+      
+      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <p id="m-toast" role="status"></p>
     </div>
-
-    <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-
-    <div class="footer-links">
-      <a href="https://funnyfunny.cloud/guide/loancalc-how/">사용 가이드</a> · <a href="https://funnyfunny.cloud/tools/tax/">세금 계산기</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a>
-    </div>
-    <div id="tool-share-block">
-      <button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-
-    <script>
-      (function(){
-        function fmt(n) { return Math.round(n).toLocaleString() + "원"; }
-        function PMT(r, n, pv) {
-          if (r === 0) return pv / n;
-          return pv * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-        }
-        var principal = document.getElementById("principal");
-        var rate = document.getElementById("rate");
-        var months = document.getElementById("months");
-        var type = document.getElementById("type");
-        var btnCalc = document.getElementById("btnCalc");
-        var result = document.getElementById("result");
-        var monthlyPayEl = document.getElementById("monthlyPay");
-        var totalInterestEl = document.getElementById("totalInterest");
-        var totalPayEl = document.getElementById("totalPay");
-        var btnShare = document.getElementById("btnShare");
-        var shareToast = document.getElementById("tool-share-toast");
-
-        btnCalc.addEventListener("click", function(){
-          var p = parseFloat(principal.value) || 0;
-          var annual = parseFloat(rate.value) || 0;
-          var n = parseInt(months.value, 10) || 0;
-          if (p <= 0 || n <= 0) { result.classList.remove("show"); return; }
-          var r = annual / 100 / 12;
-          var monthlyPay, totalInterest, totalPay;
-          if (type.value === "equal") {
-            monthlyPay = PMT(r, n, p);
-            totalPay = monthlyPay * n;
-            totalInterest = totalPay - p;
-          } else {
-            var principalPerMonth = p / n;
-            totalInterest = 0;
-            var balance = p;
-            for (var i = 0; i < n; i++) {
-              totalInterest += balance * r;
-              balance -= principalPerMonth;
-            }
-            var firstPay = principalPerMonth + p * r;
-            monthlyPayEl.textContent = "첫달 " + fmt(firstPay) + " → 감소";
-            totalPay = p + totalInterest;
-            totalPayEl.textContent = fmt(totalPay);
-            totalInterestEl.textContent = fmt(totalInterest);
-            result.classList.add("show");
-            return;
-          }
-          monthlyPayEl.textContent = fmt(monthlyPay);
-          totalInterestEl.textContent = fmt(totalInterest);
-          totalPayEl.textContent = fmt(totalPay);
-          result.classList.add("show");
-        });
-
-        btnShare.addEventListener("click", function(){
-          if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){ shareToast.textContent = "복사했어요"; shareToast.style.display = "inline"; setTimeout(function(){ shareToast.style.display = "none"; }, 1500); });
-          try { if (window.amplitude) window.amplitude.track("share_click", { method: "copy", tool: "loancalc" }); } catch(e){}
-        });
-      })();
-    </script>
-  <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  </div>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/rent/" data-next="rent"><strong>🏠 전월세 전환 계산기</strong>전세와 월세 중 매달 나가는 돈이 적은 쪽을 비교해 보세요.</a></li><li><a href="/tools/realtor-fee/" data-next="realtor-fee"><strong>🏢 중개수수료 계산기</strong>법으로 정한 복비 상한을 계산합니다.</a></li><li><a href="/tools/salary-tax/" data-next="salary-tax"><strong>🧾 연봉 실수령액 계산기</strong>연봉을 넣으면 4대보험과 세금을 뺀 월급이 바로 나옵니다.</a></li></ul></section>
+  <section><h2>연도별 상환표</h2><div id="m-schedule" class="scroll" tabindex="0" aria-label="연도별 상환표"><table><thead><tr><th scope="col">연차</th><th scope="col">갚은 원금</th><th scope="col">낸 이자</th><th scope="col">남은 원금</th></tr></thead><tbody><tr><th scope="row">1년</th><td>3,226,453원</td><td>8,933,994원</td><td>196,773,547원</td></tr><tr><th scope="row">2년</th><td>3,374,676원</td><td>8,785,771원</td><td>193,398,871원</td></tr><tr><th scope="row">3년</th><td>3,529,708원</td><td>8,630,739원</td><td>189,869,162원</td></tr><tr><th scope="row">4년</th><td>3,691,862원</td><td>8,468,585원</td><td>186,177,300원</td></tr><tr><th scope="row">5년</th><td>3,861,466원</td><td>8,298,982원</td><td>182,315,834원</td></tr><tr><th scope="row">6년</th><td>4,038,861원</td><td>8,121,587원</td><td>178,276,973원</td></tr><tr><th scope="row">7년</th><td>4,224,405원</td><td>7,936,042원</td><td>174,052,568원</td></tr><tr><th scope="row">8년</th><td>4,418,474원</td><td>7,741,974원</td><td>169,634,094원</td></tr><tr><th scope="row">9년</th><td>4,621,458원</td><td>7,538,990원</td><td>165,012,636원</td></tr><tr><th scope="row">10년</th><td>4,833,767원</td><td>7,326,681원</td><td>160,178,870원</td></tr><tr><th scope="row">11년</th><td>5,055,829원</td><td>7,104,618원</td><td>155,123,041원</td></tr><tr><th scope="row">12년</th><td>5,288,093원</td><td>6,872,354원</td><td>149,834,947원</td></tr><tr><th scope="row">13년</th><td>5,531,027원</td><td>6,629,420원</td><td>144,303,920원</td></tr><tr><th scope="row">14년</th><td>5,785,122원</td><td>6,375,326원</td><td>138,518,799원</td></tr><tr><th scope="row">15년</th><td>6,050,889원</td><td>6,109,558원</td><td>132,467,910원</td></tr><tr><th scope="row">16년</th><td>6,328,866원</td><td>5,831,582원</td><td>126,139,044원</td></tr><tr><th scope="row">17년</th><td>6,619,613원</td><td>5,540,835원</td><td>119,519,431원</td></tr><tr><th scope="row">18년</th><td>6,923,717원</td><td>5,236,731원</td><td>112,595,715원</td></tr><tr><th scope="row">19년</th><td>7,241,791원</td><td>4,918,656원</td><td>105,353,924원</td></tr><tr><th scope="row">20년</th><td>7,574,478원</td><td>4,585,970원</td><td>97,779,446원</td></tr><tr><th scope="row">21년</th><td>7,922,448원</td><td>4,238,000원</td><td>89,856,998원</td></tr><tr><th scope="row">22년</th><td>8,286,404원</td><td>3,874,044원</td><td>81,570,595원</td></tr><tr><th scope="row">23년</th><td>8,667,080원</td><td>3,493,368원</td><td>72,903,515원</td></tr><tr><th scope="row">24년</th><td>9,065,244원</td><td>3,095,204원</td><td>63,838,271원</td></tr><tr><th scope="row">25년</th><td>9,481,699원</td><td>2,678,748원</td><td>54,356,572원</td></tr><tr><th scope="row">26년</th><td>9,917,287원</td><td>2,243,160원</td><td>44,439,285원</td></tr><tr><th scope="row">27년</th><td>10,372,885원</td><td>1,787,562원</td><td>34,066,400원</td></tr><tr><th scope="row">28년</th><td>10,849,414원</td><td>1,311,033원</td><td>23,216,986원</td></tr><tr><th scope="row">29년</th><td>11,347,834원</td><td>812,613원</td><td>11,869,152원</td></tr><tr><th scope="row">30년</th><td>11,869,152원</td><td>291,296원</td><td>0원</td></tr></tbody></table></div></section>
+  <section><h2>1억원을 30년 빌리면</h2><p>금리별로 비교한 원리금균등 상환액입니다.</p><div class="scroll"><table><thead><tr><th scope="col">금리</th><th scope="col">월 상환액</th><th scope="col">총 이자</th></tr></thead><tbody><tr><th scope="row">3%</th><td>421,604원</td><td>51,777,452원</td></tr><tr><th scope="row">3.5%</th><td>449,045원</td><td>61,656,088원</td></tr><tr><th scope="row">4%</th><td>477,415원</td><td>71,869,506원</td></tr><tr><th scope="row">4.5%</th><td>506,685원</td><td>82,406,712원</td></tr><tr><th scope="row">5%</th><td>536,822원</td><td>93,255,784원</td></tr><tr><th scope="row">5.5%</th><td>567,789원</td><td>104,404,040원</td></tr><tr><th scope="row">6%</th><td>599,551원</td><td>115,838,189원</td></tr></tbody></table></div></section>
+  <section><h2>어떤 상환 방식이 유리한가요</h2><p>총 이자는 원금균등이 가장 적고 만기일시가 가장 많습니다. 대신 원금균등은 처음 내는 돈이 가장 큽니다. 매달 같은 금액으로 예산을 짜고 싶다면 원리금균등이 맞습니다.</p></section>
+  <section><h2>계산할 때 빠진 것</h2><p>금리가 만기까지 같다고 보고 계산했습니다. 변동금리라면 1%포인트 높은 금리도 넣어 보세요. 인지세, 보증료, 중도상환수수료는 넣지 않았습니다.</p></section>
+  <section class="faq"><h2>자주 묻는 질문</h2><details><summary>은행 금액과 조금 다른 이유는 뭔가요?</summary><p>은행은 실제 날짜 수로 이자를 계산하거나 원 단위를 다르게 처리합니다. 첫 회차 이자도 대출 실행일에 따라 달라집니다.</p></details><details><summary>거치 기간을 두면 손해인가요?</summary><p>처음 내는 돈은 줄지만 총 이자가 늘고, 거치가 끝난 뒤 매달 갚을 돈도 커집니다.</p></details></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인 · <a href="https://funnyfunny.cloud/guide/loancalc-how/">사용 가이드</a></p></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<script type="module" src="/assets/money/app.js?v=f4997817"></script>
 </body>
 </html>
