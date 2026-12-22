@@ -52,7 +52,8 @@ export default function sitemap() {
       fs.readFileSync(path.join(process.cwd(), "scripts", "arcade-slugs.json"), "utf8")
     )
   );
-  const toolSlugs = getToolSlugsFromFs().filter(
+  const moved = JSON.parse(fs.readFileSync(path.join(process.cwd(), "scripts", "hub", "moved.json"), "utf8")).tools;
+  const toolSlugs = getToolSlugsFromFs().filter((slug) => !moved[slug]).filter(
     (slug) => slug === "arcade" || (slug !== "random" && !arcadeSlugs.has(slug))
   );
   const toolUrls = toolSlugs.map((slug) => ({

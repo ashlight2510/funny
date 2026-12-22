@@ -1,43 +1,34 @@
 import { HeaderSimple } from "../components/HeaderSimple";
 import { FooterSimple } from "../components/FooterSimple";
 import { getTests, getToolPath, hrefToSlug } from "../lib/services";
+import { EGG_LIST } from "../lib/eggTests.js";
 
 const BASE = "https://funnyfunny.cloud";
 
 export const metadata = {
-  title: "무료 테스트·체크 모음 | 자산·커피·생산성·마음·휴식",
+  title: "무료 심리테스트 모음 | 알에서 태어나는 나를 닮은 동물",
   description:
-    "자산 방탄 지수, 커피 중독 테스트, 생산성 체크, 휴식 체크, 마음 컨디션, EGO 테스트, 탈모 로드맵, BMI·다이어트 등 무료 테스트·진단·체크 모음. 심리테스트, 오늘 컨디션 체크까지.",
-  keywords: [
-    "무료 테스트",
-    "심리테스트",
-    "자산 방탄 지수",
-    "커피 중독 테스트",
-    "생산성 체크",
-    "휴식 체크",
-    "휴식 체크 방법",
-    "쉬어도 될까",
-    "EGO 테스트",
-    "BMI 테스트",
-  ],
+    "회사 동물, 카톡 말투, 여행 유형, 소비 유형, 번아웃, 꼰대력까지. 질문에 답하면 3D 알이 깨지고 나를 닮은 동물이 태어나는 무료 테스트 모음입니다. 가입 없이 바로 해 보세요.",
+  keywords: ["심리테스트", "무료 테스트", "성향 테스트", "유형 테스트", "카톡 말투 테스트", "꼰대 테스트", "번아웃 테스트", "맞춤법 테스트"],
   alternates: { canonical: "/tests/" },
   openGraph: {
     type: "website",
     url: `${BASE}/tests/`,
-    title: "무료 테스트·체크 모음 | 자산·커피·생산성·마음",
-    description: "자산·커피·생산성·마음·휴식·탈모 등 무료 테스트·진단 모음.",
+    title: "나를 닮은 동물이 알에서 태어나는 무료 테스트",
+    description: "질문에 답하면 알이 깨져요. 동물 친구 64마리를 모아 보세요.",
+    images: [`${BASE}/assets/quiz/pets/office-animal-og.jpg`],
     siteName: "FunnyFunny Cloud",
   },
   robots: { index: true, follow: true },
 };
 
-const FEATURED_TEST_SLUGS = ["rest", "product", "money", "bmi", "dailycheck", "senseyear"];
+const EGGS = new Set([...EGG_LIST.map((t) => t.slug), "dogam"]);
 
 const itemListJsonLd = (items) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "무료 테스트·체크 모음",
-  description: "자산·커피·생산성·마음·휴식 등 무료 테스트·진단·체크 목록",
+  name: "무료 테스트 모음",
+  description: "알 깨기 테스트와 생활 체크 목록",
   numberOfItems: items.length,
   itemListElement: items.map((t, i) => ({
     "@type": "ListItem",
@@ -49,56 +40,41 @@ const itemListJsonLd = (items) => ({
 
 export default function TestsPage() {
   const tools = getTests("ko");
-  const featured = tools.filter((t) =>
-    FEATURED_TEST_SLUGS.includes(hrefToSlug(t.href))
-  );
+  const others = tools.filter((t) => !EGGS.has(hrefToSlug(t.href)));
   const jsonLd = itemListJsonLd(tools);
   return (
     <div className="pavilion-bg flex min-h-dvh flex-col text-[var(--ink)]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeaderSimple />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <h1 className="font-play text-3xl sm:text-4xl">
-          무료 테스트·체크 모음 <span className="text-[var(--mint)] font-bold">({tools.length}개)</span>
-        </h1>
-        <p className="mt-2 text-[var(--muted-on-paper)]">
-          자산·커피·생산성·마음·휴식·탈모 등 한눈에.
+        <h1 className="font-display text-4xl sm:text-5xl leading-tight">알 속에 누가 있을까요?</h1>
+        <p className="mt-3 max-w-xl break-keep text-base leading-relaxed text-[var(--muted-on-paper)]">
+          질문에 답할 때마다 알에 금이 갑니다. 마지막 질문이 끝나면 나를 닮은 동물이 태어나요.
         </p>
-        <p className="mt-4 text-[var(--muted-on-paper)] text-sm max-w-2xl">
-          자산 방탄 지수, 커피·생산성·휴식 체크, EGO·마음 컨디션, 탈모 로드맵, BMI·다이어트, 
-          연말 감각년도 등 무료로 할 수 있는 심리테스트·진단·체크만 모았습니다.
+        <p className="mt-3">
+          <a href="/tools/dogam/" className="link-coral">🥚 내 도감 보기</a>
         </p>
-        {featured.length > 0 && (
-          <section className="mt-8">
-            <h2 className="font-play text-xl text-[var(--ink)] mb-3">
-              인기·시즌 추천 테스트
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {featured.map((t) => {
-                const slug = hrefToSlug(t.href);
-                const path = getToolPath(slug);
-                return (
-                  <li key={slug}>
-                    <a
-                      href={path}
-                      className="tool-card block p-4"
-                    >
-                      <span className="text-lg mr-2">{t.icon}</span>
-                      <span className="font-play text-[var(--ink)]">{t.title}</span>
-                      <p className="mt-1 text-sm text-[var(--muted-on-paper)] line-clamp-2">
-                        {t.desc}
-                      </p>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-        <section className="mt-8">
-          <h2 className="font-play text-xl text-[var(--ink)] mb-3">전체 테스트·체크 ({tools.length}개)</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {EGG_LIST.map((t, i) => (
+            <li key={t.slug}>
+              <a href={getToolPath(t.slug)} className="block h-full overflow-hidden rounded-[14px] border-2 border-[var(--ink)] bg-[var(--paper)] transition hover:-translate-y-0.5">
+                <div className="flex" style={{ background: t.bg }}>
+                  {[1, 2, 3].map((k) => (
+                    <img key={k} src={`/assets/quiz/pets/${t.slug}-${k}.jpg`} alt="" width="480" height="480" loading={i < 2 ? "eager" : "lazy"} className="h-auto w-1/3" />
+                  ))}
+                </div>
+                <div className="p-4">
+                  <strong className="font-play block text-xl font-normal">{t.name}</strong>
+                  <span className="mt-1 block text-[15px] leading-relaxed text-[var(--muted-on-paper)]">{t.line}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <section className="mt-14">
+          <h2 className="font-play text-xl text-[var(--ink)] mb-3">생활 체크 {others.length}가지</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
-          {tools.map((t) => {
+          {others.map((t) => {
             const slug = hrefToSlug(t.href);
             const path = getToolPath(slug);
             return (

@@ -97,6 +97,12 @@ async function main() {
     }
 
     const destPath = path.join(PUBLIC_TOOLS, slug);
+    // 리뉴얼한 페이지는 public/tools 가 원본이다. 상위 폴더의 옛 버전으로 덮어쓰지 않는다.
+    const destIndex = path.join(destPath, "index.html");
+    if (fs.existsSync(destIndex) && /data-ff-renewed/.test(fs.readFileSync(destIndex, "utf8").slice(0, 300))) {
+      skipped++;
+      continue;
+    }
     copyRecursive(sourcePath, destPath);
     console.log("Copied:", slug, "<-", sourceDirName);
     copied++;

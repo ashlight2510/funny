@@ -18,7 +18,7 @@ for (const g of games) {
   const ld = [{ "@context": "https://schema.org", "@type": "WebApplication", name: g.name, url, description: g.desc, applicationCategory: "GameApplication", operatingSystem: "Web", inLanguage: "ko", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }, { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
   const seg = (s) => `<fieldset data-seg><legend>${s.label}</legend><div class="seg">${s.opts.map(([v, l]) => `<label><input type="radio" name="${s.name}" value="${v}" data-lock${v === s.value ? " checked" : ""}><span>${l}</span></label>`).join("")}</div></fieldset>`;
   const html = `<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

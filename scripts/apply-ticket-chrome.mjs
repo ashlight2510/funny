@@ -86,6 +86,7 @@ for (const name of fs.readdirSync(TOOLS)) {
     continue;
   }
   let html = fs.readFileSync(file, "utf8");
+  if (/data-ff-renewed/.test(html.slice(0, 300))) continue;
   if (isArcadeRedirect(html)) {
     skippedRedirect++;
     continue;

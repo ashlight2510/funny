@@ -1,0 +1,52 @@
+// 리뉴얼 페이지 틀. page()가 완성된 HTML 문자열을 돌려준다.
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), SITE = "https://funnyfunny.cloud";
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+export const ver = (p) => `${p}?v=${crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, "public", p))).digest("hex").slice(0, 8)}`;
+export const AD = `<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
+export const nextList = (items, h = "이어서 해 보세요") => `<section><h2>${h}</h2><ul class="next">${items.map(([slug, name, line]) => `<li><a href="/tools/${slug}/"><strong>${name}</strong>${line}</a></li>`).join("")}</ul></section>`;
+export const faqList = (faq) => `<section class="faq"><h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`;
+/** o: {slug,title,desc,name,cat,faq,head,body,script,image} */
+export function page(o) {
+  const url = `${SITE}/tools/${o.slug}/`, ld = [{ "@context": "https://schema.org", "@type": "WebApplication", name: o.name, url, description: o.desc, applicationCategory: o.cat || "UtilitiesApplication", operatingSystem: "Web", inLanguage: "ko", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }];
+  if (o.faq?.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: o.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+  return `<!DOCTYPE html>
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(o.title)} | FunnyFunny Cloud</title>
+  <meta name="description" content="${esc(o.desc)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${esc(o.title)}" />
+  <meta property="og:description" content="${esc(o.desc)}" />
+  <meta property="og:url" content="${url}" />${o.image ? `\n  <meta property="og:image" content="${SITE}${o.image}" />\n  <meta name="twitter:card" content="summary_large_image" />` : ""}
+  <link rel="canonical" href="${url}" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="${ver("/assets/kit/kit.css")}" />${o.head ? "\n" + o.head : ""}
+</head>
+<body>
+<!-- ff-ticket-chrome -->
+<div class="ff-awning" data-ff-ticket-chrome="1"></div>
+<div class="ff-chrome" data-ff-ticket-chrome="1">
+  <a class="ff-brand" href="${SITE}/">FUNNYFUNNY <span>CLOUD</span></a>
+  <div class="ff-links">
+    <a href="${SITE}/calculators/">계산기</a>
+    <a href="${SITE}/tests/">테스트</a>
+    <a href="${SITE}/games/">놀이</a>
+    <a href="${SITE}/">홈</a>
+  </div>
+</div>
+<main class="k">
+${o.body}
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="${SITE}/">← FunnyFunny Cloud</a> · <a href="${SITE}/games/">3D로 놀기</a></div>
+${o.script || ""}
+</body>
+</html>
+`;
+}
+export function write(slug, html) { const d = path.join(ROOT, "public/tools", slug); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), html); }
