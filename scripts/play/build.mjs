@@ -73,7 +73,7 @@ ${[files[g.js], ...deps[g.js]].map((f) => `  <link rel="modulepreload" href="/as
     ${g.segs.map(seg).join("")}
     ${n ? `<div class="names"><label for="names">${n.label} <span id="ncount"></span></label><textarea id="names" rows="5" data-store="${n.store}" data-max="${n.max}" data-unit="${n.unit ?? "명"}" data-lock spellcheck="false">${n.value.split(", ").join("\n")}</textarea><small>한 줄에 하나씩, 최대 ${n.max}${n.unit ?? "명"}. 이 기기에만 저장돼요.</small>${n.check ? `<label class="ck"><input type="checkbox" id="${n.check[0]}">${n.check[1]}</label>` : ""}<label class="ck"><input type="checkbox" id="withnames">공유할 때 목록도 함께 보내기</label></div>` : ""}
     <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
-    <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
+    <div id="histbox" hidden><h2>내 기록</h2><p id="rec"></p><div id="bookbox" hidden><h3 id="bookt"></h3><ul id="book"></ul></div><ol id="hist"></ol><button type="button" id="recdel" class="ghost">기록 지우기</button></div>
   </div>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <div class="txt">

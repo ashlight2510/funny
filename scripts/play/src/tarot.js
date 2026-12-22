@@ -35,11 +35,12 @@ boot((st, ui) => {
   st.onTick((dt, t) => { for (const c of cards) if (!picked.includes(c) && resolve) { const s = spot(c.i), up = hover === c ? .35 : 0; c.g.position.y += (s.y + up - c.g.position.y) * .2; c.g.position.z += (s.z + up - c.g.position.z) * .2; } });
   const at = (e) => st.hit(e, cards.filter((c) => !picked.includes(c)).map((c) => c.g))?.object.parent.userData.c;
   st.renderer.domElement.addEventListener("pointermove", (e) => { if (resolve) { hover = at(e); st.renderer.domElement.style.cursor = hover ? "pointer" : ""; } }); st.renderer.domElement.addEventListener("click", (e) => { const c = at(e); if (c) choose(c); });
+  ui.book("만난 카드", D.map((d) => d[0]));
   spread().then(() => ui.hint("카드 섞기를 누르고, 마음이 가는 카드를 고르세요"));
   ui.onGo(async () => {
     ui.clear(); ui.$("#reading").replaceChildren(); ui.lock(true, "카드 섞는 중"); await spread(); const n = need(); ui.go.textContent = "카드를 고르세요"; ui.hint(n === 1 ? "마음이 가는 카드 한 장을 누르세요" : "과거, 현재, 미래 순서로 세 장을 누르세요"); ui.$("#auto").hidden = false;
-    await new Promise((ok) => { resolve = ok; }); ui.$("#auto").hidden = true; const names = n === 1 ? ["오늘"] : ["과거", "현재", "미래"]; ui.result(picked.map((c) => D[c.id][0]).join(" · "), n === 1 ? D[picked[0].id][1] : "아래에서 풀이를 읽어 보세요", { log: "big", mood: null });
-    ui.$("#reading").replaceChildren(...picked.map((c, i) => { const li = document.createElement("li"); li.append(Object.assign(document.createElement("b"), { textContent: `${names[i]}: ${D[c.id][0]}` }), `${D[c.id][1]}. ${D[c.id][2]}`); return li; })); ui.hint(""); ui.lock(false, "다시 섞기");
+    await new Promise((ok) => { resolve = ok; }); ui.$("#auto").hidden = true; const names = n === 1 ? ["오늘"] : ["과거", "현재", "미래"]; ui.result(picked.map((c) => D[c.id][0]).join(" · "), n === 1 ? D[picked[0].id][1] : "아래에서 풀이를 읽어 보세요", { log: "big", mood: null }); const first = ui.collect(picked.map((c) => c.id));
+    ui.$("#reading").replaceChildren(...picked.map((c, i) => { const li = document.createElement("li"); li.append(Object.assign(document.createElement("b"), { textContent: `${names[i]}: ${D[c.id][0]}` }), `${D[c.id][1]}. ${D[c.id][2]}`); return li; })); ui.hint(first ? "처음 만난 카드예요. 아래 모음에 넣었어요." : ""); ui.lock(false, "다시 섞기");
   });
   ui.$("#auto").addEventListener("click", async () => { while (resolve && picked.length < need()) { const left = cards.filter((c) => !picked.includes(c)); choose(shuffle(left)[0]); await st.wait(.35); } });
 }, { bg: "#102b3a", cam: [0, 1.4, 11.5], look: [0, 1.4, 0], floor: null, wide: 7.6 }, createStage);

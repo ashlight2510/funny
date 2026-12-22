@@ -57,3 +57,4 @@
 .faq details{border-bottom:1px solid var(--line);max-width:68ch}.faq summary{cursor:pointer;padding:14px 0;font:400 17px/1.5 var(--font-play)}
 @media(max-width:520px){.ff-chrome .ff-links{flex-wrap:nowrap;gap:5px}.ff-chrome .ff-links a{padding:5px 8px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#res.in,.flash.on{animation:none}.next a{transition:none}}
+.ctl #rec{margin:0 0 6px;text-align:left}#histbox h3{font:400 16px/1.4 var(--font-play);margin:10px 0 6px}#book{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto}#book li{border:1.5px dashed rgba(14,34,48,.4);border-radius:8px;padding:3px 9px;min-width:32px;text-align:center;font-size:14px;color:#5d5546}#book .on{border:1.5px solid var(--ink);background:var(--sun);color:var(--ink)}#recdel{margin-top:10px;padding:6px 16px;width:auto}

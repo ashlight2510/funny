@@ -6,7 +6,7 @@ import { $, el, share, toast, store, calm } from "../../../public/assets/kit/kit
 
 const D = JSON.parse($("#data").textContent), N = D.q.length, host = $("#stage"), box = $("#ask"), res = $("#res"), URL0 = location.origin + location.pathname;
 const track = (n, p = {}) => window.amplitude?.track?.(n, { tool: D.slug, ...p });
-let friend = +(location.hash.match(/f=([1-4])/)?.[1] || 0), st = null, shell = null, pet = null, busy = false, at = 0, ans = [], orders = [];
+let friend = +(location.hash.match(/f=([1-4])/)?.[1] || 0), fa = (location.hash.match(/a=([0-3]{8}|s\d{1,2})(?!\d)/)?.[1] || ""), st = null, shell = null, pet = null, busy = false, at = 0, ans = [], orders = [];
 try { st = createStage(host, { bg: D.bg, cam: [0, 2.7, 8.4], look: [0, 1.62, 0], fov: 30, wide: 3.7 }); } catch { host.hidden = true; }
 if (st) st.onTick((dt, t) => { if (pet) pet.userData.tick(dt, t, calm); });
 function lay() { if (!st) return; if (pet) { free(pet); pet = null; } if (shell) free(shell.g); shell = egg(D.spot, N); st.scene.add(shell.g); shell.show(0); if (!calm) st.tween(.7, (k) => shell.g.scale.setScalar(k), ease.back); st.view([0, 2.7, 8.4], [0, 1.62, 0], .4); }
@@ -53,24 +53,35 @@ async function hatch(R) {
 }
 if (st) host.addEventListener("click", async () => { if (busy) return; if (pet) { busy = true; sound.unlock(); sound.pop(); const p = pet; await st.tween(.55, (_, k) => { p.position.y = Math.sin(k * Math.PI) * .8; p.rotation.y = k * Math.PI * 2; }, ease.line); p.position.y = 0; p.rotation.y = 0; busy = false; } else { sound.unlock(); sound.knock(); const s = shell; st.tween(.4, (_, k) => { s.g.rotation.z = Math.sin(k * 18) * .07 * (1 - k); }, ease.line); } });
 
+/** 친구 링크에 담긴 답과 내 답을 견준다. 유형 테스트는 답 8개, 퀴즈는 맞힌 개수 */
+function chem(r) {
+  if (!friend || !fa) return null;
+  if (D.type === "quiz" && fa[0] === "s") { const f = Math.min(N, +fa.slice(1)), d = r.s - f; return { big: `나 ${r.s} : ${f} 친구`, line: d > 0 ? "내가 이겼어요!" : d < 0 ? `친구가 ${-d}문제 앞섰어요. 다시 도전해 볼까요?` : "똑같이 맞혔어요. 비겼네요.", say: `${D.name} 대결, 나 ${r.s} : ${f} 친구` }; }
+  if (D.type !== "type" || fa.length !== N) return null;
+  const same = ans.filter((a, i) => a === +fa[i]).length, pair = friend - 1 === r.idx || D.r[r.idx].match === friend - 1 || D.r[friend - 1].match === r.idx, p = 40 + same * 6 + (pair ? 12 : 0), diff = D.q.map((q, i) => i).filter((i) => ans[i] !== +fa[i]);
+  return { big: `우리 케미 ${p}%`, line: `${N}개 중 ${same}개를 똑같이 골랐어요. ${same >= 6 ? "말 안 해도 통하는 사이예요." : same >= 3 ? "통할 때는 확실히 통하는 사이예요." : "달라서 심심할 틈이 없는 사이예요."}`, diff: diff.slice(0, 3), say: `${D.name}에서 우리 케미 ${p}%, ${N}개 중 ${same}개를 똑같이 골랐어요` };
+}
+const eggs = () => { const d = store.get("ff-dogam", {}), i = D.all.findIndex((x) => x[0] === D.slug); return [...D.all.slice(i + 1), ...D.all.slice(0, i)].find(([s]) => !Object.keys(d).some((k) => k.replace(/-\d$/, "") === s)); };
 function compare(mine) {
   const F = D.r[friend - 1], M = D.r[mine], a = josa(F.name, "이", "가");
   if (D.type === "type") return friend - 1 === mine ? `친구도 ${F.name}예요. 말하지 않아도 통하는 사이네요.`.replace(/([가-힣])예요/, (m, c) => (c.charCodeAt(0) - 0xac00) % 28 ? c + "이에요" : m) : M.match === friend - 1 || F.match === mine ? `친구는 ${a} 나왔어요. 서로 모자란 곳을 채워 주는 짝이에요.` : `친구는 ${a} 나왔어요. 달라서 할 얘기가 많겠어요. 어느 질문에서 갈렸는지 맞혀 보세요.`;
   const d = mine - (friend - 1); return d === 0 ? `친구도 똑같이 ${a} 나왔어요.` : D.type === "quiz" ? (d > 0 ? `친구는 ${a} 나왔어요. 이번엔 내가 이겼네요.` : `친구는 ${a} 나왔어요. 한 번 더 도전해 볼까요?`) : `친구는 ${a} 나왔어요. ${d > 0 ? "내가" : "친구가"} 조금 더 높은 단계예요.`;
 }
 function show(r, R, fresh, count) {
-  const link = `${URL0}${r.idx + 1}/`, text = `${D.name}에서 ${josa(R.name, "이", "가")} 태어났어요. "${R.say}" 너는 어떤 알이야?`, kids = [];
+  const mineKey = D.type === "type" ? ans.join("") : D.type === "quiz" ? "s" + r.s : "", link = `${URL0}${r.idx + 1}/${mineKey ? "#a=" + mineKey : ""}`, C = chem(r), nx = eggs(), text = `${D.name}에서 ${josa(R.name, "이", "가")} 태어났어요. "${R.say}" 너는 어떤 알이야?`, kids = [];
   if (r.max) kids.push(el("p", { class: "score" }, D.type === "quiz" ? `${N}문제 중 ${r.s}개 정답` : `${r.max}점 중 ${r.s}점`));
   kids.push(el("h2", { id: "rname", tabindex: "-1" }, R.name), el("p", { class: "say" }, `"${R.say}"`), el("p", {}, R.text));
-  if (friend) kids.push(el("p", { class: "friend" }, compare(r.idx)));
+  if (friend) kids.push(el("div", { class: "friend" }, C && el("strong", { class: "chem" }, C.big), C && el("p", {}, C.line), el("p", {}, C ? compare(r.idx).replace(" 달라서 할 얘기가 많겠어요. 어느 질문에서 갈렸는지 맞혀 보세요.", "").replace(/ (한 번 더 도전해 볼까요\?|이번엔 내가 이겼네요\.)$/, "") : compare(r.idx)), C?.diff?.length ? el("details", {}, el("summary", {}, "어디서 갈렸는지 보기"), C.diff.map((i) => el("p", { class: "df" }, el("b", {}, D.q[i].t), el("span", {}, "나: " + D.q[i].o[ans[i]]), el("span", {}, "친구: " + D.q[i].o[+fa[i]])))) : null, C && el("button", { type: "button", class: "btn wide", onclick: () => share(C.say, link) }, "이 결과 친구에게 알려 주기")));
   kids.push(el("div", { class: "row" }, el("button", { type: "button", class: "btn main", onclick: () => share(text, link) }, "친구에게 보내기"), st ? el("button", { type: "button", class: "btn", onclick: () => card(R) }, "그림으로 저장") : null));
+  if (mineKey) kids.push(el("p", { class: "hint" }, D.type === "quiz" ? "보낸 링크로 친구가 풀면 점수를 바로 견줄 수 있어요." : "링크에 내 답이 담겨요. 친구가 끝까지 하면 둘의 케미가 나와요."));
   kids.push(el("p", { class: "dex" }, el("a", { href: "/tools/dogam/" }, `도감 보기 (${count} / ${D.total})`), fresh ? " 새 친구가 도감에 들어갔어요." : " 이미 만난 친구예요."));
   const more = el("div", { class: "more" });
   if (r.c) { more.append(el("h3", {}, "내 안의 네 친구")); [0, 1, 2, 3].sort((a, b) => r.c[b] - r.c[a]).forEach((i) => more.append(row(D.r[i].name, r.c[i] / N, `${r.c[i]}번`))); const m = D.r[R.match]; more.append(el("h3", {}, "잘 맞는 친구"), el("a", { class: "mate", href: `#rs` }, el("img", { src: `/assets/quiz/pets/${D.slug}-${R.match + 1}.jpg`, alt: "", width: 84, height: 84 }), el("span", {}, el("strong", {}, m.name), m.say))); }
   if (D.type === "level") { const areas = D.area.map((a, k) => ({ ...a, s: ans.slice(k * 3, k * 3 + 3).reduce((x, y) => x + y, 0) })); more.append(el("h3", {}, "어디가 높았나요")); areas.forEach((a) => more.append(row(a.name, a.s / 9, `9점 중 ${a.s}점`))); const hi = [...areas].sort((a, b) => b.s - a.s)[0]; more.append(el("p", { class: "tip" }, el("strong", {}, hi.s ? "오늘 해 볼 일 " : "이대로 좋아요 "), hi.s ? hi.tip : "지금의 습관을 이어 가세요.")); }
   if (D.care && r.idx >= 2) more.append(el("p", { class: "care" }, "마음이 많이 힘들다면 혼자 견디지 마세요. 정신건강 상담전화 1577-0199, 자살예방 상담전화 109에서 하루 종일 이야기를 들어 드립니다."));
   if (D.type === "quiz") { const bad = D.q.filter((_, i) => ans[i] !== 0); more.append(el("h3", {}, bad.length ? "다시 볼 문제" : "모두 맞혔어요!")); if (bad.length) more.append(el("ul", { class: "bad" }, bad.map((q) => el("li", {}, el("span", {}, q.t.replace("___", "◯◯")), el("strong", {}, q.o[0]))))); }
-  more.append(el("button", { type: "button", class: "btn wide", onclick: () => { friend = 0; $("#fr").hidden = true; start(); window.scrollTo({ top: 0 }); } }, "처음부터 다시 하기"));
+  if (nx) more.append(el("a", { class: "btn main wide", href: `/tools/${nx[0]}/` }, `다음 알: ${nx[2]} ${nx[1]}`));
+  more.append(el("button", { type: "button", class: "btn wide", onclick: () => { friend = 0; fa = ""; $("#fr").hidden = true; start(); window.scrollTo({ top: 0 }); } }, "처음부터 다시 하기"));
   res.replaceChildren(el("div", { class: "main-res" }, kids), more, el("p", { id: "toast", class: "toast", role: "status" })); res.hidden = false; $("#rname").focus({ preventScroll: true });
 }
 const row = (n, k, v) => el("div", { class: "axis" }, el("span", {}, n), el("span", {}, v), el("div", { class: "bar" }, el("i", { style: { width: `${Math.round(k * 100)}%` } })));
@@ -83,6 +94,6 @@ async function card(R) {
   c.toBlob(async (b) => { const f = new File([b], `${D.slug}.png`, { type: "image/png" }); if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } } const a = el("a", { href: URL.createObjectURL(b), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("그림을 저장했어요."); }, "image/png");
 }
 const mute = $("#mute"), paint = () => { mute.textContent = sound.on ? "소리 켜짐" : "소리 꺼짐"; mute.setAttribute("aria-pressed", String(sound.on)); }; mute.addEventListener("click", () => { sound.toggle(); paint(); }); paint();
-if (friend) { const f = $("#fr"); f.hidden = false; f.textContent = `친구의 알에서는 ${josa(D.r[friend - 1].name, "이", "가")} 태어났어요. 내 알에는 누가 있을까요?`; }
+if (friend) { const f = $("#fr"); f.hidden = false; f.textContent = `친구의 알에서는 ${josa(D.r[friend - 1].name, "이", "가")} 태어났어요. ${fa ? (D.type === "quiz" ? `친구는 ${N}문제 중 ${Math.min(N, +fa.slice(1))}개를 맞혔어요. 이겨 볼까요?` : "끝까지 하면 둘의 케미가 나와요.") : "내 알에는 누가 있을까요?"}`; }
 start();
 if (new URLSearchParams(location.search).has("shot")) window.__shot = (i) => { box.hidden = true; if (pet) free(pet); shell.g.visible = false; pet = creature(...D.r[i].look); st.scene.add(pet); pet.rotation.y = -.22; st.eye.set(0, 2.05, 7); st.at.set(0, 1.5, 0); st.setWide(3.6); };

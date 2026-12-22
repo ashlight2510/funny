@@ -16,6 +16,7 @@ boot((st, ui) => {
   const reset = () => { open = false; L.position.set(0, 0, 0); R.position.set(0, 0, 0); L.rotation.set(0, 0, 0); R.rotation.set(0, 0, 0); L.visible = R.visible = true; paper.visible = false; crumbs.forEach((c) => st.scene.remove(c.m)); crumbs = []; };
   st.onTick((dt, t) => { if (!open) { C.position.y = 1.55 + Math.sin(t * 1.8) * .06; C.rotation.y = Math.sin(t * .7) * .25; } for (const c of crumbs) { c.v.y -= 14 * dt; c.m.position.addScaledVector(c.v, dt); if (c.m.position.y < .2) { c.m.position.y = .2; c.v.set(c.v.x * .5, -c.v.y * .25, c.v.z * .5); } c.m.rotation.x += c.v.x * dt * 2; } });
   C.position.y = 1.55;
+  ui.book("모은 쪽지", SAY);
   ui.onGo(async () => {
     ui.lock(true, "바삭"); ui.clear(); const mine = ++id; if (open) { reset(); C.scale.setScalar(.01); C.position.y = 1.55; await st.tween(.45, (k) => C.scale.setScalar(k), ease.back); }
     const r0 = C.rotation.y; open = true; await st.tween(.5, (k, t) => { C.rotation.y = r0 * (1 - k); C.rotation.z = Math.sin(t * 50) * .05; }, ease.line); C.rotation.z = 0; ui.sound.crack(); st.shake(.12);
@@ -23,6 +24,6 @@ boot((st, ui) => {
     for (let i = 0; i < 26; i++) { const c = st.mesh(new T.TetrahedronGeometry(rnd(.04, .11)), m, [rnd(-.2, .2), 1.7, rnd(-.3, .5)]); crumbs.push({ m: c, v: new T.Vector3(rnd(-3, 3), rnd(1, 5), rnd(-1, 3)) }); }
     paper.visible = true; const p = paper.geometry.attributes.position; const y0 = C.position.y;
     await Promise.all([st.tween(.9, (k) => { L.position.set(-1.7 * k, -.75 * k * k, 0); L.rotation.z = .9 * k; R.position.set(1.7 * k, -.75 * k * k, 0); R.rotation.z = -.9 * k; }), st.tween(1.3, (k) => { paper.position.set(0, y0 + 1.6 * k, 1.9 * k); paper.scale.set(.2 + .8 * k, .5 + .5 * k, 1); paper.rotation.x = -.22 * k; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 2) * (.5 * (1 - k) + .05)); p.needsUpdate = true; paper.geometry.computeVertexNormals(); })]);
-    ui.result(say, `행운의 숫자 ${nums.join(", ")}`, { log: "big", mood: "ding" }); if (mine === id) ui.lock(false, "하나 더 깨기");
+    ui.result(say, `행운의 숫자 ${nums.join(", ")}`, { log: "big", mood: "ding" }); ui.hint(ui.collect([SAY.indexOf(say)]) ? "처음 보는 쪽지예요. 아래 모음에 붙였어요." : "전에도 만난 쪽지예요."); if (mine === id) ui.lock(false, "하나 더 깨기");
   });
 }, { bg: "#16a583", cam: [0, 4.2, 8.6], look: [0, 1.7, 0], wide: 6.4 }, createStage);

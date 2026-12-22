@@ -112,7 +112,7 @@
   async function open(o) {
     o = o || {}; if (dlg && !dlg.open && dlg._l !== L("ko", "en")) { dlg.remove(); dlg = null; } if (!dlg) { build(); dlg._l = L("ko", "en"); } if (dlg.open) return; var my = ++seq, res = result(o.text), short = clean(res, 24), base = o.url || location.origin + location.pathname;
     now.url = !MANUAL && short && base.indexOf("#") < 0 ? base + "#ff=" + pack(short) : base;
-    dlg.querySelector("textarea").value = (o.text && String(o.text).trim() !== D.title ? String(o.text).replace(/https?:\/\/\S+/g, "").trim().slice(0, 180) : name()) + (res ? L("\n너는 어때?", "\nYour turn?") : "");
+    dlg.querySelector("textarea").value = (o.text && String(o.text).trim() !== D.title ? String(o.text).replace(/https?:\/\/\S+/g, "").trim().slice(0, 180) : name()) + (res ? friend ? "\n(친구는 " + friend + ")" : L("\n너는 어때?", "\nYour turn?") : "");
     var pic = dlg.querySelector(".pic"); pic.removeAttribute("src"); card = null; say(L("그림을 만들고 있어요.", "Making the picture.")); if (dlg._big) dlg._big.hidden = true;
     var job = o.file ? Promise.resolve(o.file) : draw(clean(res, 60)); // 창이 화면을 덮기 전에 찍는다
     dlg.showModal(); track("open", "share_open");
@@ -122,7 +122,7 @@
 
   // 앱들이 이미 쓰는 navigator.share 를 이 창으로 잇는다. #이 붙은 주소는 받는 사람이 정해진 초대 링크라 그대로 보낸다.
   function share(d) {
-    d = d || {}; if (d.url && String(d.url).indexOf("#") >= 0) return native ? native(d) : Promise.reject(new TypeError("no native share"));
+    d = d || {}; if (d.url && /#(?!a=)/.test(String(d.url))) return native ? native(d) : Promise.reject(new TypeError("no native share"));
     var f = d.files && d.files[0]; if (f && f.type !== "image/png") return native ? native(d) : Promise.reject(new TypeError("no native share"));
     return open({ text: d.text || "", url: d.url, file: f });
   }

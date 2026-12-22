@@ -2,7 +2,16 @@ import { sound } from "./sound.js";
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 export function createUI() {
   const go = $("#go"), res = $("#res"), host = $("#stage"), slug = host.dataset.game, ta = $("#names"), hist = $("#hist");
-  let busy = false, log = [];
+  const KEY = "ff-play-rec:" + slug, load = () => { try { const r = JSON.parse(localStorage.getItem(KEY)); return r && Array.isArray(r.last) && r.c ? r : null; } catch { return null; } };
+  let busy = false, rec = load() || { n: 0, last: [], c: {} }, book = null;
+  const li = (t, c = "") => Object.assign(document.createElement("li"), { textContent: t, className: c });
+  /** 지난 기록. 이 기기에만 남고, 다시 와도 이어진다 */
+  function paintRec() {
+    if (!hist) return; $("#histbox").hidden = !rec.n && !book; hist.replaceChildren(...rec.last.map((x) => li(x)));
+    const top = Object.entries(rec.c).sort((a, b) => b[1] - a[1])[0]; $("#rec").textContent = rec.n ? `지금까지 ${rec.n}번${top && top[1] > 1 ? `, 가장 많이 나온 건 ‘${top[0]}’ ${top[1]}번` : ""}` : "아직 기록이 없어요."; $("#recdel").hidden = !rec.n;
+    if (book) { const got = new Set(rec.got || []); $("#bookt").textContent = `${book.name} ${got.size} / ${book.all.length}`; $("#book").replaceChildren(...book.all.map((x, i) => li(got.has(i) ? x : "?", got.has(i) ? "on" : ""))); $("#bookbox").hidden = false; }
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch {} };
   const parse = (s) => s.split(/[\n,]/).map((x) => x.trim()).filter(Boolean);
   const hash = new URLSearchParams(location.hash.slice(1)), store = ta?.dataset.store, cb = [];
   if (ta) { ta.value = hash.get("n") || localStorage.getItem(store) || ta.value; }
@@ -17,9 +26,12 @@ export function createUI() {
     result(big, small = "", { log: keep = true, mood = "win" } = {}) {
       res.replaceChildren(Object.assign(document.createElement("b"), { textContent: big }), Object.assign(document.createElement("span"), { textContent: small })); res.hidden = false; res.classList.remove("in"); void res.offsetWidth; res.classList.add("in");
       if (mood) sound[mood]?.();
-      if (keep && hist) { log = [small && keep !== "big" ? `${big} · ${small}` : big, ...log].slice(0, 10); hist.replaceChildren(...log.map((x) => Object.assign(document.createElement("li"), { textContent: x }))); $("#histbox").hidden = false; }
+      if (keep && hist) { rec.n++; rec.last = [small && keep !== "big" ? `${big} · ${small}` : big, ...rec.last].slice(0, 10); if (rec.c[big] || Object.keys(rec.c).length < 80) rec.c[big] = (rec.c[big] || 0) + 1; save(); paintRec(); }
     },
     onGo(f) { const run = async () => { if (busy) return; sound.unlock(); try { await f(); } catch (e) { console.error(e); ui.lock(false); } }; go.addEventListener("click", run); ui.run = run; addEventListener("keydown", (e) => { if (e.code === "Space" && !e.repeat && !/INPUT|TEXTAREA|BUTTON|A|SUMMARY|SELECT/.test(e.target.tagName)) { e.preventDefault(); run(); } }); },
+    /** 모으기 판: 나온 번호를 채운다. 처음 나온 것이 있으면 true */
+    book(name, all) { book = { name, all }; paintRec(); },
+    collect(ids) { const got = new Set(rec.got || []), n = got.size; ids.forEach((i) => got.add(i)); rec.got = [...got]; save(); paintRec(); return got.size > n; },
     hint(t) { $("#hint").textContent = t; },
   };
   if (ta) { const count = () => { $("#ncount").textContent = `${ui.names().length}${ta.dataset.unit}`; }; count(); ta.addEventListener("input", () => { localStorage.setItem(store, ta.value); count(); clearTimeout(ta._t); ta._t = setTimeout(() => cb.forEach((f) => f(ui.names())), 250); }); }
@@ -31,6 +43,7 @@ export function createUI() {
     if (navigator.share) { try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("결과와 링크를 복사했어요."); } catch { toast("복사하지 못했어요. 주소창의 링크를 복사해 주세요."); }
   });
+  if (hist) { paintRec(); $("#recdel").addEventListener("click", (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "한 번 더 누르면 지워요"; setTimeout(() => { delete b.dataset.sure; b.textContent = "기록 지우기"; }, 3000); return; } rec = { n: 0, last: [], c: {} }; try { localStorage.removeItem(KEY); } catch {} paintRec(); }); }
   return ui;
 }
 export async function boot(setup, stageOpts, createStage) {

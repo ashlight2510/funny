@@ -34,3 +34,4 @@
 .dg section{margin-top:40px}.dg .t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:12px}.dg .t h2{margin:0}
 .dg .pets .q{display:grid;place-items:center;aspect-ratio:1;border:2px dashed var(--ink);border-radius:12px;margin-bottom:6px;font:400 44px var(--font-play);background:var(--paper)}
 .dg .count{font:800 40px/1.1 var(--font-latin)}
+.z .friend p{margin:4px 0 0}.z .chem{display:block;font:400 30px/1.2 var(--font-display)}.z .friend .btn{margin-top:10px;background:var(--paper-2)}.z .friend summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.z .df b,.z .df span{display:block}.z .df b{font:400 17px/1.4 var(--font-play)}
