@@ -77,6 +77,7 @@ for (const t of tools) {
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/money/money.css?v=${ver("money.css")}" />
+  <script defer src="/assets/stats.js"></script>
 </head>
 <body>
 <!-- ff-ticket-chrome -->

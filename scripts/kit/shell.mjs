@@ -29,6 +29,7 @@ export function page(o) {
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="${ver("/assets/kit/kit.css")}" />${o.head ? "\n" + o.head : ""}
+  <script defer src="/assets/stats.js"></script>
 </head>
 <body>
 <!-- ff-ticket-chrome -->

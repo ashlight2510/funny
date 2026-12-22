@@ -39,6 +39,7 @@ ${[files[g.js], ...deps[g.js]].map((f) => `  <link rel="modulepreload" href="/as
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/play/play.css?v=${cssV}" />
+  <script defer src="/assets/stats.js"></script>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
