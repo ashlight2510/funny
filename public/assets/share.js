@@ -3,16 +3,18 @@
 (function () {
   "use strict";
   if (window.ffShare) return;
-  var slug = location.pathname.split("/")[2] || "", D = document;
+  // 다른 사이트(체스 게임)에서는 ffShareConfig = { manual: true, slug } 로 창만 빌려 쓴다. 그때는 페이지와 navigator.share 를 건드리지 않는다.
+  var CFG = window.ffShareConfig || {}, MANUAL = !!CFG.manual, slug = CFG.slug || location.pathname.split("/")[2] || "", D = document;
+  function L(ko, en) { return MANUAL && /^en/.test(D.documentElement.lang) ? en : ko; }
   var PRIVATE = "image audio video wav vocal mr heic ocr pdfimg imtranslate hwp snaptrail file qrcode emojicon meta hand time charcount".split(" ").indexOf(slug) >= 0;
   var native = navigator.share ? navigator.share.bind(navigator) : null, can = navigator.canShare ? navigator.canShare.bind(navigator) : null;
   var touch = matchMedia("(pointer:coarse)").matches, card = null, seq = 0, dlg, now = {};
 
   // 3D 게임 화면을 그림으로 남기려면 그린 내용을 붙들어 둬야 한다
-  if (!PRIVATE) { var gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, o) { return gc.call(this, t, /webgl/.test(t) ? Object.assign({}, o, { preserveDrawingBuffer: true }) : o); }; }
+  if (!PRIVATE && !MANUAL) { var gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, o) { return gc.call(this, t, /webgl/.test(t) ? Object.assign({}, o, { preserveDrawingBuffer: true }) : o); }; }
 
   // 친구 링크(#ff=…)는 앱이 주소를 읽기 전에 떼어 낸다
-  var friend = "", m = /^#ff=([\w-]{1,160})$/.exec(location.hash);
+  var friend = "", m = MANUAL ? null : /^#ff=([\w-]{1,160})$/.exec(location.hash);
   if (m) { try { friend = clean(new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), function (c) { return c.charCodeAt(0); })), 24); } catch (e) {} history.replaceState(null, "", location.pathname + location.search); }
   function clean(s, n) { s = String(s || "").replace(/https?:\/\/\S+|\S+\.\S+\/\S*/g, "").replace(/\s+/g, " ").trim(); var a = Array.from(s); return a.length > n ? a.slice(0, n - 1).join("") + "…" : s; }
   function pack(s) { return btoa(String.fromCharCode.apply(null, new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -72,7 +74,7 @@
     return new Promise(function (ok) { c.toBlob(ok, "image/png"); });
   }
 
-  var CSS = ".ffs{border:2px solid #10222e;border-radius:18px;padding:0;width:min(94vw,440px);max-height:94dvh;overflow:auto;background:#fffdf6;color:#10222e;font:400 16px/1.5 system-ui,sans-serif;box-shadow:0 8px 0 #10222e}.ffs::backdrop{background:rgba(10,20,28,.66)}.ffs *{box-sizing:border-box}.ffs form{padding:16px;display:grid;gap:12px;margin:0}.ffs .t{display:flex;align-items:center;justify-content:space-between;gap:12px}.ffs h2{margin:0;font-size:20px;line-height:1.3}.ffs button{font:inherit;font-weight:700;min-height:46px;padding:8px 10px;border:2px solid #10222e;border-radius:12px;background:#fff;color:#10222e;cursor:pointer}.ffs button:hover{background:#fff3d1}.ffs button:focus-visible,.ffs textarea:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}.ffs .x{min-height:44px;min-width:44px;padding:0}.ffs .pic{aspect-ratio:1;width:100%;max-height:42dvh;object-fit:contain;border-radius:12px;background:#e9edf0;display:block}.ffs textarea{font:inherit;width:100%;min-height:66px;resize:vertical;border:1px solid #8b989f;border-radius:10px;padding:8px 10px;background:#fff;color:inherit}.ffs .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ffs button.main{background:#ffb71b;font-size:18px;min-height:54px}.ffs button.bx{background:#10222e;color:#fff}.ffs button.bx:hover{background:#24404f}.ffs .msg{margin:0;min-height:1.5em;font-size:15px}"
+  var CSS = ".ffs{margin:auto;border:2px solid #10222e;border-radius:18px;padding:0;width:min(94vw,440px);max-height:94dvh;overflow:auto;background:#fffdf6;color:#10222e;font:400 16px/1.5 system-ui,sans-serif;box-shadow:0 8px 0 #10222e}.ffs::backdrop{background:rgba(10,20,28,.66)}.ffs *{box-sizing:border-box}.ffs form{padding:16px;display:grid;gap:12px;margin:0}.ffs .t{display:flex;align-items:center;justify-content:space-between;gap:12px}.ffs h2{margin:0;font-size:20px;line-height:1.3}.ffs button{font:inherit;font-weight:700;min-height:46px;padding:8px 10px;border:2px solid #10222e;border-radius:12px;background:#fff;color:#10222e;cursor:pointer}.ffs button:hover{background:#fff3d1}.ffs button:focus-visible,.ffs textarea:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}.ffs .x{min-height:44px;min-width:44px;padding:0}.ffs .pic{aspect-ratio:1;width:100%;max-height:42dvh;object-fit:contain;border-radius:12px;background:#e9edf0;display:block}.ffs textarea{font:inherit;width:100%;min-height:66px;resize:vertical;border:1px solid #8b989f;border-radius:10px;padding:8px 10px;background:#fff;color:inherit}.ffs .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ffs button.main{background:#ffb71b;font-size:18px;min-height:54px}.ffs button.bx{background:#10222e;color:#fff}.ffs button.bx:hover{background:#24404f}.ffs .msg{margin:0;min-height:1.5em;font-size:15px}"
     + ".ff-links .ffs-open{font:inherit;color:#10222e;background:#ffb71b;border:0;border-radius:99px;padding:3px 11px;min-height:28px;cursor:pointer;position:relative}.ff-links .ffs-open::after{content:'';position:absolute;inset:-9px -3px}.ff-links .ffs-open:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:480px){.ff-links>a:nth-of-type(4){display:none}}"
     + ".ffs-friend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 14px;padding:12px 16px;border:2px solid #10222e;border-radius:12px;background:#ffb71b;color:#10222e;font-weight:700}.ffs-friend span{overflow-wrap:anywhere}";
   D.head.appendChild(mk("style", "", CSS));
@@ -84,37 +86,37 @@
   function save() { var a = D.createElement("a"), u = URL.createObjectURL(card); a.href = u; a.download = "funnyfunny-" + (slug || "card") + ".png"; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000); }
   function build() {
     dlg = mk("dialog", "ffs"); dlg.setAttribute("aria-labelledby", "ffs-h"); var f = mk("form"); f.method = "dialog";
-    var t = mk("div", "t"), h = mk("h2", "", "친구에게 보여 주기"), close = mk("button", "x", "✕"); h.id = "ffs-h"; close.setAttribute("aria-label", "닫기"); t.append(h, close);
-    var pic = mk("img", "pic"), ta = mk("textarea"); pic.alt = "공유할 그림"; ta.setAttribute("aria-label", "함께 보낼 글"); ta.maxLength = 200;
+    var t = mk("div", "t"), h = mk("h2", "", L("친구에게 보여 주기", "Show your friends")), close = mk("button", "x", "✕"); h.id = "ffs-h"; close.setAttribute("aria-label", L("닫기", "Close")); t.append(h, close);
+    var pic = mk("img", "pic"), ta = mk("textarea"); pic.alt = L("공유할 그림", "Picture to share"); ta.setAttribute("aria-label", L("함께 보낼 글", "Message")); ta.maxLength = 200;
     var g = mk("div", "g"), msg = mk("p", "msg"); msg.setAttribute("role", "status");
-    function btn(label, cls, fn) { var b = mk("button", cls, label); b.type = "button"; b.addEventListener("click", function () { if (!card && !/링크/.test(label)) return say("그림을 만들고 있어요. 잠깐만요."); fn(); }); return b; }
-    var big = btn("그림과 함께 보내기", "main", async function () {
+    function btn(label, cls, fn) { var b = mk("button", cls, label); b.type = "button"; b.addEventListener("click", function () { if (!card && !/링크|link/.test(label)) return say(L("그림을 만들고 있어요. 잠깐만요.", "Making the picture. One moment.")); fn(); }); return b; }
+    var big = btn(L("그림과 함께 보내기", "Send with picture"), "main", async function () {
       var file = new File([card], "funnyfunny-" + (slug || "card") + ".png", { type: "image/png" }); track("native");
-      try { await native({ files: [file], text: message() + "\n" + now.url }); } catch (e) { if (e.name !== "AbortError") say("보내기 창을 열지 못했어요. 그림 저장을 써 주세요."); }
+      try { await native({ files: [file], text: message() + "\n" + now.url }); } catch (e) { if (e.name !== "AbortError") say(L("보내기 창을 열지 못했어요. 그림 저장을 써 주세요.", "Could not open the share menu. Try Save picture.")); }
     });
-    var X = btn("X에 올리기", "bx", async function () {
+    var X = btn(L("X에 올리기", "Post to X"), "bx", async function () {
       track("x"); var ok = !touch && await copyPic(), w = pop("https://x.com/intent/post?text=" + encodeURIComponent(message()) + "&url=" + encodeURIComponent(now.url));
-      say(ok ? "그림을 복사했어요. X 글쓰기 창에서 붙여넣기(Ctrl+V, 맥은 ⌘V)하면 그림이 붙어요." : "글과 링크를 X에 담았어요. 그림도 넣으려면 ‘그림과 함께 보내기’나 ‘그림 저장’을 쓰세요."); return w;
+      say(ok ? L("그림을 복사했어요. X 글쓰기 창에서 붙여넣기(Ctrl+V, 맥은 ⌘V)하면 그림이 붙어요.", "Picture copied. Paste it into your X post (Ctrl+V, or ⌘V on Mac).") : L("글과 링크를 X에 담았어요. 그림도 넣으려면 ‘그림과 함께 보내기’나 ‘그림 저장’을 쓰세요.", "Text and link are in your X post. To add the picture, use Send with picture or Save picture.")); return w;
     });
     g.append(X,
-      btn("스레드", "", async function () { track("threads"); var ok = !touch && await copyPic(); pop("https://www.threads.net/intent/post?text=" + encodeURIComponent(message() + "\n" + now.url)); if (ok) say("그림을 복사했어요. 스레드 글쓰기 창에 붙여넣으세요."); }),
-      btn("페이스북", "", function () { track("facebook"); pop("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(now.url)); }),
-      btn("그림 저장", "", function () { track("save"); save(); say("그림을 저장했어요. 인스타그램에도 바로 올릴 수 있어요."); }),
-      btn("그림 복사", "", async function () { track("copy_image"); say(await copyPic() ? "그림을 복사했어요. 대화창에 붙여넣으세요." : "이 브라우저는 그림 복사가 안 돼요. 그림 저장을 써 주세요."); }),
-      btn("링크 복사", "", async function () { track("copy"); try { await navigator.clipboard.writeText(message() + "\n" + now.url); say("글과 링크를 복사했어요."); } catch (e) { say("복사하지 못했어요. 주소창의 링크를 복사해 주세요."); } }));
+      btn(L("스레드", "Threads"), "", async function () { track("threads"); var ok = !touch && await copyPic(); pop("https://www.threads.net/intent/post?text=" + encodeURIComponent(message() + "\n" + now.url)); if (ok) say(L("그림을 복사했어요. 스레드 글쓰기 창에 붙여넣으세요.", "Picture copied. Paste it into your Threads post.")); }),
+      btn(L("페이스북", "Facebook"), "", function () { track("facebook"); pop("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(now.url)); }),
+      btn(L("그림 저장", "Save picture"), "", function () { track("save"); save(); say(L("그림을 저장했어요. 인스타그램에도 바로 올릴 수 있어요.", "Picture saved. You can post it to Instagram too.")); }),
+      btn(L("그림 복사", "Copy picture"), "", async function () { track("copy_image"); say(await copyPic() ? L("그림을 복사했어요. 대화창에 붙여넣으세요.", "Picture copied. Paste it into a chat.") : L("이 브라우저는 그림 복사가 안 돼요. 그림 저장을 써 주세요.", "This browser cannot copy pictures. Try Save picture.")); }),
+      btn(L("링크 복사", "Copy link"), "", async function () { track("copy"); try { await navigator.clipboard.writeText(message() + "\n" + now.url); say(L("글과 링크를 복사했어요.", "Text and link copied.")); } catch (e) { say(L("복사하지 못했어요. 주소창의 링크를 복사해 주세요.", "Could not copy. Please copy the address bar link.")); } }));
     f.append(t, pic, ta); if (native && can) { big.hidden = true; f.append(big); dlg._big = big; } f.append(g, msg); dlg.append(f); D.body.append(dlg);
     ["keydown", "keyup", "keypress"].forEach(function (k) { dlg.addEventListener(k, function (e) { e.stopPropagation(); }); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
   /** o: { text, url, file } */
   async function open(o) {
-    o = o || {}; if (!dlg) build(); if (dlg.open) return; var my = ++seq, res = result(o.text), short = clean(res, 24), base = o.url || location.origin + location.pathname;
-    now.url = short && base.indexOf("#") < 0 ? base + "#ff=" + pack(short) : base;
-    dlg.querySelector("textarea").value = (o.text && String(o.text).trim() !== D.title ? String(o.text).replace(/https?:\/\/\S+/g, "").trim().slice(0, 180) : name()) + (res ? "\n너는 어때?" : "");
-    var pic = dlg.querySelector(".pic"); pic.removeAttribute("src"); card = null; say("그림을 만들고 있어요."); if (dlg._big) dlg._big.hidden = true;
+    o = o || {}; if (dlg && !dlg.open && dlg._l !== L("ko", "en")) { dlg.remove(); dlg = null; } if (!dlg) { build(); dlg._l = L("ko", "en"); } if (dlg.open) return; var my = ++seq, res = result(o.text), short = clean(res, 24), base = o.url || location.origin + location.pathname;
+    now.url = !MANUAL && short && base.indexOf("#") < 0 ? base + "#ff=" + pack(short) : base;
+    dlg.querySelector("textarea").value = (o.text && String(o.text).trim() !== D.title ? String(o.text).replace(/https?:\/\/\S+/g, "").trim().slice(0, 180) : name()) + (res ? L("\n너는 어때?", "\nYour turn?") : "");
+    var pic = dlg.querySelector(".pic"); pic.removeAttribute("src"); card = null; say(L("그림을 만들고 있어요.", "Making the picture.")); if (dlg._big) dlg._big.hidden = true;
     var job = o.file ? Promise.resolve(o.file) : draw(clean(res, 60)); // 창이 화면을 덮기 전에 찍는다
     dlg.showModal(); track("open", "share_open");
-    try { var b = await job; if (my !== seq) return; card = b; if (pic._u) URL.revokeObjectURL(pic._u); pic.src = pic._u = URL.createObjectURL(b); say(""); if (dlg._big) dlg._big.hidden = !can({ files: [new File([b], "a.png", { type: "image/png" })] }); } catch (e) { console.error(e); say("그림은 만들지 못했어요. 링크 복사를 써 주세요."); }
+    try { var b = await job; if (my !== seq) return; card = b; if (pic._u) URL.revokeObjectURL(pic._u); pic.src = pic._u = URL.createObjectURL(b); say(""); if (dlg._big) dlg._big.hidden = !can({ files: [new File([b], "a.png", { type: "image/png" })] }); } catch (e) { console.error(e); say(L("그림은 만들지 못했어요. 링크 복사를 써 주세요.", "Could not make the picture. Try Copy link.")); }
   }
   window.ffShare = open;
 
@@ -124,6 +126,7 @@
     var f = d.files && d.files[0]; if (f && f.type !== "image/png") return native ? native(d) : Promise.reject(new TypeError("no native share"));
     return open({ text: d.text || "", url: d.url, file: f });
   }
+  if (MANUAL) return;
   try { Object.defineProperty(navigator, "share", { configurable: true, value: share }); if (!can) Object.defineProperty(navigator, "canShare", { configurable: true, value: function () { return false; } }); } catch (e) {}
 
   function ready() {
