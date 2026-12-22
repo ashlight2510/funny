@@ -9,13 +9,15 @@
   <meta property="og:title" content="전기요금 계산기, 누진세와 에어컨 전기료 미리 보기" />
   <meta property="og:description" content="사용량으로 주택용 전기요금과 누진 단계를 계산합니다. 에어컨이나 전기난로를 하루 몇 시간 더 쓰면 얼마가 늘어나는지도 확인하세요." />
   <meta property="og:url" content="https://funnyfunny.cloud/tools/electric/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/og/electric.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/electric/" />
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"전기요금 계산기","url":"https://funnyfunny.cloud/tools/electric/","description":"사용량으로 주택용 전기요금과 누진 단계를 계산합니다. 에어컨이나 전기난로를 하루 몇 시간 더 쓰면 얼마가 늘어나는지도 확인하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"가전의 와트는 어디서 보나요?","acceptedAnswer":{"@type":"Answer","text":"제품 뒷면이나 설명서의 소비전력을 보세요. 냉난방기는 온도가 맞춰지면 덜 쓰기 때문에 실제로는 더 적게 나올 수 있습니다."}},{"@type":"Question","name":"고지서와 조금 달라요.","acceptedAnswer":{"@type":"Answer","text":"검침일이 달 중간이면 여름과 다른 달의 단가를 날짜로 나눠 계산합니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=31811a2b" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=a8c16c2b" />
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -25,7 +27,7 @@
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
@@ -52,11 +54,11 @@
   
   <section><h2>사용량별 전기요금</h2><p>주택용 저압, 7~8월이 아닌 달의 금액입니다.</p><div class="scroll"><table><thead><tr><th scope="col">사용량</th><th scope="col">누진 단계</th><th scope="col">요금</th></tr></thead><tbody><tr><th scope="row">100kWh</th><td>1단계</td><td>16,120원</td></tr><tr><th scope="row">200kWh</th><td>1단계</td><td>31,220원</td></tr><tr><th scope="row">201kWh</th><td>2단계</td><td>32,260원</td></tr><tr><th scope="row">300kWh</th><td>2단계</td><td>57,760원</td></tr><tr><th scope="row">400kWh</th><td>2단계</td><td>83,530원</td></tr><tr><th scope="row">401kWh</th><td>3단계</td><td>90,310원</td></tr><tr><th scope="row">500kWh</th><td>3단계</td><td>126,160원</td></tr><tr><th scope="row">600kWh</th><td>3단계</td><td>162,370원</td></tr></tbody></table></div></section>
   <section><h2>누진 단계는 이렇게 나뉩니다</h2><p>7~8월에는 300kWh와 450kWh, 다른 달에는 200kWh와 400kWh에서 단계가 바뀝니다. 1kWh 단가는 120원, 214.6원, 307.3원이고 기본요금도 910원, 1,600원, 7,300원으로 오릅니다.</p></section>
-  <section><h2>무엇을 넣었나요</h2><p>기후환경요금 9원, 연료비조정단가 5원(2026년 4분기), 부가세 10%, 전력산업기반기금 2.7%를 넣었습니다. 기금 요율은 정부가 2025년 7월부터 낮추겠다고 발표한 값입니다. 아파트처럼 고압으로 계약한 집과 복지 할인, TV 수신료는 넣지 않았습니다.</p></section>
+  <section><h2>무엇을 넣었나요</h2><p>기후환경요금 9원, 연료비조정단가 5원(2027년 1분기까지 동결), 부가세 10%, 전력산업기반기금 2.7%를 넣었습니다. 기금 요율은 정부가 2025년 7월부터 낮추겠다고 발표한 값입니다. 아파트처럼 고압으로 계약한 집과 복지 할인, TV 수신료는 넣지 않았습니다.</p></section>
   <section class="faq"><h2>자주 묻는 질문</h2><details><summary>가전의 와트는 어디서 보나요?</summary><p>제품 뒷면이나 설명서의 소비전력을 보세요. 냉난방기는 온도가 맞춰지면 덜 쓰기 때문에 실제로는 더 적게 나올 수 있습니다.</p></details><details><summary>고지서와 조금 달라요.</summary><p>검침일이 달 중간이면 여름과 다른 달의 단가를 날짜로 나눠 계산합니다.</p></details></section>
-  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인: <a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" rel="noopener">한국전력 주택용 전기요금표</a>, <a href="https://news.mtn.co.kr/news-detail/2026092111090432619" rel="noopener">2026년 4분기 연료비조정단가</a>, <a href="https://v.daum.net/v/20240327150228687" rel="noopener">부담금 정비 발표</a></p></section>
+  <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-23 확인: <a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" rel="noopener">한국전력 주택용 전기요금표</a>, <a href="https://biz.heraldcorp.com/article/10975436" rel="noopener">2027년 1분기 전기요금 동결</a>, <a href="https://v.daum.net/v/20240327150228687" rel="noopener">부담금 정비 발표</a></p></section>
 </main>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <script type="module" src="/assets/money/app.js?v=86960037"></script>
 </body>
 </html>

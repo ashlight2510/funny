@@ -12,6 +12,7 @@
 #m-form{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:22px 20px;display:grid;gap:20px;margin:0}
 .f label,.f legend{display:block;font:400 16px/1.4 var(--font-play);color:var(--ink);margin-bottom:6px;padding:0}
 .f fieldset,fieldset.f{border:0;margin:0;padding:0;min-width:0}
+#m-form :not(.two,#m-form)>:is(.f,.two)+:is(.f,.two){margin-top:20px}
 .f .in{position:relative}
 .f input:not([type=radio]),.f select{width:100%;min-height:50px;padding:10px 46px 10px 14px;border:1.5px solid var(--ink)!important;border-radius:9px;font:700 18px/1.3 var(--font-latin);font-variant-numeric:tabular-nums}
 .f input[type=date],.f select{padding-right:12px}

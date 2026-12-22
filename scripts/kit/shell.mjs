@@ -6,6 +6,8 @@ export const ver = (p) => `${p}?v=${crypto.createHash("sha1").update(fs.readFile
 export const AD = `<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
 export const nextList = (items, h = "이어서 해 보세요") => `<section><h2>${h}</h2><ul class="next">${items.map(([slug, name, line]) => `<li><a href="/tools/${slug}/"><strong>${name}</strong>${line}</a></li>`).join("")}</ul></section>`;
 export const faqList = (faq) => `<section class="faq"><h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`;
+/** 공유 그림: node scripts/hub/og.cjs 로 만든 카드가 있으면 쓴다 */
+export const og = (slug, image) => { const f = image || `/assets/og/${slug}.jpg`; return image || fs.existsSync(path.join(ROOT, "public", f)) ? `\n  <meta property="og:image" content="${SITE}${f}" />\n  <meta name="twitter:card" content="summary_large_image" />` : ""; };
 /** o: {slug,title,desc,name,cat,faq,head,body,script,image} */
 export function page(o) {
   const url = `${SITE}/tools/${o.slug}/`, ld = [{ "@context": "https://schema.org", "@type": "WebApplication", name: o.name, url, description: o.desc, applicationCategory: o.cat || "UtilitiesApplication", operatingSystem: "Web", inLanguage: "ko", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }];
@@ -20,7 +22,7 @@ export function page(o) {
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${esc(o.title)}" />
   <meta property="og:description" content="${esc(o.desc)}" />
-  <meta property="og:url" content="${url}" />${o.image ? `\n  <meta property="og:image" content="${SITE}${o.image}" />\n  <meta name="twitter:card" content="summary_large_image" />` : ""}
+  <meta property="og:url" content="${url}" />${og(o.slug, o.image)}
   <link rel="canonical" href="${url}" />
   <link rel="icon" href="/favicon.ico" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>

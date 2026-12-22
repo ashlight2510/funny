@@ -8,10 +8,11 @@ import { tools as moneyTools } from "./tools.mjs";
 import { calcTools } from "./calc-tools.mjs";
 import { views as moneyViews, render, renderTable, korean } from "../../public/assets/money/views.js";
 import { calc } from "../../public/assets/money/calc.js";
+import { og } from "../kit/shell.mjs";
 const tools = [...moneyTools, ...calcTools], views = { ...moneyViews, ...calc };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SITE = "https://funnyfunny.cloud", CHECKED = "2026-12-22";
+const SITE = "https://funnyfunny.cloud", CHECKED = "2026-12-22", RECHECKED = new Set(["salary-tax", "unemployment", "annual-leave", "rent", "parental-leave", "electric", "work-hours"]);
 const ASSETS = path.join(ROOT, "public/assets/money");
 const ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ASSETS, f))).digest("hex").slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -19,7 +20,7 @@ const bySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
 // 다른 묶음의 앱으로 보내는 링크 이름
 Object.assign(bySlug, Object.fromEntries(`waste|🛒|낭비 지수 테스트|30만원으로 월급날까지 버텨 보세요
 nospend|🐖|안 산 것 저금통|참은 소비가 저금통에 쌓여요
-tax|📄|프리랜서 세금 계산기|3.3% 떼인 돈을 얼마나 돌려받을까요
+tax|📄|프리랜서 세금 계산기|미리 뗀 세금을 얼마나 돌려받을까요
 space|🏠|평수 계산기|평과 ㎡를 바꾸고 3D 방으로 크기를 봐요
 day|💕|디데이 계산기|100일, 200일, 1주년을 한 번에 봐요
 birth|🎂|만 나이 계산기|만 나이와 다음 생일까지 남은 날을 알려드려요
@@ -38,7 +39,6 @@ drain|🔌|내 배터리 사용량|오늘 내 기운은 어디에 쓰였을까�
 delay-type|⏳|미루기 유형 테스트|내가 일을 미루는 이유를 찾아보세요
 spelling-test|✏️|맞춤법 테스트|며칠일까요, 몇일일까요
 friend-role|🎉|친구 모임 역할 테스트|모임에서 나는 어떤 존재일까요`.split("\n").map((l) => { const [slug, emoji, name, lede] = l.split("|"); return [slug, { slug, emoji, name, lede }]; })));
-const guides = fs.readFileSync(path.join(ROOT, "app/guide/guides.js"), "utf8");
 const flat = (fs) => fs.flatMap((f) => f.fs ? flat(f.fs) : [f]);
 
 function field(f, v) {
@@ -69,7 +69,7 @@ for (const t of tools) {
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${esc(t.title)}" />
   <meta property="og:description" content="${esc(t.desc)}" />
-  <meta property="og:url" content="${url}" />
+  <meta property="og:url" content="${url}" />${og(t.slug)}
   <link rel="canonical" href="${url}" />
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
@@ -86,7 +86,7 @@ for (const t of tools) {
   <div class="ff-links">
     <a href="${SITE}/calculators/">계산기</a>
     <a href="${SITE}/tests/">테스트</a>
-    <a href="${SITE}/tools/arcade/">뽑기통</a>
+    <a href="${SITE}/games/">놀이</a>
     <a href="${SITE}/">홈</a>
   </div>
 </div>
@@ -112,9 +112,9 @@ for (const t of tools) {
   ${b.tables.map((x) => `<section><h2>${x.h}</h2>${x.p ? `<p>${x.p}</p>` : ""}<div class="scroll">${renderTable(x)}</div></section>`).join("\n  ")}
   ${b.secs.map(([h, ps]) => `<section><h2>${h}</h2>${ps.map((p) => `<p>${p}</p>`).join("")}</section>`).join("\n  ")}
   <section class="faq"><h2>자주 묻는 질문</h2>${b.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>
-  <section class="src"><p>${t.foot || "참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요."} 입력한 값은 서버로 보내지 않습니다.</p><p>${CHECKED} ${b.src.length ? "확인: " + b.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${n}</a>`).join(", ") : "작성"}${new RegExp(`slug: "${t.slug}-how"`).test(guides) && !t.set ? ` · <a href="${SITE}/guide/${t.slug}-how/">사용 가이드</a>` : ""}</p></section>
+  <section class="src"><p>${t.foot || "참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요."} 입력한 값은 서버로 보내지 않습니다.</p><p>${RECHECKED.has(t.slug) ? "2026-12-23" : CHECKED} ${b.src.length ? "확인: " + b.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${n}</a>`).join(", ") : "작성"}</p></section>
 </main>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="${SITE}/">← FunnyFunny Cloud</a> · <a href="${SITE}/tools/arcade/">뽑기통</a></div>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="${SITE}/">← FunnyFunny Cloud</a> · <a href="${SITE}/games/">3D로 놀기</a></div>
 <script type="module" src="/assets/money/app.js?v=${ver("app.js")}"></script>
 </body>
 </html>
