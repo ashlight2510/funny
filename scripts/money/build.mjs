@@ -51,7 +51,7 @@ function field(f, v) {
   const money = f.t === "money";
   return `<div class="f"><label for="${f.name}">${f.label}</label><div class="in"><input type="text" inputmode="${money ? "numeric" : "decimal"}" autocomplete="off" id="${f.name}" name="${f.name}" value="${money ? f.value.toLocaleString("ko-KR") : f.value}"${money ? " data-money" : ""}${desc}><span class="u" aria-hidden="true">${money ? "원" : f.unit}</span></div>${money && f.value >= 1e4 ? `<small id="h-${f.name}">${korean(f.value)}</small>` : ""}${hint}${f.adds?.length ? `<div class="chips">${f.adds.map(([n, l]) => `<button type="button" data-for="${f.name}" data-add="${n}">${l}</button>`).join("")}<button type="button" data-for="${f.name}" data-add="0">지우기</button></div>` : ""}</div>`;
 }
-const ad = `<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
+const ad = `<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
 
 for (const t of tools) {
   const v = Object.fromEntries(flat(t.fields).map((f) => [f.name, f.t === "radio" || f.t === "date" || f.t === "time" ? f.value : Number(f.value) || 0]));

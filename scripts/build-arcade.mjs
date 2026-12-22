@@ -172,7 +172,7 @@ const arcadeHtml = `<!DOCTYPE html>
       <div class="result" id="result"><span id="out"></span></div>
     </div>
     <div style="text-align:center;margin:16px 0;">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
     <div class="footer-links"><a href="https://funnyfunny.cloud/">다른 서비스</a></div>

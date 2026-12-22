@@ -73,7 +73,7 @@ ${[files[g.js], ...deps[g.js]].map((f) => `  <link rel="modulepreload" href="/as
     <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
     <div id="histbox" hidden><h2>방금 나온 결과</h2><ol id="hist"></ol></div>
   </div>
-  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <div class="txt">
     <section><h2>다음엔 이거 해 볼까요</h2><ul class="next">${g.next.map((s) => `<li><a href="/tools/${s}/" style="--c:${by[s].bg};--t:${by[s].dark ? "#fff6de" : "#0e2230"}"><strong>${by[s].icon} ${by[s].name}</strong>${by[s].short}</a></li>`).join("")}</ul></section>
     <section><h2>이렇게 해요</h2>${g.how.map((p) => `<p>${p}</p>`).join("")}</section>

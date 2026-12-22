@@ -3,7 +3,8 @@ import fs from "node:fs"; import path from "node:path"; import crypto from "node
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), SITE = "https://funnyfunny.cloud";
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 export const ver = (p) => `${p}?v=${crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, "public", p))).digest("hex").slice(0, 8)}`;
-export const AD = `<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
+// 광고 단위: 5145068706 은 디스플레이(auto), 7300458753 은 인피드(fluid + layout-key) 전용. 바꿔 쓰면 구글이 400으로 거절한다.
+export const AD = `<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
 export const nextList = (items, h = "이어서 해 보세요") => `<section><h2>${h}</h2><ul class="next">${items.map(([slug, name, line]) => `<li><a href="/tools/${slug}/"><strong>${name}</strong>${line}</a></li>`).join("")}</ul></section>`;
 export const faqList = (faq) => `<section class="faq"><h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`;
 /** 공유 그림: node scripts/hub/og.cjs 로 만든 카드가 있으면 쓴다 */

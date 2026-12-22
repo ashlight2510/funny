@@ -166,7 +166,7 @@ ${SHARE_CSS}
     ${insightHtml}
     ${faqHtml}
   </div>
-  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+  <div style="text-align:center;margin:16px 0;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
   <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   <div class="footer-links"><a href="${BASE}/tools/random/">랜덤</a> · <a href="${BASE}/">다른 서비스</a></div>
   <div id="tool-share-block"><button type="button" id="btnShare" class="btn btn-ghost">링크 복사</button><span id="tool-share-toast" style="display:none;"></span></div>
