@@ -111,14 +111,33 @@ function app(K, H, D, E) {
   if ((store.get(KEY, {}) || {}).aDate) submit(false);
   { const p = E.dayPillar(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()); $("#today").textContent = `오늘은 ${p.text}일, ${nick(p)}의 날이에요.`; }
 }
+// 2027년(정미년) 띠별 운세: 양(未)과 각 띠의 전통 관계(육합·삼합·충·형·해)를 바탕으로 새로 썼다
+const TTI = [
+  ["쥐", "🐭", "양과는 속도가 다른 사이", "남의 부탁을 다 받다 보면 내 일이 밀리기 쉬운 해예요. 상반기에는 약속을 줄이고, 가을부터 새 일을 벌이세요.", "빌려주기보다 모으기", "말하지 않은 서운함은 문자보다 전화로"],
+  ["소", "🐮", "양과 마주 보는 자리(충)", "이사, 자리 이동, 역할 변화처럼 움직임이 많은 해예요. 바꾸고 싶던 것을 내가 먼저 바꾸면 흔들림이 기회가 돼요.", "큰 계약은 두 번 읽고 하루 뒤에", "가족과 의견이 다를 때는 이기려 하지 않기"],
+  ["호랑이", "🐯", "크게 부딪히지 않는 자리", "작년보다 숨을 고르기 좋은 해예요. 새로 시작하기보다 벌여 둔 일을 하나씩 끝내면 연말에 남는 게 많아요.", "작은 부수입이 꾸준히", "오래된 친구에게서 좋은 소식"],
+  ["토끼", "🐰", "양과 한 팀(삼합)", "사람 덕을 보는 해예요. 같이 하자는 제안이 늘어나니 마음 맞는 한 사람과 오래갈 일을 고르세요. 삼재의 마지막 해라 묵은 짐을 비우기에도 좋아요.", "함께 모으는 저축이 잘 맞음", "소개받은 자리에서 인연"],
+  ["용", "🐲", "제 속도로 가는 자리", "눈에 띄는 일보다 기초를 다지는 일이 잘 풀려요. 자격증, 운동, 정리처럼 매일 조금씩 하는 것이 힘이 돼요.", "고정비를 한 번 줄이기", "먼저 고맙다고 말하면 풀리는 사이"],
+  ["뱀", "🐍", "불기운이 겹치는 자리", "의욕이 넘쳐서 일이 커지기 쉬운 해예요. 하고 싶은 것 셋 가운데 하나만 고르면 결과가 또렷해져요.", "충동구매는 하룻밤 재우기", "뜨거워진 말은 십 분 뒤에"],
+  ["말", "🐴", "양과 짝꿍(육합)", "2026년 내 해를 보내고 결실을 챙기는 해예요. 도와주는 사람이 가까이 있으니 혼자 끌고 가지 마세요.", "미뤄 둔 돈 정산하기 좋음", "가까운 사이가 더 단단해짐"],
+  ["양", "🐑", "내 띠의 해", "열두 해 만에 돌아온 내 해예요. 주목받는 만큼 피곤할 수 있어요. 새로 맡는 일보다 내려놓을 일을 먼저 정하세요. 삼재의 마지막 해이기도 해요.", "보여 주기 위한 지출 줄이기", "나를 챙기는 사람이 곁에 남음"],
+  ["원숭이", "🐵", "재주를 펴는 자리", "배운 것을 써먹을 기회가 생겨요. 말이나 글로 보여 주는 일이 특히 잘 맞아요. 여러 군데 기웃거리면 기운이 흩어져요.", "재주로 버는 작은 돈", "농담이 인연을 만드는 해"],
+  ["닭", "🐔", "차분히 챙기는 자리", "꼼꼼함이 빛나는 해예요. 서류, 건강검진, 정리처럼 미뤄 둔 일을 끝내면 마음이 가벼워져요.", "새는 구독료부터 끊기", "기준을 조금 낮추면 편해지는 사이"],
+  ["개", "🐶", "양과 티격태격하는 자리", "책임이 몰려 예민해지기 쉬워요. 옳은 말도 때를 고르면 훨씬 잘 통해요. 쉬는 날을 달력에 먼저 적어 두세요.", "보증과 큰 투자는 쉬어 가기", "사과는 짧고 빠르게"],
+  ["돼지", "🐷", "양과 한 팀(삼합)", "혼자 하던 일에 응원군이 생기는 해예요. 배우고 나누는 자리에 자주 나가세요. 삼재의 마지막 해라 정리와 마무리에 좋아요.", "나눠 쓰고 같이 모으기", "편안한 사람이 가장 좋은 인연"],
+];
+const TY = (i) => Array.from({ length: 200 }, (_, k) => 1936 + k).filter((y) => y >= 1940 && y <= 2015 && (y - 4) % 12 === i);
 const faq = [
+  ["2027년은 무슨 띠의 해인가요?", "양띠 해예요. 정미년이라 ‘붉은 양의 해’라고 불러요. 2027년에 태어난 아기는 양띠이고, 사주에서는 2월 4일 입춘 뒤에 태어나야 정미년생으로 봐요."],
+  ["2027년 삼재는 무슨 띠인가요?", "돼지띠, 토끼띠, 양띠예요. 2025년에 들어와 2027년이 마지막 해인 날삼재예요. 옛 풍습이니 조심하라는 덕담쯤으로 여기면 충분해요."],
+  ["1월이나 2월 초에 태어나면 무슨 띠인가요?", "사주에서는 양력 2월 4일쯤인 입춘을 기준으로 띠가 바뀌어요. 1월에 태어났다면 앞 해의 띠로 봐요. 설날을 기준으로 세는 집도 있어요. 위에 생일을 넣으면 입춘 기준으로 바로 나와요."],
   ["태어난 시간을 몰라도 되나요?", "네. 시간을 모름으로 두면 시주를 뺀 여섯 글자로 봐요. 성격 풀이의 중심인 일주는 시간 없이도 정해져요."],
   ["밤 11시 반에서 자정 사이에 태어났어요", "‘밤 자시’를 고르면 다음 날로 보고 계산해요. 날을 바꾸지 않는 풀이도 있어서, 다른 곳과 다르면 이 차이일 때가 많아요."],
   ["1987년이나 1988년 여름에 태어났어요", "두 해는 5월부터 10월까지 서머타임이 있어서 시계가 한 시간 빨랐어요. 태어난 시각에서 한 시간을 빼고 골라 주세요."],
   ["생일이 다른 곳으로 보내지나요?", "아니요. 계산은 이 기기 안에서 끝나고, 생일도 이 기기에만 저장돼요. 결과 화면의 ‘저장 지우기’로 언제든 지울 수 있어요."],
 ];
 const html = run(app, DATA).replace("\nconst H =", `\nimport * as E from "${ver("/tools/saju/engine.js")}";\nconst H =`).replace(/\);<\/script>$/, ", E);</script>");
-make({ slug: "saju", name: "사주풀이", cat: "LifestyleApplication", faq, title: "2027 신년운세 무료 사주풀이 | 궁합·모임 사주·부적", desc: "태어난 날을 넣으면 사주 여덟 글자와 2027년 정미년 운세를 무료로 봐요. 돈, 사랑, 일로 나눈 풀이와 인생의 계절, 오늘의 일진, 궁합에 이어 온 가족 모임 사주와 나만의 부적까지. 가입이 없어요.",
+make({ slug: "saju", name: "사주풀이", cat: "LifestyleApplication", faq, title: "2027 신년운세 무료 사주 | 띠별 운세·궁합·부적", desc: "태어난 날을 넣으면 사주 여덟 글자와 2027년 정미년 운세를 무료로 봐요. 쥐띠부터 돼지띠까지 띠별 운세, 돈, 사랑, 일로 나눈 풀이와 인생의 계절, 오늘의 일진, 궁합에 이어 온 가족 모임 사주와 나만의 부적까지. 가입이 없어요.",
   head: `<style>
 .k h1{margin-bottom:4px}.k .lede{margin-bottom:14px}.bf{display:grid;gap:14px}.ymd{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}.ymd .in input{padding-right:34px!important}.ymd .u{right:11px!important}.bf .seg label{flex:1}.bf .seg span{padding:6px 8px}.bf p{margin:0}
 #area{scroll-margin-top:10px}.tabs{margin-bottom:16px;gap:6px!important;display:grid!important;grid-template-columns:repeat(3,1fr)}.tabs span{padding:6px 4px!important;font:400 16px var(--font-play)}#body{display:grid;gap:14px}#body>*{margin:0;min-width:0}#body p{margin:0}#body h2{font-size:clamp(28px,7.4vw,38px);line-height:1.2;outline:0}#body section p{margin-top:8px}#body b{font-family:var(--font-play);font-weight:400}
@@ -127,6 +146,7 @@ make({ slug: "saju", name: "사주풀이", cat: "LifestyleApplication", faq, tit
 .eb{display:grid;grid-template-columns:24px 1fr 36px;gap:10px;align-items:center;margin-top:5px}.cells{display:flex;gap:3px}.cells i{flex:1;height:20px;border:1.5px solid var(--ink);border-radius:3px;background:var(--paper-2)}
 .dw,.week{display:grid;grid-auto-flow:column;grid-auto-columns:82px;gap:6px}.dw>div,.week>div{border:1.5px solid var(--ink);border-radius:9px;padding:8px 4px;text-align:center;background:var(--paper-2);font-size:15px;line-height:1.4}.dw b,.week b{display:block;font-size:20px}.dw .now,.week .now{background:var(--sun)}.week{grid-auto-flow:row;grid-auto-columns:auto}.week>div{display:grid;grid-template-columns:72px 46px 1fr auto;gap:8px;align-items:center;text-align:left;padding:8px 12px}
 .sea{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}.sea>div{border:1.5px solid var(--ink);border-radius:9px;background:var(--paper-2);text-align:center;padding:8px 2px;font-size:14px;line-height:1.4}.sea span:first-child{font-size:26px;display:block}.sea b{display:block}.sea .now{background:var(--sun)}.five{grid-template-columns:138px 1fr 36px}.chm{display:grid;place-items:center;margin:12px 0}.chm canvas{width:min(100%,280px);height:auto;box-shadow:0 4px 0 rgba(14,34,48,.25)}.wish{margin-top:8px}.wish span{padding:6px 8px!important}.ppl{display:flex;flex-wrap:wrap;gap:12px}.ppl>div{text-align:center;display:grid;align-content:start;justify-items:center;gap:2px}.ppl .ani{width:64px;height:64px;font-size:36px}.x{border:0;background:none;text-decoration:underline;font-size:14px;min-height:40px;min-width:44px;color:var(--ink);cursor:pointer}.prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.prs>div{border:1.5px solid var(--ink);border-radius:9px;padding:8px 10px;background:var(--paper-2);font-size:15px}.prs b{display:block;font-size:19px}.prs .good{background:#d3f2e8}.prs .move{background:#ffd9d1}
+.tti{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}.tti article{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;background:var(--paper)}.tti h3{font-size:23px;margin:0}.tti p{margin:6px 0 0}.tti b{font:400 17px var(--font-play)}
 .eyeb{font:400 17px var(--font-play)}.todo{background:var(--sun);border-radius:9px;padding:11px 14px}.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.months>div{border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;background:var(--paper-2)}.months strong{font:400 19px var(--font-play);margin-left:8px}.months span,.months em{display:block;font-size:15px;line-height:1.45;font-style:normal}.months em{margin-top:5px;padding-top:5px;border-top:1.5px solid var(--line);font-family:var(--font-play)}.months .good{background:#d3f2e8}.months .move{background:#d5ecf8}
 .duo{display:flex;justify-content:center;gap:24px;text-align:center;margin:20px 0 10px}.duo .ani{margin:0 auto 6px}.duoh{font:400 28px/1.3 var(--font-display)!important;text-align:center}#pout{scroll-margin-top:12px}#pout p{margin-top:10px}#pout .btn{margin-top:14px}
 </style>`,
@@ -137,5 +157,7 @@ make({ slug: "saju", name: "사주풀이", cat: "LifestyleApplication", faq, tit
 ${AD}
 <section class="prose"><h2>이 사주는 이렇게 계산해요</h2><p>해는 1월 1일이나 설날이 아니라 입춘에, 달은 절기에 바뀌어요. 그래서 절기 시각을 태양의 위치로 직접 계산하고, 하루하루는 육십갑자를 이어 세요. 절기 시각은 몇 분쯤 차이 날 수 있어서 절기가 드는 날에 태어났다면 화면에 따로 알려 드려요.</p><p>오행 개수는 화면에 보이는 여덟 글자(시간을 모르면 여섯 글자)만 센 것이에요. 풀이 문장은 전통 십성의 뜻을 바탕으로 새로 썼어요.</p></section>
 <section class="prose"><h2>2027년은 무슨 해인가요?</h2><p>2027년은 정미(丁未)년이에요. 정은 붉은색, 미는 양이라서 ‘붉은 양의 해’라고 불러요. 사주에서는 2027년 2월 4일 입춘부터 정미년으로 봅니다. 돼지·토끼·양띠는 삼재의 마지막 해라고 하는데, 옛 풍습이니 겁낼 것 없이 묵은 짐을 정리하는 해로 삼으면 충분해요.</p></section>
+<section><h2>2027년 띠별 운세</h2><p>양의 해와 내 띠의 사이를 전통 관계로 풀었어요. 1월생과 2월 초에 태어난 분은 앞 해의 띠를 보세요. 같은 띠라도 태어난 날에 따라 달라지니, 위에서 생일을 넣으면 내 월별 흐름까지 볼 수 있어요.</p><div class="tti">${TTI.map(([n, e, r, s, m, l], i) => `<article><h3><span aria-hidden="true">${e}</span> ${n}띠</h3><p class="hint">${TY(i).join(", ")}년생</p><p><b>${r}</b></p><p>${s}</p><p><b>돈</b> ${m}</p><p><b>사랑</b> ${l}</p></article>`).join("")}</div></section>
+<section class="prose"><h2>설날에 가족과 함께 보기</h2><p>2027년 설날은 2월 7일 일요일이에요. ‘모임’을 누르고 가족 생일을 넣으면 누가 분위기를 맡고 누가 결정을 맡는지, 누구와 누구가 찰떡인지 한 번에 나와요. 일곱 명까지 넣을 수 있고 생일은 이 기기에만 남아요.</p></section>
 ${nextList([["hwatu", "화투점 석 장", "사주 다음은 화투예요. 아침, 낮, 밤 패를 뒤집어요."], ["hand", "손금 따라 그리기", "내 손금을 따라 그리면 별명이 나와요."], ["birth", "태어난 날 계산", "만 나이와 띠, 태어난 지 며칠째인지 확인해요."]])}
 ${faqList(faq)}`, script: html });

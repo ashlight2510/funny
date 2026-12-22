@@ -1,5 +1,5 @@
 // 프리랜서·N잡 종합소득세(3.3% 정산) 계산기. node scripts/apps/tax.mjs
-import { page, write, ver, AD, nextList, faqList } from "../kit/shell.mjs";
+import { page, write, ver, AD, nextList, faqList } from "../kit/shell.mjs"; import { progressiveTax, salary } from "../../public/assets/money/core.js";
 // 국세청고시 제2026-14호(2026-03-30) 2025년 귀속 경비율: [코드, 이름, 단순 기본율, 단순 초과율, 기준경비율]
 const JOBS = [
   ["940909", "그 밖의 프리랜서 (기타 자영업)", 64.1, 49.7, 17.4], ["940926", "소프트웨어 프리랜서", 64.4, 50.2, 20.9], ["940306", "유튜버·스트리머 (1인 미디어)", 64.1, 49.7, 12.1],
@@ -15,6 +15,8 @@ const faq = [
   ["2.2%가 안 되는 일도 있나요?", "보험설계사, 방문판매원, 음료 배달원과 의료·보건 용역은 2027년에도 3.3%를 떼요. 간병인이 의료·보건 용역에 들어가는지는 시행령이 나와야 분명해져서, 이 계산기는 2.2%로 계산해요."],
   ["단순경비율과 기준경비율은 무엇이 달라요?", "장부가 없을 때 경비를 얼마나 인정할지 정한 비율이에요. 단순경비율은 수입의 절반 넘게 경비로 보는 업종이 많고, 기준경비율은 비율이 낮은 대신 임차료·인건비처럼 증빙이 있는 주요 경비를 따로 빼요. 프리랜서는 보통 작년 수입 3,600만원이 갈림길이에요."],
   ["직장에 다니면서 부업을 하면 어떻게 되나요?", "월급과 부업 소득을 합쳐서 세율을 정해요. 월급이 이미 높은 구간에 있으면 부업 소득에는 그 높은 세율이 붙어서, 미리 뗀 세금으로는 모자라 더 내는 일이 많아요."],
+  ["3.3% 환급금은 언제 들어오나요?", "5월에 종합소득세를 신고하면 신고 기한이 지난 뒤 30일 안에 들어와요. 보통 6월 말쯤이에요. 지방소득세 환급금은 따로 조금 늦게 들어올 수 있어요."],
+  ["신고를 안 한 지난해 것도 돌려받을 수 있나요?", "네. 신고를 놓쳤다면 5년 안에 기한 후 신고로 돌려받을 수 있어요. 홈택스에서 해마다 따로 신고해요."],
   ["이 계산기 결과대로 신고하면 되나요?", "아니에요. 의료비, 연금저축, 기부금, 노란우산 같은 공제와 업종별 예외는 넣지 않았어요. 돈을 미리 준비하는 용도로 쓰고, 실제 신고는 홈택스나 세무사에게 확인해 주세요."],
 ];
 const css = `<style>
@@ -63,6 +65,7 @@ ${AD}
 <section><h2>올해 입금 기록장</h2><p>돈이 들어올 때마다 적어 두면 1년 수입과 세금을 바로 다시 계산해요. 이 기기에만 저장돼요.</p>
 <form class="panel" id="lf"><div class="two"><div class="f"><label for="la">떼기 전 금액</label><div class="in"><input id="la" inputmode="numeric" placeholder="80"><span class="u">만원</span></div></div><div class="f"><label for="ln">어디서</label><input id="ln" maxlength="20" placeholder="3월 원고료"></div></div><button class="btn main wide" style="margin-top:14px">기록하기</button>
 <ul class="log" id="log"></ul><div class="row" id="lsum" hidden><b id="lt" style="flex:1 1 auto"></b><button class="btn" type="button" id="luse">합계로 계산하기</button></div></form></section>
+__TABLES__
 <section class="prose"><h2>5월이 오기 전에 할 일</h2>
 <p><b>영수증을 모아 두세요.</b> 작년 수입이 3,600만원을 넘었다면 올해 신고에서는 경비 인정이 확 줄 수 있어요. 노트북, 작업실 월세, 외주비 증빙이 있으면 장부를 쓰는 쪽이 유리한지 위 표로 비교해 보세요.</p>
 <p><b>입금될 때마다 따로 떼어 두세요.</b> 위의 "세금 통장" 금액은 미리 뗀 세금 말고도 더 필요한 돈이에요. 0원이면 지금은 따로 모으지 않아도 되는 상태예요.</p>
@@ -122,4 +125,14 @@ $("#lf").onsubmit=e=>{e.preventDefault();const a=num("la");if(!a){toast("금액�
 $("#la").oninput=e=>{const v=e.target.value.replace(/[^0-9]/g,"").slice(0,6);e.target.value=v?(+v).toLocaleString():""};
 $("#luse").onclick=()=>{$("#inc").value=Math.round(logs()/1e4).toLocaleString();draw();$("#head").scrollIntoView({block:"center"})};logs();
 </script>`;
-write("tax", page({ slug: "tax", title: "프리랜서 종합소득세 계산기 | 3.3% 환급, 2027년 2.2%", name: "프리랜서 종합소득세 계산기", cat: "FinanceApplication", desc: "2027년부터 2.2%로 바뀌는 원천징수를 반영했어요. 3.3%를 떼고 받는 프리랜서와 부업 직장인이 5월 종합소득세로 돌려받을 돈이나 더 낼 돈을 계산해요. 국세청 업종별 단순경비율과 기준경비율을 반영했어요.", faq, head: css, body, script }));
+// 표는 화면의 계산 함수(calc)를 그대로 꺼내 뽑는다
+const src0 = script.slice(script.indexOf("const childCredit"), script.indexOf("window.__calc")).replace("export function", "function"), calc = new Function("prog", "salary", `const f10=n=>Math.floor(n/10+1e-6)*10;${src0};return calc`)(progressiveTax, salary);
+const W = (n) => Math.round(n).toLocaleString("ko-KR") + "원", rate = (code) => { const [, n, a, b, s] = JOBS.find((j) => j[0] === code); return [n, a, b, s]; };
+const due = (code, inc, yr) => calc({ yr, job: code, inc: inc * 1e4, rate: rate(code), last: "a", sal: 0, fam: 1, kid: 0, pen: 0, exp: 0, major: 0, method: "simple" }).due, say = (d) => (d < 0 ? W(-d) : d > 0 ? "더 냄 " + W(d) : "0원");
+const tbl = (h, p, head, rows) => `<section><h2>${h}</h2><p>${p}</p><div class="scroll" tabindex="0" role="region" aria-label="${h}"><table><thead><tr>${head.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+const INC = [1200, 1800, 2400, 3000, 3600], man = (n) => n.toLocaleString("ko-KR") + "만원";
+const tables = tbl("3.3%와 2.2%, 통장에 얼마가 들어오나요", "2026년에는 3.3%, 2027년에는 2.2%를 뗀 금액이 들어와요. 보험설계사처럼 3.3%가 그대로인 일도 있어요.", ["받기로 한 돈", "2026년 입금액", "2027년 입금액", "차이"], [50, 100, 200, 300, 500].map((m) => [man(m), W(m * 9670), W(m * 9780), "+" + W(m * 110)]))
+  + tbl("업종별 3.3% 환급금 (2026년에 번 돈)", "2027년 5월에 신고할 때 돌려받는 돈이에요. 혼자 살고 다른 소득이 없으며, 단순경비율로 신고하고 국민연금 공제는 넣지 않은 금액이에요.", ["1년 수입", "일반 프리랜서", "학원 강사", "배달원"], INC.map((m) => [man(m), ...["940909", "940903", "940918"].map((j) => say(due(j, m, 2026)))]))
+  + tbl("2.2%로 바뀌면 5월 결과가 어떻게 달라지나요", "같은 돈을 벌었을 때 일반 프리랜서가 돌려받거나 더 내는 돈이에요. 1년 세금은 같고 미리 뗀 돈만 줄어서, 돌려받는 돈이 작아져요.", ["1년 수입", "2026년 수입", "2027년 수입"], INC.map((m) => [man(m), say(due("940909", m, 2026)), say(due("940909", m, 2027))]))
+  + `<section class="prose"><h2>2027년 종합소득세 신고 일정</h2><p>2026년에 번 돈은 2027년 5월 1일부터 5월 31일까지 신고해요. 성실신고확인 대상자는 6월 30일까지예요. 지방소득세도 같은 때에 함께 신고해요.</p><p>회사에서 연말정산을 했더라도 3.3%를 떼고 받은 부업 수입이 있으면 5월에 둘을 합쳐 다시 신고해야 해요.</p></section>`;
+write("tax", page({ slug: "tax", title: "3.3% 환급 계산기 | 프리랜서 종합소득세, 2027년 2.2%", name: "프리랜서 종합소득세 계산기", cat: "FinanceApplication", desc: "2027년부터 2.2%로 바뀌는 원천징수를 반영했어요. 3.3%를 떼고 받는 프리랜서와 부업 직장인이 5월 종합소득세로 돌려받을 돈이나 더 낼 돈을 계산해요. 업종별 환급금 표와 2027년 5월 신고 일정도 있어요.", faq, head: css, body: body.replace("__TABLES__", () => tables), script }));

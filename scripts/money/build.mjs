@@ -12,7 +12,7 @@ import { og } from "../kit/shell.mjs";
 const tools = [...moneyTools, ...calcTools], views = { ...moneyViews, ...calc };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SITE = "https://funnyfunny.cloud", CHECKED = "2026-12-22", RECHECKED = new Set(["salary-tax", "unemployment", "annual-leave", "rent", "parental-leave", "electric", "work-hours"]);
+const SITE = "https://funnyfunny.cloud", CHECKED = "2026-12-22", RECHECKED = new Set(["salary-tax", "severance", "unemployment", "annual-leave", "rent", "parental-leave", "electric", "work-hours"]);
 const ASSETS = path.join(ROOT, "public/assets/money");
 const ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(ASSETS, f))).digest("hex").slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
