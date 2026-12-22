@@ -1,62 +1,24 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>냉장고 구조대 — 재료로 만드는 요리</title>
-
-  <!-- OG -->
-  <meta property="og:title" content="냉장고 구조대 — 재료로 만드는 요리" />
-  <meta property="og:description" content="냉장고에 있는 재료로 지금 가능한 요리를 구조합니다. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-  <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Fridge+Rescue" />
-
-  <!-- Favicon (SVG) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1220'/><text x='50' y='62' font-size='50' text-anchor='middle' fill='white'>🥕</text></svg>">
-
-  <!-- Google AdSense -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>냉장고 파먹기 레시피: 있는 재료로 요리 찾기 | FunnyFunny Cloud</title>
+  <meta name="description" content="냉장고에 있는 재료를 누르면 지금 바로 되는 요리와 하나만 사면 되는 요리를 찾아요. 빨리 먹어야 하는 재료를 표시하면 그 재료부터 쓰는 집밥 38가지 중에서 골라 드려요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="냉장고 파먹기 레시피: 있는 재료로 요리 찾기" />
+  <meta property="og:description" content="냉장고에 있는 재료를 누르면 지금 바로 되는 요리와 하나만 사면 되는 요리를 찾아요. 빨리 먹어야 하는 재료를 표시하면 그 재료부터 쓰는 집밥 38가지 중에서 골라 드려요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/fridge/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/fridge/" />
+  <link rel="icon" href="/favicon.ico" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-
-  <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; margin:0; background:#f7f7f7; }
-    header { background:#0b1220; color:#fff; padding:20px; text-align:center; }
-    main { max-width:900px; margin:0 auto; padding:20px; }
-    .step { display:none; background:#fff; padding:24px; margin-bottom:20px; border-radius:12px; }
-    .step.active { display:block; }
-    .step-progress { background:#e5e7eb; height:4px; border-radius:2px; margin-bottom:20px; }
-    .step-progress-bar { background:#0b1220; height:100%; border-radius:2px; transition:width 0.3s; }
-    .step-label { text-align:center; color:#666; font-size:14px; margin-bottom:16px; }
-    h2 { margin-top:0; margin-bottom:16px; }
-    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:10px; margin-bottom:16px; }
-    .category { margin-bottom:24px; }
-    .category-title { font-weight:600; color:#333; margin-bottom:12px; font-size:15px; }
-    button { padding:12px 16px; border-radius:10px; border:none; background:#0b1220; color:#fff; cursor:pointer; font-size:14px; transition:all 0.2s; }
-    button:hover { opacity:0.9; transform:translateY(-1px); }
-    button.secondary { background:#e5e7eb; color:#111; }
-    button.secondary.active { background:#0b1220; color:#fff; }
-    button.next-btn { width:100%; margin-top:16px; padding:14px; font-size:16px; font-weight:600; }
-    button.next-btn:disabled { background:#ccc; cursor:not-allowed; opacity:0.6; }
-    .card { border:1px solid #e5e7eb; padding:16px; border-radius:12px; margin-bottom:12px; }
-    .warn { color:#dc2626; margin-top:8px; font-size:13px; display:none; }
-    footer { text-align:center; padding:20px; font-size:14px; color:#666; }
-    .footer-link { display:inline-block; padding:10px 20px; background:#0b1220; color:#fff; text-decoration:none; border-radius:8px; font-weight:500; transition:all 0.2s; }
-    .footer-link:hover { background:#1a2332; transform:translateY(-2px); box-shadow:0 4px 12px rgba(11,18,32,0.2); }
-    .lang-switch { position:absolute; top:20px; right:20px; }
-    .lang-switch a { display:inline-block; padding:8px 16px; background:rgba(255,255,255,0.2); color:#fff; text-decoration:none; border-radius:6px; font-size:13px; transition:all 0.2s; }
-    .lang-switch a:hover { background:rgba(255,255,255,0.3); }
-    header { position:relative; }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/fridge/" />
-    <meta name="description" content="냉장고에 있는 재료로 지금 가능한 요리를 구조합니다. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta property="og:description" content="냉장고에 있는 재료로 지금 가능한 요리를 구조합니다." />
-    <meta name="twitter:description" content="냉장고에 있는 재료로 지금 가능한 요리를 구조합니다. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"냉장고 구조대","url":"https://funnyfunny.cloud/tools/fridge/","description":"냉장고에 있는 재료를 누르면 지금 바로 되는 요리와 하나만 사면 되는 요리를 찾아요. 빨리 먹어야 하는 재료를 표시하면 그 재료부터 쓰는 집밥 38가지 중에서 골라 드려요.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"재료를 두 번 누르면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"한 번 누르면 있음, 두 번 누르면 급해요, 세 번 누르면 빠져요. 급한 재료를 쓰는 요리가 위로 올라와요."}},{"@type":"Question","name":"유통기한이 지난 재료도 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"냄새, 색, 끈적임이 이상하거나 곰팡이가 보이면 버리세요. 끓이거나 볶아도 안전해진다고 볼 수 없어요. 이 앱은 재료가 상했는지 알 수 없어요."}},{"@type":"Question","name":"예전에 저장한 재료와 즐겨찾기가 남아 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 브라우저라면 그대로 읽어요. 지금 목록에 없는 옛 요리는 저장한 요리 칸에 이름으로 보여 드려요."}},{"@type":"Question","name":"냉장고 내용이 어디로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 기기에만 저장해요. 다만 친구에게 보내기를 누르면 그 링크 주소 안에 재료 번호가 들어가요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>.k .lede{margin-bottom:12px}#fridge{background:#dfe9ec;border:3px solid var(--ink);border-radius:18px;padding:12px;position:relative}#fr{background:#f8fdff;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.sh{padding:8px 8px 10px;border-bottom:5px solid #a9c6d1}.sh:last-child{border:0;background:#e6f3f7}.k .sh h3{font-size:15px;margin:0 0 4px}.it{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:5px}
+#fr button{position:relative;min-height:62px;padding:4px 1px 3px;border:2px solid transparent;border-radius:9px;background:#e9eff1;color:var(--ink);cursor:pointer;touch-action:manipulation;line-height:1.2}#fr button span{display:block;font-size:25px;line-height:30px;filter:grayscale(1);opacity:.55}#fr button b{font:400 14px/1.2 var(--font-body);letter-spacing:-.5px}#fr button i{position:absolute;top:-1px;right:-1px;font:400 14px/1 var(--font-play)}#fr .v{background:#c9f0e4;border-color:#0a7a60}#fr .v span,#fr .h span{filter:none;opacity:1}#fr .v i{display:none}#fr .h{background:#ffe0a0;border-color:var(--coral)}#fr .h i{background:#c22a15;color:#fff;padding:3px 4px;border-radius:0 6px 0 7px}
+#bar{position:sticky;bottom:0;z-index:2;padding:10px 0;background:var(--paper-2);margin-top:8px}#out{margin-top:32px;scroll-margin-top:12px}.dish{border:2px solid var(--ink);border-radius:12px;background:var(--paper);margin-bottom:10px}.dish summary{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:68px;cursor:pointer;list-style:none}.dish summary::-webkit-details-marker{display:none}.dish .e{font-size:34px}.tt{flex:1;min-width:0}.tt b{display:block;font:400 19px/1.3 var(--font-play)}.tt small{font-size:14px;color:var(--muted-on-paper)}.tag{font:400 15px var(--font-play);padding:5px 10px;border-radius:7px;background:var(--mint);white-space:nowrap}.tag.m{background:var(--sun)}.in2{padding:4px 16px 16px;border-top:1px solid var(--line)}.in2 p{margin:10px 0 0}.in2 ol{padding-left:22px}.in2 li{margin-bottom:6px}#log{padding-left:20px;margin:6px 0 0}#say{min-height:28px;font:400 18px var(--font-play)}#fb{background:var(--sun);border:2px solid var(--ink);border-radius:10px;padding:10px 14px}#fb a{color:var(--ink)}
+@media(min-width:820px){.two2{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}#out{margin-top:0}.it{grid-template-columns:repeat(7,1fr)}}@media(max-width:480px){.k{padding-top:16px}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -66,499 +28,63 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-
-<header>
-  <div class="lang-switch">
-    <a href="./en.html">🇺🇸 English</a>
-  </div>
-  <h1>냉장고 구조대</h1>
-  <p>냉장고에 있는 재료로 지금 가능한 요리를 구조합니다</p>
-</header>
-
-<main>
-
-<div class="step-progress">
-  <div class="step-progress-bar" id="progressBar" style="width:0%"></div>
-</div>
-<div class="step-label" id="stepLabel">STEP 1 / 3</div>
-
-<!-- STEP 1: 재료 선택 -->
-<section class="step active" data-step="1">
-  <h2>STEP 1. 냉장고에 뭐가 있나요? 🥕</h2>
-  <p style="color:#666; margin-bottom:16px;">지금 냉장고에 있는 재료들을 선택해주세요. 여러 개 선택 가능해요!</p>
-  <div id="ingredients"></div>
-  <div class="warn" id="warn1">아직 재료를 선택하지 않으셨어요. 최소 1개는 선택해주세요! 😊</div>
-  <button class="next-btn" id="nextBtn1" onclick="goNext(1)" disabled>다음 단계로 가기 →</button>
-</section>
-
-<!-- STEP 2: 오늘의 상태 -->
-<section class="step" data-step="2">
-  <h2>STEP 2. 오늘 뭘 먹고 싶으세요? 🍽️</h2>
-  <p style="color:#666; margin-bottom:16px;">지금 기분에 맞는 걸 선택해주세요!</p>
-  <div class="grid">
-    <button class="secondary" onclick="setGoal('heavy')">든든하게</button>
-    <button class="secondary" onclick="setGoal('light')">가볍게</button>
-    <button class="secondary" onclick="setGoal('protein')">단백질</button>
-    <button class="secondary" onclick="setGoal('vitamin')">야채·비타민</button>
-  </div>
-</section>
-
-<!-- STEP 3: 맛 방향 -->
-<section class="step" data-step="3">
-  <h2>STEP 3. 어떤 맛이 땡기세요? 👅</h2>
-  <p style="color:#666; margin-bottom:16px;">원하는 맛을 선택해주세요!</p>
-  <div class="grid">
-    <button class="secondary" onclick="setTaste('spicy')">매콤</button>
-    <button class="secondary" onclick="setTaste('mild')">담백</button>
-    <button class="secondary" onclick="setTaste('home')">집밥</button>
-    <button class="secondary" onclick="setTaste('any')">상관없음</button>
-  </div>
-</section>
-
-<!-- STEP 4: 결과 -->
-<section class="step" data-step="4">
-  <h2>구조 완료! 이 요리들은 어떠세요? 🎉</h2>
-  <p style="color:#666; margin-bottom:16px;">냉장고 재료로 지금 바로 만들 수 있는 요리들을 찾아봤어요!</p>
-  <div id="result"></div>
-  <hr style="margin:20px 0;" />
-  <h3>최근 구조 기록</h3>
-  <div id="history"></div>
-  <button onclick="resetSteps()" style="margin-top:16px; background:#666; width:100%;">🔄 처음부터 다시 시작하기</button>
-</section>
-
+<main class="k">
+<h1>냉장고 구조대</h1><p class="lede">있는 재료를 누르세요. 한 번 더 누르면 <b>급해요</b>가 돼요.</p><p id="fb" hidden>친구가 보낸 냉장고예요. 뭐 해 먹을지 골라 주세요. <a href="/tools/fridge/">내 냉장고 열기</a></p>
+<div class="two2"><div><div id="fridge"><div id="fr"></div></div><div id="bar"><button class="btn main huge wide" id="go" disabled>재료를 눌러 넣어 주세요</button></div><div class="row"><button class="btn" id="ask">친구에게 메뉴 물어보기</button><button class="btn" id="clear">비우기</button></div><p id="toast" class="toast" role="status"></p></div>
+<div id="out"><h2>구할 수 있는 요리</h2><p id="say" role="status"></p><p id="none"></p><div id="list"></div><p id="old" class="hint"></p><div class="panel"><h3 id="cntr"></h3><p class="hint" style="margin:0">급한 재료를 넣은 요리를 만들면 숫자가 올라가요.</p><ul id="log"></ul><button class="btn wide" id="favB" style="margin-top:12px"></button></div></div></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section class="prose"><h2>덜 버리는 냉장고 만들기</h2><p>먼저 먹을 것을 눈높이 칸에 모아 두세요. 뒤쪽에 있으면 잊기 쉬워요. 대파와 양배추처럼 남기 쉬운 채소는 산 날 썰어서 일부를 얼려 두면 볶음과 국에 바로 쓸 수 있어요.</p><p>냉장식품은 5도 이하, 냉동식품은 영하 18도 이하로 보관하라는 것이 식품의약품안전처의 안내예요. 날고기는 채소보다 아래 칸에, 밀봉해서 두세요. 고기와 달걀은 중심 온도 75도에서 1분 이상, 어패류는 85도에서 1분 이상 익혀요.</p></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/cook/"><strong>옆에서 봐 주는 요리 타이머</strong>순서마다 시간을 재 드려요.</a></li><li><a href="/tools/anju/"><strong>포장마차 주문서</strong>마실 것에 맞는 안주 하나를 내줘요.</a></li><li><a href="/tools/dinner-picker/"><strong>오늘 뭐 먹지? 인형뽑기</strong>해 먹기 싫은 날엔 집게로 뽑으세요.</a></li></ul></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>재료를 두 번 누르면 어떻게 되나요?</summary><p>한 번 누르면 있음, 두 번 누르면 급해요, 세 번 누르면 빠져요. 급한 재료를 쓰는 요리가 위로 올라와요.</p></details><details><summary>유통기한이 지난 재료도 써도 되나요?</summary><p>냄새, 색, 끈적임이 이상하거나 곰팡이가 보이면 버리세요. 끓이거나 볶아도 안전해진다고 볼 수 없어요. 이 앱은 재료가 상했는지 알 수 없어요.</p></details><details><summary>예전에 저장한 재료와 즐겨찾기가 남아 있나요?</summary><p>같은 브라우저라면 그대로 읽어요. 지금 목록에 없는 옛 요리는 저장한 요리 칸에 이름으로 보여 드려요.</p></details><details><summary>냉장고 내용이 어디로 전송되나요?</summary><p>아니요. 이 기기에만 저장해요. 다만 친구에게 보내기를 누르면 그 링크 주소 안에 재료 번호가 들어가요.</p></details></section>
+<section class="src"><p>보관과 익히는 온도: <a href="https://www.mfds.go.kr/brd/m_827/view.do?seq=3609" rel="noopener">식품의약품안전처 식중독 예방 안내</a>. 2026-12-22에 확인했어요. 조리법은 이 사이트에서 직접 썼어요.</p></section>
 </main>
-
-<footer>
-  <a href="https://funnyfunny.cloud" target="_blank" class="footer-link">✨ 다른 서비스 보기</a>
-</footer>
-
-<script>
-/* =====================
-   재료 사전 (카테고리별)
-===================== */
-const ingredientCategories = {
-  '주식류': ['밥', '빵', '면', '라면', '파스타면'],
-  '단백질': ['달걀', '참치', '참치캔', '햄', '베이컨', '닭가슴살', '어묵', '돼지고기', '냉동만두'],
-  '야채': ['김치', '양파', '콩나물', '샐러드채소', '양배추', '토마토', '당근', '오이', '파프리카', '버섯', '브로콜리', '애호박', '대파'],
-  '기타': ['두부', '감자', '치즈', '된장', '요거트', '오트', '과일', '견과']
-};
-
-/* =====================
-   레시피 DB
-===================== */
-const recipes = [
-  {"id":"R001","name":"달걀볶음밥","required":["밥","달걀"],"optional":["대파","양파","햄","김치"],"assume":["소금","식용유","간장"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":1},"taste":["집밥","담백"],"time":10,"steps":["팬에 기름 두르기","달걀 스크램블","밥 넣고 볶기","간장/소금 간","파·토핑 넣기"],"missing_ok":["대파","햄"]},
-  {"id":"R002","name":"참치마요덮밥","required":["밥","참치캔"],"optional":["김","양파","오이"],"assume":["마요네즈","간장","후추"],"macro":{"carb":3,"protein":2,"fat":2,"vitamin":1},"taste":["집밥","고기느낌"],"time":8,"steps":["참치 기름 빼기","마요+간장+후추 섞기","밥 위에 올리기","김/야채 얹기"],"missing_ok":["김","오이"]},
-  {"id":"R003","name":"두부부침(간장소스)","required":["두부"],"optional":["대파","양파"],"assume":["간장","식용유","고춧가루","식초"],"macro":{"carb":0,"protein":3,"fat":1,"vitamin":1},"taste":["담백","집밥"],"time":12,"steps":["두부 물기 제거","팬에 노릇하게 굽기","간장소스 만들기","찍어 먹기"],"missing_ok":["고춧가루","식초"]},
-  {"id":"R004","name":"김치볶음","required":["김치"],"optional":["돼지고기","햄","양파"],"assume":["식용유","설탕","간장"],"macro":{"carb":1,"protein":1,"fat":1,"vitamin":2},"taste":["매콤","집밥"],"time":10,"steps":["김치 썰기","팬에 볶기","단맛/간 맞추기","토핑 추가 볶기"],"missing_ok":["설탕"]},
-  {"id":"R005","name":"토마토달걀볶음","required":["달걀","토마토"],"optional":["양파","대파"],"assume":["소금","식용유","후추"],"macro":{"carb":0,"protein":2,"fat":1,"vitamin":3},"taste":["깔끔","담백"],"time":10,"steps":["달걀 대충 풀기","달걀 먼저 볶아 꺼내기","토마토 볶기","달걀 다시 합치기","소금/후추"],"missing_ok":["양파"]},
-  {"id":"R006","name":"감자채전","required":["감자"],"optional":["양파","달걀"],"assume":["소금","식용유"],"macro":{"carb":3,"protein":1,"fat":1,"vitamin":1},"taste":["집밥","담백"],"time":15,"steps":["감자 채 썰기","물에 헹궈 전분 조절","소금 간","팬에 넓게 부치기","뒤집어 노릇하게"],"missing_ok":["달걀"]},
-  {"id":"R007","name":"감자버터구이","required":["감자"],"optional":["파슬리","치즈"],"assume":["버터","소금","후추"],"macro":{"carb":3,"protein":0,"fat":2,"vitamin":1},"taste":["고기느낌","담백"],"time":18,"steps":["감자 전자레인지로 익히기","팬에 버터 녹이기","감자 넣고 굽기","소금/후추","치즈 옵션"],"missing_ok":["치즈"]},
-  {"id":"R008","name":"두부스크램블","required":["두부"],"optional":["양파","파프리카","버섯"],"assume":["소금","식용유","후추"],"macro":{"carb":0,"protein":3,"fat":1,"vitamin":2},"taste":["깔끔","담백"],"time":10,"steps":["두부 으깨기","야채 볶기","두부 넣고 볶기","소금/후추 간"],"missing_ok":["버섯","파프리카"]},
-  {"id":"R009","name":"계란찜(전자레인지)","required":["달걀"],"optional":["대파","우유"],"assume":["소금","참기름"],"macro":{"carb":0,"protein":2,"fat":1,"vitamin":1},"taste":["담백","집밥"],"time":7,"steps":["달걀 풀기","물/우유 약간","소금 간","전자레인지 2~3회 나눠 가열","참기름/파"],"missing_ok":["우유"]},
-  {"id":"R010","name":"야채계란말이","required":["달걀"],"optional":["당근","양파","대파"],"assume":["소금","식용유"],"macro":{"carb":0,"protein":2,"fat":1,"vitamin":2},"taste":["집밥","담백"],"time":12,"steps":["야채 잘게 썰기","달걀에 섞기","팬에 얇게 부치며 말기","한김 식혀 썰기"],"missing_ok":["당근"]},
-  {"id":"R011","name":"김치찌개(초간단)","required":["김치"],"optional":["돼지고기","두부","대파"],"assume":["물","고춧가루","간장"],"macro":{"carb":1,"protein":2,"fat":1,"vitamin":2},"taste":["매콤","집밥"],"time":20,"steps":["김치 볶기","물 붓기","간 맞추기","두부/고기 넣기","파로 마무리"],"missing_ok":["돼지고기"]},
-  {"id":"R012","name":"된장국(맑게)","required":["된장"],"optional":["두부","양파","감자","애호박"],"assume":["물","마늘"],"macro":{"carb":1,"protein":2,"fat":0,"vitamin":2},"taste":["깔끔","집밥"],"time":18,"steps":["물 끓이기","된장 풀기","재료 넣기","한소끔","간 조절"],"missing_ok":["마늘"]},
-  {"id":"R013","name":"양배추볶음","required":["양배추"],"optional":["햄","양파"],"assume":["소금","식용유","간장"],"macro":{"carb":1,"protein":1,"fat":1,"vitamin":3},"taste":["깔끔","담백"],"time":10,"steps":["양배추 썰기","센불에 빠르게 볶기","소금/간장 간","토핑 넣기"],"missing_ok":["햄"]},
-  {"id":"R014","name":"닭가슴살야채볶음","required":["닭가슴살"],"optional":["양파","파프리카","브로콜리"],"assume":["소금","후추","식용유"],"macro":{"carb":0,"protein":3,"fat":1,"vitamin":2},"taste":["깔끔","고기느낌"],"time":15,"steps":["닭가슴살 한입컷","야채 준비","닭 먼저 굽기","야채 넣고 볶기","소금/후추"],"missing_ok":["브로콜리"]},
-  {"id":"R015","name":"오트/요거트볼","required":["요거트"],"optional":["오트","과일","견과"],"assume":["꿀"],"macro":{"carb":2,"protein":2,"fat":1,"vitamin":2},"taste":["깔끔"],"time":5,"steps":["요거트 담기","오트/과일 올리기","견과 뿌리기","꿀 한 바퀴"],"missing_ok":["오트","견과"]},
-  {"id":"R016","name":"파스타 알리오올리오(초간단)","required":["파스타면"],"optional":["마늘","베이컨","페퍼론치노"],"assume":["올리브오일","소금","후추"],"macro":{"carb":3,"protein":1,"fat":2,"vitamin":0},"taste":["깔끔","고기느낌"],"time":15,"steps":["면 삶기","오일에 마늘 볶기","면 넣고 볶기","소금/후추","토핑"],"missing_ok":["베이컨","페퍼론치노"]},
-  {"id":"R017","name":"비빔국수(간단)","required":["면"],"optional":["오이","김치","달걀"],"assume":["고추장","식초","설탕","간장"],"macro":{"carb":3,"protein":1,"fat":0,"vitamin":2},"taste":["매콤"],"time":12,"steps":["면 삶기","양념장 만들기","면+양념 비비기","토핑 올리기"],"missing_ok":["오이","달걀"]},
-  {"id":"R018","name":"만두국","required":["냉동만두"],"optional":["대파","달걀"],"assume":["물","간장","소금"],"macro":{"carb":2,"protein":2,"fat":2,"vitamin":1},"taste":["집밥"],"time":12,"steps":["물 끓이기","만두 넣기","간 맞추기","달걀 풀기(옵션)","파"],"missing_ok":["달걀"]},
-  {"id":"R019","name":"햄감자볶음","required":["감자"],"optional":["햄","양파","당근"],"assume":["소금","식용유","간장"],"macro":{"carb":3,"protein":1,"fat":1,"vitamin":1},"taste":["집밥","고기느낌"],"time":15,"steps":["감자 채 썰기","감자 먼저 볶기","햄/야채 넣기","간 맞추기"],"missing_ok":["당근"]},
-  {"id":"R020","name":"오믈렛(냉장고털이)","required":["달걀"],"optional":["치즈","햄","양파","버섯"],"assume":["소금","버터","후추"],"macro":{"carb":0,"protein":2,"fat":2,"vitamin":1},"taste":["담백","고기느낌"],"time":12,"steps":["속재료 볶기","달걀 풀기","팬에 부어 익히기","접어 마무리"],"missing_ok":["치즈"]},
-  {"id":"R021","name":"두부김치","required":["두부","김치"],"optional":["돼지고기","대파"],"assume":["식용유","설탕"],"macro":{"carb":1,"protein":3,"fat":1,"vitamin":2},"taste":["매콤","집밥"],"time":15,"steps":["두부 데치기","김치 볶기","접시에 담기","함께 먹기"],"missing_ok":["돼지고기"]},
-  {"id":"R022","name":"간장계란밥","required":["밥","달걀"],"optional":["버터","김"],"assume":["간장","참기름"],"macro":{"carb":3,"protein":2,"fat":2,"vitamin":0},"taste":["집밥","담백"],"time":5,"steps":["따뜻한 밥 준비","달걀 올리기","간장+참기름","잘 비비기","김"],"missing_ok":["버터","김"]},
-  {"id":"R023","name":"샐러드+단백질 토핑","required":["샐러드채소"],"optional":["닭가슴살","달걀","참치캔","요거트"],"assume":["소금","올리브오일","식초"],"macro":{"carb":0,"protein":2,"fat":1,"vitamin":3},"taste":["깔끔"],"time":8,"steps":["채소 씻기","토핑 준비","드레싱 만들기","섞어 먹기"],"missing_ok":["올리브오일"]},
-  {"id":"R024","name":"고추장돼지볶음(간단)","required":["돼지고기"],"optional":["양파","대파","양배추"],"assume":["고추장","간장","설탕","마늘","식용유"],"macro":{"carb":1,"protein":3,"fat":2,"vitamin":2},"taste":["매콤","고기느낌"],"time":15,"steps":["고기 볶기","야채 넣기","양념 넣고 볶기","간 조절"],"missing_ok":["양배추"]},
-  {"id":"R025","name":"어묵볶음","required":["어묵"],"optional":["양파","대파","당근"],"assume":["간장","설탕","식용유"],"macro":{"carb":1,"protein":2,"fat":1,"vitamin":1},"taste":["집밥"],"time":10,"steps":["어묵 썰기","야채 볶기","어묵 넣기","간장/설탕 간"],"missing_ok":["당근"]},
-  {"id":"R026","name":"치즈토스트(초간단)","required":["빵","치즈"],"optional":["햄","달걀"],"assume":["버터"],"macro":{"carb":2,"protein":2,"fat":2,"vitamin":0},"taste":["고기느낌","담백"],"time":7,"steps":["빵 굽기","치즈/토핑 올리기","녹을 때까지 가열","완성"],"missing_ok":["햄"]},
-  {"id":"R027","name":"김치볶음밥","required":["밥","김치"],"optional":["달걀","햄","치즈"],"assume":["식용유","간장"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":2},"taste":["매콤","집밥"],"time":12,"steps":["김치 볶기","밥 넣고 볶기","간 맞추기","달걀/치즈 추가"],"missing_ok":["치즈"]},
-  {"id":"R028","name":"콩나물국(간단)","required":["콩나물"],"optional":["대파","달걀"],"assume":["물","소금","마늘"],"macro":{"carb":0,"protein":1,"fat":0,"vitamin":3},"taste":["깔끔","집밥"],"time":15,"steps":["물 끓이기","콩나물 넣기","소금/마늘","파로 마무리"],"missing_ok":["마늘"]},
-  {"id":"R029","name":"간장버터감자밥(감자 덮밥)","required":["감자","밥"],"optional":["달걀","양파"],"assume":["간장","버터","후추"],"macro":{"carb":3,"protein":1,"fat":2,"vitamin":1},"taste":["집밥","담백"],"time":15,"steps":["감자 잘게 썰기","팬에 익히기","간장/버터 넣기","밥 위에 올리기"],"missing_ok":["달걀"]},
-  {"id":"R030","name":"야채라면(업그레이드)","required":["라면"],"optional":["양파","대파","달걀","김치"],"assume":["물"],"macro":{"carb":3,"protein":1,"fat":2,"vitamin":1},"taste":["매콤"],"time":8,"steps":["물 끓이기","야채 먼저 넣기","면/스프","달걀 넣기","파/김치"],"missing_ok":["달걀"]},
-  {"id":"R041","name":"계란후라이밥","required":["밥","달걀"],"optional":["김","버터"],"assume":["소금","식용유"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":0},"taste":["집밥","담백"],"time":5,"steps":["달걀 후라이","밥 위에 올리기","간장/소금","김"],"missing_ok":["김"]},
-  {"id":"R042","name":"김치계란밥","required":["밥","김치","달걀"],"optional":["참기름"],"assume":["식용유"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":2},"taste":["매콤","집밥"],"time":8,"steps":["김치 볶기","달걀 스크램블","밥 넣고 볶기","참기름"],"missing_ok":[]},
-  {"id":"R043","name":"두부김밥","required":["밥","두부"],"optional":["김","당근","오이"],"assume":["소금","참기름"],"macro":{"carb":3,"protein":3,"fat":1,"vitamin":1},"taste":["담백","집밥"],"time":15,"steps":["두부 데치기","밥 준비","김에 밥/두부 올리기","말기"],"missing_ok":["당근","오이"]},
-  {"id":"R044","name":"베이컨에그","required":["베이컨","달걀"],"optional":["빵","치즈"],"assume":["소금","후추"],"macro":{"carb":1,"protein":2,"fat":2,"vitamin":0},"taste":["고기느낌","담백"],"time":10,"steps":["베이컨 굽기","달걀 후라이","소금/후추","빵에 올리기"],"missing_ok":["빵"]},
-  {"id":"R045","name":"콩나물밥","required":["밥","콩나물"],"optional":["달걀","대파"],"assume":["소금","참기름"],"macro":{"carb":3,"protein":1,"fat":0,"vitamin":3},"taste":["깔끔","집밥"],"time":12,"steps":["콩나물 볶기","밥 넣고 볶기","소금 간","참기름/파"],"missing_ok":["달걀"]},
-  {"id":"R046","name":"어묵탕","required":["어묵"],"optional":["대파","달걀","라면"],"assume":["물","소금","간장"],"macro":{"carb":1,"protein":2,"fat":1,"vitamin":1},"taste":["집밥"],"time":10,"steps":["물 끓이기","어묵 넣기","간 맞추기","파/달걀"],"missing_ok":["달걀"]},
-  {"id":"R047","name":"치즈계란말이","required":["달걀","치즈"],"optional":["햄","양파"],"assume":["소금","식용유"],"macro":{"carb":0,"protein":2,"fat":2,"vitamin":0},"taste":["고기느낌","담백"],"time":10,"steps":["달걀 풀기","치즈 넣기","팬에 부치며 말기","토핑 추가"],"missing_ok":["햄"]},
-  {"id":"R048","name":"감자스프","required":["감자"],"optional":["양파","우유"],"assume":["소금","버터"],"macro":{"carb":3,"protein":0,"fat":1,"vitamin":2},"taste":["담백"],"time":20,"steps":["감자 익히기","으깨기","우유 넣기","간 맞추기"],"missing_ok":["우유"]},
-  {"id":"R049","name":"김치두부국","required":["김치","두부"],"optional":["대파","돼지고기"],"assume":["물","고춧가루"],"macro":{"carb":1,"protein":3,"fat":1,"vitamin":2},"taste":["매콤","집밥"],"time":15,"steps":["김치 볶기","물 붓기","두부 넣기","간 맞추기"],"missing_ok":["돼지고기"]},
-  {"id":"R050","name":"야채볶음밥","required":["밥"],"optional":["양파","당근","양배추","달걀"],"assume":["식용유","소금","간장"],"macro":{"carb":3,"protein":1,"fat":1,"vitamin":2},"taste":["깔끔","집밥"],"time":12,"steps":["야채 볶기","밥 넣고 볶기","간 맞추기","달걀 추가"],"missing_ok":["당근"]},
-  {"id":"R051","name":"참치김밥","required":["밥","참치캔"],"optional":["김","오이","당근"],"assume":["참기름","소금"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":1},"taste":["집밥"],"time":15,"steps":["참치 기름 빼기","밥 준비","김에 밥/참치 올리기","말기"],"missing_ok":["오이"]},
-  {"id":"R052","name":"달걀국수","required":["면","달걀"],"optional":["대파","김치"],"assume":["물","소금"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":1},"taste":["담백","집밥"],"time":10,"steps":["물 끓이기","면 넣기","달걀 풀기","파/김치"],"missing_ok":["김치"]},
-  {"id":"R053","name":"치즈라면","required":["라면","치즈"],"optional":["달걀","대파"],"assume":["물"],"macro":{"carb":3,"protein":2,"fat":3,"vitamin":0},"taste":["고기느낌","매콤"],"time":8,"steps":["라면 끓이기","치즈 넣기","달걀 넣기","파"],"missing_ok":["달걀"]},
-  {"id":"R054","name":"두부볶음밥","required":["밥","두부"],"optional":["양파","대파"],"assume":["식용유","간장","소금"],"macro":{"carb":3,"protein":3,"fat":1,"vitamin":1},"taste":["담백","집밥"],"time":12,"steps":["두부 으깨기","밥 넣고 볶기","간장/소금 간","파"],"missing_ok":["양파"]},
-  {"id":"R055","name":"햄볶음밥","required":["밥","햄"],"optional":["양파","달걀","치즈"],"assume":["식용유","간장"],"macro":{"carb":3,"protein":2,"fat":1,"vitamin":1},"taste":["집밥","고기느낌"],"time":10,"steps":["햄 볶기","밥 넣고 볶기","간장 간","달걀/치즈 추가"],"missing_ok":["치즈"]}
-];
-
-/* =====================
-   상태값
-===================== */
-let currentStep = 1;
-let selectedIngredients = JSON.parse(localStorage.getItem('fridge.ingredients')||'[]');
-let goal = localStorage.getItem('fridge.goal') || null;
-let taste = localStorage.getItem('fridge.taste') || null;
-let favorites = JSON.parse(localStorage.getItem('fridge.favorites')||'[]');
-let history = JSON.parse(localStorage.getItem('fridge.history')||'[]');
-
-/* =====================
-   UI 생성
-===================== */
-function renderIngredients() {
-  const ingWrap = document.getElementById('ingredients');
-  ingWrap.innerHTML = '';
-  
-  Object.entries(ingredientCategories).forEach(([category, items]) => {
-    const categoryDiv = document.createElement('div');
-    categoryDiv.className = 'category';
-    
-    const title = document.createElement('div');
-    title.className = 'category-title';
-    title.textContent = category;
-    categoryDiv.appendChild(title);
-    
-    const grid = document.createElement('div');
-    grid.className = 'grid';
-    
-    items.forEach(i => {
-      const btn = document.createElement('button');
-      btn.textContent = i;
-      btn.className = 'secondary';
-      if(selectedIngredients.includes(i)) btn.classList.add('active');
-      btn.onclick = () => {
-        btn.classList.toggle('active');
-        if (selectedIngredients.includes(i)) {
-          selectedIngredients = selectedIngredients.filter(x => x !== i);
-        } else {
-          selectedIngredients.push(i);
-        }
-        localStorage.setItem('fridge.ingredients', JSON.stringify(selectedIngredients));
-        updateNextButton(1);
-        hideWarn(1);
-      };
-      grid.appendChild(btn);
-    });
-    
-    categoryDiv.appendChild(grid);
-    ingWrap.appendChild(categoryDiv);
-  });
-}
-
-function showStep(n) {
-  currentStep = n;
-  document.querySelectorAll('.step').forEach(s => {
-    s.classList.toggle('active', Number(s.dataset.step) === n);
-  });
-  
-  const progress = Math.round(((n - 1) / 3) * 100);
-  document.getElementById('progressBar').style.width = progress + '%';
-  
-  // STEP 4는 결과 화면이므로 다른 텍스트 표시
-  if(n === 4) {
-    const funMessages = [
-      '🚀 구조하러 가볼까요?',
-      '🎯 냉장고 구조 작전 시작!',
-      '🍳 지금 바로 요리 시작해볼까요?',
-      '✨ 요리할 준비 됐어요!',
-      '🎉 냉장고 구조 성공!',
-      '👨‍🍳 요리사 모드 ON!',
-      '🔥 지금 요리하면 딱이에요!'
-    ];
-    document.getElementById('stepLabel').textContent = funMessages[Math.floor(Math.random() * funMessages.length)];
-    document.getElementById('progressBar').style.width = '100%';
-  } else {
-    document.getElementById('stepLabel').textContent = `STEP ${n} / 3`;
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">import { $, $$, el, share, store, calm } from "/assets/kit/kit.js?v=8a978e3a";
+const SHELF=[["밥과 면",[["밥","🍚"],["빵","🍞"],["면","🍜","국수"],["라면","🍥"],["파스타면","🍝"],["냉동만두","🥟"],["오트","🥣"]]],["든든한 것",[["달걀","🥚"],["두부","⬜"],["돼지고기","🥩"],["닭가슴살","🍗"],["햄","🥫"],["베이컨","🥓"],["참치캔","🐟"],["어묵","🍢"],["치즈","🧀"]]],["채소 칸",[["김치","🌶️"],["양파","🧅"],["대파","🌱"],["감자","🥔"],["콩나물","🌾"],["양배추","🥬"],["버섯","🍄"],["애호박","🥒"],["당근","🥕"],["토마토","🍅"],["오이","🥒"],["파프리카","🫑"],["브로콜리","🥦"],["샐러드채소","🥗","샐러드"]]],["문 쪽",[["된장","🟤"],["요거트","🥛"],["과일","🍎"],["견과","🥜"]]]],R=[{"n":"달걀볶음밥","e":"🍳","t":10,"q":["밥","달걀"],"o":["대파","햄","당근","양파"],"a":"식용유, 간장, 소금","s":["대파와 채소를 잘게 썰어 기름에 2분 볶아요.","달걀을 풀어 넣고 저어 가며 익혀요.","밥 한 공기를 넣고 센 불에서 3분 볶아요.","간장 1작은술을 팬 가장자리에 두르고 소금으로 맞춰요."],"any":false},{"n":"김치볶음밥","e":"🍚","t":12,"q":["밥","김치"],"o":["달걀","햄","참치캔","돼지고기","대파","치즈"],"a":"식용유, 설탕, 참기름","s":["잘게 썬 김치에 설탕 반 작은술을 넣고 기름에 4분 볶아요. 고기를 쓰면 고기부터 속까지 익혀요.","밥을 넣고 눌러 가며 3분 볶아요.","김치 국물 1큰술로 색을 내고 참기름을 둘러요.","달걀이 있으면 부쳐서 올려요."],"any":false},{"n":"참치마요덮밥","e":"🐟","t":8,"q":["밥","참치캔"],"o":["달걀","양파","오이"],"a":"마요네즈, 간장","s":["참치는 기름을 꾹 짜요.","마요네즈 2큰술, 간장 1작은술과 섞어요.","달걀이 있으면 볶아서 밥 위에 깔아요.","참치를 올리고 간장을 조금 둘러요."],"any":false},{"n":"간장계란밥","e":"🥚","t":5,"q":["밥","달걀"],"o":[],"a":"식용유, 간장, 참기름","s":["기름 두른 팬에 달걀을 부쳐요. 노른자까지 익히면 더 안전해요.","뜨거운 밥 위에 올려요.","간장 1큰술, 참기름 1작은술을 두르고 비벼요."],"any":false},{"n":"콩나물밥","e":"🌾","t":25,"q":["밥","콩나물"],"o":["돼지고기","대파"],"a":"간장, 고춧가루, 참기름","s":["콩나물 한 봉지를 씻어 물 반 컵과 냄비에 넣고 뚜껑을 덮어 5분 익혀요.","고기를 쓰면 따로 팬에서 붉은 기가 없을 때까지 볶아요.","뜨거운 밥에 콩나물과 고기를 올려요.","간장 2큰술, 고춧가루 1작은술, 다진 대파, 참기름을 섞어 끼얹어요."],"any":false},{"n":"야채볶음밥","e":"🥕","t":15,"q":["밥","양파"],"o":["당근","애호박","파프리카","버섯","달걀","양배추","브로콜리"],"a":"식용유, 소금, 후추","s":["단단한 채소부터 잘게 썰어 기름에 3분 볶아요.","나머지 채소를 넣고 2분 더 볶아요.","밥을 넣고 3분 볶아 소금과 후추로 맞춰요."],"any":false},{"n":"햄볶음밥","e":"🥫","t":10,"q":["밥","햄"],"o":["대파","달걀","양파","당근"],"a":"식용유, 간장","s":["햄을 작게 썰어 기름에 노릇하게 2분 볶아요.","채소를 넣고 2분 볶아요.","밥과 간장 1작은술을 넣고 3분 볶아요."],"any":false},{"n":"김치찌개(초간단)","e":"🍲","t":25,"q":["김치"],"o":["돼지고기","참치캔","두부","양파","대파"],"a":"식용유, 고춧가루, 설탕","s":["김치 1컵 반을 썰어 기름에 5분 볶아요. 돼지고기는 이때 같이 넣어요.","물 500ml와 고춧가루 1큰술을 넣고 센 불에서 끓여요.","중불로 줄여 12분 끓여요.","두부와 대파를 넣고 3분 더 끓여요. 시면 설탕을 조금 넣어요."],"any":false},{"n":"된장찌개","e":"🥘","t":20,"q":["된장"],"o":["두부","애호박","양파","감자","버섯","대파"],"a":"다진 마늘, 고춧가루","s":["물 500ml에 된장 2큰술을 풀고 끓여요.","감자와 양파를 먼저 넣고 6분 끓여요.","애호박과 버섯을 넣고 4분 끓여요.","두부, 대파, 마늘 1작은술을 넣고 3분 더 끓여요. 넣을 건더기가 하나는 있어야 맛이 나요."],"any":true},{"n":"콩나물국(간단)","e":"🥣","t":12,"q":["콩나물"],"o":["대파","김치"],"a":"다진 마늘, 국간장, 소금","s":["물 800ml에 콩나물을 넣고 뚜껑을 연 채로 끓여요.","끓고 나서 5분 더 끓여요.","마늘 1작은술과 국간장 1작은술을 넣고 소금으로 맞춰요.","대파를 넣고 1분 뒤 불을 꺼요."],"any":false},{"n":"김치두부국","e":"🍜","t":15,"q":["김치","두부"],"o":["콩나물","대파"],"a":"국간장, 고춧가루","s":["물 700ml에 썬 김치 1컵을 넣고 8분 끓여요.","두부를 넣고 4분 더 끓여요.","국간장으로 간하고 대파를 넣어요."],"any":false},{"n":"어묵탕","e":"🍢","t":15,"q":["어묵"],"o":["대파","양파","콩나물"],"a":"국간장, 다진 마늘, 후추","s":["물 700ml에 양파와 국간장 1큰술, 마늘 1작은술을 넣고 5분 끓여요.","어묵을 한입 크기로 썰어 넣고 5분 끓여요.","대파와 후추를 넣어요."],"any":false},{"n":"어묵볶음","e":"🍢","t":10,"q":["어묵"],"o":["양파","당근","파프리카","대파"],"a":"식용유, 간장, 올리고당","s":["어묵과 채소를 길게 썰어요.","기름에 채소를 2분 볶고 어묵을 넣어 3분 볶아요.","간장 1큰술 반, 올리고당 1큰술을 넣고 1분 졸여요."],"any":false},{"n":"만두국","e":"🥟","t":12,"q":["냉동만두"],"o":["달걀","대파","애호박"],"a":"국간장, 소금, 다진 마늘","s":["물 800ml에 국간장 1큰술과 마늘 1작은술을 넣고 끓여요.","냉동 만두를 넣고 떠오른 뒤 4분, 포장에 적힌 시간만큼 익혀요.","푼 달걀을 둘러 넣고 1분 더 끓여 다 익혀요.","소금으로 맞추고 대파를 넣어요."],"any":false},{"n":"두부부침(간장소스)","e":"🟨","t":12,"q":["두부"],"o":["대파","달걀"],"a":"식용유, 간장, 고춧가루","s":["두부를 1cm 두께로 썰어 키친타월로 물기를 닦아요.","기름 두른 중불 팬에서 한 면에 4분씩 구워요.","간장 2큰술, 고춧가루 1작은술, 다진 대파를 섞어 끼얹어요."],"any":false},{"n":"두부김치","e":"🥘","t":15,"q":["두부","김치"],"o":["돼지고기","대파"],"a":"식용유, 설탕, 참기름","s":["두부를 끓는 물에 3분 데쳐요.","돼지고기가 있으면 먼저 속까지 볶고 김치와 설탕을 넣어 6분 볶아요.","참기름을 두르고 두부 옆에 담아요."],"any":false},{"n":"토마토달걀볶음","e":"🍅","t":10,"q":["달걀","토마토"],"o":["대파","양파"],"a":"식용유, 소금, 설탕","s":["달걀 3개를 풀어 기름에 크게 저어 익히고 덜어 둬요.","토마토를 썰어 3분 볶고 설탕 1작은술, 소금을 넣어요.","달걀을 다시 넣고 달걀물이 남지 않게 1분 섞어요."],"any":false},{"n":"야채계란말이","e":"🍳","t":12,"q":["달걀"],"o":["대파","당근","양파","애호박"],"a":"식용유, 소금","s":["달걀 4개에 잘게 썬 채소와 소금을 넣어 풀어요.","약한 불 팬에 3분의 1을 붓고 거의 익으면 말아요.","두 번 더 부어 이어 말고 1분 더 굴려 속까지 익혀요."],"any":false},{"n":"계란찜(전자레인지)","e":"🥚","t":8,"q":["달걀"],"o":["대파","당근","치즈"],"a":"소금","s":["큰 그릇에 달걀 2개, 물 100ml, 소금 한 꼬집을 넣고 잘 풀어요.","랩을 덮고 구멍을 몇 개 뚫어요.","전자레인지 700W에서 2분 30초 돌려요.","흐르는 달걀물이 남으면 30초씩 더 돌려요. 꺼낼 때 뜨거운 김을 조심하세요."],"any":false},{"n":"감자채전","e":"🥔","t":20,"q":["감자"],"o":["양파"],"a":"식용유, 소금, 부침가루","s":["감자 2개를 가늘게 채 썰어 소금을 뿌리고 5분 둬요.","물을 따라 내고 부침가루 2큰술을 섞어요.","기름 두른 팬에 얇게 펴 앞면 5분, 뒷면 4분 구워요."],"any":false},{"n":"감자버터구이","e":"🧈","t":20,"q":["감자"],"o":["치즈","브로콜리"],"a":"버터, 소금, 후추","s":["감자를 2cm로 썰어 물과 함께 전자레인지에서 5분 익혀요. 젓가락이 들어가면 돼요.","버터 1큰술을 녹인 팬에서 6분 노릇하게 굴려요.","소금과 후추를 뿌리고 치즈가 있으면 녹여요. 싹이 나거나 초록색이 된 감자는 쓰지 마세요."],"any":false},{"n":"햄감자볶음","e":"🥔","t":15,"q":["햄","감자"],"o":["양파","당근","파프리카"],"a":"식용유, 소금","s":["감자를 채 썰어 물에 한 번 헹구고 물기를 빼요.","기름에 감자를 6분 볶아요.","햄과 양파를 넣고 3분 더 볶아 소금으로 맞춰요."],"any":false},{"n":"양배추볶음","e":"🥬","t":10,"q":["양배추"],"o":["달걀","베이컨","햄","당근"],"a":"식용유, 간장, 후추","s":["양배추를 굵게 채 썰어요.","베이컨이나 햄이 있으면 먼저 3분 볶아요.","양배추를 넣고 센 불에서 3분 볶고 간장 1큰술을 둘러요.","달걀이 있으면 한쪽에서 익혀 섞어요."],"any":false},{"n":"닭가슴살야채볶음","e":"🍗","t":20,"q":["닭가슴살"],"o":["양파","파프리카","브로콜리","버섯","양배추","당근"],"a":"식용유, 간장, 올리고당, 다진 마늘","s":["포장된 생닭은 씻지 않고 바로 한입 크기로 썰어요. 쓴 칼과 도마는 세제로 씻어요.","중불 팬에서 닭을 7분, 가장 두꺼운 조각을 갈라 분홍색이 없을 때까지 익혀요.","채소를 넣고 3분 볶아요.","간장 2큰술, 올리고당 1큰술, 마늘 1작은술을 넣고 1분 졸여요."],"any":false},{"n":"고추장돼지볶음(간단)","e":"🥩","t":25,"q":["돼지고기"],"o":["양파","대파","양배추","당근"],"a":"고추장, 고춧가루, 간장, 설탕, 다진 마늘","s":["얇은 돼지고기 300g에 고추장 2큰술, 고춧가루, 간장, 설탕, 마늘 1큰술씩을 섞어 10분 재워요.","중불 팬에서 8분, 붉은 고기색이 없어질 때까지 볶아요.","채소를 넣고 센 불에서 3분 더 볶아요."],"any":false},{"n":"베이컨에그","e":"🥓","t":8,"q":["베이컨","달걀"],"o":["빵","토마토","샐러드채소"],"a":"후추","s":["베이컨을 중불에서 앞뒤로 4분 구워요.","나온 기름에 달걀을 깨 넣고 뚜껑을 덮어 3분 익혀요.","후추를 뿌리고 빵과 함께 먹어요."],"any":false},{"n":"치즈토스트(초간단)","e":"🧀","t":6,"q":["빵","치즈"],"o":["햄","토마토","달걀"],"a":"버터","s":["빵 사이에 치즈와 햄을 넣어요.","버터를 녹인 약한 불 팬에서 한 면에 2분씩, 치즈가 녹을 때까지 구워요."],"any":false},{"n":"달걀샌드위치","e":"🥪","t":15,"q":["빵","달걀"],"o":["오이","양배추","치즈"],"a":"마요네즈, 소금, 후추","s":["달걀 3개를 끓는 물에서 11분 완전히 삶아 찬물에 식혀요.","으깨서 마요네즈 2큰술, 소금, 후추와 섞어요.","빵에 펴 바르고 채소를 얹어요. 바로 안 먹으면 냉장고에 넣어요."],"any":false},{"n":"파스타 알리오올리오(초간단)","e":"🍝","t":18,"q":["파스타면"],"o":["베이컨","버섯","브로콜리","양배추"],"a":"올리브유, 마늘, 소금, 마른 고추","s":["소금 넣은 물에 면을 포장 시간보다 1분 짧게 삶아요.","올리브유 4큰술에 편 마늘 6쪽을 약한 불에서 4분 익혀요. 베이컨은 이때 같이 구워요.","면과 면수 반 컵을 넣고 1분 세게 저어 섞어요."],"any":false},{"n":"토마토파스타","e":"🍅","t":25,"q":["파스타면","토마토"],"o":["양파","베이컨","버섯","치즈"],"a":"올리브유, 다진 마늘, 소금, 설탕","s":["양파와 마늘을 올리브유에 3분 볶아요.","썬 토마토 3개, 소금, 설탕 1작은술을 넣고 10분 졸여요.","삶은 면과 면수 2큰술을 넣고 1분 볶아요."],"any":false},{"n":"비빔국수(간단)","e":"🍜","t":12,"q":["면"],"o":["오이","김치","달걀","양배추"],"a":"고추장, 식초, 설탕, 간장, 참기름","s":["소면을 끓는 물에 3분 삶아 찬물에 비벼 헹궈요.","고추장 2큰술, 식초 2큰술, 설탕 1큰술, 간장 1큰술, 참기름을 섞어요.","면과 양념을 비비고 채소를 올려요."],"any":false},{"n":"달걀국수","e":"🍜","t":15,"q":["면","달걀"],"o":["대파","애호박","당근"],"a":"국간장, 다진 마늘, 소금","s":["물 800ml에 국간장 1큰술, 마늘 1작은술, 채소를 넣고 5분 끓여요.","소면은 따로 3분 삶아 헹궈요.","국물에 푼 달걀을 둘러 넣고 1분 끓여 익혀요.","면에 부어 먹어요."],"any":false},{"n":"야채라면(업그레이드)","e":"🍥","t":8,"q":["라면"],"o":["양배추","콩나물","대파","달걀","버섯","양파"],"a":"","s":["물에 단단한 채소를 먼저 넣고 끓여요.","면과 스프를 넣어요. 스프는 3분의 2만 넣어도 간이 맞아요.","봉지에 적힌 시간만큼 끓이고 달걀을 넣었으면 익을 때까지 둬요."],"any":false},{"n":"샐러드+단백질 토핑","e":"🥗","t":12,"q":["샐러드채소"],"o":["닭가슴살","달걀","토마토","오이","견과","치즈","참치캔"],"a":"올리브유, 식초, 소금","s":["채소를 흐르는 물에 씻어 물기를 빼요.","닭가슴살은 갈랐을 때 분홍색이 없게, 달걀은 11분 삶아 준비해요.","올리브유 2큰술, 식초 1큰술, 소금 한 꼬집을 섞어 뿌려요."],"any":false},{"n":"오트/요거트볼","e":"🥣","t":5,"q":["요거트"],"o":["오트","과일","견과"],"a":"꿀","s":["그릇에 요거트를 담아요.","오트와 썬 과일, 견과를 올려요.","단맛이 필요하면 꿀을 조금 둘러요. 꿀은 돌 전 아기에게 주지 마세요."],"any":false},{"n":"오이무침","e":"🥒","t":8,"q":["오이"],"o":["양파","대파"],"a":"소금, 고춧가루, 식초, 설탕, 참기름","s":["오이를 썰어 소금 반 작은술에 5분 절이고 물기를 짜요.","고춧가루 1큰술, 식초 1큰술, 설탕 1작은술, 참기름과 버무려요."],"any":false},{"n":"버섯볶음","e":"🍄","t":8,"q":["버섯"],"o":["양파","대파","파프리카"],"a":"식용유, 간장, 다진 마늘","s":["버섯을 썰어 센 불에서 3분 그대로 구워요.","채소와 마늘 1작은술을 넣고 2분 볶아요.","간장 1큰술을 두르고 불을 꺼요."],"any":false},{"n":"애호박볶음","e":"🥒","t":10,"q":["애호박"],"o":["양파","당근"],"a":"식용유, 다진 마늘, 소금","s":["애호박을 반달로 썰어요.","기름에 마늘 1작은술과 함께 4분 볶아요.","물 2큰술과 소금을 넣고 뚜껑을 덮어 2분 익혀요."],"any":false}];
+(() => {
+  const keep = (e) => { e.style.minHeight = Math.max(e._w === innerWidth ? parseFloat(e.style.minHeight) || 0 : 0, e.offsetHeight) + "px"; e._w = innerWidth; };
+  const ALL = SHELF.flatMap((s) => s[1].map((x) => x[0])), nice = (k) => SHELF.flatMap((s) => s[1]).find((x) => x[0] === k)?.[2] || k, arr = (v) => Array.isArray(v) ? v : [];
+  const link = new URLSearchParams(location.search).get("i"), friend = link != null; let sent = [];
+  if (friend) sent = link.split("-").map((x) => { const u = x.endsWith("u"); return [ALL[parseInt(x, 10)], u]; }).filter((x) => x[0]);
+  const alias = (k) => k === "참치" ? "참치캔" : k;
+  let have = new Set(friend ? sent.map((x) => x[0]) : arr(store.get("fridge.ingredients", [])).map(alias).filter((k) => ALL.includes(k)));
+  let hot = new Set((friend ? sent.filter((x) => x[1]).map((x) => x[0]) : arr(store.get("fridge.urgent", []))).filter((k) => have.has(k)));
+  let fav = arr(store.get("fridge.favorites", [])), hist = arr(store.get("fridge.history", [])), saved = +store.get("fridge.rescued", 0) || 0, open = null, only = false;
+  const save = () => { if (friend) return; store.set("fridge.ingredients", [...have]); store.set("fridge.urgent", [...hot]); };
+  function tap(k) { if (!have.has(k)) have.add(k); else if (!hot.has(k)) hot.add(k); else { have.delete(k); hot.delete(k); } save(); paint(); }
+  function paint() {
+    $$("#fr button").forEach((b) => { const k = b.dataset.k, h = hot.has(k), v = have.has(k); b.className = h ? "h" : v ? "v" : ""; b.querySelector("i").textContent = h ? "급해요" : v ? "있음" : ""; b.setAttribute("aria-label", `${nice(k)}, ${h ? "빨리 먹어야 함" : v ? "있음" : "없음"}`); });
+    const r = rank(), ok = r.filter((x) => !x.miss.length); $("#go").textContent = !have.size ? "재료를 눌러 넣어 주세요" : ok.length ? `지금 되는 요리 ${ok.length}개 보기` : "하나만 사면 되는 요리 보기"; $("#go").disabled = !have.size; draw(r);
   }
-  
-  // STEP 2, 3은 선택된 버튼 표시
-  if(n === 2) updateGoalButtons();
-  if(n === 3) updateTasteButtons();
-  
-  // STEP 4는 자동으로 결과 표시
-  if(n === 4) {
-    recommend();
+  function rank() {
+    return R.map((r) => { const miss = r.q.filter((k) => !have.has(k)), use = [...r.q, ...r.o].filter((k) => have.has(k)), h = use.filter((k) => hot.has(k)); if (r.any && !miss.length && use.length < 2) miss.push("두부"); return { r, miss, use, h, s: -miss.length * 100 + h.length * 20 + use.length * 3 + (fav.includes(r.n) ? 4 : 0) - r.t / 20 }; })
+      .filter((x) => x.miss.length < 2 && x.use.length).sort((a, b) => b.s - a.s);
   }
-}
-
-function updateGoalButtons() {
-  document.querySelectorAll('[data-step="2"] .secondary').forEach(btn => {
-    btn.classList.remove('active');
-  });
-  if(goal) {
-    const btn = [...document.querySelectorAll('[data-step="2"] .secondary')]
-      .find(b => b.onclick.toString().includes(`'${goal}'`));
-    if(btn) btn.classList.add('active');
+  function draw(r = rank()) {
+    const l = only ? R.filter((x) => fav.includes(x.n)).map((x) => ({ r: x, miss: x.q.filter((k) => !have.has(k)), use: [...x.q, ...x.o].filter((k) => have.has(k)), h: [] })) : r.slice(0, 8), old = fav.filter((n) => !R.some((x) => x.n === n));
+    $("#none").hidden = !!l.length; $("#none").textContent = only ? "아직 저장한 요리가 없어요." : have.size ? "이 재료로 바로 되는 요리를 못 찾았어요. 양파나 달걀 하나만 더 있는지 봐 주세요." : "재료를 넣으면 여기에 요리가 나와요.";
+    $("#list").replaceChildren(...l.map((x) => card(x))); $("#old").textContent = only && old.length ? `예전에 저장한 요리: ${old.join(", ")}` : ""; $("#favB").textContent = only ? "추천으로 돌아가기" : `저장한 요리 ${fav.length}`;
+    $("#cntr").textContent = saved ? `지금까지 구조한 재료 ${saved}개` : "아직 구조 기록이 없어요"; $("#log").replaceChildren(...hist.slice(-5).reverse().map((h) => el("li", {}, `${h.date || ""} ${h.name || ""}`))); keep($("#out"));
   }
-}
-
-function updateTasteButtons() {
-  document.querySelectorAll('[data-step="3"] .secondary').forEach(btn => {
-    btn.classList.remove('active');
-  });
-  if(taste) {
-    const btn = [...document.querySelectorAll('[data-step="3"] .secondary')]
-      .find(b => b.onclick.toString().includes(`'${taste}'`));
-    if(btn) btn.classList.add('active');
+  function card({ r, miss, use, h }) {
+    const on = open === r.n, d = el("details", { class: "dish", open: on }, el("summary", {}, el("span", { class: "e", "aria-hidden": "true" }, r.e), el("span", { class: "tt" }, el("b", {}, r.n), el("small", {}, miss.length ? `${miss.map(nice).join(", ")}만 있으면 돼요` : h.length ? `급한 ${h.map(nice).join(", ")} 구조` : `${r.t}분, 재료 다 있어요`)), el("span", { class: "tag" + (miss.length ? " m" : "") }, miss.length ? "1개 부족" : r.t + "분")),
+      el("div", { class: "in2" }, el("p", {}, el("b", {}, "넣는 것: "), use.map(nice).join(", ") + (miss.length ? ` + ${miss.map(nice).join(", ")}` : "")), r.a ? el("p", {}, el("b", {}, "양념: "), r.a) : null, el("ol", {}, r.s.map((s) => el("li", {}, s))),
+        el("div", { class: "row" }, el("button", { type: "button", class: "btn main", onclick: () => done(r, use) }, "만들었어요"), el("button", { type: "button", class: "btn", "aria-pressed": String(fav.includes(r.n)), onclick: (e) => { fav = fav.includes(r.n) ? fav.filter((x) => x !== r.n) : [...fav, r.n]; store.set("fridge.favorites", fav); e.target.textContent = fav.includes(r.n) ? "저장 취소" : "저장"; $("#favB").textContent = only ? "추천으로 돌아가기" : `저장한 요리 ${fav.length}`; } }, fav.includes(r.n) ? "저장 취소" : "저장"))));
+    d.addEventListener("toggle", () => { if (d.open) open = r.n; else if (open === r.n) open = null; keep($("#out")); }); return d;
   }
-}
-
-function setGoal(g) {
-  goal = g;
-  localStorage.setItem('fridge.goal', g);
-  updateGoalButtons();
-  setTimeout(() => goNext(2), 300);
-}
-
-function setTaste(t) {
-  taste = t;
-  localStorage.setItem('fridge.taste', t);
-  updateTasteButtons();
-  setTimeout(() => goNext(3), 300);
-}
-
-function updateNextButton(step) {
-  if(step === 1) {
-    const btn = document.getElementById('nextBtn1');
-    btn.disabled = selectedIngredients.length === 0;
+  function done(r, use) {
+    const res = use.filter((k) => hot.has(k)); hist.push({ name: r.n, date: new Date().toLocaleDateString() }); hist = hist.slice(-60); store.set("fridge.history", hist); saved += res.length; store.set("fridge.rescued", saved); res.forEach((k) => { hot.delete(k); have.delete(k); }); save(); open = null; paint();
+    $("#say").textContent = res.length ? `${res.map(nice).join(", ")} 구조 성공! 냉장고에서 뺐어요.` : `${r.n}, 맛있게 드세요.`; $("#say").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
   }
-}
-
-function hideWarn(step) {
-  const warn = document.getElementById(`warn${step}`);
-  if(warn) warn.style.display = 'none';
-}
-
-function goNext(step) {
-  if(step === 1) {
-    if(selectedIngredients.length === 0) {
-      document.getElementById('warn1').style.display = 'block';
-      return;
-    }
-  }
-  showStep(step + 1);
-}
-
-function resetSteps() {
-  currentStep = 1;
-  goal = null;
-  taste = null;
-  selectedIngredients = [];
-  localStorage.removeItem('fridge.ingredients');
-  localStorage.removeItem('fridge.goal');
-  localStorage.removeItem('fridge.taste');
-  renderIngredients();
-  showStep(1);
-}
-
-/* =====================
-   추천 로직
-===================== */
-function scoreRecipe(r){
-  // 필수 재료 체크 (참치캔은 참치로도 인정)
-  for(const req of r.required){
-    if(req === '참치캔') {
-      if(!selectedIngredients.includes('참치캔') && !selectedIngredients.includes('참치')) {
-        return -1;
-      }
-    } else {
-      if(!selectedIngredients.includes(req)) {
-        return -1;
-      }
-    }
-  }
-  let score = 10;
-
-  // 영양 가중치
-  if(goal==='protein') score += r.macro.protein * 3;
-  if(goal==='vitamin') score += r.macro.vitamin * 3;
-  if(goal==='light') score += r.macro.fat * -1;
-
-  // 맛 매핑 (한글 -> 영문)
-  const tasteMap = {
-    'spicy': ['매콤', 'spicy'],
-    'mild': ['담백', 'mild'],
-    'home': ['집밥', 'home'],
-    'any': ['상관없음', 'any']
-  };
-  
-  // 맛 매칭 체크
-  if(taste && taste !== 'any') {
-    const matched = r.taste.some(t => {
-      if(tasteMap[taste]) {
-        return tasteMap[taste].includes(t);
-      }
-      return t === taste;
-    });
-    if(matched) score += 5;
-  }
-
-  // 시간
-  if(r.time <= 10) score += 3;
-
-  return score;
-}
-
-function getReason(r){
-  const reasons = {
-    'protein': ['단백질 보충하기 딱 좋아요! 💪', '근육 만들기에 최고예요!', '단백질 듬뿍 들어있어요'],
-    'vitamin': ['야채·비타민 가득해요! 🥬', '건강하게 먹기 좋아요', '비타민 충전 완료!'],
-    'light': ['가볍게 먹기 딱이에요! ✨', '부담 없이 즐길 수 있어요', '가벼운 한 끼로 좋아요'],
-    'heavy': ['든든하게 배 채우기 좋아요! 🍖', '포만감 만족!', '배부르게 먹을 수 있어요']
-  };
-  
-  if(goal && reasons[goal]) {
-    return reasons[goal][Math.floor(Math.random() * reasons[goal].length)];
-  }
-  return '냉장고 재료로 지금 만들기 좋은 요리예요! 👍';
-}
-
-function copyRecipe(r){
-  const text = `🍳 ${r.name}
-추천 이유: ${getReason(r)}
-조리시간: ${r.time}분
-${r.steps ? `조리 방법:\n${r.steps.map((s, i) => `${i+1}. ${s}`).join('\n')}` : ''}
-#냉장고구조대 #fridge`; 
-  navigator.clipboard.writeText(text);
-  const messages = ['복사 완료! 📋', '레시피가 복사되었어요! ✨', '저장했어요! 👍'];
-  alert(messages[Math.floor(Math.random() * messages.length)]);
-}
-
-function toggleFavorite(name){
-  if(favorites.includes(name)){
-    favorites = favorites.filter(f=>f!==name);
-  } else {
-    favorites.push(name);
-  }
-  localStorage.setItem('fridge.favorites', JSON.stringify(favorites));
-  recommend();
-}
-
-function renderHistory(){
-  const wrap = document.getElementById('history');
-  wrap.innerHTML='';
-  history.slice(-7).reverse().forEach(h=>{
-    const d=document.createElement('div');
-    d.className='card';
-    d.innerHTML=`<strong>${h.name}</strong><br/><small>${h.date}</small>`;
-    wrap.appendChild(d);
-  });
-}
-
-function recommend(){
-  if(selectedIngredients.length === 0) {
-    document.getElementById('result').innerHTML = '<p style="color:#dc2626; padding:20px; background:#fee2e2; border-radius:8px;">😅 아직 재료를 선택하지 않으셨어요!<br/>STEP 1로 돌아가서 냉장고에 있는 재료를 체크해주세요.</p>';
-    return;
-  }
-  
-  const perishables = ['두부','콩나물','양배추','버섯','시금치','상추'];
-  const ranked = recipes
-    .map(r => {
-      let s = scoreRecipe(r);
-      if(s < 0) return null;
-      if(r.required.some(x=>perishables.includes(x))) s += 4;
-      if(favorites.includes(r.name)) s += 5;
-      // 선택 재료가 많을수록 점수 추가
-      if(r.optional) {
-        const matchedOptional = r.optional.filter(opt => selectedIngredients.includes(opt)).length;
-        s += matchedOptional * 2;
-      }
-      return {...r, score:s};
-    })
-    .filter(r => r !== null && r.score > 0)
-    .sort((a,b)=>b.score-a.score)
-    .slice(0,5); // 5개까지 표시
-
-  const res = document.getElementById('result');
-  res.innerHTML = '';
-  
-  if(!ranked.length) {
-    const messages = [
-      '😢 아쉽게도 선택하신 재료로는 만들 수 있는 요리가 없어요...<br/>재료를 더 추가해보시거나 STEP 1로 돌아가서 다시 선택해볼까요?',
-      '🤔 선택하신 재료만으로는 요리를 만들기 어려워요...<br/>냉장고에 다른 재료도 있나요? 다시 체크해볼까요?',
-      '💔 구조 실패... 하지만 포기하지 마세요!<br/>재료를 조금 더 추가하면 맛있는 요리를 만들 수 있을 거예요!'
-    ];
-    res.innerHTML = `<p style="color:#dc2626; padding:20px; background:#fee2e2; border-radius:8px;">${messages[Math.floor(Math.random() * messages.length)]}</p>`;
-    renderHistory();
-    return;
-  }
-
-  // 성공 메시지
-  const successMessages = [
-    `좋은 소식이에요! ${ranked.length}개의 요리를 찾았어요! 🎉`,
-    `냉장고 구조 성공! ${ranked.length}가지 요리를 추천해드릴게요! ✨`,
-    `와! ${ranked.length}개의 맛있는 요리를 발견했어요! 🍳`
-  ];
-  res.innerHTML = `<p style="color:#059669; padding:12px; background:#d1fae5; border-radius:8px; margin-bottom:16px; font-weight:500;">${successMessages[Math.floor(Math.random() * successMessages.length)]}</p>`;
-  
-  ranked.forEach((r, idx) => {
-    // 히스토리에 중복 추가 방지
-    const exists = history.some(h => h.name === r.name && h.date === new Date().toLocaleDateString());
-    if(!exists) {
-      history.push({name:r.name, date:new Date().toLocaleDateString()});
-    }
-    localStorage.setItem('fridge.history', JSON.stringify(history));
-
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.style.borderLeft = idx === 0 ? '4px solid #059669' : '1px solid #e5e7eb';
-    div.style.background = idx === 0 ? '#f0fdf4' : '#fff';
-    
-    // 선택 재료 표시
-    const hasOptional = r.optional && r.optional.some(opt => selectedIngredients.includes(opt));
-    const optionalText = r.optional && hasOptional 
-      ? `<br/><small style="color:#059669;">✨ 보너스 재료: ${r.optional.filter(opt => selectedIngredients.includes(opt)).join(', ')}</small>`
-      : '';
-    
-    // 조리 단계 표시
-    const stepsText = r.steps ? `<br/><details style="margin-top:8px;"><summary style="cursor:pointer; color:#666; font-weight:500;">📝 조리 방법 보기 (${r.steps.length}단계)</summary><ol style="margin:8px 0; padding-left:20px; color:#666; font-size:13px; line-height:1.8;">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol></details>` : '';
-    
-    const rankEmoji = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '👍';
-    
-    div.innerHTML = `
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-        <span style="font-size:20px;">${rankEmoji}</span>
-        <strong style="font-size:18px;">${r.name}</strong> ${favorites.includes(r.name)?'❤️':''}
-      </div>
-      ⏱ ${r.time}분 · 추천도 ${r.score}점<br/>
-      <small style="color:#666;">${getReason(r)}</small>${optionalText}${stepsText}<br/>
-      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button onclick="copyRecipe(${JSON.stringify(r).replace(/"/g, '&quot;')})" style="flex:1; min-width:100px;">📋 복사하기</button>
-        <button onclick="toggleFavorite('${r.name.replace(/'/g, "\\'")}')" class="secondary" style="flex:1; min-width:100px;">${favorites.includes(r.name)?'❤️ 즐겨찾기 해제':'🤍 즐겨찾기'}</button>
-      </div>
-    `;
-    res.appendChild(div);
-  });
-  
-  renderHistory();
-}
-
-// 초기화
-renderIngredients();
-updateNextButton(1);
-if(goal) updateGoalButtons();
-if(taste) updateTasteButtons();
-</script>
-
-<ins class="adsbygoogle"
-     style="display:block; text-align:center"
-     data-ad-client="ca-pub-1204894220949193"
-     data-ad-slot="5145068706"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/fridge-rescue/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
-</div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  $("#fr").replaceChildren(...SHELF.map(([t, l]) => el("div", { class: "sh" }, el("h3", {}, t), el("div", { class: "it" }, l.map(([k, e, n]) => el("button", { type: "button", "data-k": k, onclick: () => tap(k) }, el("span", { "aria-hidden": "true" }, e), el("b", {}, n || k), el("i", {})))))));
+  $("#go").onclick = () => { only = false; draw(); $("#out").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }; $("#favB").onclick = () => { only = !only; draw(); $("#out").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); };
+  $("#clear").onclick = () => { have.clear(); hot.clear(); save(); paint(); };
+  $("#ask").onclick = () => { if (!have.size) { $("#say").textContent = "먼저 재료를 넣어 주세요."; return; } share(`내 냉장고에 ${[...have].slice(0, 6).map(nice).join(", ")}${have.size > 6 ? " 등" : ""} 있어. 뭐 해 먹을까? 골라 줘.`, `${location.origin}${location.pathname}?i=${[...have].map((k) => ALL.indexOf(k) + (hot.has(k) ? "u" : "")).join("-")}`); };
+  if (friend) { $("#fb").hidden = false; $("#ask").textContent = "이 냉장고 다시 보내기"; } paint();
+})();</script>
 </body>
 </html>

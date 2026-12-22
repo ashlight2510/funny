@@ -1,145 +1,48 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <meta name="description" content="계단에서 좌우로 발 디디기. 떨어지면 끝. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="theme-color" content="#070815" />
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/downy/" />
-    <!-- Open Graph -->
-    <meta property="og:title" content="Downy (NEON STAIRS)" />
-    <meta property="og:description" content="계단에서 좌우로 발 디디기. 떨어지면 끝. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://downy.funnyfunny.cloud/" />
-    <meta
-      property="og:image"
-      content="https://dummyimage.com/1200x630/1f2937/f9fafb&amp;text=Downy"
-    />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Downy (NEON STAIRS)" />
-    <meta name="twitter:description" content="계단에서 좌우로 발 디디기. 떨어지면 끝. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta
-      name="twitter:image"
-      content="https://dummyimage.com/1200x630/1f2937/f9fafb&amp;text=Downy"
-    />
-    <title>Downy (NEON STAIRS)</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./style.css" />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Neon Stairs Drop (Downy)",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Web",
-        "description": "네온 아케이드 감성의 캐주얼 생존 게임. 좌우 가속/관성으로 계단을 내려가며 살아남으세요.",
-        "inLanguage": "ko-KR"
-      }
-    </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193"
-     crossorigin="anonymous"></script>
-    <!-- responsive-base -->
-    <style>
-      /* responsive-base */
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      img,
-      video,
-      canvas,
-      svg {
-        max-width: 100%;
-        height: auto;
-      }
-      table {
-        width: 100%;
-      }
-      pre,
-      code {
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-  <style>
-    .adsense-block {
-      margin: 16px 0;
-      display: flex;
-      justify-content: center;
-    }
-    .adsbygoogle {
-      display: block;
-      margin: 16px auto;
-        text-align: center;
-}
-  </style>
-  <style>
-    .footRight {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 0 0 auto;
-    }
-    .lang-switch {
-      display: inline-flex;
-      gap: 0;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(8, 10, 24, 0.55);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(18, 247, 255, 0.25);
-      box-shadow: 0 0 16px rgba(18, 247, 255, 0.08);
-    }
-    .lang-switch button {
-      border: none;
-      background: transparent;
-      color: rgba(234, 242, 255, 0.7);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-width: 40px;
-      text-align: center;
-      letter-spacing: 0.08em;
-    }
-    .lang-switch button.active {
-      background: rgba(18, 247, 255, 0.2);
-      color: var(--fg);
-      box-shadow: 0 0 12px rgba(18, 247, 255, 0.3);
-    }
-    .lang-switch button:not(.active):hover {
-      background: rgba(18, 247, 255, 0.1);
-      color: rgba(234, 242, 255, 0.9);
-    }
-  </style>
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>계단 내려가기 게임 두더지 지하 100층, 무료로 하기 | FunnyFunny Cloud</title>
+  <meta name="description" content="굴착기에 쫓기는 두더지를 좌우로 움직여 지하 100층까지 내려가는 무료 3D 게임입니다. 주차장, 지하철, 유적, 공룡 화석, 마그마까지 층마다 풍경이 바뀌어요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="계단 내려가기 게임 두더지 지하 100층, 무료로 하기" />
+  <meta property="og:description" content="굴착기에 쫓기는 두더지를 좌우로 움직여 지하 100층까지 내려가는 무료 3D 게임입니다. 주차장, 지하철, 유적, 공룡 화석, 마그마까지 층마다 풍경이 바뀌어요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/downy/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/tools/downy/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/downy/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"두더지 지하 100층","url":"https://funnyfunny.cloud/tools/downy/","description":"굴착기에 쫓기는 두더지를 좌우로 움직여 지하 100층까지 내려가는 무료 3D 게임입니다. 주차장, 지하철, 유적, 공룡 화석, 마그마까지 층마다 풍경이 바뀌어요.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"100층이 끝인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 100층부터 마그마 구간이 시작되고 그 아래로 끝없이 이어집니다."}},{"@type":"Question","name":"오늘의 굴은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"날짜마다 정해지는 굴입니다. 같은 날에는 누구나 같은 발판을 만나서 친구와 겨루기 좋습니다."}},{"@type":"Question","name":"예전 네온 계단 기록은 어디로 갔나요?","acceptedAnswer":{"@type":"Answer","text":"게임 방식이 바뀌어 새로 기록합니다. 예전 기록은 지우지 않고 기기에 그대로 두었습니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+  <link rel="modulepreload" href="/tools/downy/app.js?v=20efbd80" />
+  <style>
+.k{padding-top:12px}
+.gt{display:flex;align-items:center;gap:8px;margin-bottom:10px}.gt h1{flex:1;margin:0;font-size:clamp(24px,6vw,36px)}
+.gt button{min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper-2);color:var(--ink);font:400 15px/1.2 var(--font-play);cursor:pointer;white-space:nowrap}.gt button:disabled{opacity:.45;cursor:default}
+.gs{position:relative;height:calc(100svh - 172px);min-height:480px;max-height:780px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg,#cfe9f3);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;isolation:isolate}
+.gs>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}.gs.on{touch-action:none}
+.hud{position:absolute;z-index:2;pointer-events:none;font-family:var(--font-play);color:var(--ink);line-height:1.15}.hud b{display:block;font:800 clamp(26px,7vw,38px)/1 var(--font-latin);font-variant-numeric:tabular-nums}.hud small{font-size:15px}
+.hud.l{left:14px;top:12px}.hud.r{right:14px;top:12px;text-align:right}.hud.c{left:50%;top:12px;transform:translateX(-50%);text-align:center}
+.call{position:absolute;z-index:3;left:0;right:0;top:27%;text-align:center;pointer-events:none;font:400 clamp(30px,9vw,54px)/1.1 var(--font-display);color:var(--ink);-webkit-text-stroke:6px var(--paper-2);paint-order:stroke fill;opacity:0}.call.go{animation:call .95s ease-out both}
+@keyframes call{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.08)}30%{transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+#ov{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;padding:12px;pointer-events:none}
+.sheet{pointer-events:auto;width:100%;max-width:440px;max-height:100%;overflow:auto;background:var(--paper-2);border:2px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:10px;text-align:center;animation:up .28s ease-out both}.sheet>*{margin:0!important}.sheet h2{font-size:26px}.sheet p{font-size:16px;line-height:1.5}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(min-width:820px){#ov{align-items:center;justify-content:flex-end;padding:28px}}
+.k .btn kbd{font:600 14px var(--font-latin);padding:2px 7px;border:1.5px solid currentColor;border-radius:6px}
+.stamps{display:flex;gap:6px;justify-content:center}.stamps span{width:36px;height:36px;display:grid;place-items:center;border:1.5px dashed var(--ink);border-radius:50%;font:600 14px var(--font-latin);color:var(--muted-on-paper)}.stamps .on{background:var(--coral);border:2px solid var(--ink);color:var(--ink);transform:rotate(-8deg)}
+#toast:empty{display:none}
+.rival{background:var(--sun);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-family:var(--font-play)}
+.g-note{margin:10px 2px 0!important;font-size:15px;color:var(--muted-on-paper);text-align:center}
+.touch{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:space-between}.touch button{flex:1;min-height:58px;border:2px solid var(--ink);border-radius:14px;background:var(--paper-2);color:var(--ink);font:400 18px/1.1 var(--font-play);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}.touch button:active{background:var(--sun)}
+.gs:not([data-state=play]) .touch{display:none}
+.gs[data-state=idle] .hud,.sheet p:empty{display:none}
+.hud.l,.hud.r{background:var(--paper-2);border:2px solid var(--ink);border-radius:10px;padding:7px 10px;top:10px}.hud.l b{font-size:24px}.cut{display:grid;border:2px solid var(--ink);border-radius:8px;overflow:hidden;color:var(--ink);font:400 15px/1 var(--font-play)}.cut span{padding:7px 10px;text-align:left}.cut .me{padding:12px 10px;font-size:18px;border-block:2px solid var(--ink);background:var(--sun)!important}.cut .me::after{content:"여기까지";float:right;font-size:15px}.sheet .big{font-size:36px;font-family:var(--font-display);font-weight:400}#hp{color:#c22a16;font-size:22px;line-height:1;letter-spacing:2px}</style>
 </head>
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -147,275 +50,28 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="bg"></div>
-    <div class="wrap">
-      <header class="hud">
-        <div class="brand">NEON STAIRS</div>
-        <div class="right">
-          <div class="pill">
-            <span class="k" data-i18n="labelSpeed">속도</span><span id="speed" class="v">0.0</span>
-          </div>
-        </div>
-      </header>
-
-      <main class="stage">
-        <!-- 게임 화면 좌상단에 점수, HP, 최고점 표시 -->
-        <div class="gameHud">
-          <div class="gamePill">
-            <span class="k" data-i18n="labelScore">점수</span><span id="score" class="v">0</span>
-          </div>
-          <div class="gamePill">
-            <span class="k">HP</span><span id="hp" class="v">3</span>
-          </div>
-          <div class="gamePill">
-            <span class="k" data-i18n="labelBest">최고</span><span id="best" class="v">0</span>
-          </div>
-        </div>
-        <canvas id="c"></canvas>
-        <div class="overlay" id="overlay">
-          <div class="panel">
-            <div class="title" data-i18n="title">NEON STAIRS DROP</div>
-            <div class="sub" data-i18n-html="instructions">
-              <b>A/D</b> 또는 <b>←/→</b> : 좌우 이동 (가속/관성)<br />
-              <b>Space</b> : 시작/재시작<br />
-              <b>Esc</b> : 일시정지
-            </div>
-            <div class="rank" id="rank">
-              <div class="rankRow">
-                <div class="rankLabel" data-i18n="labelNickname">닉네임</div>
-                <input
-                  id="rankName"
-                  class="rankInput"
-                  maxlength="16"
-                  data-i18n-placeholder="placeholderNickname"
-                />
-                <button id="rankSubmit" class="rankBtn" data-i18n="btnSubmit">등록</button>
-              </div>
-              <div class="rankMeta">
-                <span id="rankStatus" data-i18n="loadingRanking">랭킹 불러오는 중...</span>
-              </div>
-              <div class="rankList" id="rankList"></div>
-            </div>
-            <div id="overlayAd" class="overlay-ad" style="display:none">
-              <ins
-                class="adsbygoogle"
-                style="display:block; width:100%;"
-                data-ad-client="ca-pub-1204894220949193"
-                data-ad-slot="5145068706"
-                data-ad-format="auto"
-                data-full-width-responsive="true"
-              ></ins>
-            </div>
-            <button id="btnStart" class="btn" data-i18n="btnStart">시작하기</button>
-          </div>
-        </div>
-        <div class="toast" id="toast"></div>
-      </main>
-
-      <footer class="foot">
-        <div class="footText" data-i18n="footerText">
-          계단 1칸당 1점 · 랜덤 길이 생성 · 추락하면 사망
-        </div>
-        <div class="footRight">
-          <div class="lang-switch" role="tablist" aria-label="Language switcher">
-            <button type="button" data-lang="ko" class="active">KR</button>
-            <button type="button" data-lang="en">EN</button>
-          </div>
-          <a
-            class="outLink"
-            href="https://funnyfunny.cloud/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="linkOtherService"
-          >
-            다른 서비스 보기
-          </a>
-        </div>
-      </footer>
-    </div>
-
-    <!-- Supabase (CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      // =========================
-      // i18n
-      // =========================
-      const translations = {
-        ko: {
-          metaTitle: "Neon Stairs Drop",
-          metaDescription: "네온 아케이드 감성의 캐주얼 생존 게임. 좌우 가속/관성으로 계단을 내려가며 살아남으세요. 추락하면 즉사, 강한 착지엔 데미지, 20번 착지마다 HP 회복!",
-          title: "NEON STAIRS DROP",
-          instructions: "<b>A/D</b> 또는 <b>←/→</b> : 좌우 이동 (가속/관성)<br /><b>Space</b> : 시작/재시작<br /><b>Esc</b> : 일시정지",
-          labelScore: "점수",
-          labelBest: "최고",
-          labelSpeed: "속도",
-          labelNickname: "닉네임",
-          placeholderNickname: "예: downy",
-          btnSubmit: "등록",
-          btnStart: "시작하기",
-          btnRestart: "다시하기",
-          loadingRanking: "랭킹 불러오는 중...",
-          linkOtherService: "다른 서비스 보기",
-          footerText: "계단 1칸당 1점 · 랜덤 길이 생성 · 추락하면 사망",
-          gameOver: "GAME OVER",
-          gameOverReason: "사유: <b>{reason}</b><br/>",
-          gameOverScore: "점수: <b>{score}</b> · 최고: <b>{best}</b><br/>Space 또는 버튼으로 재시작",
-          toastPause: "일시정지",
-          toastResume: "재개",
-          toastImpact: "충격! HP -1",
-          toastHeal: "HP 회복 +1",
-          toastRankSuccess: "랭킹 등록 완료!",
-          toastRankFail: "등록 실패: {msg}",
-          reasonFall: "추락",
-          reasonCeiling: "천장",
-          reasonHpZero: "HP 0",
-          errorSupabase: "Supabase 로드 실패(네트워크/차단 확인)",
-          errorSupabaseShort: "Supabase 로드 실패",
-          errorNoNickname: "닉네임을 입력해줘",
-          rankingTop: "TOP {limit}",
-          rankingLoadFail: "랭킹 로드 실패: {msg}",
-          rankingEmpty: "표시할 랭킹이 없어요. 첫 기록을 남겨봐!",
-        },
-        en: {
-          metaTitle: "Neon Stairs Drop",
-          metaDescription: "Neon arcade-style casual survival game. Survive by descending stairs with left/right acceleration/inertia. Fall = instant death, hard landing = damage, HP recovery every 20 landings!",
-          title: "NEON STAIRS DROP",
-          instructions: "<b>A/D</b> or <b>←/→</b> : Move left/right (acceleration/inertia)<br /><b>Space</b> : Start/restart<br /><b>Esc</b> : Pause",
-          labelScore: "Score",
-          labelBest: "Best",
-          labelSpeed: "Speed",
-          labelNickname: "Nickname",
-          placeholderNickname: "e.g., downy",
-          btnSubmit: "Submit",
-          btnStart: "Start",
-          btnRestart: "Restart",
-          loadingRanking: "Loading ranking...",
-          linkOtherService: "View other services",
-          footerText: "1 point per step · Random length generation · Fall = death",
-          gameOver: "GAME OVER",
-          gameOverReason: "Reason: <b>{reason}</b><br/>",
-          gameOverScore: "Score: <b>{score}</b> · Best: <b>{best}</b><br/>Press Space or button to restart",
-          toastPause: "Paused",
-          toastResume: "Resumed",
-          toastImpact: "Impact! HP -1",
-          toastHeal: "HP recovered +1",
-          toastRankSuccess: "Ranking submitted!",
-          toastRankFail: "Submission failed: {msg}",
-          reasonFall: "Fall",
-          reasonCeiling: "Ceiling",
-          reasonHpZero: "HP 0",
-          errorSupabase: "Supabase load failed (check network/block)",
-          errorSupabaseShort: "Supabase load failed",
-          errorNoNickname: "Please enter a nickname",
-          rankingTop: "TOP {limit}",
-          rankingLoadFail: "Ranking load failed: {msg}",
-          rankingEmpty: "No ranking to display. Be the first to set a record!",
-        },
-      };
-
-      const defaultLang = "ko";
-      const supportedLangs = ["ko", "en"];
-      let currentLang = defaultLang;
-
-      function t(key, vars = {}) {
-        const langTable = translations[currentLang] || translations.ko;
-        let template = langTable?.[key] ?? translations.ko?.[key] ?? key;
-        if (typeof template !== "string") return template;
-        Object.keys(vars).forEach((k) => {
-          template = template.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
-        });
-        return template;
-      }
-
-      function applyTranslations() {
-        document.title = t("metaTitle");
-        const descMeta = document.querySelector('meta[name="description"]');
-        if (descMeta) descMeta.setAttribute("content", t("metaDescription"));
-        const ogTitleMeta = document.querySelector('meta[property="og:title"]');
-        if (ogTitleMeta) ogTitleMeta.setAttribute("content", t("metaTitle"));
-        const ogDescMeta = document.querySelector('meta[property="og:description"]');
-        if (ogDescMeta) ogDescMeta.setAttribute("content", t("metaDescription"));
-        const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
-        if (twitterTitleMeta) twitterTitleMeta.setAttribute("content", t("metaTitle"));
-        const twitterDescMeta = document.querySelector('meta[name="twitter:description"]');
-        if (twitterDescMeta) twitterDescMeta.setAttribute("content", t("metaDescription"));
-        document.documentElement.lang = currentLang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          el.textContent = t(el.dataset.i18n);
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          el.innerHTML = t(el.dataset.i18nHtml);
-        });
-        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-          el.placeholder = t(el.dataset.i18nPlaceholder);
-        });
-      }
-
-      function detectLang() {
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (supportedLangs.includes(paramLang)) return paramLang;
-        const stored = localStorage.getItem("preferredLang");
-        if (supportedLangs.includes(stored)) return stored;
-        const browserLang =
-          navigator.languages && navigator.languages.length
-            ? navigator.languages[0]
-            : navigator.language;
-        if (browserLang && browserLang.toLowerCase().startsWith("ko")) {
-          return "ko";
-        }
-        return defaultLang;
-      }
-
-      function setLang(lang, options = {}) {
-        const nextLang = supportedLangs.includes(lang) ? lang : defaultLang;
-        currentLang = nextLang;
-        window.currentLang = currentLang;
-        document.documentElement.lang = nextLang;
-        localStorage.setItem("preferredLang", nextLang);
-        document.querySelectorAll(".lang-switch button").forEach((button) => {
-          button.classList.toggle("active", button.dataset.lang === nextLang);
-        });
-        applyTranslations();
-        if (options.updateUrl) {
-          const url = new URL(window.location.href);
-          url.searchParams.set("lang", nextLang);
-          window.history.replaceState({}, "", url);
-        }
-      }
-
-      document.querySelectorAll(".lang-switch button").forEach((button) => {
-        button.addEventListener("click", () => {
-          setLang(button.dataset.lang, { updateUrl: true });
-        });
-      });
-
-      setLang(detectLang(), { updateUrl: false });
-
-      // Make t() function and currentLang globally available
-      window.t = t;
-      window.currentLang = currentLang;
-      window.setLang = setLang;
-    </script>
-    <script src="./game.js"></script>
-  
-<ins class="adsbygoogle"
-     style="display:block; text-align:center"
-     data-ad-client="ca-pub-1204894220949193"
-     data-ad-slot="5145068706"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/downy-game/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
+<main class="k">
+<div class="gt"><h1>두더지 지하 100층</h1><button type="button" id="mute" aria-pressed="true">소리 켜짐</button><button type="button" id="pause" disabled>잠깐 멈춤</button></div>
+<div class="gs" id="stage" style="--bg:#c9d3d2" data-state="idle">
+<div class="hud l"><b id="fl" style="font-family:var(--font-display);font-weight:400">지하 0층</b><small id="ln"></small></div><div class="hud r"><span id="hp" role="img"></span><br><small id="sp"></small></div>
+<div class="call" id="call" aria-hidden="true"></div>
+<div id="ov"></div>
 </div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<template id="home"><div class="sheet"><h2>굴착기가 쫓아와요</h2><p>화면 왼쪽이나 오른쪽을 누르고 있으면 그쪽으로 움직여요. 아래 발판으로 계속 내려가세요.</p><button type="button" class="btn main huge" data-start="run">내려가기</button><button type="button" class="btn" data-start="daily">오늘의 굴 (모두 같은 굴)</button><div id="days"></div><p id="hb"></p></div></template>
+<p class="g-note">컴퓨터에서는 <b>← →</b> 또는 <b>A D</b>로 움직이고 <b>P</b>로 멈춥니다</p>
+<p id="toast" class="toast" role="status"></p>
+
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section class="prose"><h2>발판 종류</h2><p>갈색으로 갈라진 발판은 밟으면 곧 무너집니다. 빨간 버섯은 위로 튕겨 올리고, 노란 줄이 있는 컨베이어는 한쪽으로 밀어냅니다. 가시 발판을 밟으면 체력이 하나 줄어드는데, 같은 높이에 안전한 발판이 함께 나옵니다.</p><p>고구마를 8개 먹으면 체력이 하나 차오릅니다. 체력이 가득하면 잠깐 동안 다치지 않습니다.</p></section>
+<section class="prose"><h2>깊이 내려가는 요령</h2><p>발판 끝에서 살짝 걸어 떨어지면 다음 발판을 보고 방향을 고칠 시간이 생깁니다. 너무 서두르면 화면 아래로 떨어지고, 머뭇거리면 위에서 굴착기가 내려옵니다.</p><p>20층마다 땅속 풍경이 바뀌고 속도가 조금씩 빨라집니다. 100층을 지나면 마그마 구간입니다.</p></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/run/"><strong>지각 공룡</strong>9시 전에 회사까지 달려요</a></li><li><a href="/tools/neox/"><strong>종이비행기 슈팅</strong>책상 위 문구들과 한판</a></li><li><a href="/tools/tet/"><strong>떡시루 블록 쌓기</strong>오늘의 떡을 쪄 볼까요</a></li></ul></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>100층이 끝인가요?</summary><p>아니요. 100층부터 마그마 구간이 시작되고 그 아래로 끝없이 이어집니다.</p></details><details><summary>오늘의 굴은 무엇인가요?</summary><p>날짜마다 정해지는 굴입니다. 같은 날에는 누구나 같은 발판을 만나서 친구와 겨루기 좋습니다.</p></details><details><summary>예전 네온 계단 기록은 어디로 갔나요?</summary><p>게임 방식이 바뀌어 새로 기록합니다. 예전 기록은 지우지 않고 기기에 그대로 두었습니다.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module" src="/tools/downy/app.js?v=20efbd80"></script>
 </body>
 </html>

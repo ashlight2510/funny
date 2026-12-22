@@ -1,6 +1,5 @@
 import fs from "fs";
 import path from "path";
-import { guides } from "./guide/guides";
 
 const BASE = "https://funnyfunny.cloud";
 
@@ -24,15 +23,15 @@ function getToolSlugsFromFs() {
 /**
  * Next.js MetadataRoute.Sitemap — 빌드 시 out/sitemap.xml 생성.
  * GSC 제출: https://funnyfunny.cloud/sitemap.xml
- * 포함: 메인·정책·/guide/·/calculators/·/tests/·모든 가이드·모든 도구(public/tools 기준)
+ * 포함: 메인·정책·/calculators/·/tests/·모든 도구(public/tools 기준)
  */
 export default function sitemap() {
   const now = new Date();
   const staticPages = [
     { url: `${BASE}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
-    { url: `${BASE}/guide/`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/calculators/`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/tests/`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE}/utils/`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/games/`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/privacy/`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms/`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
@@ -40,22 +39,8 @@ export default function sitemap() {
     { url: `${BASE}/policy/`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const guideUrls = guides.map((g) => ({
-    url: `${BASE}/guide/${g.slug}/`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  const arcadeSlugs = new Set(
-    JSON.parse(
-      fs.readFileSync(path.join(process.cwd(), "scripts", "arcade-slugs.json"), "utf8")
-    )
-  );
   const moved = JSON.parse(fs.readFileSync(path.join(process.cwd(), "scripts", "hub", "moved.json"), "utf8")).tools;
-  const toolSlugs = getToolSlugsFromFs().filter((slug) => !moved[slug]).filter(
-    (slug) => slug === "arcade" || (slug !== "random" && !arcadeSlugs.has(slug))
-  );
+  const toolSlugs = getToolSlugsFromFs().filter((slug) => !moved[slug]);
   const toolUrls = toolSlugs.map((slug) => ({
     url: `${BASE}/tools/${slug}/`,
     lastModified: now,
@@ -63,5 +48,5 @@ export default function sitemap() {
     priority: slug === "arcade" ? 0.9 : 0.85,
   }));
 
-  return [...staticPages, ...guideUrls, ...toolUrls];
+  return [...staticPages, ...toolUrls];
 }

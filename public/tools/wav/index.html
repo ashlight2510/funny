@@ -1,317 +1,23 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" data-ff-renewed="1">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>WAV → MP3 변환기</title>
-  <meta name="description" content="브라우저에서 안전하게 WAV를 MP3로 변환. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-  <meta property="og:title" content="WAV → MP3 변환기" />
-  <meta property="og:description" content="브라우저에서 안전하게 WAV를 MP3로 변환. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-  <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'><defs><linearGradient id='ogGrad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23667eea;stop-opacity:1' /><stop offset='100%' style='stop-color:%23764ba2;stop-opacity:1' /></linearGradient></defs><rect width='1200' height='630' fill='url(%23ogGrad)'/><text x='600' y='280' font-family='Arial, sans-serif' font-size='72' font-weight='bold' fill='white' text-anchor='middle'>🎵 WAV → MP3 변환기</text><text x='600' y='380' font-family='Arial, sans-serif' font-size='32' fill='rgba(255,255,255,0.9)' text-anchor='middle'>브라우저에서 안전하게 변환하세요</text><path d='M200 500 L200 400 L250 380 L250 480 Z M350 500 L350 350 L400 330 L400 480 Z M500 500 L500 400 L550 380 L550 480 Z M650 500 L650 350 L700 330 L700 480 Z M800 500 L800 400 L850 380 L850 480 Z' fill='white' opacity='0.8'/><circle cx='225' cy='400' r='8' fill='white'/><circle cx='375' cy='350' r='8' fill='white'/><circle cx='525' cy='400' r='8' fill='white'/><circle cx='675' cy='350' r='8' fill='white'/><circle cx='825' cy='400' r='8' fill='white'/></svg>" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MP3 변환 | WAV, M4A, FLAC 음악 파일 한꺼번에 바꾸기 | FunnyFunny Cloud</title>
+  <meta name="description" content="WAV, M4A, FLAC, OGG, 음성 메모를 MP3나 WAV로 바꿔요. 여러 개를 한꺼번에 넣고 ZIP으로 받으세요. 큰 WAV도 조금씩 읽어 처리하고, 파일은 서버로 올라가지 않습니다." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23667eea;stop-opacity:1' /><stop offset='100%' style='stop-color:%23764ba2;stop-opacity:1' /></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23grad)'/><path d='M30 70 L30 40 L40 35 L40 65 Z M50 70 L50 30 L60 25 L60 65 Z M70 70 L70 35 L80 30 L80 65 Z' fill='white' opacity='0.9'/><circle cx='35' cy='40' r='3' fill='white'/><circle cx='55' cy='30' r='3' fill='white'/><circle cx='75' cy='35' r='3' fill='white'/></svg>" />
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
-      margin: 0;
-      padding: 24px;
-      line-height: 1.6;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .card {
-      max-width: 720px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.98);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px);
-    }
-    
-    h1 {
-      margin: 0 0 12px;
-      font-size: 32px;
-      font-weight: 700;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin: 20px 0;
-    }
-    
-    label {
-      font-weight: 600;
-      color: #333;
-      min-width: 120px;
-    }
-    
-    input[type="file"] {
-      width: 100%;
-      padding: 12px;
-      border: 2px dashed #667eea;
-      border-radius: 12px;
-      background: #f8f9ff;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-size: 14px;
-    }
-    
-    input[type="file"]:hover {
-      border-color: #764ba2;
-      background: #f0f2ff;
-    }
-    
-    select {
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 2px solid #e0e0e0;
-      background: white;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      min-width: 140px;
-    }
-    
-    select:hover {
-      border-color: #667eea;
-    }
-    
-    select:focus {
-      outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-    }
-    
-    button {
-      padding: 12px 24px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-    }
-    
-    button:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
-    }
-    
-    button:active:not(:disabled) {
-      transform: translateY(0);
-    }
-    
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-    
-    .muted {
-      color: #666;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    
-    .log {
-      white-space: pre-wrap;
-      background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
-      border: 2px solid #e8eaff;
-      padding: 16px;
-      border-radius: 12px;
-      height: 200px;
-      overflow: auto;
-      font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #333;
-    }
-    
-    .log::-webkit-scrollbar {
-      width: 8px;
-    }
-    
-    .log::-webkit-scrollbar-track {
-      background: #f0f0f0;
-      border-radius: 4px;
-    }
-    
-    .log::-webkit-scrollbar-thumb {
-      background: #667eea;
-      border-radius: 4px;
-    }
-    
-    .log::-webkit-scrollbar-thumb:hover {
-      background: #764ba2;
-    }
-    
-    .ok {
-      color: #10b981;
-      font-weight: 700;
-    }
-    
-    .warn {
-      color: #f59e0b;
-      font-weight: 700;
-    }
-    
-    #status {
-      padding: 12px 16px;
-      background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
-      border-radius: 12px;
-      border-left: 4px solid #667eea;
-      font-weight: 500;
-    }
-    
-    #download {
-      display: inline-flex;
-      align-items: center;
-      padding: 14px 24px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: white;
-      text-decoration: none;
-      border-radius: 12px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-    }
-    
-    #download:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
-    }
-    
-    .tip-box {
-      margin-top: 20px;
-      padding: 16px;
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border-radius: 12px;
-      border-left: 4px solid #f59e0b;
-    }
-    
-    .other-services {
-      margin-top: 24px;
-      padding-top: 24px;
-      border-top: 2px solid #e8eaff;
-      text-align: center;
-    }
-    
-    .other-services-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: white;
-      text-decoration: none;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
-    }
-    
-    .other-services-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
-    }
-    
-    .lang-switch {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      display: flex;
-      gap: 8px;
-    }
-    
-    .lang-switch button {
-      padding: 8px 16px;
-      border-radius: 8px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-    }
-    
-    .lang-switch button:hover {
-      background: rgba(255, 255, 255, 0.3);
-      border-color: rgba(255, 255, 255, 0.5);
-    }
-    
-    .lang-switch button.active {
-      background: rgba(255, 255, 255, 0.9);
-      color: #667eea;
-      border-color: rgba(255, 255, 255, 0.9);
-    }
-    
-    @media (max-width: 640px) {
-      body {
-        padding: 16px;
-      }
-      
-      .card {
-        padding: 24px;
-      }
-      
-      h1 {
-        font-size: 24px;
-      }
-      
-      .row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      
-      label {
-        min-width: auto;
-        margin-bottom: 8px;
-      }
-      
-      select, button {
-        width: 100%;
-      }
-      
-      .lang-switch {
-        position: static;
-        margin-bottom: 16px;
-        justify-content: center;
-      }
-    }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-.card #tool-share-block button { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/wav/" />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <meta property="og:title" content="MP3 변환 | WAV, M4A, FLAC 음악 파일 한꺼번에 바꾸기" />
+  <meta property="og:description" content="WAV, M4A, FLAC, OGG, 음성 메모를 MP3나 WAV로 바꿔요. 여러 개를 한꺼번에 넣고 ZIP으로 받으세요. 큰 WAV도 조금씩 읽어 처리하고, 파일은 서버로 올라가지 않습니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/wav/" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/wav/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"MP3 변환","url":"https://funnyfunny.cloud/tools/wav/","description":"WAV, M4A, FLAC, OGG, 음성 메모를 MP3나 WAV로 바꿔요. 여러 개를 한꺼번에 넣고 ZIP으로 받으세요. 큰 WAV도 조금씩 읽어 처리하고, 파일은 서버로 올라가지 않습니다.","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"WMA나 AMR도 되나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저가 못 여는 형식이면 변환 엔진(약 32MB)을 이 사이트에서 한 번 더 내려받아 처리해요. 파일은 여전히 기기 밖으로 나가지 않습니다. 멜론 DCF처럼 잠금이 걸린 파일은 바꿀 수 없어요."}},{"@type":"Question","name":"아이폰 음성 메모는 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"음성 메모 앱에서 공유를 누르고 '파일에 저장'한 다음 여기서 고르세요. M4A 파일이 MP3로 바뀝니다."}},{"@type":"Question","name":"노래 제목과 앨범 그림도 옮겨지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 소리만 옮깁니다. 파일 이름은 그대로 이어받아요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+  <link rel="stylesheet" href="/tools/file/shared.css?v=70e99d06" />
+  <style>.k{padding-top:24px}.k .lede{margin-bottom:18px}.k .btn.on{background:var(--ink);color:var(--paper)}.k .btn.sm{min-height:44px;font-size:16px;padding:6px 14px}.k .chips{display:flex;flex-wrap:wrap;gap:8px}.k .chips .btn{flex:1 1 auto}.k .fname{margin:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k .big{overflow-wrap:normal}.k #toast{margin:0;min-height:0}.k #toast:not(:empty){position:fixed;z-index:20;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--paper);border:2px solid var(--sun);font-size:15px}.got{padding:20px}.got .big{font-size:36px}.got p{margin:0}.got .row{margin-top:14px}.k .fi .pic{background:var(--ink);color:var(--sun)}.k .fi.done .pic{background:var(--sun);color:var(--ink)}.k .fi.work .bar{margin-top:6px}
+.scale{display:grid;gap:8px;margin:0;padding:0;list-style:none}.scale li{display:grid;grid-template-columns:112px minmax(0,1fr) 76px;align-items:center;gap:10px;font-size:15px}.scale i{display:block;height:22px;border-radius:4px;background:var(--mint);width:var(--w)}.scale li:first-child i{background:var(--coral)}.scale b{text-align:right;font-family:var(--font-latin)}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -321,202 +27,35 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="lang-switch">
-    <button class="active">한국어</button>
-    <button onclick="window.location.href='en.html'">English</button>
-  </div>
-  
-  <div class="card">
-    <h1>🎵 WAV → MP3 변환기</h1>
-    <div class="muted" style="margin-bottom: 8px;">
-      ✨ 변환은 브라우저에서만 수행됩니다. (서버 업로드 없음)<br>
-      🔧 MP3 인코딩을 위해 ffmpeg.wasm을 로드합니다.
-      <br><a href="guide.html" style="color: #667eea; text-decoration: none; font-weight: 600; margin-top: 8px; display: inline-block;">📖 사용 가이드 보기 →</a>
-    </div>
-
-    <div class="row" style="margin-top:16px;">
-      <label for="wavFile">WAV 파일</label>
-      <input id="wavFile" type="file" accept=".wav,audio/wav" />
-    </div>
-
-    <div class="row">
-      <label for="bitrate">MP3 비트레이트</label>
-      <select id="bitrate">
-        <option value="96k">96 kbps</option>
-        <option value="128k" selected>128 kbps</option>
-        <option value="192k">192 kbps</option>
-        <option value="256k">256 kbps</option>
-        <option value="320k">320 kbps</option>
-      </select>
-
-      <button id="btnLoad">1) 변환 엔진 로드</button>
-      <button id="btnConvert" disabled>2) MP3로 변환</button>
-    </div>
-
-    <div class="row">
-      <div id="status" class="muted">상태: 대기 중</div>
-    </div>
-
-    <div class="row">
-      <a id="download" href="#" download style="display:none; font-weight:700;">MP3 다운로드</a>
-    </div>
-
-    <div class="log" id="log"></div>
-
-    <div class="tip-box">
-      <div class="muted" style="margin:0;">
-        <span class="warn">💡 팁</span>:
-        파일이 크면(수십~수백 MB) 변환에 시간이 걸리고, 모바일은 메모리 부족으로 실패할 수 있어요.
-      </div>
-    </div>
-    
-    <div class="other-services">
-      <a href="https://funnyfunny.cloud" target="_blank" rel="noopener noreferrer" class="other-services-btn">
-        🌐 다른 서비스 보기
-      </a>
-    </div>
-
-    <div id="tool-share-block">
-      <button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='inline';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-      <span id="tool-share-toast" style="display:none;"></span>
-    </div>
-  </div>
-
-  <script src="./vendor/ffmpeg/util.min.js"></script>
-  <script src="./vendor/ffmpeg/ffmpeg.min.js"></script>
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const wavFile = $("wavFile");
-    const bitrate = $("bitrate");
-    const btnLoad = $("btnLoad");
-    const btnConvert = $("btnConvert");
-    const status = $("status");
-    const logBox = $("log");
-    const download = $("download");
-
-    const log = (msg) => {
-      logBox.textContent += msg + "\n";
-      logBox.scrollTop = logBox.scrollHeight;
-    };
-
-    function setStatus(text) {
-      status.textContent = "상태: " + text;
-    }
-
-    let ffmpeg = null;
-    let loaded = false;
-    let fetchFileFn = null;
-    let toBlobURLFn = null;
-
-    btnLoad.addEventListener("click", async () => {
-      const ffmpegNS = window.FFmpegWASM || window.FFmpegWasm || window.FFmpeg || {};
-      const utilNS = window.FFmpegUtil || {};
-      const { FFmpeg } = ffmpegNS;
-      const { fetchFile, toBlobURL } = utilNS;
-
-      if (!FFmpeg || !fetchFile || !toBlobURL) {
-        setStatus("로컬 라이브러리 로드 실패 ❌");
-        log("FFmpeg 로컬 스크립트를 불러오지 못했습니다.");
-        btnLoad.disabled = true;
-        btnConvert.disabled = true;
-        return;
-      }
-
-      fetchFileFn = fetchFile;
-      toBlobURLFn = toBlobURL;
-
-      try {
-        btnLoad.disabled = true;
-        logBox.textContent = "";
-
-        setStatus("변환 엔진 로드 중...");
-        ffmpeg = new FFmpeg();
-        ffmpeg.on("log", ({ message }) => {
-          log(message);
-        });
-
-        const baseURL = "./vendor/ffmpeg";
-        await ffmpeg.load({
-          coreURL: await toBlobURLFn(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
-          wasmURL: await toBlobURLFn(`${baseURL}/ffmpeg-core.wasm`, "application/wasm")
-        });
-
-        loaded = true;
-        setStatus("로드 완료 ✅ 파일 선택 후 변환하세요");
-        btnConvert.disabled = false;
-      } catch (e) {
-        console.error(e);
-        setStatus("로드 실패 ❌ (콘솔 확인)");
-        log("로드 실패: " + (e?.message ?? String(e)));
-        btnLoad.disabled = false;
-      }
-    });
-
-    btnConvert.addEventListener("click", async () => {
-      if (!loaded || !ffmpeg) return;
-
-      const file = wavFile.files?.[0];
-      if (!file) {
-        setStatus("WAV 파일을 먼저 선택하세요");
-        return;
-      }
-
-      download.style.display = "none";
-      download.href = "#";
-
-      const inName = "input.wav";
-      const outName = "output.mp3";
-
-      try {
-        btnConvert.disabled = true;
-        setStatus("파일 로딩/쓰기 중...");
-        logBox.textContent = "";
-
-        await ffmpeg.writeFile(inName, await fetchFileFn(file));
-
-        setStatus("변환 중... (브라우저가 잠시 버벅일 수 있어요)");
-        await ffmpeg.exec([
-          "-i", inName,
-          "-codec:a", "libmp3lame",
-          "-b:a", bitrate.value,
-          "-vn",
-          outName
-        ]);
-
-        setStatus("결과 추출/다운로드 준비 중...");
-        const data = await ffmpeg.readFile(outName);
-
-        const mp3Blob = new Blob([data], { type: "audio/mpeg" });
-        const url = URL.createObjectURL(mp3Blob);
-
-        const base = file.name.replace(/\\.wav$/i, "");
-        download.download = base + ".mp3";
-        download.href = url;
-        download.style.display = "inline-block";
-        download.textContent = "MP3 다운로드 (" + download.download + ")";
-
-        setStatus("완료 ✅");
-        log("변환 완료! 위의 다운로드 링크를 클릭하세요.");
-
-        try {
-          await ffmpeg.deleteFile(inName);
-          await ffmpeg.deleteFile(outName);
-        } catch (_) {}
-      } catch (e) {
-        console.error(e);
-        setStatus("변환 실패 ❌ (콘솔 확인)");
-        log("변환 실패: " + (e?.message ?? String(e)));
-      } finally {
-        btnConvert.disabled = false;
-      }
-    });
-  </script>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<main class="k">
+<h1>MP3로 바꾸기</h1>
+<p class="lede">안 열리는 녹음, 너무 큰 WAV를 넣으면 바로 MP3가 돼요.</p>
+<div id="tool"><div class="cols">
+<div class="stack">
+<div class="drop" id="drop"><input type="file" id="files" accept="audio/*,video/*,.wav,.m4a,.flac,.ogg,.opus,.wma,.amr,.aif,.aiff,.ape,.caf,.3gp,.mp4,.mov,.webm,.mkv" multiple aria-label="파일 고르기"><span class="btn main" aria-hidden="true">소리 파일 고르기</span><p>WAV, M4A, FLAC, OGG, WMA, 영상 속 소리</p></div>
+<p class="safe">파일은 이 기기 안에서만 바꾸고 서버로 보내지 않아요.</p>
+<form class="stack" id="opt">
+<fieldset class="f"><legend>무엇으로 바꿀까요</legend><div class="seg"><label><input type="radio" name="fmt" value="mp3" checked><span>MP3</span></label><label><input type="radio" name="fmt" value="wav"><span>WAV</span></label></div></fieldset>
+<div id="qBox"><fieldset class="f"><legend>어떤 소리인가요</legend><div class="seg"><label><input type="radio" name="q" value="192" checked><span>음악</span></label><label><input type="radio" name="q" value="64m"><span>말소리 녹음</span></label><label><input type="radio" name="q" value="320"><span>가장 좋게</span></label></div></fieldset><p class="hint" id="qHint"></p></div>
+</form>
+</div>
+<div class="stack" id="side2">
+<div class="empty" id="empty" aria-hidden="true"><svg viewBox="0 0 300 170"><rect x="14" y="20" width="118" height="130" rx="10" fill="#ff4b33" stroke="#0e2230" stroke-width="4"/><text x="73" y="98" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="34" fill="#fff6de">WAV</text><path d="M148 85h34m-13-13 13 13-13 13" fill="none" stroke="#0e2230" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="200" y="58" width="82" height="56" rx="10" fill="#ffb81c" stroke="#0e2230" stroke-width="4"/><text x="241" y="95" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="25" fill="#0e2230">MP3</text></svg><p>바뀐 파일이 여기에 쌓여요. 하나씩 들어 보고 저장하세요.</p></div>
+<div class="dark got" id="sum" hidden><p id="sumT" role="status"></p><p class="big" id="sumB"></p><div class="bar" aria-hidden="true"><i id="prog"></i></div><div class="row"><button class="btn main" id="all" type="button">저장</button></div></div>
+<audio id="ear" controls hidden style="width:100%"></audio>
+<ul class="flist" id="list"></ul>
+<button class="link" id="clear" type="button" hidden>목록 비우기</button>
+</div></div><p id="toast" class="toast" role="status"></p></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section class="prose"><h2>4분짜리 노래 한 곡이면</h2><ul class="scale"><li style="--w:100%"><span>WAV</span><i></i><b>42.3MB</b></li><li style="--w:22.7%"><span>MP3 320</span><i></i><b>9.6MB</b></li><li style="--w:13.6%"><span>MP3 192</span><i></i><b>5.8MB</b></li><li style="--w:4.5%"><span>MP3 64 모노</span><i></i><b>1.9MB</b></li></ul><p style="margin-top:14px">CD 음질(44.1kHz, 16비트, 좌우 두 채널)을 기준으로 계산한 크기예요. 음악은 192, 회의나 강의 녹음은 64면 알아듣기에 충분합니다.</p></section><section class="prose"><h2>MP3를 WAV로 바꾸면 음질이 좋아지나요</h2><p>아니요. MP3로 줄이면서 버린 소리는 돌아오지 않고 용량만 커져요. 편집 프로그램이 WAV만 받을 때 쓰세요. 이미 MP3인 파일을 다시 MP3로 바꿔도 음질은 조금 더 나빠집니다.</p></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/audio/"><strong>MP3 자르기</strong>필요한 구간만 잘라 벨소리로 만들어요.</a></li><li><a href="/tools/mr/"><strong>보컬 줄이기</strong>노래에서 목소리를 줄이고 키를 바꿔요.</a></li><li><a href="/tools/video/"><strong>무음 구간 자르기</strong>영상에서 조용한 부분을 한 번에 잘라요.</a></li></ul></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>WMA나 AMR도 되나요?</summary><p>브라우저가 못 여는 형식이면 변환 엔진(약 32MB)을 이 사이트에서 한 번 더 내려받아 처리해요. 파일은 여전히 기기 밖으로 나가지 않습니다. 멜론 DCF처럼 잠금이 걸린 파일은 바꿀 수 없어요.</p></details><details><summary>아이폰 음성 메모는 어떻게 넣나요?</summary><p>음성 메모 앱에서 공유를 누르고 '파일에 저장'한 다음 여기서 고르세요. M4A 파일이 MP3로 바뀝니다.</p></details><details><summary>노래 제목과 앨범 그림도 옮겨지나요?</summary><p>아니요. 소리만 옮깁니다. 파일 이름은 그대로 이어받아요.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<noscript><p style="padding:16px">이 도구는 자바스크립트를 켜야 쓸 수 있어요.</p></noscript><script type="module" src="/tools/wav/app.js?v=9c119626"></script>
 </body>
 </html>
- 

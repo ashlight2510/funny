@@ -7,88 +7,10 @@ export const metadata = {
     default: "FunnyFunny Cloud",
     template: "%s | FunnyFunny Cloud",
   },
-  description: "무료 계산기·테스트·게임·랜덤 도구 모음. 세금·N빵·D-day·실수령액, 휴식 체크·동전 던지기·가위바위보·주사위·타이머 등 일상에 쓸 만한 서비스를 한곳에서.",
-  keywords: [
-    "FunnyFunny",
-    "FunnyFunny Cloud",
-    "무료 계산기",
-    "무료 테스트",
-    "게임 도구",
-    "랜덤 뽑기",
-    "동전 던지기",
-    "가위바위보",
-    "tests",
-    "productivity tests",
-    "calculators",
-    "personal finance",
-    "lifestyle",
-    "personality tests",
-    "coffee addiction test",
-    "beauty bankruptcy test",
-    "asset shield index",
-    "bitcoin regret calculator",
-    "daily productivity check",
-    "daily mental stamina index",
-    "life energy leak",
-    "Korea average vs me",
-    "cafe spending reversal calc",
-    "total wealth of what I didn't buy",
-    "missed house opportunity",
-    "private education hell map",
-    "laziness diagnostic",
-    "alcohol MBTI",
-    "birth-year vibe test",
-    "people who drain me",
-    "what to watch on OTT",
-    "what to eat today",
-    "today's snack",
-    "Simple Audio Editor",
-    "EmojiCon Studio",
-    "SnapTrail",
-    "D-day calculator",
-    "dino runner",
-  ],
-  alternates: {
-    canonical: "/",
-    languages: { "ko": "https://funnyfunny.cloud/", "en": "https://funnyfunny.cloud/" },
-  },
-  openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    alternateLocale: "en_US",
-    url: "https://funnyfunny.cloud/",
-    siteName: "FunnyFunny Cloud",
-    title: "FunnyFunny Cloud — 무료 계산기·테스트·게임·랜덤 도구",
-    description:
-      "무료 계산기·테스트·게임·랜덤 도구 모음. 세금·N빵·D-day·실수령액, 휴식 체크·동전 던지기·가위바위보·주사위·타이머 등 일상에 쓸 만한 서비스를 한곳에서.",
-    images: [
-      {
-        url: "https://dummyimage.com/1200x630/0f172a/ffffff&text=FunnyFunny+Cloud",
-        width: 1200,
-        height: 630,
-        alt: "FunnyFunny Cloud hero image",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FunnyFunny Cloud — 무료 계산기·테스트·게임·랜덤 도구",
-    description: "무료 계산기·테스트·게임·랜덤 도구 모음. 세금·N빵·D-day·실수령액·휴식 체크·동전 던지기·가위바위보 등",
-    images: [
-      "https://dummyimage.com/1200x630/0f172a/ffffff&text=FunnyFunny+Cloud",
-    ],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-  },
+  description: "3D 뽑기, 알 깨기 테스트, 월급 계산기, 파일 변환까지. 가입과 설치 없이 바로 쓰는 무료 놀이와 도구 모음입니다.",
+  openGraph: { type: "website", locale: "ko_KR", url: "https://funnyfunny.cloud/", siteName: "FunnyFunny Cloud", title: "FunnyFunny Cloud", description: "가입 없이 바로 쓰는 무료 놀이와 도구", images: ["/assets/hub/og.jpg"] },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -115,10 +37,6 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <meta name="google-adsense-account" content="ca-pub-1204894220949193" />
-        <meta
-          property="og:image"
-          content="https://dummyimage.com/1200x630/0f172a/ffffff&text=FunnyFunny+Cloud"
-        />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link

@@ -365,6 +365,251 @@ export const CATALOG = {
   "title": "이미지 번역기",
   "desc": "메뉴판이나 안내문 사진 속 외국어를 읽어 번역한 글을 사진 위에 얹어 줘요."
  },
+ "anju": {
+  "icon": "🏮",
+  "title": "포장마차 주문서",
+  "desc": "마실 것과 시간을 고르면 안주 하나와 만드는 법이 나와요."
+ },
+ "chef": {
+  "icon": "🔥",
+  "title": "버너 네 개",
+  "desc": "60초 동안 팬 네 개를 태우지 않고 지키는 3D 요리 게임이에요."
+ },
+ "cook": {
+  "icon": "🥚",
+  "title": "달걀·요리 타이머",
+  "desc": "노른자를 보며 삶는 시간을 고르고, 순서마다 시간을 재요."
+ },
+ "fridge": {
+  "icon": "🧊",
+  "title": "냉장고 구조대",
+  "desc": "있는 재료로 되는 요리를 찾고 급한 재료부터 써요."
+ },
+ "cosmetics": {
+  "icon": "🧴",
+  "title": "화장대 줄 세우기",
+  "desc": "가진 화장품의 바르는 순서와 남은 사용기간을 봐요."
+ },
+ "beauty": {
+  "icon": "🧾",
+  "title": "꾸밈비 영수증",
+  "desc": "1년 꾸밈비를 영수증으로 뽑아 길이를 재 봐요."
+ },
+ "hairloss": {
+  "icon": "🌱",
+  "title": "잔디 인형 탈모 상식",
+  "desc": "탈모 속설 OX를 맞힐 때마다 인형 머리가 자라요."
+ },
+ "health": {
+  "icon": "🏅",
+  "title": "1분 체력장",
+  "desc": "의자 하나로 재고 지난번의 나와 비교해요."
+ },
+ "life": {
+  "icon": "🗓️",
+  "title": "내 인생 달력",
+  "desc": "한 칸이 한 주인 달력에서 지금 몇 번째 칸인지 봐요."
+ },
+ "weather": {
+  "icon": "🧥",
+  "title": "오늘 뭐 입지",
+  "desc": "나가 있는 시간의 체감온도에 맞춰 옷을 입혀 드려요."
+ },
+ "fortune": {
+  "icon": "🗞️",
+  "title": "운세일보 호외",
+  "desc": "이름을 넣으면 내 이야기가 신문 1면에 실리는 오늘의 운세예요."
+ },
+ "hwatu": {
+  "icon": "🎴",
+  "title": "화투점 석 장",
+  "desc": "화투 석 장을 뒤집어 아침, 낮, 밤 하루 이야기를 읽어요."
+ },
+ "saju": {
+  "icon": "🐯",
+  "title": "2027 사주풀이",
+  "desc": "태어난 날로 여덟 글자와 신년운세, 오늘 일진, 궁합을 봐요."
+ },
+ "hand": {
+  "icon": "✋",
+  "title": "손금 따라 그리기",
+  "desc": "손금 세 줄을 따라 그으면 내 손금 별명이 나와요."
+ },
+ "wisdom": {
+  "icon": "🪢",
+  "title": "속담 맞대결",
+  "desc": "정반대 속담 둘 중 하나를 골라 오늘의 가훈을 만들어요."
+ },
+ "temple": {
+  "icon": "📿",
+  "title": "108 염주와 목탁",
+  "desc": "목탁을 톡톡 두드려 108까지 세고, 108배 박자도 맞춰요."
+ },
+ "motivate": {
+  "icon": "📢",
+  "title": "잔소리 자판기",
+  "desc": "잔소리 한마디 듣고 딱 5분만 움직여요."
+ },
+ "heal": {
+  "icon": "🍲",
+  "title": "위로 한 그릇",
+  "desc": "국물을 후 불면 그릇 바닥에서 위로 쪽지가 보여요."
+ },
+ "joke": {
+  "icon": "💯",
+  "title": "아재개그 시험지",
+  "desc": "하루 다섯 문제를 풀고 내 아재력을 채점받아요."
+ },
+ "today": {
+  "icon": "🏅",
+  "title": "오늘의 상장",
+  "desc": "오늘 잘한 일 한 줄이 웃긴 상장이 돼요."
+ },
+ "tet": {
+  "icon": "🍡",
+  "title": "블록 쌓기 게임 떡시루, 매일 새로 나오는 퍼즐 한 판",
+  "desc": "내려오는 떡을 돌려 시루를 빈틈없이 채우는 무료 3D 블록 쌓기 게임입니다. 같은 떡으로 한 줄을 채우면 값이 뛰고, 떡메를 치면 빈틈이 사라져요. 매일 모두 같은 반죽으로 겨룹니다."
+ },
+ "sudoku": {
+  "icon": "🔢",
+  "title": "스도쿠 무료 게임, 오늘의 문제와 난이도별 풀기",
+  "desc": "답이 하나뿐인 스도쿠를 쉬움부터 고수까지 무료로 풀어 보세요. 왜 그 숫자인지 알려 주는 힌트, 메모, 되돌리기, 매일 새 문제와 도장판, 인쇄용 문제지까지 있습니다."
+ },
+ "solhwatu": {
+  "icon": "🎴",
+  "title": "화투 솔리테어, 혼자 하는 무료 화투 카드놀이",
+  "desc": "군용 담요 위에 화투 48장을 펴고 혼자 즐기는 무료 화투 솔리테어입니다. 풀 수 있는지 확인한 판만 나눠 주고, 매일 새 판과 되돌리기, 힌트가 있어요. 휴대폰에서도 바로 됩니다."
+ },
+ "run": {
+  "icon": "🦖",
+  "title": "공룡 달리기 게임 지각 공룡, 설치 없이 무료로 하기",
+  "desc": "늦잠 잔 공룡이 토스트를 물고 출근해요. 차선을 바꾸고 뛰고 숙이며 골목, 시장, 한강 다리를 달리는 무료 3D 공룡 달리기 게임입니다. 설치 없이 바로 할 수 있어요."
+ },
+ "charm": {
+  "icon": "👉",
+  "title": "참참참 게임, 버릇을 읽어 이기는 뿅망치 승부",
+  "desc": "참참참! 손가락 반대쪽을 보고, 내 차례엔 얼굴이 돌아갈 쪽을 가리키세요. 상대 아홉 명의 버릇을 알아채 뿅망치를 날리는 무료 3D 참참참 게임입니다."
+ },
+ "downy": {
+  "icon": "⛏️",
+  "title": "계단 내려가기 게임 두더지 지하 100층, 무료로 하기",
+  "desc": "굴착기에 쫓기는 두더지를 좌우로 움직여 지하 100층까지 내려가는 무료 3D 게임입니다. 주차장, 지하철, 유적, 공룡 화석, 마그마까지 층마다 풍경이 바뀌어요."
+ },
+ "neox": {
+  "icon": "✈️",
+  "title": "종이비행기 슈팅 게임 네옥스, 무료 3D 탄막 피하기",
+  "desc": "책상 위를 나는 종이비행기로 지우개, 클립, 압정, 스테이플러와 겨루는 무료 3D 슈팅 게임입니다. 판마다 비행기를 다르게 접어 나만의 조합을 만들어 보세요."
+ },
+ "balance": {
+  "icon": "⚖️",
+  "title": "밸런스 게임 질문 모음, 친구와 몇 개나 같을까",
+  "desc": "음식, 연애, 회사, 초능력까지 고르기 힘든 밸런스 게임 질문 112개. 열 문제를 고르고 링크를 보내면 친구와 몇 개나 같은지 바로 견주어 볼 수 있고, 질문을 직접 만들 수도 있어요."
+ },
+ "soccer": {
+  "icon": "⚽",
+  "title": "축구 조합 테스트, 우리 둘이 한 팀이면 어떤 콤비일까",
+  "desc": "각자 다섯 문제씩 풀면 두 사람의 플레이 유형과 한 팀일 때의 조합 이름이 나와요. 작전판에서 둘의 골 장면을 보고, 번갈아 눌러 다섯 번 차기까지 해 보세요. 재미로 보는 무료 테스트입니다."
+ },
+ "time": {
+  "icon": "🎫",
+  "title": "티켓팅 연습 게임과 서버시계, 예매 타이밍 맞추기",
+  "desc": "정각에 예매 버튼 누르기, 대기 순번, 좌석 고르기까지 실제처럼 해 보는 무료 티켓팅 연습 게임입니다. 서버시계와 예매 알림, 준비물 목록도 함께 쓸 수 있어요."
+ },
+ "dream": {
+  "icon": "🚂",
+  "title": "꿈 일기 쓰기: 어젯밤 꿈을 차표로 남기는 꿈 기록장",
+  "desc": "잊어버리기 전에 어젯밤 꿈을 한 줄만 적어 보세요. 꿈에서 본 것이 밤 기차 창밖으로 지나가고, 꿈마다 역이 하나씩 생겨요. 달력과 노선도로 지난 꿈을 찾고 차표 그림으로 보낼 수 있어요."
+ },
+ "todo": {
+  "icon": "🏢",
+  "title": "할 일 목록 만들기: 끝낸 만큼 올라가는 투두리스트 빌딩",
+  "desc": "오늘 할 일을 적고 하나씩 끝내 보세요. 끝낼 때마다 빌딩에 불 켜진 방이 생기고, 다섯 개를 채우면 한 층이 올라가요. 가입 없이 쓰는 무료 투두리스트이고 목록은 이 기기에만 저장됩니다."
+ },
+ "happy": {
+  "icon": "⭐",
+  "title": "감사 일기 대신 행복 유리병: 좋았던 일을 종이별로 모으기",
+  "desc": "오늘 좋았던 일을 한 줄만 적으면 종이별로 접혀 유리병에 떨어져요. 기운 없는 날 병을 흔들면 예전의 좋은 날이 하나 나옵니다. 별 하나에 한마디를 담아 친구 병으로 보낼 수도 있어요."
+ },
+ "emote": {
+  "icon": "🗄️",
+  "title": "감정 단어 찾기: 이 기분을 뭐라고 말할까, 감정 표현 사전",
+  "desc": "답답한데 화난 건지 서운한 건지 모르겠을 때, 몸의 느낌을 고르면 꼭 맞는 감정 단어 서랍이 열려요. 서운하다, 허전하다, 억울하다 등 48개 단어의 뜻과 차이를 보고 한 문장으로 꺼내 보세요."
+ },
+ "mood": {
+  "icon": "🧣",
+  "title": "기분 기록 달력: 하루 한 줄 뜨는 1년 감정 목도리",
+  "desc": "오늘 기분에 맞는 실을 고르면 목도리가 한 줄 자라요. 매일 한 번 눌러서 1년 기분을 색으로 모으고, 목도리와 색 달력 그림으로 저장하세요. 가입 없이 쓰는 무료 감정 달력입니다."
+ },
+ "mind": {
+  "icon": "🐋",
+  "title": "호흡 명상 2분: 고래와 함께 하는 숨 고르기 타이머",
+  "desc": "들이쉬면 고래가 떠오르고 내쉬면 가라앉아요. 1분부터 3분까지, 정해진 박자나 내 숨에 맞춰 천천히 쉬어 보세요. 끝까지 하면 바다 친구를 하나 만납니다. 설치 없이 바로 하는 마음챙김 호흡 타이머예요."
+ },
+ "sleep": {
+  "icon": "🌙",
+  "title": "수면 소리 섞기: 빗소리 모닥불 백색소음과 취침 시간 계산",
+  "desc": "밤 방에 있는 물건을 누르면 빗소리, 모닥불, 선풍기, 풀벌레, 고양이 골골 소리가 켜져요. 열두 가지를 섞어 나만의 수면 소리를 만들고 꺼짐 타이머와 취침 시간 계산까지 무료로 쓰세요."
+ },
+ "maldives": {
+  "icon": "🏝️",
+  "title": "몰디브 여행 궁합 테스트: 신혼여행 커플 취향, 다리가 놓일까",
+  "desc": "물 위 방이냐 모래사장이냐, 스노클링이냐 책이냐. 열 번 골라 내 섬을 꾸미고 링크를 보내 보세요. 연인이나 친구가 섬을 완성하면 취향이 맞은 만큼 다리가 놓이고, 갈린 것은 타협안을 드려요."
+ },
+ "soul": {
+  "icon": "👹",
+  "title": "생일 도깨비 테스트: 내 생일로 태어난 도깨비는 누구일까",
+  "desc": "생일을 넣고 방망이를 세 번 두드리면 오래된 물건이 내 도깨비로 깨어나요. 태어난 날은 물건, 달은 성격, 해는 재주가 됩니다. 친구 생일도 넣어 두 도깨비의 씨름을 구경해 보세요."
+ },
+ "pick": {
+  "icon": "📼",
+  "title": "오늘 뭐 볼까? 영화 추천, 고양이 점장이 세 편만 골라 줘요",
+  "desc": "뭐 볼지 고르다 밤이 다 간다면 비디오 가게에 들르세요. 기분, 함께 볼 사람, 시간을 고르면 고양이 점장이 테이프 세 개를 꺼내 줘요. 하나씩 빼고 남은 한 편을 보면 됩니다. 친구에게 골라 달라고 보낼 수도 있어요."
+ },
+ "audio": {
+  "icon": "✂️",
+  "title": "MP3 자르기",
+  "desc": "파형을 보며 노래를 자르고 이어 붙여요. 가장 신나는 30초도 찾아 줘요."
+ },
+ "wav": {
+  "icon": "🔄",
+  "title": "MP3 변환",
+  "desc": "WAV, M4A, FLAC, 동영상 소리를 한꺼번에 MP3나 WAV로 바꿔요."
+ },
+ "mr": {
+  "icon": "🎤",
+  "title": "노래 MR 만들기",
+  "desc": "노래에서 목소리를 줄이고 키와 속도를 내 목에 맞춰요."
+ },
+ "vocal": {
+  "icon": "🎵",
+  "title": "음역대 테스트",
+  "desc": "마이크로 최저음과 최고음을 재고, 몇 키 내려야 할지 알려 줘요."
+ },
+ "beat": {
+  "icon": "🥁",
+  "title": "비트 만들기",
+  "desc": "칸을 눌러 드럼을 찍고 링크나 MP3로 보내요. 박자 연습도 돼요."
+ },
+ "music": {
+  "icon": "📻",
+  "title": "지금 이 시간 라디오",
+  "desc": "새벽부터 밤까지, 시간에 맞는 음악을 그 자리에서 만들어 틀어요."
+ },
+ "video": {
+  "icon": "🎬",
+  "title": "무음 구간 자르기",
+  "desc": "말이 없는 곳을 찾아 한 번에 잘라 낸 영상을 만들어요."
+ },
+ "emojicon": {
+  "icon": "🦊",
+  "title": "앱 아이콘 만들기",
+  "desc": "이모지나 글자로 파비콘과 앱 아이콘을 크기별로 한 번에 만들어요."
+ },
+ "snaptrail": {
+  "icon": "🗺️",
+  "title": "여행 사진 지도",
+  "desc": "여행 사진 속 위치를 이어 다닌 길을 한 장의 지도로 그려요."
+ },
  "bit": {
   "icon": "₿",
   "title": "비트코인 안 산 죄",
@@ -415,6 +660,101 @@ export const CATALOG = {
   "title": "술병 벽",
   "desc": "지금까지 쓴 술값을 계산해 술병으로 벽을 채워요."
  },
+ "arcade": {
+  "icon": "🎁",
+  "title": "캡슐 뽑기방",
+  "desc": "손잡이를 돌리면 간식, 데이트, 벌칙, 질문 쪽지가 나와요."
+ },
+ "ladder": {
+  "icon": "🪜",
+  "title": "사다리타기",
+  "desc": "동물 친구가 사다리를 타고 내려가 커피 살 사람을 정해요."
+ },
+ "secret-santa": {
+  "icon": "🎄",
+  "title": "마니또 뽑기",
+  "desc": "사람마다 비밀 링크를 보내 몰래 챙길 사람을 정해요."
+ },
+ "team-split": {
+  "icon": "🧢",
+  "title": "팀 나누기",
+  "desc": "인원과 실력을 맞춰 나누고 팀장까지 뽑아요."
+ },
+ "charade-word": {
+  "icon": "🙆",
+  "title": "몸으로 말해요",
+  "desc": "휴대폰을 이마에 대고 친구의 설명을 맞혀요."
+ },
+ "mafia-role": {
+  "icon": "🌙",
+  "title": "마피아 사회자",
+  "desc": "사회자 없이 휴대폰 한 대로 마피아 게임을 진행해요."
+ },
+ "reaction-test": {
+  "icon": "🤠",
+  "title": "반응속도 결투",
+  "desc": "빨개지는 순간 눌러요. 다섯 번의 평균으로 결투 결과가 나와요."
+ },
+ "color-random": {
+  "icon": "🎨",
+  "title": "색감 테스트",
+  "desc": "하나만 다른 색을 찾아요. 갈수록 눈을 의심하게 돼요."
+ },
+ "first-letter": {
+  "icon": "🔤",
+  "title": "초성 퀴즈",
+  "desc": "첫소리만 보고 단어를 맞혀요. 진행자 모드도 있어요."
+ },
+ "scoreboard": {
+  "icon": "🔢",
+  "title": "점수판",
+  "desc": "탁구, 배드민턴, 보드게임. 휴대폰을 눕혀 크게 넘기세요."
+ },
+ "stopwatch": {
+  "icon": "⏳",
+  "title": "타이머와 스톱워치",
+  "desc": "타이머, 랩 기록, 뽀모도로를 한 화면에서 써요."
+ },
+ "couple-name": {
+  "icon": "💌",
+  "title": "이름 궁합",
+  "desc": "공책 귀퉁이에 하던 획수 계산을 한 줄씩 보여 드려요."
+ },
+ "rps": {
+  "icon": "🦊",
+  "title": "나를 읽는 가위바위보",
+  "desc": "여우가 내 버릇을 배워요. 20판 안에 이길 수 있을까요?"
+ },
+ "random-flag": {
+  "icon": "🚩",
+  "title": "국기 퀴즈",
+  "desc": "나라 이름을 맞히고, 기억나는 색으로 국기를 직접 칠해요."
+ },
+ "typing": {
+  "icon": "🚂",
+  "title": "타자 기차",
+  "desc": "글자를 칠 때마다 기차가 달려요. 내 타수와 자주 틀리는 글자까지."
+ },
+ "news": {
+  "icon": "💡",
+  "title": "오늘의 상식 10",
+  "desc": "매일 새 문제 10개. 확신을 걸면 아는 척한 것까지 들통나요."
+ },
+ "nickname-gen": {
+  "icon": "🏷️",
+  "title": "닉네임 짓기",
+  "desc": "이름표를 뽑고, 게임과 채팅방에서 불리는 모습을 미리 봐요."
+ },
+ "korean-name": {
+  "icon": "🖌️",
+  "title": "Korean Name",
+  "desc": "외국인 친구에게 뜻이 담긴 한국 이름을 지어 주세요. 영어 페이지예요."
+ },
+ "chat": {
+  "icon": "🗣️",
+  "title": "이모지 통역사",
+  "desc": "이모지만 보고 무슨 말인지 맞혀요. 모르는 짝과도 한 팀이 돼요."
+ },
  "alcohol": {
   "icon": "🍢",
   "title": "술자리 유형 테스트: 나는 불판 지휘관일까, 귀가 요정일까",
@@ -464,7 +804,57 @@ export const CATALOG = {
   "icon": "📝",
   "title": "이 정도면 쉬어야 할까? 휴식 신청서 쓰고 결재받기",
   "desc": "쉬어도 되나 눈치 보일 때 휴식 신청서를 써 보세요. 사유와 시간, 장소를 고르면 고양이 부장이 도장을 찍고, 눈·몸·머리·사람·마음 중 지금 필요한 쉬는 법과 타이머를 드려요."
+ },
+ "dailycheck": {
+  "icon": "🙂",
+  "title": "오늘 얼굴 도장",
+  "desc": "다섯 번 누르면 오늘 컨디션이 얼굴이 돼요. 달력에 매일 찍어 보세요."
+ },
+ "product": {
+  "icon": "🐜",
+  "title": "오늘 한 일 개미굴",
+  "desc": "한 일을 누를 때마다 개미가 방을 파요. 안 보이는 일까지 세어 줘요."
+ },
+ "senseyear": {
+  "icon": "🕰️",
+  "title": "추억 연표",
+  "desc": "추억 카드를 순서대로 끼워 넣고 나는 몇 년 감성인지 알아봐요."
+ },
+ "inlaw": {
+  "icon": "🧅",
+  "title": "속뜻 양파",
+  "desc": "시댁, 처가에서 들은 말을 한 겹씩 벗기고 대답을 골라 가세요."
+ },
+ "winter": {
+  "icon": "🪟",
+  "title": "성에 낀 창문 빙고",
+  "desc": "이번 겨울에 할 일 16칸. 해내면 성에를 닦고 불을 켜요."
+ },
+ "xmas": {
+  "icon": "🎄",
+  "title": "편지 트리",
+  "desc": "3D 트리 장식마다 편지를 담아 링크로 보내요. 생일에도 좋아요."
+ },
+ "next": {
+  "icon": "🗞️",
+  "title": "1년 뒤 신문",
+  "desc": "내년의 나에게 확률을 걸고 봉인했다가 1년 뒤 채점해요."
+ },
+ "miracle": {
+  "icon": "🌏",
+  "title": "다시 태어나기",
+  "desc": "실제 출생아 수대로 다음 생의 나라를 뽑아요. 한국은 몇 번 만에?"
+ },
+ "need": {
+  "icon": "🥫",
+  "title": "한마디 자판기",
+  "desc": "할머니, 고양이, 축구 감독. 오늘 듣고 싶은 말을 캔으로 뽑아요."
+ },
+ "coffee": {
+  "icon": "☕",
+  "title": "내 몸속 카페인 시계",
+  "desc": "오늘 마신 커피가 잠들 때 몇 mg 남는지 곡선으로 봐요."
  }
 };
 // 다른 앱으로 합쳐진 옛 slug
-export const GONE = ["age-now","age-diff","area-convert","coffee-yearly","bmi-check","bmi-range","standard-weight","ideal-weight","mortgage-monthly","loan-remaining","loan-payoff-date","leave-balance","interest-simple","tax-refund","tax-bracket","countdown","alcohol-monthly","tip","readability","child-cost","percent-change","reverse-percent","growth-rate","compare","allocation","split-percent","discount-stack","volume-convert","speed-convert","data-size","pressure-convert","energy-convert","business-days","add-days","time-between","week-number","doubling-time","roi","yield","target-yield","present-value","real-rate","debt-ratio","rent-ratio","emergency-fund","savings-rate","vacation-cost","pension-lump","solar-payback","carbon-footprint","gym-value","car-depreciation","book-budget","ott-total","snack-cost","lunch-cost","bmr-only","calorie-goal","protein-goal","water-intake","marathon-pace","habit-streak"];
+export const GONE = ["age-now","age-diff","area-convert","coffee-yearly","bmi-check","bmi-range","standard-weight","ideal-weight","mortgage-monthly","loan-remaining","loan-payoff-date","leave-balance","interest-simple","tax-refund","tax-bracket","countdown","alcohol-monthly","tip","readability","child-cost","percent-change","reverse-percent","growth-rate","compare","allocation","split-percent","discount-stack","volume-convert","speed-convert","data-size","pressure-convert","energy-convert","business-days","add-days","time-between","week-number","doubling-time","roi","yield","target-yield","present-value","real-rate","debt-ratio","rent-ratio","emergency-fund","savings-rate","vacation-cost","pension-lump","solar-payback","carbon-footprint","gym-value","car-depreciation","book-budget","ott-total","snack-cost","lunch-cost","bmr-only","calorie-goal","protein-goal","water-intake","marathon-pace","habit-streak","random","autocut-studio","chef-judge-choice","motivate","local-image-optimizer","meta-kit","pyeong-calculator","nbang-calculator","tax-calculator","inlaw-translator","fridge-rescue","hwatu-fortune","hwatu-solitaire","head-voice-trainer","image-merge-pdf","mr-vocal-remover","image-text-extract","image-translate-how","charcount-how","qrcode-how","datecalc-how","loancalc-how","electric-how","platformfee-how","severance-how","vat-how","gas-how","saving-how","exchange-how","unit-how","savings-goal-how","salary-tax-how","yield-how","age-now-how","discount-how","bmi-check-how","wage-how","dsr-how","tip-how","annual-leave-how","moving-how","tdee-how","rent-how","realtor-fee-how","parking-how","standard-weight-how","installment-how","unemployment-how","unit-price-how","parental-leave-how","pension-monthly-how","compare-how","tax-refund-how","weekly-rest-how","inflation-how","leave-balance-how","debt-ratio-how","savings-rate-how","real-rate-how","due-date-how","interest-simple-how","calorie-goal-how","vacation-cost-how","present-value-how","daily-prorated-how","target-yield-how","winter-ruin-top1","rest-check","melancholy","daily-condition-check","sleep-helper","life-spending-report","coffee-addiction-test","bmi-diet-plan","beauty-bankruptcy-test","asset-shield-index","asset-allocation-check","bitcoin-regret-calculator","daily-productivity-check","birthrate-reality-test","better-birth-odds","missed-house-opportunity","palm-reading-analysis","today-well-done","today-todo","dream-diary","one-line-fortune","saju-sintojungbi","heal-card","daily-wisdom","neon-pinball-random","tax-calculator-how","paystub-read-how","invest-confidence-builder","need-one-line","flow-community","cheoreomcheoreom","chat-random","emote-emotion","senseyear","sudoku","neox-arcade-shooter","soccer-combo","hairloss-roadmap","next-2026","commute-cost-time","temple-daily-quote","heic-to-jpg","hwpx-text-extractor","snaptrail","birth-age-calculator","lotto-picker","music-now","cosmetics-routine-check"];

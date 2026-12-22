@@ -1,211 +1,32 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <title>더 좋은 조건에서 태어날 확률</title>
-    <meta name="description" content="출생 조건을 비교하고 더 나은 환경 확률 확인. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-
-    <!-- OG (추후 funnyfunny 규칙에 맞게 교체 가능) -->
-    <meta property="og:title" content="더 좋은 조건에서 태어날 확률" />
-    <meta property="og:description" content="출생 조건을 비교하고 더 나은 환경 확률 확인. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta
-      property="og:image"
-      content="https://dummyimage.com/1200x630/0b1220/ffffff&text=MIRACLE"
-    />
-
-    <style>
-      :root {
-        --bg: #0b1220;
-        --card: #0f1a2e;
-        --text: #e9eef7;
-        --muted: #9fb0c8;
-        --line: #1c2a45;
-        --accent: #8be9fd;
-        --gold: #ffd166;
-        --good: #a7f3d0;
-        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-        --radius: 18px;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
-          "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
-        background: radial-gradient(
-            1200px 800px at 70% 10%,
-            rgba(139, 233, 253, 0.08),
-            transparent 60%
-          ),
-          radial-gradient(
-            900px 600px at 20% 0%,
-            rgba(255, 209, 102, 0.08),
-            transparent 55%
-          ),
-          var(--bg);
-        color: var(--text);
-        line-height: 1.5;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .wrap {
-        max-width: 600px;
-        margin: 16px auto;
-        padding: 28px 18px;
-        text-align: center;
-      }
-      .logo {
-        font-weight: 900;
-        letter-spacing: 0.7px;
-        font-size: 32px;
-        color: var(--accent);
-        margin-bottom: 12px;
-      }
-      .subtitle {
-        color: var(--muted);
-        font-size: 16px;
-        margin-bottom: 24px;
-      }
-      .card {
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.03),
-          rgba(255, 255, 255, 0.01)
-        );
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        padding: 40px 28px;
-        margin-bottom: 20px;
-      }
-      .h1 {
-        font-size: 24px;
-        font-weight: 1000;
-        margin: 0 0 16px;
-        letter-spacing: -0.2px;
-      }
-      .lead {
-        color: var(--muted);
-        margin: 0 0 32px;
-        line-height: 1.6;
-      }
-      .btn {
-        cursor: pointer;
-        border: 1px solid var(--line);
-        background: rgba(139, 233, 253, 0.12);
-        border-color: rgba(139, 233, 253, 0.4);
-        color: var(--text);
-        padding: 16px 32px;
-        border-radius: 12px;
-        font-weight: 800;
-        font-size: 16px;
-        transition: 0.15s transform ease, 0.15s background ease,
-          0.15s border ease;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .btn:hover {
-        transform: translateY(-2px);
-        border-color: rgba(139, 233, 253, 0.6);
-        background: rgba(139, 233, 253, 0.18);
-      }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--muted);
-        font-size: 12px;
-        background: rgba(255, 255, 255, 0.02);
-        white-space: nowrap;
-        margin-top: 20px;
-      }
-      .quote {
-        border-left: 3px solid rgba(139, 233, 253, 0.35);
-        padding: 14px 16px;
-        background: rgba(139, 233, 253, 0.06);
-        border-radius: 12px;
-        margin: 20px 0;
-        color: var(--text);
-        text-align: left;
-        font-size: 14px;
-      }
-      .adsense-block {
-        margin: 16px 0;
-        display: flex;
-        justify-content: center;
-      }
-      .adsbygoogle {
-        display: block;
-        margin: 16px auto;
-          text-align: center;
-}
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <style>
-      .lang-switch {
-        position: fixed;
-        top: 16px;
-        right: 16px;
-        display: inline-flex;
-        gap: 0;
-        padding: 3px;
-        border-radius: 999px;
-        background: rgba(11, 18, 32, 0.95);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-        z-index: 100;
-        border: 1px solid rgba(139, 233, 253, 0.3);
-      }
-      .lang-switch button {
-        border: none;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 12px;
-        font-weight: 700;
-        padding: 7px 14px;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        min-width: 44px;
-        text-align: center;
-        letter-spacing: 0.02em;
-      }
-      .lang-switch button.active {
-        background: rgba(139, 233, 253, 0.2);
-        color: #8be9fd;
-        box-shadow: 0 2px 8px rgba(139, 233, 253, 0.4);
-      }
-      .lang-switch button:not(.active):hover {
-        background: rgba(139, 233, 253, 0.1);
-        color: rgba(255, 255, 255, 0.9);
-      }
-    </style>
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193"
-      crossorigin="anonymous"
-    ></script>
-      <link rel="canonical" href="https://funnyfunny.cloud/tools/miracle/" />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>다시 태어난다면 어느 나라? 한국에 태어날 확률 뽑기 | FunnyFunny Cloud</title>
+  <meta name="description" content="전 세계에서 태어나는 아기 수에 맞춰 다음 생의 나라를 뽑아 보세요. 한국에 태어날 확률은 559번에 한 번꼴이에요. 다시 한국에 태어날 때까지 몇 번 걸리는지 돌려 보고 다녀온 나라를 지구본에 모읍니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="다시 태어난다면 어느 나라? 한국에 태어날 확률 뽑기" />
+  <meta property="og:description" content="전 세계에서 태어나는 아기 수에 맞춰 다음 생의 나라를 뽑아 보세요. 한국에 태어날 확률은 559번에 한 번꼴이에요. 다시 한국에 태어날 때까지 몇 번 걸리는지 돌려 보고 다녀온 나라를 지구본에 모읍니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/miracle/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/tools/miracle/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/miracle/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"다시 태어나기","url":"https://funnyfunny.cloud/tools/miracle/","description":"전 세계에서 태어나는 아기 수에 맞춰 다음 생의 나라를 뽑아 보세요. 한국에 태어날 확률은 559번에 한 번꼴이에요. 다시 한국에 태어날 때까지 몇 번 걸리는지 돌려 보고 다녀온 나라를 지구본에 모읍니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"한국에 태어날 확률은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2023년에 태어난 아기 약 13,207만 명 가운데 한국에서 태어난 아기는 약 23만 6천 명이에요. 무작위로 한 명을 고르면 559번에 한 번꼴, 약 0.18%입니다."}},{"@type":"Question","name":"한국보다 조건이 좋은 곳에 태어날 확률은요?","acceptedAnswer":{"@type":"Answer","text":"무엇을 조건으로 보느냐에 따라 달라요. 기대수명 하나만 보면 2023년에 한국(84.3세)보다 긴 곳은 일본, 홍콩, 모나코, 산마리노이고, 그곳에서 태어난 아기는 전체의 0.6%예요. 기대수명이 나라의 좋고 나쁨을 정하지는 않습니다."}},{"@type":"Question","name":"정말 무작위인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 나라마다 그해 태어난 아기 수만큼 칸을 주고 난수로 한 칸을 골라요. 인도가 자주 나오는 건 실제로 가장 많은 아기가 인도에서 태어나기 때문이에요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.mr h1{font-size:clamp(28px,6vw,42px);margin-bottom:2px}.mr .lede{margin-bottom:12px}
+.mr .stage{position:relative;height:min(46vh,400px);min-height:300px;border-radius:14px;overflow:hidden;background:#17384a}.mr .stage canvas{display:block;width:100%;height:100%;cursor:grab}.mr .cnt{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--paper);font:800 34px var(--font-latin);pointer-events:none;font-variant-numeric:tabular-nums}
+@media(min-width:820px){.mr .stage{height:520px}}
+.mr .life{background:var(--sun);border-radius:14px;padding:18px 20px;min-height:196px}.mr .life h2{font-size:32px;margin:0 0 4px}.mr .life p{margin:0 0 4px}.mr .life.kr{background:#a9e6d2}
+.mr .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.mr .st div{border:2px solid var(--ink);border-radius:12px;padding:10px 4px;background:var(--paper);font-size:14px;line-height:1.4}.mr .st b{display:block;font:800 24px var(--font-latin)}
+.mr .been{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow:auto;padding:0;margin:0;list-style:none}.mr .been li{padding:4px 10px;border-radius:7px;background:rgba(14,34,48,.08);font-size:15px}
+</style>
 </head>
-
-  <body>
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -213,168 +34,42 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-  <div class="lang-switch" role="tablist" aria-label="Language switcher">
-    <button type="button" data-lang="ko" class="active">KR</button>
-    <button type="button" data-lang="en">EN</button>
-  </div>
-    <div class="wrap">
-      <div class="logo">MIRACLE</div>
-      <div class="subtitle" data-i18n="subtitle">한국보다 더 좋은 조건에서 태어날 확률은?</div>
-
-      <div class="card">
-        <div class="h1" data-i18n="cardTitle">🧭 내 출생 운 테스트</div>
-        <p class="lead" data-i18n-html="cardLead">
-          한국보다 조건 지수가 조금 더 높은 곳에서 태어날 확률을<br />
-          <b>숫자로 체감</b>해보는 설문입니다.
-        </p>
-
-        <div class="quote" data-i18n-html="quote">
-          국가 우열 판단 없이, <b>확률 분포</b>만 다룹니다.<br />
-          소득·보건·교육·안전과 상관관계가 큰 지표들을 묶어 계산합니다.
-        </div>
-
-        <a href="survey.html" class="btn" data-i18n="startBtn"> 🧪 설문 시작하기 </a>
-      </div>
-
-      <div class="adsense-block">
-        <ins
-          class="adsbygoogle"
-          style="display: block; text-align: center"
-          data-ad-client="ca-pub-1204894220949193"
-          data-ad-slot="5145068706"
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        ></ins>
-      </div>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-
-      <div class="pill" data-i18n="pill">국가 우열 판단 ❌ · 확률 분포만 ⭕</div>
-    </div>
-    <script>
-      // =========================
-      // i18n
-      // =========================
-      const translations = {
-        ko: {
-          metaTitle: "MIRACLE | 한국보다 더 좋은 조건에서 태어날 확률은?",
-          metaDescription: "한국보다 조건 지수가 조금 더 높은 나라에서 태어날 확률을 숫자로 체감해보는 페이지. 국가 우열 판단 없이, 확률 분포만 다룹니다.",
-          ogTitle: "MIRACLE",
-          ogDescription: "한국보다 더 좋은 조건에서 태어날 확률은?",
-          subtitle: "한국보다 더 좋은 조건에서 태어날 확률은?",
-          cardTitle: "🧭 내 출생 운 테스트",
-          cardLead: "한국보다 조건 지수가 조금 더 높은 곳에서 태어날 확률을<br /><b>숫자로 체감</b>해보는 설문입니다.",
-          quote: "국가 우열 판단 없이, <b>확률 분포</b>만 다룹니다.<br />소득·보건·교육·안전과 상관관계가 큰 지표들을 묶어 계산합니다.",
-          startBtn: "🧪 설문 시작하기",
-          pill: "국가 우열 판단 ❌ · 확률 분포만 ⭕",
-        },
-        en: {
-          metaTitle: "MIRACLE | What's the probability of being born in better conditions than Korea?",
-          metaDescription: "A page to experience the probability of being born in a country with a slightly higher condition index than Korea. It only deals with probability distribution, without judging national superiority.",
-          ogTitle: "MIRACLE",
-          ogDescription: "What's the probability of being born in better conditions than Korea?",
-          subtitle: "What's the probability of being born in better conditions than Korea?",
-          cardTitle: "🧭 My Birth Fortune Test",
-          cardLead: "A survey to <b>experience numerically</b> the probability of being born in a place with a slightly higher condition index than Korea.",
-          quote: "It only deals with <b>probability distribution</b>, without judging national superiority.<br />It calculates by combining indicators that have a high correlation with income·health·education·safety.",
-          startBtn: "🧪 Start Survey",
-          pill: "No national superiority judgment ❌ · Only probability distribution ⭕",
-        },
-      };
-
-      const defaultLang = "ko";
-      const supportedLangs = ["ko", "en"];
-      let currentLang = defaultLang;
-
-      function t(key, vars = {}) {
-        const langTable = translations[currentLang] || translations.ko;
-        let template = langTable?.[key] ?? translations.ko?.[key] ?? key;
-        if (typeof template !== "string") return template;
-        Object.keys(vars).forEach((k) => {
-          template = template.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
-        });
-        return template;
-      }
-
-      function applyTranslations() {
-        document.title = t("metaTitle");
-        const descMeta = document.querySelector('meta[name="description"]');
-        if (descMeta) descMeta.setAttribute("content", t("metaDescription"));
-        const ogTitleMeta = document.querySelector('meta[property="og:title"]');
-        if (ogTitleMeta) ogTitleMeta.setAttribute("content", t("ogTitle"));
-        const ogDescMeta = document.querySelector('meta[property="og:description"]');
-        if (ogDescMeta) ogDescMeta.setAttribute("content", t("ogDescription"));
-        document.documentElement.lang = currentLang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          if (el.tagName === "A" && el.classList.contains("btn")) {
-            el.textContent = t(el.dataset.i18n);
-          } else {
-            el.textContent = t(el.dataset.i18n);
-          }
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          el.innerHTML = t(el.dataset.i18nHtml);
-        });
-        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-          el.placeholder = t(el.dataset.i18nPlaceholder);
-        });
-      }
-
-      function detectLang() {
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (supportedLangs.includes(paramLang)) return paramLang;
-        const stored = localStorage.getItem("preferredLang");
-        if (supportedLangs.includes(stored)) return stored;
-        const browserLang =
-          navigator.languages && navigator.languages.length
-            ? navigator.languages[0]
-            : navigator.language;
-        if (browserLang && browserLang.toLowerCase().startsWith("ko")) {
-          return "ko";
-        }
-        return defaultLang;
-      }
-
-      function setLang(lang, options = {}) {
-        const nextLang = supportedLangs.includes(lang) ? lang : defaultLang;
-        currentLang = nextLang;
-        window.currentLang = currentLang;
-        document.documentElement.lang = nextLang;
-        localStorage.setItem("preferredLang", nextLang);
-        document.querySelectorAll(".lang-switch button").forEach((button) => {
-          button.classList.toggle("active", button.dataset.lang === nextLang);
-        });
-        applyTranslations();
-        if (options.updateUrl) {
-          const url = new URL(window.location.href);
-          url.searchParams.set("lang", nextLang);
-          window.history.replaceState({}, "", url);
-        }
-      }
-
-      document.querySelectorAll(".lang-switch button").forEach((button) => {
-        button.addEventListener("click", () => {
-          setLang(button.dataset.lang, { updateUrl: true });
-        });
-      });
-
-      setLang(detectLang(), { updateUrl: false });
-
-      // Make t() function and currentLang globally available
-      window.t = t;
-      window.currentLang = currentLang;
-      window.setLang = setLang;
-    </script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/better-birth-odds/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
-</div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<main class="k">
+<div class="mr"><h1>다시 태어나기</h1><p class="lede" id="lead">지금 이 순간 세상에 태어난다면, 어디일까요?</p>
+<div class="cols"><div class="stack"><div class="stage" id="stage"><div class="cnt" id="cnt" aria-hidden="true"></div></div><button type="button" class="btn main wide huge" id="go">다시 태어나기</button><button type="button" class="btn wide" id="till">한국이 나올 때까지 돌리기</button></div>
+<div class="stack"><div class="life" id="life" aria-live="polite"><h2>첫 번째 생을 기다리는 중</h2><p>인도에는 여섯 번에 한 번, 한국에는 559번에 한 번꼴로 태어나요.</p></div><div class="st" id="st"></div><div class="row"><button type="button" class="btn" id="sh">내 환생 기록 보내기</button><button type="button" class="btn" id="rs">처음부터</button></div><div id="beenBox" hidden><h3>태어나 본 곳</h3><ul class="been" id="been"></ul></div></div></div><p id="toast" class="toast" role="status"></p></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/baby/"><strong>👶 출생아 수 그래프</strong>우리나라 출생아 수, 손으로 그려 보세요</a></li><li><a href="/tools/travel-type/"><strong>🥚 여행 유형 테스트</strong>이번 생에 가 볼 곳은 직접 고르세요</a></li><li><a href="/tools/average/"><strong>📏 한국 평균 vs 나</strong>이번엔 숫자로 나와 평균을 견줘요</a></li></ul></section>
+<section class="prose"><h2>아기 100명 가운데</h2><p>2023년에 태어난 아기를 100명으로 줄이면 인도 18명, 중국 7명, 나이지리아 6명, 파키스탄 5명이에요. 한국은 아기를 600명쯤 모아야 한 명이 나옵니다. 기대수명이 80세를 넘는 곳에서 태어나는 아기는 100명 중 5명쯤이에요.</p><p>태어날 곳은 아무도 고르지 못해요. 이 앱은 어느 나라가 더 낫다고 순위를 매기지 않습니다. 다만 지금 누리는 것 가운데 내가 정하지 않은 것이 꽤 많다는 걸 숫자로 느껴 볼 수 있어요.</p>
+<p class="src">출생아 수: 유엔 세계인구전망 2024의 2023년 추정값(<a href="https://ourworldindata.org/grapher/number-of-births-per-year" target="_blank" rel="noopener">Our World in Data</a>). 한국 값은 통계청이 발표한 출생아 수와 조금 달라요. 기대수명: 2023년(<a href="https://ourworldindata.org/grapher/life-expectancy" target="_blank" rel="noopener">Our World in Data</a>). 나라와 지역 236곳을 유엔 구분대로 나눴고 표시 위치는 대략의 가운데예요. 위치: <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">mledoze/countries</a>(ODbL), 육지 윤곽: Natural Earth. 2026년 12월 22일에 확인했어요.</p></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>한국에 태어날 확률은 얼마인가요?</summary><p>2023년에 태어난 아기 약 13,207만 명 가운데 한국에서 태어난 아기는 약 23만 6천 명이에요. 무작위로 한 명을 고르면 559번에 한 번꼴, 약 0.18%입니다.</p></details><details><summary>한국보다 조건이 좋은 곳에 태어날 확률은요?</summary><p>무엇을 조건으로 보느냐에 따라 달라요. 기대수명 하나만 보면 2023년에 한국(84.3세)보다 긴 곳은 일본, 홍콩, 모나코, 산마리노이고, 그곳에서 태어난 아기는 전체의 0.6%예요. 기대수명이 나라의 좋고 나쁨을 정하지는 않습니다.</p></details><details><summary>정말 무작위인가요?</summary><p>네. 나라마다 그해 태어난 아기 수만큼 칸을 주고 난수로 한 칸을 골라요. 인도가 자주 나오는 건 실제로 가장 많은 아기가 인도에서 태어나기 때문이에요.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">
+import { $, el, share, store, toast, calm } from "/assets/kit/kit.js?v=8a978e3a";
+const AVG = 559, KEY = "miracle-lives-v1", raw = store.get(KEY) || {};
+function born(D, tot, r) { let x = r * tot; for (const d of D) if ((x -= d[2]) < 0) return d; return D[0]; }
+function hold(e) { let m = 0, w = innerWidth; new ResizeObserver(() => { if (innerWidth !== w) { w = innerWidth; m = 0; e.style.minHeight = ""; } const h = e.offsetHeight; if (h > m) { m = h; e.style.minHeight = h + "px"; } }).observe(e); }
+function fill(e, ...k) { e.replaceChildren(...k.flat().filter((x) => x != null && x !== false)); }
+hold($(".mr"));
+const { d: D, land } = await (await fetch("/tools/miracle/world.json?v=1d00083c")).json(), TOT = D.reduce((a, r) => a + r[2], 0), by = Object.fromEntries(D.map((r) => [r[0], r])), KR = by.KR;
+const num = (x) => Number.isFinite(x) && x > 0 ? Math.floor(x) : 0; let S = { n: num(raw.n), since: num(raw.since), best: num(raw.best), c: {} }; for (const [k, v] of Object.entries(raw.c || {})) if (by[k] && num(v)) S.c[k] = num(v);
+let globe = null, busy = false; try { const m = await import("/tools/miracle/globe.js?v=69d937c8"); globe = m.createGlobe($("#stage"), land, D); } catch { $("#stage").append(el("p", { style: "color:#fff6de;text-align:center;padding:40px 20px" }, "이 기기에서는 지구본을 그릴 수 없지만 뽑기는 그대로 돼요.")); }
+const rnd = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }, one = () => { const r = born(D, TOT, rnd()); S.n++; S.since++; S.c[r[0]] = (S.c[r[0]] || 0) + 1; return r; };
+const oneIn = (r) => { const k = TOT / r[2]; return k < 10 ? k.toFixed(1).replace(".0", "") : Math.round(k).toLocaleString("ko-KR"); }, josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
+function side() { const ks = Object.entries(S.c).sort((a, b) => b[1] - a[1]); $("#st").replaceChildren(...[[S.n.toLocaleString("ko-KR"), "번 태어남"], [ks.length + "/" + D.length, "가 본 곳"], [S.best ? S.best.toLocaleString("ko-KR") : "아직", "한국까지 최단"]].map(([b, t]) => el("div", {}, el("b", {}, b), t))); $("#beenBox").hidden = !ks.length; $("#been").replaceChildren(...ks.map(([k, n]) => el("li", {}, by[k][1] + (n > 1 ? " ×" + n.toLocaleString("ko-KR") : "")))); globe?.seen(ks.map(([k]) => by[k])); store.set(KEY, S); }
+function card(r, till) { const kr = r[0] === "KR", took = S.since; if (kr) { S.best = S.best ? Math.min(S.best, took) : took; S.since = 0; }
+  const gap = r[3] - KR[3], b = $("#life"); b.className = "life" + (kr ? " kr" : ""); $("#cnt").textContent = till ? took.toLocaleString("ko-KR") + "번째" : "";
+  fill(b, el("p", {}, S.n.toLocaleString("ko-KR") + "번째 생"), el("h2", {}, r[1]), el("p", {}, oneIn(r) + "번에 한 번 나오는 곳이에요. 2023년에 아기 " + (r[2] >= 1e4 ? Math.round(r[2] / 1e4).toLocaleString("ko-KR") + "만 명이" : r[2].toLocaleString("ko-KR") + "명이") + " 태어났어요."), el("p", {}, "기대수명은 " + r[3] + "세" + (kr ? "예요." : ", 한국보다 " + (Math.abs(gap) < .05 ? "거의 같아요." : Math.abs(gap).toFixed(1) + "년 " + (gap > 0 ? "길어요." : "짧아요.")))), kr ? el("p", {}, el("strong", {}, took.toLocaleString("ko-KR") + "번 만에 다시 한국이에요. ")," 평균은 " + AVG + "번이에요." + (took < AVG / 4 ? " 아주 빨리 돌아왔네요." : took > AVG * 2 ? " 먼 길을 돌아왔네요." : "")) : null); if (kr) last = took; }
+let last = 0; const lock = (on) => { busy = on; $("#go").disabled = $("#till").disabled = on; };
+$("#go").onclick = async () => { if (busy) return; lock(true); const r = one(); $("#cnt").textContent = ""; if (globe) await globe.go(r[4], r[5], r[1]); card(r); side(); lock(false); $("#go").focus({ preventScroll: true }); };
+$("#till").onclick = async () => { if (busy) return; lock(true); let r, k = S.since; do r = one(); while (r[0] !== "KR"); globe?.fly(true); const to = S.since, t0 = performance.now(), len = calm ? 1 : 1900; await new Promise((ok) => { const f = (t) => { const p = Math.min(1, (t - t0) / len); $("#cnt").textContent = Math.round(k + (to - k) * p).toLocaleString("ko-KR") + "번째"; p < 1 ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); setTimeout(ok, len + 400); }); globe?.fly(false); if (globe) await globe.go(r[4], r[5], r[1]); card(r, true); side(); lock(false); };
+$("#sh").onclick = () => { const ks = Object.keys(S.c); share(!S.n ? "다시 태어난다면 어느 나라일까? 한국은 " + AVG + "번에 한 번이래." : last ? "나는 " + last.toLocaleString("ko-KR") + "번 만에 다시 한국에 태어났어. 평균은 " + AVG + "번이래.\n너는 몇 번 만에 돌아올까?" : S.n + "번 태어나서 " + ks.length + "곳에 가 봤는데 아직 한국은 못 갔어.\n평균 " + AVG + "번에 한 번이래. 너는 어디 나와?"); };
+$("#rs").onclick = () => { if (S.n && !confirm("태어난 기록 " + S.n.toLocaleString("ko-KR") + "번을 지울까요?")) return; S = { n: 0, since: 0, best: 0, c: {} }; last = 0; side(); $("#cnt").textContent = ""; $("#life").className = "life"; fill($("#life"), el("h2", {}, "첫 번째 생을 기다리는 중"), el("p", {}, "버튼을 누르면 지구본이 돌아요.")); }; side();
+</script>
 </body>
 </html>

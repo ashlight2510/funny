@@ -1,183 +1,32 @@
 <!DOCTYPE html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>따뜻한 선물 보고서</title>
-    <meta name="description" content="🎯 따뜻한 선물 도착 확률. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta
-      name="keywords"
-      content="크리스마스 선물 실패 확률, 연인 선물 성공률, 썸 선물 추천, 부부 선물, 회사 지인 선물, 선물 테스트, 따뜻함 리포트"
-    />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="따뜻한 선물 보고서" />
-    <meta property="og:description" content="🎯 따뜻한 선물 도착 확률. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta
-      property="og:image"
-      content="https://dummyimage.com/1200x630/1f2937/f9fafb&text=X-MAS+PICK"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="따뜻한 선물 보고서" />
-    <meta name="twitter:description" content="🎯 따뜻한 선물 도착 확률. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta
-      name="twitter:image"
-      content="https://dummyimage.com/1200x630/1f2937/f9fafb&text=X-MAS+PICK"
-    />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "크리스마스 선물, 따뜻함 리포트",
-        "description": "크리스마스 선물 실패 확률 대신 따뜻함을 알려주는 설문형 테스트. 관계, 예산, 선물 유형, 성향, 힌트로 성공률과 행운 메시지를 확인.",
-        "inLanguage": "ko"
-      }
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap");
-
-      :root {
-        --bg-0: #fff7ed;
-        --bg-1: #fff1f2;
-        --card: rgba(255, 255, 255, 0.75);
-        --border: rgba(15, 23, 42, 0.1);
-        --text-0: #0b1220;
-        --text-1: rgba(11, 18, 32, 0.75);
-        --text-2: rgba(11, 18, 32, 0.55);
-        --rose: #ff4d8d;
-        --warm: #ffb97a;
-        --ring: rgba(255, 77, 141, 0.18);
-        --shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
-      }
-
-      body {
-        font-family: Pretendard, system-ui;
-        background: radial-gradient(
-            900px 520px at 15% 10%,
-            rgba(255, 185, 122, 0.25),
-            transparent 60%
-          ),
-          radial-gradient(
-            800px 500px at 85% 15%,
-            rgba(255, 77, 141, 0.2),
-            transparent 55%
-          ),
-          linear-gradient(160deg, var(--bg-0), var(--bg-1));
-        min-height: 100vh;
-        color: var(--text-1);
-      }
-
-      .glass {
-        background: var(--card);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(10px);
-      }
-
-      .option {
-        border: 1px solid var(--border);
-        border-radius: 1rem;
-        padding: 1rem;
-        cursor: pointer;
-        transition: 0.2s;
-        background: rgba(255, 255, 255, 0.6);
-      }
-      .option:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 0 0 4px var(--ring);
-      }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193"
-     crossorigin="anonymous"></script>
-    <!-- responsive-base -->
-    <style>
-      /* responsive-base */
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-      }
-      img,
-      video,
-      canvas,
-      svg {
-        max-width: 100%;
-        height: auto;
-      }
-      table {
-        width: 100%;
-      }
-      pre,
-      code {
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
-    </style>
-  <style>
-    .adsense-block {
-      margin: 16px 0;
-      display: flex;
-      justify-content: center;
-    }
-    .adsbygoogle {
-      display: block;
-      margin: 16px auto;
-        text-align: center;
-}
-  </style>
-  <style>
-    .lang-switch {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      display: inline-flex;
-      gap: 0;
-      padding: 3px;
-      border-radius: 999px;
-      background: rgba(255, 247, 237, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      z-index: 1000;
-    }
-    .lang-switch button {
-      border: none;
-      background: transparent;
-      color: rgba(11, 18, 32, 0.7);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-width: 44px;
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-    .lang-switch button.active {
-      background: #ff4d8d;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(255, 77, 141, 0.4);
-    }
-    .lang-switch button:not(.active):hover {
-      background: rgba(255, 77, 141, 0.2);
-      color: rgba(11, 18, 32, 0.9);
-    }
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/xmas/" />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+<html lang="ko" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>크리스마스 트리 꾸미기: 장식마다 편지를 담아 보내는 카드 | FunnyFunny Cloud</title>
+  <meta name="description" content="3D 트리에 공, 별, 하트, 약속 쿠폰을 달고 장식마다 짧은 편지를 넣어 링크로 보내세요. 받은 사람은 장식을 하나씩 눌러 읽어요. 크리스마스 카드뿐 아니라 생일, 응원 트리로도 쓸 수 있습니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="크리스마스 트리 꾸미기: 장식마다 편지를 담아 보내는 카드" />
+  <meta property="og:description" content="3D 트리에 공, 별, 하트, 약속 쿠폰을 달고 장식마다 짧은 편지를 넣어 링크로 보내세요. 받은 사람은 장식을 하나씩 눌러 읽어요. 크리스마스 카드뿐 아니라 생일, 응원 트리로도 쓸 수 있습니다." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/xmas/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/tools/xmas/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/xmas/" />
+  <link rel="icon" href="/favicon.ico" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"편지 트리","url":"https://funnyfunny.cloud/tools/xmas/","description":"3D 트리에 공, 별, 하트, 약속 쿠폰을 달고 장식마다 짧은 편지를 넣어 링크로 보내세요. 받은 사람은 장식을 하나씩 눌러 읽어요. 크리스마스 카드뿐 아니라 생일, 응원 트리로도 쓸 수 있습니다.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"편지는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"서버로 보내지 않아요. 편지 글이 링크 뒤쪽에 그대로 담겨서 링크를 받은 사람은 누구나 읽을 수 있습니다. 비밀번호나 전화번호는 적지 마세요. 만들던 트리는 이 기기 브라우저에만 남아요."}},{"@type":"Question","name":"크리스마스가 아니어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"생일과 응원 트리로 바꿀 수 있어요. 배경과 꼭대기 장식, 흩날리는 것이 함께 바뀝니다. 약속 쿠폰만 가득 단 생일 트리도 괜찮은 선물이에요."}},{"@type":"Question","name":"장식은 몇 개까지 달 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"일곱 개까지예요. 한 장식에 45자를 쓸 수 있어요. 더 길게 쓰고 싶으면 두 장식에 이어서 쓰세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.xm h1{font-size:clamp(28px,6vw,42px);margin-bottom:2px}.xm .lede{margin-bottom:12px}
+.xm .stage{height:min(44vh,380px);min-height:290px;border-radius:14px;overflow:hidden;background:#17384a}.xm .stage canvas{display:block;width:100%;height:100%}@media(min-width:820px){.xm .stage{height:600px}.xm .cols>:first-child{position:sticky;top:12px}}
+.xm .kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.xm .kinds span{padding:4px 2px;font-size:15px;line-height:1.25;text-align:center;white-space:normal}
+.xm textarea{min-height:76px!important;resize:vertical}.xm .memo{list-style:none;padding:0;margin:0;display:grid;gap:8px}.xm .memo li{display:grid;grid-template-columns:30px 1fr 48px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;line-height:1.45}.xm .memo .btn{padding:0}
+.xm .nums{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.xm .nums .btn{padding:0;min-width:44px;font-size:20px}.xm .nums .on{background:var(--mint)}@media(max-width:380px){.xm .nums{grid-template-columns:repeat(4,1fr)}}
+.xm .letter{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:22px 20px;min-height:170px;display:grid;align-content:center;text-align:center}.xm .letter p{margin:0;font:400 24px/1.5 var(--font-play)}.xm .letter .k1{font:400 16px var(--font-body);color:var(--muted-on-paper);margin-bottom:6px}.xm .letter.gift{border-style:dashed;background:#ffe9b0}
+</style>
 </head>
-
-  <body class="flex items-center justify-center px-4 py-16">
+<body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
 <div class="ff-chrome" data-ff-ticket-chrome="1">
@@ -185,422 +34,46 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-    <div class="lang-switch" role="tablist" aria-label="Language switcher">
-      <button type="button" data-lang="ko" class="active">KR</button>
-      <button type="button" data-lang="en">EN</button>
-    </div><div class="max-w-xl w-full glass rounded-3xl p-6 md:p-8">
-      <!-- HEADER -->
-      <header class="text-center mb-8">
-        <p class="text-sm tracking-[0.3em] uppercase text-[var(--text-2)]">
-          🎄 X-MAS PICK
-        </p>
-        <h1 class="text-2xl md:text-3xl font-bold mt-2 text-[var(--text-0)]" data-i18n="title">
-          크리스마스 선물, 따뜻함 리포트
-        </h1>
-      </header>
-
-      <!-- QUESTION -->
-      <section id="questionBox" class="space-y-4"></section>
-
-      <!-- RESULT -->
-      <section id="resultBox" class="hidden text-center space-y-6">
-        <div>
-          <p class="text-sm text-[var(--text-2)]" data-i18n="resultRateLabel">
-            🎯 선물이 따뜻하게 도착할 확률
-          </p>
-          <p id="rate" class="text-4xl font-bold text-[var(--text-0)] mt-1">
-            80%
-          </p>
-        </div>
-
-        <div class="glass rounded-2xl p-4">
-          <p id="temperature" class="font-semibold text-lg">
-            🎄 포근포근 크리스마스
-          </p>
-          <p id="comment" class="mt-2 text-sm"></p>
-        </div>
-
-        <div class="glass rounded-2xl p-4 text-sm">
-          <p class="font-semibold mb-2" data-i18n="tipsTitle">🎁 더 따뜻해지는 선택</p>
-          <ul id="tips" class="list-disc list-inside space-y-1 text-left"></ul>
-        </div>
-
-        <div class="text-sm text-[var(--text-2)] leading-relaxed">
-          <span data-i18n="merryChristmas">🎄 메리 크리스마스 🎄</span>
-        </div>
-
-        <!-- RESULT CTA -->
-        <div
-          class="flex justify-center pt-6"
-          style="border-top: 1px solid var(--border)"
-        >
-          <a
-            href="https://funnyfunny.cloud/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-6 py-3 rounded-xl font-semibold transition active:scale-[0.99]"
-            style="
-              background: linear-gradient(90deg, var(--rose), var(--warm));
-              color: #0b1220;
-              box-shadow: var(--shadow);
-            "
-            data-i18n="btnOtherServices"
-          >
-            다른 서비스 보기
-          </a>
-        </div>
-      </section>
-    </div>
-
-    <script>
-      // =========================
-      // i18n
-      // =========================
-      const translations = {
-        ko: {
-          metaTitle: "크리스마스 선물, 따뜻함 리포트 🎁",
-          title: "크리스마스 선물,<br />따뜻함 리포트",
-          resultRateLabel: "🎯 선물이 따뜻하게 도착할 확률",
-          tipsTitle: "🎁 더 따뜻해지는 선택",
-          merryChristmas: "🎄 메리 크리스마스 🎄",
-          btnOtherServices: "다른 서비스 보기",
-          questionRelationship: "누구에게 주는 선물인가요?",
-          questionBudget: "이번 선물 예산은?",
-          questionGift: "선물 타입은?",
-          questionPersona: "상대 성향은?",
-          optionLover: "💑 연인",
-          optionFling: "🌱 썸",
-          optionSpouse: "💍 부부",
-          optionWork: "🏢 회사/지인",
-          optionLow: "1~3만",
-          optionMid: "3~7만",
-          optionHigh: "7~15만",
-          optionPremium: "15만 이상",
-          optionPractical: "🎧 실용형",
-          optionEmotional: "🎨 감성형",
-          optionFashion: "👕 패션형",
-          optionExperience: "🎫 경험형",
-          optionPracticalPersona: "🧠 실용파",
-          optionSensitive: "💖 감성파",
-          optionPicky: "😎 취향 확고",
-          optionUnknown: "🤷‍♀️ 잘 모르겠음",
-          tip1: "🎫 경험형 선물은 기억에 오래 남아요",
-          tip2: "📝 짧은 카드 한 줄이 체감을 바꿔요",
-          tip3: "🎁 같이 고르자고 말해도 충분히 좋아요",
-          tip4: "🍰 작은 디저트 하나 추가해보세요",
-          temperatureCozy: "🎄 포근포근 크리스마스",
-          temperatureWarm: "🔥 온기 유지 중",
-          temperaturePerfect: "🧣 따뜻하게 마무리하면 완벽",
-          commentDefault: "이미 충분히 잘하고 있어요.<br />크리스마스는 마음이 더 중요한 날이에요.",
-        },
-        en: {
-          metaTitle: "Christmas Gift, Warmth Report 🎁",
-          title: "Christmas Gift,<br />Warmth Report",
-          resultRateLabel: "🎯 Probability of warm gift arrival",
-          tipsTitle: "🎁 Choices to make it warmer",
-          merryChristmas: "🎄 Merry Christmas 🎄",
-          btnOtherServices: "View Other Services",
-          questionRelationship: "Who is this gift for?",
-          questionBudget: "What's your gift budget?",
-          questionGift: "What type of gift?",
-          questionPersona: "What's their personality?",
-          optionLover: "💑 Lover",
-          optionFling: "🌱 Casual",
-          optionSpouse: "💍 Spouse",
-          optionWork: "🏢 Colleague/Friend",
-          optionLow: "10~30K KRW",
-          optionMid: "30~70K KRW",
-          optionHigh: "70~150K KRW",
-          optionPremium: "150K+ KRW",
-          optionPractical: "🎧 Practical",
-          optionEmotional: "🎨 Emotional",
-          optionFashion: "👕 Fashion",
-          optionExperience: "🎫 Experience",
-          optionPracticalPersona: "🧠 Practical",
-          optionSensitive: "💖 Sensitive",
-          optionPicky: "😎 Picky",
-          optionUnknown: "🤷‍♀️ Unknown",
-          tip1: "🎫 Experience gifts last longer in memory",
-          tip2: "📝 A short card line changes the feeling",
-          tip3: "🎁 Saying 'let's choose together' is good enough",
-          tip4: "🍰 Add a small dessert",
-          temperatureCozy: "🎄 Cozy Christmas",
-          temperatureWarm: "🔥 Keeping Warm",
-          temperaturePerfect: "🧣 Perfect if finished warmly",
-          commentDefault: "You're already doing well enough.<br />Christmas is a day when the heart matters more.",
-        },
-      };
-
-      const defaultLang = "ko";
-      const supportedLangs = ["ko", "en"];
-      let currentLang = defaultLang;
-
-      function t(key, vars = {}) {
-        const langTable = translations[currentLang] || translations.ko;
-        let template = langTable?.[key] ?? translations.ko?.[key] ?? key;
-        if (typeof template !== "string") return template;
-        Object.keys(vars).forEach((k) => {
-          template = template.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
-        });
-        return template;
-      }
-
-      function applyTranslations() {
-        document.title = t("metaTitle");
-        document.documentElement.lang = currentLang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const translated = t(el.dataset.i18n);
-          if (translated.includes("<br") || translated.includes("<br />") || translated.includes("<br/>")) {
-            el.innerHTML = translated;
-          } else {
-            el.textContent = translated;
-          }
-        });
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          el.innerHTML = t(el.dataset.i18nHtml);
-        });
-        document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-          if (el.tagName === "TITLE") {
-            el.textContent = t(el.dataset.i18nTitle);
-          } else {
-            el.title = t(el.dataset.i18nTitle);
-          }
-        });
-        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-          el.placeholder = t(el.dataset.i18nPlaceholder);
-        });
-        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-          el.setAttribute("aria-label", t(el.dataset.i18nAria));
-        });
-        document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
-          el.setAttribute("alt", t(el.dataset.i18nAlt));
-        });
-      }
-
-      function detectLang() {
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (supportedLangs.includes(paramLang)) return paramLang;
-        const stored = localStorage.getItem("preferredLang");
-        if (supportedLangs.includes(stored)) return stored;
-        const browserLang =
-          navigator.languages && navigator.languages.length
-            ? navigator.languages[0]
-            : navigator.language;
-        if (browserLang && browserLang.toLowerCase().startsWith("ko")) {
-          return "ko";
-        }
-        return defaultLang;
-      }
-
-      function setLang(lang, options = {}) {
-        const nextLang = supportedLangs.includes(lang) ? lang : defaultLang;
-        currentLang = nextLang;
-        window.currentLang = currentLang;
-        document.documentElement.lang = nextLang;
-        localStorage.setItem("preferredLang", nextLang);
-        document.querySelectorAll(".lang-switch button").forEach((button) => {
-          button.classList.toggle("active", button.dataset.lang === nextLang);
-        });
-        applyTranslations();
-        if (options.updateUrl) {
-          const url = new URL(window.location.href);
-          url.searchParams.set("lang", nextLang);
-          window.history.replaceState({}, "", url);
-        }
-        // Update dynamic content
-        if (typeof step !== "undefined" && step !== null) {
-          if (step < getQuestions().length) {
-            renderQuestion();
-          } else if (document.getElementById("resultBox") && !document.getElementById("resultBox").classList.contains("hidden")) {
-            showResult();
-          }
-        }
-      }
-
-      document.querySelectorAll(".lang-switch button").forEach((button) => {
-        button.addEventListener("click", () => {
-          setLang(button.dataset.lang, { updateUrl: true });
-        });
-      });
-
-      setLang(detectLang(), { updateUrl: false });
-
-      // Make t() function and currentLang globally available
-      window.t = t;
-      window.currentLang = currentLang;
-      window.setLang = setLang;
-
-      /* ---------------- data ---------------- */
-
-      const questions_base = [
-        {
-          id: "relationship",
-          title: "누구에게 주는 선물인가요?",
-          options: [
-            { v: "lover", t: "💑 연인" },
-            { v: "fling", t: "🌱 썸" },
-            { v: "spouse", t: "💍 부부" },
-            { v: "work", t: "🏢 회사/지인" },
-          ],
-        },
-        {
-          id: "budget",
-          title: "이번 선물 예산은?",
-          options: [
-            { v: "low", t: "1~3만" },
-            { v: "mid", t: "3~7만" },
-            { v: "high", t: "7~15만" },
-            { v: "premium", t: "15만 이상" },
-          ],
-        },
-        {
-          id: "gift",
-          title: "선물 타입은?",
-          options: [
-            { v: "practical", t: "🎧 실용형" },
-            { v: "emotional", t: "🎨 감성형" },
-            { v: "fashion", t: "👕 패션형" },
-            { v: "experience", t: "🎫 경험형" },
-          ],
-        },
-        {
-          id: "persona",
-          title: "상대 성향은?",
-          options: [
-            { v: "practical", t: "🧠 실용파" },
-            { v: "sensitive", t: "💖 감성파" },
-            { v: "picky", t: "😎 취향 확고" },
-            { v: "unknown", t: "🤷‍♀️ 잘 모르겠음" },
-          ],
-        },
-      ];
-
-      const penalty = {
-        // 결과 확률 범위: 82~100%를 유지하기 위해 패널티 총합을 최대 18로 설계
-        relationship: { lover: 4, fling: 7, spouse: 2, work: 1 },
-        gift: { practical: 1, emotional: 2, fashion: 5, experience: 0 },
-        persona: { practical: 0, sensitive: 0, picky: 3, unknown: 6 },
-      };
-
-      const tips_base = [
-        { ko: "🎫 경험형 선물은 기억에 오래 남아요", en: "🎫 Experience gifts last longer in memory" },
-        { ko: "📝 짧은 카드 한 줄이 체감을 바꿔요", en: "📝 A short card line changes the feeling" },
-        { ko: "🎁 같이 고르자고 말해도 충분히 좋아요", en: "🎁 Saying 'let's choose together' is good enough" },
-        { ko: "🍰 작은 디저트 하나 추가해보세요", en: "🍰 Add a small dessert" },
-      ];
-
-      function getTips() {
-        const lang = window.currentLang || "ko";
-        return tips_base.map((tip) => (lang === "ko" ? tip.ko : tip.en));
-      }
-
-      function getQuestions() {
-        const lang = window.currentLang || "ko";
-        const isKo = lang === "ko";
-        return questions_base.map((q) => ({
-          id: q.id,
-          title: isKo ? q.title : t(`question${q.id.charAt(0).toUpperCase() + q.id.slice(1)}`),
-          options: q.options.map((o) => {
-            let key = `option${o.v.charAt(0).toUpperCase() + o.v.slice(1)}`;
-            // persona의 practical은 optionPracticalPersona를 사용
-            if (q.id === "persona" && o.v === "practical") {
-              key = "optionPracticalPersona";
-            }
-            return {
-              v: o.v,
-              t: isKo ? o.t : t(key),
-            };
-          }),
-        }));
-      }
-
-      /* ---------------- logic ---------------- */
-
-      let step = 0;
-      let answer = {};
-      const box = document.getElementById("questionBox");
-
-      function renderQuestion() {
-        const questions = getQuestions();
-        const q = questions[step];
-        box.innerHTML = `
-    <h2 class="text-lg font-semibold text-center text-[var(--text-0)] mb-4">${
-      q.title
-    }</h2>
-    <div class="grid grid-cols-1 gap-3">
-      ${q.options
-        .map(
-          (o) =>
-            `<div class="option" onclick="select('${q.id}','${o.v}')">${o.t}</div>`
-        )
-        .join("")}
-    </div>
-  `;
-      }
-
-      function select(id, val) {
-        answer[id] = val;
-        step++;
-        const questions = getQuestions();
-        if (step < questions.length) renderQuestion();
-        else showResult();
-      }
-
-      function showResult() {
-        const t = window.t || ((key, vars = {}) => key);
-        const lang = window.currentLang || "ko";
-        box.classList.add("hidden");
-        document.getElementById("resultBox").classList.remove("hidden");
-
-        let score = 100;
-        score -= penalty.relationship[answer.relationship] || 0;
-        score -= penalty.gift[answer.gift] || 0;
-        score -= penalty.persona[answer.persona] || 0;
-        score = Math.max(82, Math.min(100, score));
-
-        document.getElementById("rate").textContent = score + "%";
-
-        const temp =
-          score >= 96
-            ? t("temperatureCozy")
-            : score >= 90
-            ? t("temperatureWarm")
-            : t("temperaturePerfect");
-
-        document.getElementById("temperature").textContent = temp;
-
-        const comment = t("commentDefault");
-        document.getElementById("comment").innerHTML = comment;
-
-        const tips = getTips();
-        document.getElementById("tips").innerHTML = tips
-          .sort(() => 0.5 - Math.random())
-          .slice(0, 3)
-          .map((tip) => `<li>${tip}</li>`)
-          .join("");
-      }
-
-      renderQuestion();
-    </script>
-  
-<ins class="adsbygoogle"
-     style="display:block; text-align:center"
-     data-ad-client="ca-pub-1204894220949193"
-     data-ad-slot="5145068706"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
-</div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+<main class="k">
+<div class="xm"><h1 id="h">편지 트리</h1><p class="lede" id="lead"></p><div class="cols"><div><div class="stage" id="stage"></div></div><div id="side" class="stack"></div></div><p id="toast" class="toast" role="status"></p></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/winter/"><strong>🪟 성에 낀 창문 빙고</strong>이번 겨울에 할 일 16칸을 닦아요</a></li><li><a href="/tools/need/"><strong>🥫 한마디 자판기</strong>짧게 한마디만 보내고 싶을 때</a></li><li><a href="/tools/year/"><strong>🏆 올해의 상</strong>올해의 나와 친구에게 상을 주세요</a></li></ul></section>
+<section class="prose"><h2>뭐라고 쓸지 막막하다면</h2><p>길게 쓰려고 하면 더 어려워요. 장식 하나에 한 가지만 적어 보세요. 올해 같이 웃은 장면 하나, 고마웠는데 말 못 한 일 하나, 내년에 같이 할 일 하나면 세 개가 금방 찹니다. 마지막 장식은 약속 쿠폰으로 두면 다시 만날 이유가 생겨요.</p><p>쿠폰은 작고 확실한 것이 좋아요. “언제든 도와줄게”보다 “설거지 1회”가 진짜로 쓰입니다.</p></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>편지는 어디에 저장되나요?</summary><p>서버로 보내지 않아요. 편지 글이 링크 뒤쪽에 그대로 담겨서 링크를 받은 사람은 누구나 읽을 수 있습니다. 비밀번호나 전화번호는 적지 마세요. 만들던 트리는 이 기기 브라우저에만 남아요.</p></details><details><summary>크리스마스가 아니어도 되나요?</summary><p>생일과 응원 트리로 바꿀 수 있어요. 배경과 꼭대기 장식, 흩날리는 것이 함께 바뀝니다. 약속 쿠폰만 가득 단 생일 트리도 괜찮은 선물이에요.</p></details><details><summary>장식은 몇 개까지 달 수 있나요?</summary><p>일곱 개까지예요. 한 장식에 45자를 쓸 수 있어요. 더 길게 쓰고 싶으면 두 장식에 이어서 쓰세요.</p></details></section>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">
+import { $, $$, el, share, store, toast, calm } from "/assets/kit/kit.js?v=8a978e3a";
+const OCC = {"xmas":["🎄 크리스마스","메리 크리스마스"],"birthday":["🎂 생일","생일 축하해"],"cheer":["🌸 그냥 응원","네 생각이 났어"]}, KIND = {"ball":["🔴","공"],"gift":["🎁","약속 쿠폰"],"star":["⭐","별"],"heart":["💗","하트"]}, IDEA = {"ball":["올해 네 덕분에 웃은 날이 많았어.","그때 말 못 했는데 정말 고마웠어.","너랑 먹은 떡볶이가 올해 최고였어.","네가 내 친구라서 어깨가 좀 올라가."],"gift":["설거지 1회 쿠폰. 기한 없음","커피 한 잔 쿠폰. 전화하면 바로 감","아무 말 없이 들어주기 1시간 쿠폰","심부름 한 번 쿠폰. 비 오는 날 가능"],"star":["내년엔 네가 바라던 일이 꼭 되길.","아프지 말고 잠 많이 자기.","새해 첫 끼는 나랑 먹자.","네 이름 옆에 좋은 소식만 붙길."],"heart":["많이 좋아해. 여기에만 몰래 적어.","보고 싶다는 말을 이렇게 돌려서 해.","네가 웃으면 나도 따라 웃게 돼.","언제나 네 편 1호는 나야."]}, KEY = "xmas-tree-v1";
+function dday(d) { const y = d.getFullYear(), t = new Date(y, d.getMonth(), d.getDate()), x = new Date(y, 11, 25); return Math.round(((t > x ? new Date(y + 1, 11, 25) : x) - t) / 864e5); }
+function clean(o, OCC, KIND) { if (!o || typeof o !== "object" || !Array.isArray(o.m)) return null; const s = (x, n) => typeof x === "string" ? x.slice(0, n) : "", m = o.m.filter((x) => Array.isArray(x) && Object.hasOwn(KIND, x[0]) && s(x[1], 45).trim()).slice(0, 7).map((x) => [x[0], s(x[1], 45)]); return { o: Object.hasOwn(OCC, o.o) ? o.o : "xmas", t: s(o.t, 10), f: s(o.f, 10), m }; }
+const pack = (o) => { let s = ""; for (const b of new TextEncoder().encode(JSON.stringify(o))) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const unpack = (s) => { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))); } catch { return null; } };
+function hold(e) { let m = 0, w = innerWidth; new ResizeObserver(() => { if (innerWidth !== w) { w = innerWidth; m = 0; e.style.minHeight = ""; } const h = e.offsetHeight; if (h > m) { m = h; e.style.minHeight = h + "px"; } }).observe(e); }
+function fill(e, ...k) { e.replaceChildren(...k.flat().filter((x) => x != null && x !== false)); }
+hold($(".xm"));
+const hm = location.hash.match(/^#t=([\w-]{4,6000})$/), got = hm && clean(unpack(hm[1]), OCC, KIND); let S = clean(store.get(KEY), OCC, KIND) || { o: "xmas", t: "", f: "", m: [] }, tree = null, kind = "ball", idea = 0, letter; const read = new Set();
+const load = import("/tools/xmas/tree.js?v=d3e84c67").then((m) => { tree = m.createTree($("#stage"), { theme: (got || S).o, onPick: (i) => got && open(i) }); tree.set((got || S).m.map((x) => x[0]), !!got); }).catch(() => { $("#stage").append(el("p", { style: "color:#fff6de;text-align:center;padding:40px 20px" }, "이 기기에서는 트리를 그릴 수 없지만 편지는 그대로 쓰고 읽을 수 있어요.")); });
+got && got.m.length ? receive() : make();
+function make() {
+  const n = dday(new Date()); $("#h").textContent = "편지 트리"; $("#lead").textContent = (n ? "크리스마스까지 " + n + "일. " : "오늘은 크리스마스예요. ") + "장식에 편지를 넣어 달고 링크로 보내세요.";
+  const ta = el("textarea", { id: "tx", maxlength: 45, rows: 2, placeholder: "예: " + IDEA.ball[0] }), cnt = el("small", {}, "0/45자"), memo = el("ul", { class: "memo" }), send = el("button", { type: "button", class: "btn main wide", onclick: go }, "트리 보내기"), save = () => store.set(KEY, S), addB = el("button", { type: "button", class: "btn main", onclick: add }, "트리에 달기"); ta.addEventListener("input", () => { cnt.textContent = ta.value.length + "/45자"; });
+  function add() { const v = ta.value.trim().replace(/\s+/g, " "); if (!v) { ta.focus(); return toast("편지를 한 줄 적어 주세요."); } if (S.m.length >= 7) return toast("장식은 일곱 개까지예요."); S.m.push([kind, v]); ta.value = ""; cnt.textContent = "0/45자"; save(); tree?.add(S.m.map((x) => x[0])); list(); if (innerWidth < 820) $("#stage").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+  function list() { memo.replaceChildren(...S.m.map((x, i) => el("li", {}, el("span", { "aria-hidden": "true" }, KIND[x[0]][0]), el("span", {}, x[1]), el("button", { type: "button", class: "btn", "aria-label": i + 1 + "번 장식 떼기", onclick: () => { S.m.splice(i, 1); save(); tree?.set(S.m.map((y) => y[0])); list(); } }, "×")))); send.disabled = !S.m.length; send.textContent = S.m.length ? "장식 " + S.m.length + "개 단 트리 보내기" : "장식을 하나 이상 달아 주세요"; addB.disabled = S.m.length >= 7; }
+  async function go() { S.t = to.value.trim(); S.f = fr.value.trim(); save(); const u = location.origin + location.pathname + "#t=" + pack(S); await share((S.t ? S.t + ", " : "") + OCC[S.o][1] + "!\n장식 " + S.m.length + "개에 편지를 넣어 뒀어. 하나씩 눌러 봐.", u); }
+  const to = el("input", { id: "to", maxlength: 10, value: S.t, autocomplete: "off" }), fr = el("input", { id: "fr", maxlength: 10, value: S.f, autocomplete: "off" });
+  fill($("#side"), el("fieldset", {}, el("legend", { class: "sr" }, "장식 고르기"), el("div", { class: "seg kinds" }, Object.entries(KIND).map(([k, v]) => el("label", {}, el("input", { type: "radio", name: "kd", checked: k === kind, onchange: () => { kind = k; idea = 0; ta.placeholder = "예: " + IDEA[k][0]; } }), el("span", {}, v[0] + " " + v[1]))))), el("div", { class: "f" }, el("label", { for: "tx" }, "장식에 넣을 편지"), ta, cnt), el("div", { class: "row" }, el("button", { type: "button", class: "btn", onclick: () => { ta.value = IDEA[kind][idea++ % 4]; cnt.textContent = ta.value.length + "/45자"; } }, "문장 빌리기"), addB), memo,
+    el("fieldset", {}, el("legend", { class: "lab" }, "무슨 트리예요?"), el("div", { class: "seg" }, Object.entries(OCC).map(([k, v]) => el("label", {}, el("input", { type: "radio", name: "oc", checked: k === S.o, onchange: () => { S.o = k; save(); tree?.theme(k); } }), el("span", {}, v[0]))))), el("div", { class: "two" }, el("div", { class: "f" }, el("label", { for: "to" }, "받는 사람"), to), el("div", { class: "f" }, el("label", { for: "fr" }, "보내는 사람"), fr)), send, el("p", { class: "hint", style: "margin:0" }, "편지 글은 링크 안에 담겨요. 링크를 받은 사람은 누구나 읽을 수 있으니 비밀은 적지 마세요.")); list();
+}
+function receive() { $("#h").textContent = (got.t ? got.t + "에게 온 " : "나에게 온 ") + "편지 트리"; $("#lead").textContent = (got.f || "친구") + "의 편지가 " + got.m.length + "통 달려 있어요. 장식을 눌러 읽어 보세요."; letter = el("div", { class: "letter", "aria-live": "polite" }, el("p", {}, OCC[got.o][1] + "!"));
+  fill($("#side"), el("div", { class: "nums" }, got.m.map((x, i) => el("button", { type: "button", class: "btn", "aria-label": i + 1 + "번 장식 열기", onclick: () => open(i) }, String(i + 1)))), letter, el("div", { id: "fin", class: "stack" })); }
+function open(i) { const [k, t] = got.m[i]; read.add(i); tree?.open(i); $$(".nums .btn")[i].classList.add("on"); letter.className = "letter " + k; fill(letter, el("p", { class: "k1" }, i + 1 + "번 " + KIND[k][0] + " " + KIND[k][1]), el("p", {}, t));
+  if (read.size === got.m.length && !$("#fin").firstChild) { setTimeout(() => tree?.light(), calm ? 0 : 700); fill($("#fin"), el("p", { style: "margin:0" }, "다 읽었어요. 꼭대기에 불이 켜졌네요." + (got.m.some((x) => x[0] === "gift") ? " 쿠폰은 화면을 찍어 두고 꼭 쓰세요." : "")), el("a", { class: "btn main wide", href: location.pathname, id: "mine" }, "나도 트리 답장하기")); } }
+addEventListener("hashchange", () => location.reload());
+</script>
 </body>
 </html>

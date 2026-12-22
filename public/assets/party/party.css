@@ -1,0 +1,5 @@
+.k .head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:14px}.k .head h1{margin:0 0 4px}.k .head p{margin:0;color:#5d5546}.k .head button{flex:none;min-height:44px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:9px;background:none;font:400 14px var(--font-play);color:var(--ink);cursor:pointer}
+.k .f textarea{resize:vertical}.k .av{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;flex:none}
+.k .full{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:20px;background:var(--sun);color:var(--ink);overflow:auto}.k .full .stack{width:min(440px,100%)}
+@keyframes pt-pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.k .pop{animation:pt-pop .35s cubic-bezier(.2,1.5,.4,1)}

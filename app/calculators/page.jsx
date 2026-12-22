@@ -1,167 +1,18 @@
-import { HeaderSimple } from "../components/HeaderSimple";
-import { FooterSimple } from "../components/FooterSimple";
-import { getCalculators, getToolPath, hrefToSlug } from "../lib/services";
-
-const BASE = "https://funnyfunny.cloud";
+import { Collection } from "../components/Hub";
+import { listJsonLd } from "../lib/hub-meta";
 
 export const metadata = {
-  title: "무료 계산기 모음 | 세금·N빵·평수·D-day·사교육비 계산",
-  description:
-    "연말정산·세금 계산기, N빵 계산기, 평수 계산기, D-day·나이 계산기, 사교육비 시뮬레이션, 안 산 것 총자산, 출퇴근 비용 계산 등 무료 계산기·시뮬레이터 모음. 회사원·프리랜서 실수령액, 1인당 비용, 평형㎡ 변환까지.",
-  keywords: [
-    "무료 계산기",
-    "세금 계산기",
-    "N빵 계산기",
-    "평수 계산기",
-    "D-day 계산기",
-    "연말정산 계산",
-    "사교육비 시뮬레이션",
-    "실수령액 계산",
-    "4대보험 공제",
-    "출퇴근 비용 계산",
-    "카페 지출 역전",
-  ],
+  title: "무료 계산기 모음 | 월급·대출·전기요금·N빵·디데이",
+  description: "연봉 실수령액, 퇴직금, 실업급여, 대출 이자, 전기요금, N빵, 디데이, BMI까지 생활에 필요한 무료 계산기 모음입니다. 계산에 쓴 요율의 기준 날짜와 출처를 함께 보여 드려요.",
   alternates: { canonical: "/calculators/" },
-  openGraph: {
-    type: "website",
-    url: `${BASE}/calculators/`,
-    title: "무료 계산기 모음 | 세금·N빵·평수·D-day·사교육비",
-    description: "세금·N빵·평수·D-day·사교육비·출퇴근 비용 등 무료 계산기 모음.",
-    siteName: "FunnyFunny Cloud",
-  },
-  robots: { index: true, follow: true },
+  openGraph: { type: "website", url: "https://funnyfunny.cloud/calculators/", title: "생활에 필요한 무료 계산기 모음", description: "월급, 대출, 전기요금, N빵, 디데이까지. 기준 날짜와 출처를 함께 보여 드려요.", images: ["/assets/hub/og.jpg"], siteName: "FunnyFunny Cloud" },
 };
 
-const FEATURED_CALC_SLUGS = ["tax", "n", "space", "birth", "cafe", "nospend"];
-
-const itemListJsonLd = (items) => ({
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "무료 계산기 모음",
-  description: "세금·N빵·평수·D-day·사교육비 등 무료 계산기·시뮬레이터 목록",
-  numberOfItems: items.length,
-  itemListElement: items.map((t, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    name: t.title,
-    url: `${BASE}/tools/${hrefToSlug(t.href)}/`,
-  })),
-});
-
 export default function CalculatorsPage() {
-  const tools = getCalculators("ko");
-  const featured = tools.filter((t) =>
-    FEATURED_CALC_SLUGS.includes(hrefToSlug(t.href))
-  );
-  const jsonLd = itemListJsonLd(tools);
   return (
-    <div className="pavilion-bg flex min-h-dvh flex-col text-[var(--ink)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HeaderSimple />
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <h1 className="font-play text-3xl sm:text-4xl">
-          무료 계산기 모음 <span className="text-[var(--coral-deep)] font-bold">({tools.length}개)</span>
-        </h1>
-        <p className="mt-2 text-[var(--muted-on-paper)]">
-          세금·N빵·평수·D-day·사교육비·절약 시뮬레이션 등 한눈에.
-        </p>
-        <p className="mt-4 text-[var(--muted-on-paper)] text-sm max-w-2xl">
-          연말정산·실수령액 계산, N빵 1인당 비용, 평수·제곱미터 변환, D-day·나이·사교육비 시뮬레이션, 
-          안 산 것 총자산·출퇴근 비용 계산 등 회사원·프리랜서·일상에 쓸 수 있는 무료 계산기만 모았습니다.
-        </p>
-        {featured.length > 0 && (
-          <section className="mt-8">
-            <h2 className="font-play text-xl text-[var(--ink)] mb-3">
-              인기·시즌 추천 계산기
-            </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {featured.map((t) => {
-                const slug = hrefToSlug(t.href);
-                const path = getToolPath(slug);
-                return (
-                  <li key={slug}>
-                    <a
-                      href={path}
-                      className="tool-card block p-4"
-                    >
-                      <span className="text-lg mr-2">{t.icon}</span>
-                      <span className="font-play text-[var(--ink)]">{t.title}</span>
-                      <p className="mt-1 text-sm text-[var(--muted-on-paper)] line-clamp-2">
-                        {t.desc}
-                      </p>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-        <section className="mt-8">
-          <h2 className="font-play text-xl text-[var(--ink)] mb-3">전체 계산기 ({tools.length}개)</h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {tools.map((t) => {
-            const slug = hrefToSlug(t.href);
-            const path = getToolPath(slug);
-            return (
-              <li key={slug}>
-                <a
-                  href={path}
-                  className="tool-card block p-4"
-                >
-                  <span className="text-lg mr-2">{t.icon}</span>
-                  <span className="font-play text-[var(--ink)]">{t.title}</span>
-                  <p className="mt-1 text-sm text-[var(--muted-on-paper)] line-clamp-2">
-                    {t.desc}
-                  </p>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-        </section>
-        <p className="mt-8 text-sm text-[var(--muted-on-paper)]">
-          <a href="/" className="link-coral">
-            ← 홈으로
-          </a>
-          {" · "}
-          <a href="/guide/" className="link-coral">
-            가이드
-          </a>
-          {" · "}
-          <a href="/tests/" className="link-coral">
-            테스트 모음
-          </a>
-          {" · "}
-          <a href="/games/" className="link-coral">
-            게임 모음
-          </a>
-        </p>
-        <p className="mt-2 text-sm text-[var(--muted-on-paper)]">
-          자주 찾는 가이드:{" "}
-          <a href="/guide/nbang-calculator-how/" className="link-coral">N빵 계산기</a>
-          {" · "}
-          <a href="/guide/year-end-tax-simple/" className="link-coral">연말정산·세금</a>
-          {" · "}
-          <a href="/guide/take-home-pay-how/" className="link-coral">실수령액 계산</a>
-          {" · "}
-          <a href="/guide/pyeong-calculator-how/" className="link-coral">평수 계산기</a>
-          {" · "}
-          <a href="/guide/dday-calculator-how/" className="link-coral">D-day 계산기</a>
-        </p>
-        <p className="mt-1 text-sm text-[var(--muted-on-paper)]">
-          재테크·절약:{" "}
-          <a href="/guide/nospend-wealth/" className="link-coral">안 산 것 총자산</a>
-          {" · "}
-          <a href="/guide/edu-hell/" className="link-coral">사교육 지옥도</a>
-          {" · "}
-          <a href="/guide/cafe-cost/" className="link-coral">카페 지출 역전</a>
-          {" · "}
-          <a href="/guide/four-insurance-deduction-how/" className="link-coral">4대보험 공제</a>
-          {" · "}
-          <a href="/guide/paystub-read-how/" className="link-coral">급여명세서 보는 법</a>
-        </p>
-      </main>
-      <FooterSimple />
-    </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: listJsonLd(["calculators", "whatif"], "계산기") }} />
+      <Collection page={["calculators", "whatif"]} title="계산기" lede="금액을 넣으면 바로 답이 나와요. 법과 요금이 바뀌는 계산기에는 언제 기준인지 적어 두었어요." />
+    </>
   );
 }

@@ -1,0 +1,37 @@
+// 이름 궁합. node scripts/apps/couple-name.mjs
+import { page, write, ver, AD, nextList, faqList } from "../kit/shell.mjs";
+const faq = [
+  ["어떻게 계산해요?", "두 이름의 글자를 번갈아 놓고 글자마다 획수를 적어요. 그다음 이웃한 두 수를 더해 끝자리만 남기는 일을 두 자리가 될 때까지 되풀이해요. 학교에서 쪽지에 하던 그 방법이에요."],
+  ["다른 곳과 점수가 달라요.", "ㅈ, ㅊ, ㅎ 같은 글자의 획수를 세는 법이 사이트마다 조금씩 달라요. 여기서 쓰는 획수는 아래 표에 모두 적어 두었어요."],
+  ["순서를 바꾸면 점수가 바뀌나요?", "네. 누구 이름을 먼저 쓰느냐에 따라 달라져요. 그래서 두 사람이 서로에게 느끼는 마음이라고 나눠 보여 드려요."],
+  ["진짜 궁합인가요?", "아니에요. 글자의 획수만으로 하는 옛날 놀이예요. 점수가 낮아도 두 사람 사이와는 아무 상관이 없어요."],
+];
+const css = `<link rel="stylesheet" href="${ver("/assets/party/party.css")}" /><style>
+#note{border:2px solid var(--ink);border-radius:4px;background:#fffdf6 repeating-linear-gradient(transparent 0 35px,#bfe0f0 35px 37px);padding:22px 12px 20px;min-height:380px;position:relative;overflow:hidden}#note::before{content:"";position:absolute;left:26px;top:0;bottom:0;border-left:2px solid #ffb7ae}#tri{display:grid;gap:9px;justify-items:center;position:relative}#tri div{display:flex;gap:clamp(4px,1.6vw,10px)}#tri span{display:grid;place-items:center;width:clamp(34px,10.5vw,46px);height:clamp(34px,9vw,42px);font:400 clamp(24px,7vw,32px)/1 var(--font-play);opacity:0}#tri .on{opacity:1;animation:pt-pop .22s}#tri .a{color:#0b6f9c}#tri .b{color:#d93622}#tri .f span{font:800 clamp(50px,16vw,68px)/1 var(--font-latin);width:auto;height:auto;color:#d93622}#tri .f::after{content:"%";align-self:end;font:800 30px var(--font-latin);color:#d93622}
+#note{padding-bottom:76px!important}#stamp{position:absolute;right:14px;bottom:14px;border:3px solid #d93622;color:#d93622;border-radius:8px;padding:6px 12px;font:400 20px var(--font-play);transform:rotate(-8deg);background:#fffdf6}
+#tb{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;list-style:none;padding:0;margin:0}#tb li{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 2px;font:400 17px var(--font-play)}#tb b{font:700 15px var(--font-latin);margin-left:5px;color:#b52d1b}
+</style>`;
+const body = `<div class="head"><div><h1>이름 궁합</h1><p>공책 귀퉁이에 하던 그 놀이, 풀이까지 보여 드려요.</p></div><button type="button" id="mute"></button></div>
+<div class="cols"><form class="stack" id="fm" autocomplete="off"><div class="two f" style="grid-template-columns:1fr 1fr"><div><label for="a">내 이름</label><input id="a" maxlength="5" placeholder="이서연"></div><div><label for="b">상대 이름</label><input id="b" maxlength="5" placeholder="김도윤"></div></div><button class="btn main huge wide">궁합 보기</button><p class="hint" id="err" role="alert" style="margin:0"></p>
+<div id="res" class="stack" hidden aria-live="polite"><div class="dark"><p style="margin:0" id="r1"></p><p class="big" id="r2"></p><p id="r3" style="margin:0"></p></div><p id="rv" style="margin:0"></p><div class="row"><button type="button" class="btn" id="share">쪽지로 보내기</button><button type="button" class="btn" id="flip">순서 바꿔 보기</button></div></div></form>
+<div id="note"><div id="tri"></div><span id="stamp" hidden></span></div></div>
+${AD}
+<section><h2>글자마다 몇 획일까요</h2><p>쌍자음은 두 배, 겹받침과 겹모음은 두 글자를 더해요.</p><ul id="tb"></ul></section>
+${nextList([["dessert-love", "🥚 연애 디저트 테스트", "나는 어떤 맛 연애를 할까"], ["fight-style", "🥚 싸움 스타일 테스트", "다툴 때 나오는 내 모습"], ["soccer", "⚽ 우리 둘의 축구 조합", "둘이 한 팀이면 어떤 플레이"]])}
+${faqList(faq)}`;
+const js = `<script type="module">
+import { $, el, share, calm } from "/assets/kit/kit.js"; import { beep, win, muteBtn } from "${ver("/assets/party/party.js")}"; muteBtn("#mute");
+const C = { ㄱ: 1, ㄴ: 1, ㄷ: 2, ㄹ: 3, ㅁ: 3, ㅂ: 4, ㅅ: 2, ㅇ: 1, ㅈ: 2, ㅊ: 3, ㅋ: 2, ㅌ: 3, ㅍ: 4, ㅎ: 3 }, V = { ㅏ: 2, ㅑ: 3, ㅓ: 2, ㅕ: 3, ㅗ: 2, ㅛ: 3, ㅜ: 2, ㅠ: 3, ㅡ: 1, ㅣ: 1 };
+const X = { ㄲ: "ㄱㄱ", ㄸ: "ㄷㄷ", ㅃ: "ㅂㅂ", ㅆ: "ㅅㅅ", ㅉ: "ㅈㅈ", ㄳ: "ㄱㅅ", ㄵ: "ㄴㅈ", ㄶ: "ㄴㅎ", ㄺ: "ㄹㄱ", ㄻ: "ㄹㅁ", ㄼ: "ㄹㅂ", ㄽ: "ㄹㅅ", ㄾ: "ㄹㅌ", ㄿ: "ㄹㅍ", ㅀ: "ㄹㅎ", ㅄ: "ㅂㅅ", ㅐ: "ㅏㅣ", ㅒ: "ㅑㅣ", ㅔ: "ㅓㅣ", ㅖ: "ㅕㅣ", ㅘ: "ㅗㅏ", ㅙ: "ㅗㅏㅣ", ㅚ: "ㅗㅣ", ㅝ: "ㅜㅓ", ㅞ: "ㅜㅓㅣ", ㅟ: "ㅜㅣ", ㅢ: "ㅡㅣ" };
+const A = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], B = [..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"], F = ["", ..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"], st = (j) => (X[j] ? [...X[j]].reduce((s, k) => s + st(k), 0) : C[j] ?? V[j] ?? 0);
+export const strokes = (c) => { const k = c.charCodeAt(0) - 0xac00; return st(A[Math.floor(k / 588)]) + st(B[Math.floor(k % 588 / 28)]) + (k % 28 ? st(F[k % 28]) : 0); };
+export function calc(a, b) { const s = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) s.push([a[i], "a"]); if (b[i]) s.push([b[i], "b"]); } const rows = [s.map((x) => strokes(x[0]) % 10)]; while (rows.at(-1).length > 2) { const r = rows.at(-1); rows.push(r.slice(1).map((x, i) => (x + r[i]) % 10)); } const [x, y] = rows.at(-1); return { s, rows, v: x * 10 + y }; } window.__cn = { strokes, calc };
+const MSG = [[10, "시작은 어색한 사이", "첫인사만 잘하면 돼요. 낮은 점수는 오를 일만 남았어요."], [30, "아직 모르는 게 많은 사이", "좋아하는 음식부터 하나씩 물어보기 좋은 때예요."], [50, "밀고 당기는 사이", "서로 다른 점이 이야깃거리가 돼요."], [70, "죽이 잘 맞는 사이", "말하지 않아도 같은 메뉴를 고를지도 몰라요."], [90, "쪽지가 두근거리는 사이", "이 쪽지, 접어서 필통에 넣어 두세요."], [101, "공책이 찢어질 뻔한 사이", "이 점수는 자랑해도 됩니다."]];
+let run = 0; async function go(a, b) { const my = ++run, r = calc(a, b), T = $("#tri"), wait = (ms) => new Promise((q) => setTimeout(q, calm ? 0 : ms)); $("#res").hidden = true; $("#stamp").hidden = true; const mk = (cls, xs) => { const d = el("div", { class: cls }, ...xs.map((x) => el("span", { class: x[1] || "" }, String(x[0])))); T.append(d); return [...d.children]; }; T.replaceChildren(); const rows = [mk("", r.s), ...r.rows.map((x, i) => mk(i === r.rows.length - 1 ? "f" : "", i === r.rows.length - 1 ? [[r.v]] : x.map((v) => [v])))];
+  for (const [i, row] of rows.entries()) { for (const s of row) { if (my !== run) return; s.classList.add("on"); beep(360 + i * 70, .05, .06); await wait(i < 2 ? 110 : 75); } await wait(130); } if (my !== run) return; win(); const m = MSG.find((x) => r.v < x[0]), back = calc(b, a).v; $("#r1").textContent = a + "님이 " + b + "님에게"; $("#r2").textContent = r.v + "%"; $("#r3").textContent = m[1] + ". " + m[2]; $("#rv").textContent = "거꾸로 " + b + "님이 " + a + "님에게 보면 " + back + "%예요."; $("#stamp").textContent = m[1]; $("#stamp").hidden = false; $("#res").hidden = false; }
+$("#fm").onsubmit = (e) => { e.preventDefault(); const a = $("#a").value.trim(), b = $("#b").value.trim(), er = $("#err"); er.textContent = ""; if (![a, b].every((x) => /^[가-힣]{2,5}$/.test(x))) { er.textContent = "두 이름 모두 한글로 두 글자에서 다섯 글자까지 적어 주세요."; return; } document.activeElement?.blur(); go(a, b); if (innerWidth < 820) $("#note").scrollIntoView({ block: "center", behavior: "smooth" }); };
+$("#flip").onclick = () => { [$("#a").value, $("#b").value] = [$("#b").value, $("#a").value]; go($("#a").value, $("#b").value); }; $("#share").onclick = () => share("이름 궁합 " + $("#r2").textContent + " (" + $("#stamp").textContent + ")\\n" + $("#r1").textContent);
+$("#tb").append(...Object.entries({ ...C, ...V }).map(([k, v]) => el("li", {}, k, el("b", {}, v + "획")))); const demo = calc("이서연", "김도윤"); $("#tri").append(el("div", {}, ...demo.s.map((x) => el("span", { class: x[1] + " on" }, x[0]))), el("div", {}, ...demo.rows[0].map((x) => el("span", { class: "on" }, String(x)))), el("p", { style: "margin:20px 20px 0;text-align:center" }, "획수를 적고, 이웃한 수를 더해 끝자리만 남겨요."));
+</script>`;
+write("couple-name", page({ slug: "couple-name", name: "이름 궁합", cat: "EntertainmentApplication", title: "이름 궁합 보기 | 획수로 계산하는 이름점, 풀이까지", desc: "두 사람의 이름을 넣으면 획수를 더해 가는 이름 궁합 풀이를 한 줄씩 보여 드려요. 학교에서 쪽지에 하던 이름점 그대로, 서로의 점수와 글자별 획수표도 함께 확인하세요.", faq, head: css, body, script: js }));
+console.log("built couple-name");

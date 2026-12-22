@@ -1,312 +1,32 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ff-renewed="1">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>화투로 보는 오늘의 운세</title>
-
-  <!-- OG -->
-  <meta property="og:title" content="화투로 보는 오늘의 운세" />
-  <meta property="og:description" content="화투 한 장으로 알아보는 오늘의 운세와 행운. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-  <meta property="og:image" content="https://dummyimage.com/1200x630/0b1220/ffffff&text=Hwatu+Fortune" />
-  
-  <!-- Google AdSense -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>화투점 무료 보기 | 오늘의 화투 운세 석 장 | FunnyFunny Cloud</title>
+  <meta name="description" content="뒤집힌 화투에서 석 장을 고르면 아침, 낮, 밤의 하루 이야기가 나와요. 고도리·홍단·삼광 같은 족보도 확인하고, 친구 패와 합쳐 보고, 매일 48장을 모아 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="화투점 무료 보기 | 오늘의 화투 운세 석 장" />
+  <meta property="og:description" content="뒤집힌 화투에서 석 장을 고르면 아침, 낮, 밤의 하루 이야기가 나와요. 고도리·홍단·삼광 같은 족보도 확인하고, 친구 패와 합쳐 보고, 매일 48장을 모아 보세요." />
+  <meta property="og:url" content="https://funnyfunny.cloud/tools/hwatu/" />
+  <meta property="og:image" content="https://funnyfunny.cloud/tools/hwatu/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://funnyfunny.cloud/tools/hwatu/" />
+  <link rel="icon" href="/favicon.ico" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
-
-  <!-- Favicon (SVG) -->
-  <link rel="icon" href="data:image/svg+xml,
-  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-    <rect width='100' height='100' rx='20' fill='%230b1220'/>
-    <text x='50' y='62' font-size='52' text-anchor='middle' fill='white'>🃏</text>
-  </svg>">
-
-  <style>
-    :root{
-      --bg:#0b1220;
-      --card:#111827;
-      --paper:#ffffff;
-      --muted:#6b7280;
-      --line:#e5e7eb;
-      --accent:#111;
-    }
-    *{ box-sizing:border-box; }
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif;
-      background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
-      color:#111;
-      min-height:100vh;
-    }
-    header{
-      background: linear-gradient(135deg, #0b1220 0%, #1a2332 100%);
-      color:#fff;
-      padding:28px 16px;
-      text-align:center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    header h1{ margin:0 0 8px; font-size:24px; letter-spacing:-0.3px; font-weight:800; }
-    header p{ margin:0; opacity:0.9; font-size:14px; line-height:1.6; }
-
-    main{ max-width:1000px; margin:0 auto; padding:24px 16px 32px; }
-
-    .row{ display:grid; grid-template-columns: 1fr; gap:20px; }
-    @media (min-width:900px){
-      .row{ grid-template-columns: 1fr; align-items:start; }
-    }
-    
-    .main-card-section{
-      max-width:600px;
-      margin:0 auto;
-    }
-
-    .panel{
-      background:var(--paper);
-      border:1px solid var(--line);
-      border-radius:16px;
-      padding:20px;
-      box-shadow: 0 8px 24px rgba(17,24,39,0.08);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .panel:hover{
-      box-shadow: 0 12px 32px rgba(17,24,39,0.12);
-    }
-
-    .hint{
-      font-size:13px;
-      color:var(--muted);
-      line-height:1.7;
-      margin:12px 0 0;
-    }
-    .hint b{
-      color:#111;
-      font-weight:700;
-    }
-
-    .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
-    button{
-      border:none;
-      border-radius:12px;
-      padding:12px 18px;
-      font-weight:700;
-      cursor:pointer;
-      background:var(--bg);
-      color:#fff;
-      letter-spacing:-0.2px;
-      transition: all 0.2s;
-      font-size:14px;
-    }
-    button:hover:not(:disabled){
-      transform:translateY(-2px);
-      box-shadow: 0 4px 12px rgba(11,18,32,0.2);
-    }
-    button.secondary{
-      background:#eef2ff;
-      color:#111;
-    }
-    button.secondary:hover:not(:disabled){
-      background:#e0e7ff;
-    }
-    button.ghost{
-      background:#fff;
-      color:#111;
-      border:1px solid var(--line);
-    }
-    button.ghost:hover:not(:disabled){
-      border-color:#9ca3af;
-      background:#f9fafb;
-    }
-    button:disabled{
-      opacity:0.55;
-      cursor:not-allowed;
-    }
-
-    /* Card flip */
-    .stage{ display:flex; justify-content:center; padding:8px 0 6px; }
-    .flip{
-      width:260px;
-      height:360px;
-      perspective: 1200px;
-    }
-    .flip-inner{
-      width:100%;
-      height:100%;
-      position:relative;
-      transform-style:preserve-3d;
-      transition: transform .75s cubic-bezier(.2,.8,.2,1);
-      border-radius:16px;
-    }
-    .flip.is-flipped .flip-inner{ transform: rotateY(180deg); }
-    .face{
-      position:absolute;
-      inset:0;
-      border-radius:16px;
-      overflow:hidden;
-      backface-visibility:hidden;
-      border:1px solid rgba(229,231,235,0.9);
-      box-shadow: 0 16px 30px rgba(0,0,0,0.12);
-      background:#fff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-    }
-    .back{
-      background: linear-gradient(135deg, #0b1220 0%, #111827 55%, #0b1220 100%);
-      color:#fff;
-      flex-direction:column;
-      gap:10px;
-    }
-    .back .mark{
-      width:86px;height:86px;border-radius:22px;
-      border:1px solid rgba(255,255,255,0.18);
-      display:flex;align-items:center;justify-content:center;
-      font-size:44px;
-      background: rgba(255,255,255,0.06);
-    }
-    .back .txt{ font-weight:800; letter-spacing:-0.2px; }
-    .front{
-      transform: rotateY(180deg);
-      background:#fff;
-    }
-    .front img{
-      width:100%;
-      height:100%;
-      object-fit:contain;
-      display:block;
-    }
-    .front .fallback{
-      padding:18px;
-      text-align:center;
-      color:#111;
-    }
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 12px;
-      border:1px solid var(--line);
-      border-radius:999px;
-      font-size:13px;
-      color:#111;
-      background:#fff;
-      font-weight:600;
-    }
-    .badges{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:8px; }
-
-    .result-title{ margin:16px 0 0; text-align:center; font-size:20px; font-weight:800; letter-spacing:-0.3px; color:#111; }
-    .result-sub{ margin:12px auto 0; text-align:center; max-width:48ch; color:#111; line-height:1.7; font-size:15px; }
-    .result-sub small{ color:var(--muted); display:block; margin-top:8px; }
-
-    .info-section{
-      background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
-      border:1px solid #e5e7eb;
-      border-radius:12px;
-      padding:20px;
-      margin-top:16px;
-    }
-    .info-section-title{
-      font-size:15px;
-      font-weight:800;
-      color:#111;
-      margin-bottom:12px;
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-    .info-section-desc{
-      font-size:14px;
-      line-height:1.7;
-      color:#374151;
-      margin-bottom:16px;
-    }
-    .info-section-desc strong{
-      color:#111;
-      font-weight:700;
-    }
-    .kv{
-      display:grid;
-      grid-template-columns: 90px 1fr;
-      gap:10px 12px;
-      margin-top:16px;
-      font-size:14px;
-      color:#111;
-    }
-    .kv .k{ 
-      color:var(--muted);
-      font-weight:600;
-      font-size:13px;
-    }
-    .kv .v{
-      color:#111;
-      line-height:1.6;
-    }
-    .kv .v strong{
-      color:#0b1220;
-      font-weight:700;
-    }
-
-    .history{
-      margin-top:12px;
-      display:grid;
-      gap:10px;
-    }
-    .h-item{
-      border:1px solid var(--line);
-      border-radius:12px;
-      padding:14px;
-      background:#fff;
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      align-items:center;
-      transition: all 0.2s;
-    }
-    .h-item:hover{
-      border-color:#9ca3af;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .h-item .left{ display:flex; flex-direction:column; gap:4px; }
-    .h-item .date{ font-size:12px; color:var(--muted); }
-    .h-item .name{ font-weight:800; letter-spacing:-0.2px; font-size:15px; }
-    .h-item .tag{ font-size:12px; color:#111; border:1px solid var(--line); padding:6px 10px; border-radius:999px; background:#f9fafb; white-space:nowrap; font-weight:600; }
-
-    footer{
-      text-align:center;
-      padding:24px 16px 32px;
-      color:var(--muted);
-      font-size:13px;
-      max-width:1000px;
-      margin:0 auto;
-    }
-    footer a{ 
-      color:#111; 
-      font-weight:800; 
-      text-decoration:none;
-      transition: color 0.2s;
-    }
-  footer a:hover{
-    color:#0b1220;
-    text-decoration:underline;
-  }
-  
-    /* Share canvas (hidden) */
-    #shareCanvas{
-      display:none;
-    }
-body:has(#tool-share-block) { flex-wrap: wrap; }
-#tool-share-block { max-width: 560px; margin: 16px auto 24px; padding: 0 14px; text-align: center; font-size: 14px; width: 100%; flex: 0 0 100%; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-#tool-share-block button, #tool-share-block .btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; cursor: pointer; border: 1px solid var(--border, #334155); background: var(--card, #1e293b); color: var(--text, #f1f5f9); font-weight: 500; }
-#tool-share-block #tool-share-toast { display: none; margin-left: 10px; color: var(--muted, #94a3b8); font-size: 13px; }
-
-  </style>
-    <link rel="canonical" href="https://funnyfunny.cloud/tools/hwatu/" />
-    <meta name="description" content="화투 한 장으로 알아보는 오늘의 운세와 행운. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <meta property="og:description" content="화투 한 장으로 알아보는 오늘의 운세와 행운." />
-    <meta name="twitter:description" content="화투 한 장으로 알아보는 오늘의 운세와 행운. 무료로 사용할 수 있습니다. FunnyFunny Cloud에서 제공하는 도구입니다." />
-    <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"화투점 석 장","url":"https://funnyfunny.cloud/tools/hwatu/","description":"뒤집힌 화투에서 석 장을 고르면 아침, 낮, 밤의 하루 이야기가 나와요. 고도리·홍단·삼광 같은 족보도 확인하고, 친구 패와 합쳐 보고, 매일 48장을 모아 보세요.","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"화투점의 달별 뜻은 정해져 있나요?","acceptedAnswer":{"@type":"Answer","text":"지역과 집안마다 조금씩 달라요. 이 앱은 1월 소식, 2월 임, 3월 나들이, 4월 말다툼, 5월 국수, 6월 기쁨, 7월 뜻밖의 복, 8월 달밤, 9월 술, 10월 근심, 11월 돈, 12월 손님으로 전해 오는 풀이를 바탕으로 문장을 새로 썼어요."}},{"@type":"Question","name":"하루에 몇 번 뽑을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"오늘의 패는 하루 석 장이에요. 더 뽑고 싶으면 연습으로 얼마든지 뽑을 수 있지만, 연습 패는 48장 모음에 들어가지 않아요."}},{"@type":"Question","name":"돈을 걸거나 결제하는 기능이 있나요?","acceptedAnswer":{"@type":"Answer","text":"없어요. 패를 뒤집어 이야기를 읽는 놀이예요. 결과는 재미로만 봐 주세요."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
+<style>
+.k h1{margin-bottom:4px}.k .lede{margin-bottom:12px}#table{background:#17684f;color:#fff6de;border:2px solid var(--ink);border-radius:14px;padding:16px 14px}#say{text-align:center;font:400 18px var(--font-play);margin:0 0 10px}
+.hw{display:block;aspect-ratio:229/362;background-size:1200% 400%;border-radius:5px;background-color:#fff}.hw.empty{background:none;border:2px dashed rgba(255,246,222,.65)}
+#slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}.slot{text-align:center}.slot b{font:400 16px var(--font-play)}.flip{animation:fl .4s ease-out}@keyframes fl{from{transform:rotateY(90deg) scale(1.15)}}
+#fan{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 0;margin:16px 0 4px}.bk{appearance:none;aspect-ratio:229/362;min-width:44px;min-height:66px;margin:0 -3px;padding:0;border:2px solid #fff6de;border-radius:6px;background:#d8261c repeating-linear-gradient(45deg,transparent 0 7px,rgba(0,0,0,.14) 7px 9px);cursor:pointer;transform:rotate(calc(var(--i)*2.4deg)) translateY(calc(var(--i)*var(--i)*1.3px));transition:transform .18s}.bk:hover{transform:translateY(-8px)}.bk:focus-visible{outline:3px solid var(--sun);outline-offset:2px;z-index:1}.bk.gone{opacity:0;pointer-events:none}
+#story{margin-top:14px;border-top:2px solid rgba(255,246,222,.4);padding-top:14px}#story h2{font-size:30px;text-align:center;outline:0;color:var(--sun)}#story p{margin:0 0 10px}#story b,.jok b{display:block;font:400 18px var(--font-play)}.jok{background:var(--paper);color:var(--ink);border-radius:9px;padding:9px 13px}
+#fr .jok{background:var(--sun)}.six{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}#dex{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}#dex .empty{border:1.5px dashed rgba(14,34,48,.45)}
+@media(min-width:820px){#fan{padding:0 20px 14px}.bk{margin:0 4px}}
+</style>
 </head>
-
 <body>
 <!-- ff-ticket-chrome -->
 <div class="ff-awning" data-ff-ticket-chrome="1"></div>
@@ -315,647 +35,97 @@ body:has(#tool-share-block) { flex-wrap: wrap; }
   <div class="ff-links">
     <a href="https://funnyfunny.cloud/calculators/">계산기</a>
     <a href="https://funnyfunny.cloud/tests/">테스트</a>
-    <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a>
+    <a href="https://funnyfunny.cloud/games/">놀이</a>
     <a href="https://funnyfunny.cloud/">홈</a>
   </div>
 </div>
-
-<header>
-  <h1>화투로 보는 오늘의 운세</h1>
-  <p>화투 한 장으로 매일을 열어보는 마법 같은 순간.<br/>나만의 운세를 확인하고 공유해보세요.</p>
-  <div style="margin-top:12px;">
-    <a href="./en.html" style="color:#fff; text-decoration:none; opacity:0.9; font-size:13px;">🇺🇸 English</a>
-  </div>
-</header>
-
-<main>
-  <div class="row">
-    <!-- Main: Card -->
-    <section class="panel main-card-section">
-      <div class="stage">
-        <div class="flip" id="flip">
-          <div class="flip-inner">
-            <div class="face back">
-              <div class="mark">🎴</div>
-              <div class="txt">오늘의 화투 1장</div>
-              <div style="font-size:13px;opacity:.85;">클릭해서 뒤집기</div>
-            </div>
-            <div class="face front">
-              <img id="cardImg" alt="화투 카드" />
-              <div class="fallback" id="fallback" style="display:none;">
-                <div style="font-size:18px;font-weight:900;">이미지 로드 실패</div>
-                <div style="margin-top:8px;color:var(--muted);line-height:1.45;">
-                  <div>경로: <code id="imgPath"></code></div>
-                  <div style="margin-top:6px;">assets/cards/1-1.png ~ 12-4.png 형식으로 맞춰주세요</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="badges" id="badges" style="display:none;"></div>
-
-          <div class="result-title" id="resultTitle">오늘의 화투를 뽑아보세요</div>
-          <div class="result-sub" id="resultText">보통</div>
-
-      <div class="actions">
-        <button id="drawBtn">오늘 운세 뽑기</button>
-        <button class="secondary" id="copyBtn" disabled>결과 복사</button>
-        <button class="secondary" id="shareImageBtn" disabled>이미지로 공유</button>
-      </div>
-
-      <p class="hint">
-        • 언제든지 뽑을 수 있습니다. 랜덤으로 나오므로 사람마다 다른 결과가 나옵니다.
-      </p>
-      
-      <hr style="border:none;border-top:1px solid var(--line); margin:24px 0;" />
-      
-      <div class="badge">🕘 최근 7일 기록</div>
-      <div class="history" id="history"></div>
-    </section>
-
-    <!-- Other Services -->
-    <aside class="panel" style="max-width:400px; margin:20px auto 0;">
-      <div class="actions" style="margin-top:0;">
-        <a href="https://funnyfunny.cloud" target="_blank" rel="noopener" style="text-decoration:none; flex:1;">
-          <button class="secondary" type="button" style="width:100%;">✨ 다른 서비스 보기</button>
-        </a>
-      </div>
-    </aside>
-  </div>
+<main class="k">
+<h1>화투점 석 장</h1><p class="lede">마음 가는 패 석 장을 뒤집으면 오늘 하루 이야기가 돼요.</p>
+<div class="cols"><div><div id="table"><p id="say" role="status"></p><div id="slots"></div><div id="deal"><div id="fan"></div></div><div id="story" hidden></div></div></div>
+<div class="stack"><div id="after" hidden><div class="row"><button type="button" class="btn main" id="send">친구 패와 합쳐 보기</button><button type="button" class="btn" id="save">그림 저장</button><button type="button" class="btn" id="again">연습 삼아 더 뽑기</button><button type="button" class="btn" id="mine" hidden>오늘 패로 돌아가기</button></div><p id="toast" class="toast" role="status"></p></div><div id="fr" class="panel" hidden></div>
+<div class="panel"><h2>모은 패 <span id="cnt"></span></h2><p>하루 석 장씩 모여요. 48장을 다 채워 보세요.</p><div id="dex"></div></div></div></div>
+<aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="7300458753" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+<section><h2>화투 열두 달의 뜻</h2><div class="scroll"><table><thead><tr><th scope="col">달</th><th scope="col">그림</th><th scope="col">전해 오는 풀이</th></tr></thead><tbody><tr><th scope="row">1월</th><td>송학</td><td>소식</td></tr><tr><th scope="row">2월</th><td>매조</td><td>임</td></tr><tr><th scope="row">3월</th><td>벚꽃</td><td>나들이</td></tr><tr><th scope="row">4월</th><td>흑싸리</td><td>말다툼</td></tr><tr><th scope="row">5월</th><td>난초</td><td>국수</td></tr><tr><th scope="row">6월</th><td>모란</td><td>기쁨</td></tr><tr><th scope="row">7월</th><td>홍싸리</td><td>뜻밖의 복</td></tr><tr><th scope="row">8월</th><td>공산</td><td>달밤</td></tr><tr><th scope="row">9월</th><td>국화</td><td>술</td></tr><tr><th scope="row">10월</th><td>단풍</td><td>근심</td></tr><tr><th scope="row">11월</th><td>오동</td><td>돈</td></tr><tr><th scope="row">12월</th><td>비</td><td>손님</td></tr></tbody></table></div><p class="hint">10월 단풍이 근심이라고 나쁜 하루라는 뜻은 아니에요. 옛사람들이 심심풀이로 붙인 말입니다.</p></section>
+<section><h2>이어서 해 보세요</h2><ul class="next"><li><a href="/tools/solhwatu/"><strong>화투 솔리테어</strong>이번엔 뜻 말고 머리를 써서 화투를 치워 보세요.</a></li><li><a href="/tools/tarot-single/"><strong>타로 한 장</strong>화투 다음은 타로예요. 카드 한 장을 뒤집어요.</a></li><li><a href="/tools/fortune/"><strong>운세일보 호외</strong>이름을 넣으면 내 소식이 신문 1면에 실려요.</a></li></ul></section>
+<section class="faq"><h2>자주 묻는 질문</h2><details><summary>화투점의 달별 뜻은 정해져 있나요?</summary><p>지역과 집안마다 조금씩 달라요. 이 앱은 1월 소식, 2월 임, 3월 나들이, 4월 말다툼, 5월 국수, 6월 기쁨, 7월 뜻밖의 복, 8월 달밤, 9월 술, 10월 근심, 11월 돈, 12월 손님으로 전해 오는 풀이를 바탕으로 문장을 새로 썼어요.</p></details><details><summary>하루에 몇 번 뽑을 수 있나요?</summary><p>오늘의 패는 하루 석 장이에요. 더 뽑고 싶으면 연습으로 얼마든지 뽑을 수 있지만, 연습 패는 48장 모음에 들어가지 않아요.</p></details><details><summary>돈을 걸거나 결제하는 기능이 있나요?</summary><p>없어요. 패를 뒤집어 이야기를 읽는 놀이예요. 결과는 재미로만 봐 주세요.</p></details></section>
 </main>
-
-<footer>
-  <div>© funnyfunny.cloud · <a href="https://funnyfunny.cloud" target="_blank" rel="noopener">funnyfunny.cloud</a></div>
-</footer>
-
-<ins class="adsbygoogle"
-     style="display:block; text-align:center; margin:20px auto; max-width:900px;"
-     data-ad-client="ca-pub-1204894220949193"
-     data-ad-slot="5145068706"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
-<script>
-/* =========================
-   1) 화투 카드 데이터
-   - 이미지 파일명: ./assets/hwatu/01.png ~ 48.png
-   - 이미 네가 가진 이미지가 있다 했으니, 파일명만 맞추면 바로 뜸
-========================= */
-function pad2(n){ return String(n).padStart(2,'0'); }
-
-// 12개월 x 4장 = 48장 (단순 인덱스)
-// 실제 세부 카드(광/띠/피/특수)는 tags로만 구분해도 충분히 재미가 남
-const months = [
-  {m:1,  name:'1월(송학)',  theme:'시작'},
-  {m:2,  name:'2월(매화)',  theme:'관계'},
-  {m:3,  name:'3월(벚꽃)',  theme:'기회'},
-  {m:4,  name:'4월(등나무)',theme:'정리'},
-  {m:5,  name:'5월(창포)',  theme:'승부'},
-  {m:6,  name:'6월(모란)',  theme:'풍요'},
-  {m:7,  name:'7월(싸리)',  theme:'회복'},
-  {m:8,  name:'8월(공산)',  theme:'집중'},
-  {m:9,  name:'9월(국화)',  theme:'완성'},
-  {m:10, name:'10월(단풍)', theme:'전환'},
-  {m:11, name:'11월(오동)', theme:'확장'},
-  {m:12, name:'12월(비)',   theme:'마무리'}
-];
-
-// 카드 등급 분류 (게임 스타일)
-const typeByIndex = (iInMonth) => {
-  // 0..3
-  // 0: 전설 (기존 광), 1: 유니크 (기존 띠), 2: 레어 (기존 피), 3: 레어/특별 (랜덤)
-  if(iInMonth === 0) return 'legendary';  // 기존 gwang - 최고 등급
-  if(iInMonth === 1) return 'unique';     // 기존 tti
-  if(iInMonth === 2) return 'rare';       // 기존 pi
-  return Math.random() < 0.25 ? 'special' : 'rare';
-};
-
-const cards = Array.from({length:48}, (_,idx)=>{
-  const monthIndex = Math.floor(idx/4); // 0..11
-  const inMonth = idx % 4; // 0..3
-  const t = typeByIndex(inMonth);
-  const m = months[monthIndex];
-  const id = idx+1;
-  // 파일명 형식: {월}-{카드번호}.png (예: 1-1.png, 12-4.png)
-  const month = monthIndex + 1;
-  const cardInMonth = inMonth + 1;
-  return {
-    id,
-    month: m.m,
-    monthName: m.name,
-    theme: m.theme,
-    type: t,
-    tags: [t, m.theme],
-    img: `./assets/cards/${month}-${cardInMonth}.png`
-  };
-});
-
-/* =========================
-   2) 데일리 드로우(하루 1회 고정)
-   - 날짜 + 브라우저 정보 기반 seed
-========================= */
-function hashString(str){
-  let h = 2166136261;
-  for(let i=0;i<str.length;i++){
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
+<script type="module">import * as K from "/assets/kit/kit.js?v=8a978e3a";
+const H = (function helpers(K) {
+  const { el, today, toast } = K;
+  /** 같은 씨앗이면 언제나 같은 순서 */
+  function rng(seed) { let h = 2166136261; for (const c of String(seed)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } let a = h >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const shuffle = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)];
+  const dayNo = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const back = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return today(d); };
+  /** 날마다 하나씩, 목록이 다 돌 때까지 겹치지 않게 */
+  const daily = (list, seed, no = dayNo()) => { const n = list.length, r = Math.floor(no / n); return list[shuffle([...list.keys()], rng(seed + ":" + r))[no % n]]; };
+  /** 한번 커진 자리는 줄이지 않는다. 아래 광고가 누르던 자리로 올라오지 않게 */
+  const held = new Map(); function hold(e) { e.style.alignContent = "start"; const w = innerWidth; let o = held.get(e); if (!o) { held.set(e, o = { w, h: 0 }); new ResizeObserver(() => hold(e)).observe(e); } if (o.w !== w) { o.w = w; o.h = 0; e.style.minHeight = ""; } const h = e.offsetHeight; if (h > o.h) { o.h = h; e.style.minHeight = h + "px"; } }
+  const hash = () => new URLSearchParams(location.hash.slice(1));
+  const link = (o) => location.origin + location.pathname + "#" + new URLSearchParams(o);
+  const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
+  /** 줄바꿈하며 쓰기. 쓴 줄 수만큼 내려간 y 를 돌려준다 */
+  function text(g, s, x, y, w, px, { font = "Gowun Dodum", lh = 1.45, color = "#0e2230", align = "left", max = 9, bold = "400" } = {}) {
+    g.font = `${bold} ${px}px "${font}", sans-serif`; g.fillStyle = color; g.textAlign = align; g.textBaseline = "alphabetic"; const lines = []; let cur = "";
+    for (const word of String(s).split(/(\s+|\n)/)) { if (word === "\n") { lines.push(cur); cur = ""; continue; } if (g.measureText(cur + word).width <= w) { cur += word; continue; } if (cur.trim()) lines.push(cur); cur = word.trimStart(); while (g.measureText(cur).width > w) { let n = cur.length; while (n > 1 && g.measureText(cur.slice(0, n)).width > w) n--; lines.push(cur.slice(0, n)); cur = cur.slice(n); } }
+    if (cur.trim()) lines.push(cur); lines.slice(0, max).forEach((l) => { y += px * lh; g.fillText(l.trim(), x, y - px * (lh - 1) * .5); }); return y;
   }
-  return h >>> 0;
-}
-function mulberry32(a){
-  return function(){
-    let t = a += 0x6D2B79F5;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  /** 그림 한 장 만들기. 휴대폰은 공유 창, 컴퓨터는 저장 */
+  async function poster(name, draw, w = 1080, h = 1350, extra = "") {
+    const chars = [...new Set(document.querySelector("main").textContent + extra)].join("");
+    await Promise.all(["Black Han Sans", "Jua", "Gowun Dodum"].map((f) => document.fonts.load(`40px "${f}"`, chars))).catch(() => {});
+    const c = el("canvas", { width: w, height: h }), g = c.getContext("2d"); await draw(g, w, h); if (window.__poster) return window.__poster(c);
+    const b = await new Promise((r) => c.toBlob(r, "image/png")); if (!b) return toast("그림을 만들지 못했어요."); const f = new File([b], `${name}.png`, { type: "image/png" });
+    if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    const a = el("a", { href: URL.createObjectURL(b), download: f.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast("그림을 저장했어요.");
   }
-}
-function todayKey(){
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,'0');
-  const day = String(d.getDate()).padStart(2,'0');
-  return `${y}-${m}-${day}`;
-}
-
-// 사용자별 고유 ID 생성 (한 번 생성되면 계속 유지)
-function getUserId(){
-  const STORAGE_KEY = 'hwatu.userId';
-  try {
-    let userId = localStorage.getItem(STORAGE_KEY);
-    if(!userId){
-      // crypto.randomUUID가 있으면 사용, 없으면 랜덤 생성
-      if(crypto.randomUUID){
-        userId = crypto.randomUUID();
-      } else {
-        const bytes = new Uint8Array(16);
-        crypto.getRandomValues(bytes);
-        userId = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
-      }
-      localStorage.setItem(STORAGE_KEY, userId);
-    }
-    return userId;
-  } catch(e){
-    // localStorage 실패 시 임시 ID 생성
-    return 'temp-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  let ac; const snd = { on: K.store.get("ff-play-mute", 0) != 1,
+    tone(f, d = .3, v = .15, type = "sine", to = f, at = 0) { if (!snd.on) return; try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); } catch {} },
+    button(b) { const p = () => { b.textContent = snd.on ? "소리 켜짐" : "소리 꺼짐"; b.setAttribute("aria-pressed", String(snd.on)); }; p(); b.addEventListener("click", () => { snd.on = !snd.on; K.store.set("ff-play-mute", snd.on ? 0 : 1); p(); }); } };
+  return { rng, shuffle, pick, dayNo, back, daily, hold, hash, link, josa, text, poster, snd };
+})(K);
+(function app(K, H, D) {
+  const { $, el, share, store, today, calm } = K, WHEN = ["아침", "낮", "밤"], NAME = { 광: "광", 열: "열끗", 띠: "띠", 피: "피", 쌍: "쌍피" }, TONE = { 광: "광이라 크게 와요.", 열: "열끗이라 빠르게 움직여요.", 띠: "띠라서 다음 일로 이어져요.", 피: "피라서 소소하게 와요.", 쌍: "쌍피라서 두 번 와요." };
+  const mon = (id) => Math.ceil(id / 4), no = (id) => (id - 1) % 4 + 1, kind = (id) => D.KIND[mon(id)][no(id) - 1], label = (id) => `${mon(id)}월 ${D.M[mon(id) - 1][0]} ${NAME[kind(id)]}`;
+  const bg = (id) => `background-image:url(${D.sheet});background-position:${(mon(id) - 1) / 11 * 100}% ${(no(id) - 1) / 3 * 100}%`, pic = (id, cls = "") => el("span", { class: "hw " + cls, style: undefined, role: "img", "aria-label": label(id) });
+  const card = (id, cls) => { const e = pic(id, cls); e.style.cssText = bg(id); return e; };
+  // 옛 앱의 기록(hwatu.history: 최근 7장)도 모은 패에 넣는다
+  const old = store.get("hwatu.history", []) || [], sv = Object.assign({ got: [], days: {} }, store.get("hwatu.cards", {}));
+  sv.got = [...new Set([...sv.got, ...(Array.isArray(old) ? old : []).map((x) => +x?.id).filter((n) => n >= 1 && n <= 48)])];
+  const mk = (l) => (l || "").split(",").map(Number).filter((n) => n >= 1 && n <= 48), friend = (() => { const f = [...new Set(mk(H.hash().get("c")))].slice(0, 3); return f.length === 3 ? f : null; })();
+  // 족보
+  const id = (m, n) => (m - 1) * 4 + n, SET = [["고도리", [id(2, 1), id(4, 1), id(8, 2)], "새 다섯 마리가 다 모였어요. 여기저기서 반가운 소리가 들려요."], ["홍단", [id(1, 2), id(2, 2), id(3, 2)], "붉은 띠 석 장이에요. 시작한 일에 도장이 쾅 찍혀요."], ["청단", [id(6, 2), id(9, 2), id(10, 2)], "푸른 띠 석 장이에요. 머리가 맑고 말이 술술 나와요."], ["초단", [id(4, 2), id(5, 2), id(7, 2)], "풀 띠 석 장이에요. 꾸준히 한 일이 눈에 보여요."]];
+  function jokbo(ids) {
+    const out = [], g = ids.filter((i) => kind(i) === "광"); if (g.length === 5) out.push(["오광", "광 다섯이 다 모였어요. 이 화면은 꼭 찍어 두세요."]); else if (g.length === 4) out.push(["사광", "광이 넉 장이에요. 어디 가서 자랑해도 됩니다."]); else if (g.length === 3) out.push(g.includes(id(12, 1)) ? ["비삼광", "비 광이 낀 삼광이에요. 우산 속에서도 빛나요."] : ["삼광", "광이 석 장! 오늘은 어깨를 펴고 다니세요."]); else if (g.length === 2) out.push(["광 두 장", "번쩍이는 일이 두 번 있어요."]);
+    for (const [n, l, t] of SET) { const k = l.filter((i) => ids.includes(i)).length; if (k === 3) out.push([n, t]); else if (k === 2) out.push([`${n} 두 장`, "한 장이 모자라 더 두근거리는 패예요."]); }
+    const c = {}; ids.forEach((i) => { c[mon(i)] = (c[mon(i)] || 0) + 1; }); for (const [m, n] of Object.entries(c)) if (n > 1) out.push([n === 4 ? `${m}월 총통` : n === 3 ? `${m}월 흔들기` : `${m}월 한 쌍`, `‘${D.M[m - 1][1]}’의 뜻이 ${n === 2 ? "두 배" : n === 3 ? "세 배" : "네 배"}로 진해져요.`]);
+    return out;
   }
-}
-
-// 하루 뽑기 횟수 관리
-function getDrawCount(){
-  const key = todayKey();
-  const saved = JSON.parse(localStorage.getItem('hwatu.drawCount') || 'null');
-  if(saved && saved.key === key){
-    return saved.count || 0;
+  let picked = [], deck = [], practice = false;
+  function deal() { picked = []; deck = H.shuffle(Array.from({ length: 48 }, (_, i) => i + 1)); const fan = $("#fan"); $("#story").hidden = true; $("#after").hidden = true; $("#deal").hidden = false; slots(); say();
+    fan.replaceChildren(...deck.slice(0, 21).map((c, i) => { const b = el("button", { type: "button", class: "bk", "aria-label": `뒤집힌 패 ${i + 1}`, onclick: () => choose(b, c) }); b.style.setProperty("--i", i % 7 - 3); return b; })); H.hold($(".cols")); }
+  const say = () => { $("#say").textContent = picked.length < 3 ? `${WHEN[picked.length]} 패를 고르세요. ${3 - picked.length}장 남았어요.` : "세 장이 다 나왔어요."; };
+  function slots() { $("#slots").replaceChildren(...WHEN.map((w, i) => el("div", { class: "slot" }, picked[i] ? card(picked[i], i === picked.length - 1 && !calm ? "flip" : "") : el("span", { class: "hw empty" }), el("b", {}, w)))); }
+  function choose(b, c) { if (picked.length >= 3 || b.classList.contains("gone")) return; b.classList.add("gone"); b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; picked.push(c); H.snd.tone(420, .07, .18, "square", 120); slots(); say(); if (picked.length === 3) setTimeout(() => { if (!practice) { sv.days[today()] = picked; sv.got = [...new Set([...sv.got, ...picked])]; for (const k of Object.keys(sv.days).sort().slice(0, -60)) delete sv.days[k]; store.set("hwatu.cards", sv); } story(true); }, calm ? 50 : 700); }
+  function story(focus) {
+    $("#deal").hidden = true; slots(); say(); const j = jokbo(picked), last = D.M[mon(picked[2]) - 1], words = picked.map((c) => D.M[mon(c) - 1][1]);
+    $("#say").textContent = practice ? "연습으로 뽑은 패예요. 모음에는 들어가지 않아요." : "오늘 뽑은 패예요. 내일 새로 석 장을 뽑아요.";
+    $("#story").replaceChildren(el("h2", { id: "sh", tabindex: "-1" }, words.join(", ")), ...picked.map((c, i) => el("p", {}, el("b", {}, `${WHEN[i]}, ${label(c)}`), `${D.M[mon(c) - 1][2 + i]} ${TONE[kind(c)]}`)), ...(j.length ? j.map(([n, t]) => el("p", { class: "jok" }, el("b", {}, n), t)) : [el("p", { class: "jok" }, el("b", {}, "족보 없음"), "서로 다른 석 장이라 하루가 심심할 틈이 없어요.")]));
+    $("#story").hidden = false; $("#after").hidden = false; $("#again").textContent = practice ? "연습으로 또 뽑기" : "연습 삼아 더 뽑기"; $("#mine").hidden = !practice || !sv.days[today()]; H.hold($(".cols")); dex(); if (friend) meet(); H.hold($(".cols")); if (focus) $("#sh").focus({ preventScroll: true });
   }
-  return 0;
-}
-
-function incrementDrawCount(){
-  const key = todayKey();
-  const count = getDrawCount() + 1;
-  localStorage.setItem('hwatu.drawCount', JSON.stringify({key, count}));
-  return count;
-}
-
-function canDraw(){
-  // 제한 없음 - 항상 뽑을 수 있음
-  return true;
-}
-
-function dailyPick(){
-  // 매번 랜덤하게 다른 카드 선택 (사용자마다, 뽑을 때마다 다름)
-  // 타임스탬프 + 사용자 ID + 랜덤 값을 조합해서 완전히 랜덤하게
-  const userId = getUserId();
-  const timestamp = Date.now();
-  const random = Math.random().toString(36);
-  const seed = hashString(userId + timestamp + random);
-  const rng = mulberry32(seed);
-  return cards[Math.floor(rng()*cards.length)];
-}
-
-/* =========================
-   3) 운세 문구 생성(태그 기반)
-========================= */
-const fortuneBase = {
-  legendary: [  // 기존 unique (광) - 최고 등급
-    "오늘은 완벽한 날이에요! 하고 싶은 일을 모두 시작해보세요.",
-    "큰 기회가 찾아오는 특별한 날입니다. 용기를 내서 도전해보세요.",
-    "모든 것이 순조롭게 흘러가는 날이에요. 중요한 결정도 오늘 하면 좋아요."
-  ],
-  unique: [    // 기존 rare (띠)
-    "오늘은 중심을 잡으면 좋은 결과가 따라옵니다.",
-    "주도권을 잡는 쪽이 유리한 날이에요. 적극적으로 나서보세요.",
-    "협력과 소통에서 좋은 기회가 찾아옵니다."
-  ],
-  rare: [      // 기존 common (피)
-    "오늘은 차근차근 진행하면 좋은 결과가 나올 거예요.",
-    "작은 노력이 큰 성과로 이어지는 날입니다.",
-    "안정적인 흐름 속에서 기회를 발견할 수 있어요."
-  ],
-  special: [
-    "예상 밖의 좋은 기회가 들어올 수 있어요. 눈을 크게 뜨고 기다려보세요.",
-    "한 번의 선택이 모든 것을 바꿀 수 있는 특별한 날입니다.",
-    "새로운 기회가 찾아오는 날이에요. 준비된 자에게 행운이 따릅니다."
-  ]
-};
-
-const themeHint = {
-  시작: "새로 시작하기 좋은 타이밍.",
-  관계: "사람에서 운이 트이는 흐름.",
-  기회: "작은 기회를 크게 만들 수 있어요.",
-  정리: "비우면 다음이 들어옵니다.",
-  승부: "밀어붙일 건 밀어붙이기.",
-  풍요: "여유가 생기면 나눔도 좋아요.",
-  회복: "컨디션 회복이 최우선.",
-  집중: "한 가지에 몰입하면 성과가 납니다.",
-  완성: "마무리하면 평가가 좋아져요.",
-  전환: "루틴을 바꾸면 기회가 열립니다.",
-  확장: "스케일을 키우기 좋은 날.",
-  마무리: "마지막 점검이 실수를 막아요."
-};
-
-function pickOne(arr, rng){
-  return arr[Math.floor(rng()*arr.length)];
-}
-
-function makeFortune(card, isPractice=false){
-  // 매번 랜덤하게 운세 생성 (카드 ID + 타임스탬프 + 랜덤)
-  const randomSeed = String(Math.random()) + Date.now() + card.id;
-  const seed = hashString(randomSeed);
-  const rng = mulberry32(seed);
-
-  const line1 = pickOne(fortuneBase[card.type] || fortuneBase.rare, rng);
-  const line2 = themeHint[card.theme] || "오늘 흐름을 가볍게 읽어보세요.";
-
-  // 점수 감각(재미용) - 다양한 분포로 조정 (60점대부터 100점까지)
-  const scoreBase = {legendary: 85, unique: 78, special: 75, rare: 72};
-  // 기본 점수에 -5부터 +15까지 랜덤 변동 (60점대~100점 가능)
-  const variance = Math.floor(rng() * 21) - 5; // -5 ~ +15
-  const score = Math.max(60, Math.min(100, (scoreBase[card.type]||70) + variance));
-
-  // 행동 추천(짧게)
-  const actions = [
-    "결정해야 할 건 1개만 먼저.",
-    "오늘은 ‘빨리’보다 ‘정확히’.",
-    "대화 하나만 더 해보기.",
-    "30분만 몰입하고 끊기.",
-    "미루던 것 1개 정리하기."
-  ];
-  const action = pickOne(actions, rng);
-
-  return { line1, line2, score, action };
-}
-
-/* =========================
-   4) 기록(최근 7일)
-========================= */
-function loadHistory(){
-  return JSON.parse(localStorage.getItem('hwatu.history')||'[]');
-}
-function saveHistory(list){
-  localStorage.setItem('hwatu.history', JSON.stringify(list.slice(-7)));
-}
-function renderHistory(){
-  const wrap = document.getElementById('history');
-  const list = loadHistory().slice().reverse();
-  wrap.innerHTML = '';
-  if(list.length === 0){
-    wrap.innerHTML = `<div class="hint">아직 기록이 없어요. 오늘 한 장 뽑아보세요.</div>`;
-    return;
-  }
-  list.forEach(item=>{
-    const div = document.createElement('div');
-    div.className = 'h-item';
-    div.innerHTML = `
-      <div class="left">
-        <div class="date">${item.key}</div>
-        <div class="name">${item.name}</div>
-      </div>
-      <div class="tag">${item.type.toUpperCase()} · ${item.theme}</div>
-    `;
-    wrap.appendChild(div);
-  });
-}
-
-/* =========================
-   5) UI 바인딩
-========================= */
-const flip = document.getElementById('flip');
-const cardImg = document.getElementById('cardImg');
-const fallback = document.getElementById('fallback');
-const imgPath = document.getElementById('imgPath');
-const badges = document.getElementById('badges');
-const resultTitle = document.getElementById('resultTitle');
-const resultText = document.getElementById('resultText');
-const drawBtn = document.getElementById('drawBtn');
-const copyBtn = document.getElementById('copyBtn');
-const shareImageBtn = document.getElementById('shareImageBtn');
-
-let current = null;
-let currentFortune = null;
-
-function setBadges(card){
-  const typeLabel = ({legendary:'전설', unique:'유니크', rare:'레어', special:'특별'})[card.type] || '레어';
-  badges.innerHTML = `
-    <span class="badge">📅 ${card.monthName}</span>
-    <span class="badge">🏷️ ${typeLabel}</span>
-    <span class="badge">🧭 ${card.theme}</span>
-  `;
-  badges.style.display = 'flex'; // 배지 표시
-}
-
-function showCard(card){
-  current = card;
-  // 배지는 결과가 나올 때만 표시 (updateResult에서 처리)
-
-  // 이미지 로드
-  cardImg.src = card.img;
-  imgPath.textContent = card.img;
-
-  cardImg.onload = () => {
-    fallback.style.display = 'none';
-    cardImg.style.display = 'block';
-  };
-  cardImg.onerror = () => {
-    cardImg.style.display = 'none';
-    fallback.style.display = 'block';
-  };
-}
-
-function updateResult(card, fortune, isPractice){
-  const mode = isPractice ? "연습 결과" : "오늘의 결과";
-  resultTitle.textContent = `${mode} · 운세 점수 ${fortune.score}점`;
-  resultText.innerHTML = `
-    ${fortune.line1}<br/>
-    <small>${fortune.line2}</small><br/>
-    <small>오늘의 제안: <b>${fortune.action}</b></small>
-  `;
-  // 배지 표시 (결과가 나올 때만)
-  setBadges(card);
-  
-  // 복사/공유 버튼은 항상 활성화 (뽑기 횟수와 무관)
-  copyBtn.disabled = false;
-  shareImageBtn.disabled = false;
-}
-
-function updateDrawCount(){
-  // 뽑기 버튼은 항상 활성화 (제한 없음)
-  drawBtn.disabled = false;
-  drawBtn.textContent = '오늘 운세 뽑기';
-  
-  // 복사/공유 버튼은 항상 활성화 (결과가 있으면)
-  if(current && currentFortune){
-    copyBtn.disabled = false;
-    shareImageBtn.disabled = false;
-  }
-}
-
-function showAd(){
-  // 광고 슬롯이 있으면 다시 로드
-  const adSlot = document.querySelector('.adsbygoogle');
-  if(adSlot && window.adsbygoogle){
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch(e){
-      console.log('Ad reload:', e);
-    }
-  }
-}
-
-function doDailyDraw(){
-  const card = dailyPick();
-  showCard(card);
-  const f = makeFortune(card, false);
-  currentFortune = f;
-
-  // flip
-  flip.classList.add('is-flipped');
-  updateResult(card, f, false);
-
-  // 뽑기 버튼 상태 업데이트
-  updateDrawCount();
-
-  // 광고 표시
-  setTimeout(() => {
-    showAd();
-  }, 500);
-
-  // 기록 저장 (오늘 날짜 기준으로 저장, 같은 카드 중복 저장 방지)
-  const key = todayKey();
-  const hist = loadHistory();
-  // 같은 날짜에 같은 카드는 중복 저장하지 않음 (같은 카드 여러 번 뽑은 경우)
-  const todaySame = hist.filter(x => x.key === key && x.id === card.id);
-  if(todaySame.length === 0){
-    hist.push({key, name: card.monthName, type: card.type, theme: card.theme, id: card.id});
-    saveHistory(hist);
-    renderHistory();
-  }
-}
-
-
-function copyResult(){
-  if(!current || !currentFortune) return;
-  const typeLabel = ({legendary:'전설', unique:'유니크', rare:'레어', special:'특별'})[current.type] || '레어';
-  const text =
-`🎴 화투 운세: ${current.monthName} (${typeLabel}/${current.theme})
-점수: ${currentFortune.score}점
-한줄: ${currentFortune.line1}
-제안: ${currentFortune.action}
-
-https://hwatu.funnyfunny.cloud
-#화투운세 #funnyfunny #HwatuFortune`;
-
-  navigator.clipboard.writeText(text)
-    .then(()=> alert('결과가 복사됐어요! X에 붙여넣기 하면 됩니다.'))
-    .catch(()=> alert('복사 실패… 브라우저 권한을 확인해 주세요.'));
-}
-
-async function shareImage(){
-  if(!current || !currentFortune) return;
-  
-  try {
-    // Canvas 생성
-    const canvas = document.createElement('canvas');
-    canvas.width = 1200;
-    canvas.height = 900;
-    const ctx = canvas.getContext('2d');
-    
-    // 배경 그라데이션
-    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    gradient.addColorStop(0, '#0b1220');
-    gradient.addColorStop(0.5, '#111827');
-    gradient.addColorStop(1, '#0b1220');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
-    // 화투 카드 이미지 로드 및 그리기
-    const cardImgLoaded = await new Promise((resolve) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = current.img;
-    });
-    
-    // 카드 이미지 그리기 (왼쪽 상단)
-    if(cardImgLoaded){
-      const cardSize = 200;
-      const cardX = 100;
-      const cardY = 100;
-      const cardHeight = cardSize * 1.38;
-      const radius = 8;
-      
-      // 카드 배경 (흰색 둥근 모서리 효과)
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      const bgX = cardX - 8;
-      const bgY = cardY - 8;
-      const bgW = cardSize + 16;
-      const bgH = cardHeight + 16;
-      // 둥근 사각형 그리기
-      ctx.moveTo(bgX + radius, bgY);
-      ctx.lineTo(bgX + bgW - radius, bgY);
-      ctx.quadraticCurveTo(bgX + bgW, bgY, bgX + bgW, bgY + radius);
-      ctx.lineTo(bgX + bgW, bgY + bgH - radius);
-      ctx.quadraticCurveTo(bgX + bgW, bgY + bgH, bgX + bgW - radius, bgY + bgH);
-      ctx.lineTo(bgX + radius, bgY + bgH);
-      ctx.quadraticCurveTo(bgX, bgY + bgH, bgX, bgY + bgH - radius);
-      ctx.lineTo(bgX, bgY + radius);
-      ctx.quadraticCurveTo(bgX, bgY, bgX + radius, bgY);
-      ctx.closePath();
-      ctx.fill();
-      
-      // 카드 이미지 (둥근 모서리)
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(cardX + radius, cardY);
-      ctx.lineTo(cardX + cardSize - radius, cardY);
-      ctx.quadraticCurveTo(cardX + cardSize, cardY, cardX + cardSize, cardY + radius);
-      ctx.lineTo(cardX + cardSize, cardY + cardHeight - radius);
-      ctx.quadraticCurveTo(cardX + cardSize, cardY + cardHeight, cardX + cardSize - radius, cardY + cardHeight);
-      ctx.lineTo(cardX + radius, cardY + cardHeight);
-      ctx.quadraticCurveTo(cardX, cardY + cardHeight, cardX, cardY + cardHeight - radius);
-      ctx.lineTo(cardX, cardY + radius);
-      ctx.quadraticCurveTo(cardX, cardY, cardX + radius, cardY);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(cardImgLoaded, cardX, cardY, cardSize, cardHeight);
-      ctx.restore();
-    }
-    
-    // 제목 (카드가 있으면 오른쪽으로, 없으면 중앙)
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = cardImgLoaded ? 'left' : 'center';
-    ctx.font = 'bold 64px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    const titleX = cardImgLoaded ? 340 : canvas.width / 2;
-    ctx.fillText('🎴 화투 운세', titleX, 140);
-    
-    // 카드 정보
-    const typeLabel = ({legendary:'전설', unique:'유니크', rare:'레어', special:'특별'})[current.type] || '레어';
-    ctx.font = '36px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    ctx.fillText(`${current.monthName} · ${typeLabel} · ${current.theme}`, titleX, 200);
-    
-    // 점수
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 48px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    ctx.fillText(`운세 점수 ${currentFortune.score}점`, titleX, 270);
-    
-    // 운세 내용 (카드 아래쪽 중앙)
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.font = '42px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    
-    // 한줄 운세
-    const line1Y = cardImgLoaded ? 420 : 400;
-    ctx.fillText(currentFortune.line1, canvas.width / 2, line1Y);
-    
-    // 테마 힌트
-    ctx.fillStyle = '#d1d5db';
-    ctx.font = '32px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    const line2Y = line1Y + 60;
-    ctx.fillText(currentFortune.line2 || '', canvas.width / 2, line2Y);
-    
-    // 오늘의 제안
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '36px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    const actionY = line2Y + 100;
-    ctx.fillText(`오늘의 제안: ${currentFortune.action}`, canvas.width / 2, actionY);
-    
-    // 도메인
-    ctx.fillStyle = '#9ca3af';
-    ctx.font = '28px system-ui, -apple-system, "Noto Sans KR", sans-serif';
-    ctx.fillText('hwatu.funnyfunny.cloud', canvas.width / 2, canvas.height - 60);
-    
-    // Canvas를 Blob으로 변환
-    canvas.toBlob(async (blob) => {
-      if(!blob) {
-        alert('이미지 생성 실패');
-        return;
-      }
-      
-      // Web Share API 지원 확인
-      if(navigator.share && navigator.canShare && navigator.canShare({files: [new File([blob], 'hwatu-fortune.png', {type: 'image/png'})]})){
-        try {
-          const file = new File([blob], 'hwatu-fortune.png', {type: 'image/png'});
-          await navigator.share({
-            files: [file],
-            title: '화투 운세',
-            text: `화투 운세: ${current.monthName} - ${currentFortune.score}점`
-          });
-          alert('공유 완료!');
-          return;
-        } catch(err){
-          if(err.name !== 'AbortError'){
-            console.error('Share failed:', err);
-          } else {
-            return; // 사용자가 취소한 경우
-          }
-        }
-      }
-      
-      // Web Share API 미지원 시 다운로드
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `hwatu-fortune-${todayKey()}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      
-      alert('이미지가 다운로드됐어요! SNS에 업로드해서 공유하세요.');
-    }, 'image/png');
-    
-  } catch(err){
-    console.error('이미지 생성 실패:', err);
-    alert('이미지 생성 중 오류가 발생했습니다.');
-  }
-}
-
-// 초기 렌더
-renderHistory();
-updateDrawCount();
-showCard(dailyPick()); // 카드만 미리 세팅(뒤집기 전)
-
-// 이벤트
-drawBtn.addEventListener('click', doDailyDraw);
-copyBtn.addEventListener('click', copyResult);
-shareImageBtn.addEventListener('click', shareImage);
-
-// 카드 클릭하면 새로운 운세 뽑기
-flip.addEventListener('click', ()=>{
-  doDailyDraw();
-});
-</script><div style="text-align:center;margin:16px 0;font-size:14px;"><a href="https://funnyfunny.cloud/guide/hwatu-fortune/">사용 가이드</a> · <a href="https://funnyfunny.cloud/">다른 서비스</a></div><div id="tool-share-block">
-<button type="button" onclick="var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){var t=document.getElementById('tool-share-toast');if(t){t.textContent='복사했어요';t.style.display='block';setTimeout(function(){t.style.display='none';},1500);}});try{if(window.amplitude)window.amplitude.track('share_click',{method:'copy',tool:location.pathname.split('/').filter(Boolean).pop()||''});}catch(e){}">링크 복사</button>
-<span id="tool-share-toast" style="display:none;"></span>
-</div>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/arcade/">뽑기통</a></div>
+  function meet() { const box = $("#fr"), all = [...new Set([...friend, ...picked])], solo = [...jokbo(friend), ...jokbo(picked)].map((x) => x[0]), j = jokbo(all), fresh = j.filter(([n]) => !solo.includes(n));
+    box.replaceChildren(el("h2", {}, "친구 패와 합치면"), el("div", { class: "six" }, ...friend.map((c) => card(c)), ...picked.map((c) => card(c))), ...(j.length ? j.map(([n, t]) => el("p", { class: "jok" }, el("b", {}, n), t)) : [el("p", {}, "여섯 장이 전부 제각각이에요. 둘이 만나면 할 얘기가 많겠어요.")]), el("p", { class: "hint" }, fresh.length ? "혼자서는 없던 족보가 둘이 모여 생겼어요." : "앞의 석 장이 친구 패예요.")); }
+  function dex() { $("#cnt").textContent = `${sv.got.length} / 48`; $("#dex").replaceChildren(...Array.from({ length: 48 }, (_, i) => sv.got.includes(i + 1) ? card(i + 1) : el("span", { class: "hw empty", role: "img", "aria-label": `${mon(i + 1)}월 아직 없음` }))); }
+  $("#send").addEventListener("click", () => share(`오늘 화투점: ${picked.map((c, i) => `${WHEN[i]} ${label(c)}`).join(", ")}. 네 패랑 합치면 족보가 될까?`, H.link({ c: picked.join(",") })));
+  $("#again").addEventListener("click", () => { practice = true; deal(); $("#table").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); });
+  $("#mine").addEventListener("click", () => { practice = false; picked = sv.days[today()]; story(true); });
+  $("#save").addEventListener("click", () => H.poster("hwatu", async (g, W, h) => { const im = new Image(); im.src = D.sheet; await im.decode(); g.fillStyle = "#17684f"; g.fillRect(0, 0, W, h); H.text(g, "오늘의 화투점", W / 2, 60, W, 92, { font: "Black Han Sans", align: "center", color: "#fff6de" }); const cw = im.width / 12, ch = im.height / 4;
+    picked.forEach((c, i) => { const x = 90 + i * 310; g.fillStyle = "#fff"; g.fillRect(x - 6, 244, 292, 456); g.drawImage(im, (mon(c) - 1) * cw, (no(c) - 1) * ch, cw, ch, x, 250, 280, 444); H.text(g, WHEN[i], x + 140, 712, 280, 46, { font: "Jua", align: "center", color: "#ffb81c" }); });
+    let y = H.text(g, picked.map((c) => D.M[mon(c) - 1][1]).join(", "), W / 2, 810, W - 120, 78, { font: "Black Han Sans", align: "center", color: "#fff6de" }) + 14; picked.forEach((c, i) => { y = H.text(g, D.M[mon(c) - 1][2 + i], 100, y, W - 200, 35, { color: "#fff6de", max: 2 }) + 4; }); const j = jokbo(picked)[0]; if (j) H.text(g, `족보: ${j[0]}`, W / 2, y + 10, W, 50, { font: "Jua", align: "center", color: "#ffb81c" }); H.text(g, "funnyfunny.cloud", W / 2, h - 90, W, 34, { font: "Jua", align: "center", color: "#fff6de" }); }));
+  if (friend) { const box = $("#fr"); box.hidden = false; box.replaceChildren(el("h2", {}, "친구가 뽑은 석 장"), el("div", { class: "six" }, ...friend.map((c) => card(c))), el("p", {}, "내 석 장을 뽑으면 여섯 장을 합쳐 족보를 봐 드려요.")); }
+  dex(); if (sv.days[today()]) { picked = sv.days[today()]; story(false); } else deal();
+})(K, H, {"M":[["송학","소식","아침부터 소식이 하나 날아와요. 학이 물고 온 거라 나쁜 말은 아니에요.","점심 무렵 반가운 연락이 와요. 답장은 바로 하는 게 좋아요.","자기 전에 기다리던 소식을 듣거나, 내가 먼저 전하게 돼요."],["매조","임","아침에 마음 가는 사람이 떠올라요. 좋아하는 가수여도 괜찮아요.","낮에는 보고 싶던 사람과 말이 잘 통해요.","밤에는 좋아하는 사람 생각으로 조금 늦게 자요."],["벚꽃","나들이","평소와 다른 길로 가면 아침이 산뜻해요.","낮에는 밖으로 나갈 일이 생겨요. 10분만 걸어도 나들이예요.","저녁 산책이 하루의 하이라이트가 돼요."],["흑싸리","말다툼","아침에는 말을 반만 하세요. 알람과도 싸우지 말고요.","낮에는 따지고 싶은 일이 있어도 물부터 한 모금 마셔요.","밤에는 읽씹에 의미를 두지 마세요. 그 사람은 자고 있어요."],["난초","국수","아침을 챙겨 먹으면 하루가 길고 순해요.","점심은 면이에요. 얻어먹을 운도 살짝 있어요.","밤에 후루룩 소리가 들려요. 그게 내 소리일 수 있어요."],["모란","기쁨","눈뜨자마자 피식 웃을 일이 있어요.","낮에 칭찬 하나가 활짝 펴요. 사양하지 말고 받으세요.","밤에 오늘 참 괜찮았다는 말이 나와요."],["홍싸리","뜻밖의 복","주머니나 가방에서 잊고 있던 걸 찾아요.","멧돼지가 달려오듯 복이 갑자기 와요. 덤이나 서비스 같은 거요.","밤에 기대 안 한 좋은 일이 하나 끼어들어요."],["공산","달밤","아침엔 멍해도 괜찮아요. 오늘 힘은 늦게 켜져요.","낮에 혼자 있는 시간이 보름달처럼 채워 줘요.","달 보기 좋은 밤이에요. 창문을 한 번 열어 보세요."],["국화","술","아침부터 뜨끈한 국물이나 차 한 잔이 당겨요.","낮에는 누가 “한잔할래?” 하고 물어요. 커피도 한 잔이에요.","밤에는 잔을 부딪칠 일이 있어요. 물잔이어도 소리는 똑같아요."],["단풍","근심","아침 걱정은 점심이면 반으로 줄어요. 미리 끓이지 마세요.","낮에 살짝 신경 쓰일 일이 있어요. 적어 두면 작아져요.","밤 생각은 부풀기 쉬워요. 결론은 내일 아침에 내세요."],["오동","돈","아침에 아낀 커피값이 오늘 운의 씨앗이에요.","낮에 돈 얘기가 순하게 풀려요. 정산을 미뤘다면 지금이에요.","밤에 통장이나 포인트를 보면 생각보다 괜찮아요."],["비","손님","아침부터 누가 찾아요. 택배 기사님일 수도 있어요.","낮에 뜻밖의 사람을 만나요. 우산을 같이 쓸 만큼 반가워요.","밤에 누가 말을 걸어요. 짧게라도 들어 주면 좋아요."]],"KIND":{"1":"광띠피피","2":"열띠피피","3":"광띠피피","4":"열띠피피","5":"열띠피피","6":"열띠피피","7":"열띠피피","8":"광열피피","9":"열띠피피","10":"열띠피피","11":"광쌍피피","12":"광열띠쌍"},"sheet":"/tools/hwatu/cards.webp?v=ea54280d"});</script>
 </body>
 </html>
