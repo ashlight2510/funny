@@ -4,7 +4,7 @@
   if (window.__ffStats || !/(^|\.)funnyfunny\.cloud$/.test(location.hostname)) return;
   window.__ffStats = true;
   var OK = ["tool", "method", "service", "section"], queue = [], send = null;
-  var app = location.pathname.split("/")[2] || "";
+  var app = /^\/blog\//.test(location.pathname) ? "blog" : location.pathname.split("/")[2] || "";
   function track(name, props) {
     var p = { tool: app };
     OK.forEach(function (k) { if (props && props[k] != null) p[k] = props[k]; });

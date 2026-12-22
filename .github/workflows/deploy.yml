@@ -40,6 +40,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-next-
 
+      - name: Fix blog ads, stats and links
+        run: node scripts/hub/blog-fix.mjs
+
       - name: Check ads, stats and links
         run: node scripts/hub/check.mjs
 
