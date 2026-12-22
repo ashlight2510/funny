@@ -45,6 +45,7 @@
 .touch button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font-size:17px;max-width:200px}.touch .bar{width:52px;border:1.5px solid var(--ink);background:var(--paper)}.touch .bar i{background:var(--coral)}.touch button:disabled{opacity:.75;cursor:default}
 .bill{border:2px solid var(--ink);background:#fffdf6;padding:12px 14px}.bill>*{margin:0!important}.bill ul{list-style:none;padding:8px 0;margin:6px 0!important;border-block:1.5px dashed var(--ink);display:grid;gap:3px;font-size:15px}.bill li{display:grid;grid-template-columns:52px 1fr 44px;gap:8px;align-items:center;text-align:left}.bill li>:last-child{text-align:right;font-family:var(--font-latin)}.bill .b{height:12px;background:var(--paper);border-radius:4px;overflow:hidden}.bill .b i{display:block;height:100%;border:1.5px solid var(--ink);border-radius:4px}.bill .big{font-size:34px}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -77,5 +78,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <script type="module" src="/tools/tet/app.js?v=654f8109"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

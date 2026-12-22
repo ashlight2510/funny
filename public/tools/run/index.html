@@ -42,6 +42,7 @@
 .gs[data-state=idle] .hud,.sheet p:empty{display:none}
 .slip{position:relative;border:2px solid var(--ink);background:#fffdf6;padding:14px 16px;text-align:left}.slip h2{text-align:center;letter-spacing:.12em;margin-bottom:8px}.slip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:16px}.slip dt{color:var(--muted-on-paper)}.slip dd{margin:0}.slip .n{font:800 28px/1.1 var(--font-latin)}.slip .seal{position:absolute;right:10px;bottom:10px;padding:6px 8px;border:3px solid #c22a16;color:#c22a16;border-radius:8px;font:400 19px/1.1 var(--font-display);transform:rotate(-10deg)}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -74,5 +75,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <script type="module" src="/tools/run/app.js?v=8514f8fa"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

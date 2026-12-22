@@ -160,3 +160,6 @@ button.ghost{
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
   outline:3px solid var(--sun); outline-offset:2px;
 }
+
+/* 채워지지 않은 광고 자리는 빈칸으로 남기지 않는다 */
+aside.ad:has(ins[data-ad-status="unfilled"]){display:none}

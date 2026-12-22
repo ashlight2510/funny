@@ -23,6 +23,7 @@
 #recipe .two{align-items:start}#recipe ul,#recipe ol{margin:0;padding-left:22px}#recipe li{margin-bottom:6px}#board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}#board button{width:100%;min-height:92px;border:1.5px dashed var(--ink);border-radius:10px;background:var(--paper-2);color:var(--ink);cursor:pointer;padding:6px 2px;font:400 14px/1.25 var(--font-body)}#board span{display:block;font-size:32px;height:44px;line-height:44px}#board small{font-size:14px}#board .a button{background:var(--sun);border-style:solid}
 #recipe{margin-top:24px}.k .seg.d{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.k .seg.d span{padding:4px 2px;font-size:15px}@media(max-width:480px){.k{padding-top:18px}.k .lede{font-size:15px;margin-bottom:10px}.k .stack{gap:12px}#awn{height:22px}#wall{padding:10px 10px 8px}.strip{height:150px;padding:8px 4px 6px}#table{min-height:164px;padding:10px}#plate{grid-template-columns:92px 1fr}#dish{width:92px;height:92px;font-size:46px}}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -75,5 +76,6 @@ const M=[{"id":"dubu","n":"두부김치","e":"🥘","d":"소막","t":15,"f":"매
   $("#buy").onclick = () => copy(`[${cur.n}] 장보기\n- ${cur.i.split(", ").join("\n- ")}`, "장보기 목록을 복사했어요.");
   const q = M.find((m) => m.id === new URLSearchParams(location.search).get("m")); if (q) { $(`[name=d][value=${q.d[0]}]`).checked = true; $(`[name=t][value="60"]`).checked = true; } menu(); stamp(); if (q) serve(q, true);
 })();</script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

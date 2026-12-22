@@ -25,6 +25,7 @@
 .k .cols.b2{align-items:stretch}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -95,5 +96,6 @@ const s=store.get("ff_commute");if(s)for(const[k,v]of Object.entries(s)){if(k===
 document.querySelector(".k").addEventListener("input",e=>{if(e.target.inputMode==="numeric"){const v=e.target.value.replace(/[^0-9]/g,"").slice(0,8);e.target.value=v?(+v).toLocaleString():""}draw()});$("#f").onsubmit=e=>e.preventDefault();
 $("#share").onclick=()=>share("나는 출퇴근으로 1년에 "+R.days.toFixed(1)+"일을 길에서 보내. 너는 며칠이야?");draw();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

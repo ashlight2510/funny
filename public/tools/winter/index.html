@@ -29,6 +29,7 @@
 .k .help{padding:14px 16px;border-radius:12px;background:#d6f3ea;margin:0}.k .help a{white-space:nowrap;color:#8f1f10;font-weight:700}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -90,5 +91,6 @@ async function pic() { const c = el("canvas"), g = c.getContext("2d"); c.width =
   g.textAlign = "center"; g.fillStyle = "#ffb81c"; g.font = '70px "Black Han Sans",sans-serif'; g.fillText(name + " 창문", 540, 105); g.fillStyle = "#8a5a34"; g.fillRect(60, 150, 960, 960); const lit = new Set(lines(B).flat()); B.c.forEach(([e, t], i) => { const x = 82 + (i % 4) * 231, y = 172 + Math.floor(i / 4) * 231, on = B.done[i]; g.fillStyle = on ? "#ffcf5c" : "#dcecf2"; g.fillRect(x, y, 222, 222); if (lit.has(i)) { g.strokeStyle = "#ff4b33"; g.lineWidth = 10; g.strokeRect(x + 5, y + 5, 212, 212); } g.fillStyle = "#0e2230"; g.globalAlpha = on ? 1 : .35; g.font = on ? "110px sans-serif" : "62px sans-serif"; g.fillText(e, x + 111, y + (on ? 128 : 106)); g.globalAlpha = 1; g.font = '27px "Jua",sans-serif'; g.fillText(t, x + 111, y + 192, 208); }); g.fillStyle = "#fff6de"; g.font = '44px "Jua",sans-serif'; g.fillText(num(B) + "칸 닦고 빙고 " + lines(B).length + "줄", 540, 1190); g.font = '30px "Jua",sans-serif'; g.fillText("funnyfunny.cloud/tools/winter", 540, 1250); savePic(c, "겨울창문", name + " 창문 빙고"); }
 $("#dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }); B ? draw() : start();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

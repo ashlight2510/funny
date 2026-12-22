@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# 아래 폴더는 유령상사 직원 전용입니다. 정말 아무것도 없으니 들어가지 마세요.
+# /tools/random-date/      최종_진짜최종 백업
+# /tools/random-first/     옛날 설정 파일
+# /tools/word-random/      지운 비밀 글자
+
 Sitemap: https://funnyfunny.cloud/sitemap.xml

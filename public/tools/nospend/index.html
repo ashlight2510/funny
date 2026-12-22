@@ -27,6 +27,7 @@
 .k details.set summary{cursor:pointer;font:400 17px/1.5 var(--font-play);padding:12px 0}#prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -107,5 +108,6 @@
   const old = store.get("nospend_state"); if (old?.values) { const m = Object.values(old.values).reduce((a, v) => a + (+v || 0), 0), n = Math.max(0, old.endYear - old.startYear + 1); if (m > 0 && n > 0) { $("#oldText").textContent = `예전에 계산한 값: ${old.startYear}년부터 ${old.endYear}년까지 한 달 ${korean(m)}씩, 모두 ${korean(m * 12 * n)}`; $("#old").hidden = false; $("#useOld").addEventListener("click", () => { ga.value = m.toLocaleString("ko-KR"); S.goal.amt = m; keep(); render(); toast("한 달 금액을 목표로 바꿨어요."); }); } }
   B = S.log.slice(-MAX).map((x) => body(x, true)); render(); for (let i = 0; i < 260; i++) step(); wake(); new ResizeObserver(view).observe(cv); document.fonts?.ready.then(view);
 })();</script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

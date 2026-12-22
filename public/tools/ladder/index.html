@@ -23,6 +23,7 @@
 #out{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px}#out li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#out strong{font:400 18px var(--font-play)}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -86,5 +87,6 @@ async function go(i, fast) {
 $("#all").onclick = async () => { const my = gen; for (let i = 0; i < P.length; i++) { if (my !== gen) return; go(i, true); await new Promise((r) => setTimeout(r, calm ? 0 : 280)); } }; $("#new").onclick = build;
 $("#share").onclick = () => share("사다리 결과\n" + [...$("#out").children].map((l) => l.querySelector("span").childNodes[0].textContent + ": " + l.querySelector("strong").textContent).join("\n")); muteBtn("#mute"); build();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

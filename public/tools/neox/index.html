@@ -45,6 +45,7 @@
 #boss{position:absolute;z-index:3;left:14px;right:14px;max-width:440px;margin:auto;top:84px;font:400 16px/1.3 var(--font-play);pointer-events:none}#boss span{display:inline-block;padding:2px 9px;background:var(--paper-2);border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;margin-left:8px}#boss .bar{border:2px solid var(--ink);background:var(--paper-2)}#boss i{background:var(--coral)}
 .pickup{position:absolute;z-index:5;inset:auto 12px 12px;max-width:460px;margin:auto;background:var(--paper-2);border:2px solid var(--ink);border-radius:16px;padding:16px;display:grid;gap:8px;animation:up .25s ease-out both}.pickup h2{margin:0!important;text-align:center;font-size:23px}.pickup button{min-height:64px;text-align:left;padding:9px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);font:400 16px/1.35 var(--font-body);cursor:pointer}.pickup button:hover,.pickup button:focus-visible{background:var(--sun)}.pickup strong{display:block;font:400 19px/1.3 var(--font-play)}@media(min-width:820px){.pickup{inset:0;height:max-content}}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -77,5 +78,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <script type="module" src="/tools/neox/app.js?v=0024eca5"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

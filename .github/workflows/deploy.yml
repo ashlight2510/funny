@@ -40,6 +40,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-next-
 
+      - name: Check ads, stats and links
+        run: node scripts/hub/check.mjs
+
       - name: Build (static export)
         run: yarn build
 

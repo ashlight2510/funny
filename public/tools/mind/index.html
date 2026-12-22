@@ -30,6 +30,7 @@
 .mi .sea{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.mi .sea button{min-height:52px;border:0;border-radius:10px;background:#cfeefb;font-size:28px;line-height:1;cursor:pointer;padding:0;color:var(--ink)}.mi .sea button:disabled{background:rgba(14,34,48,.08);font:400 18px var(--font-play);color:#6b6455;cursor:default}.mi .sea button.nw{background:var(--sun)}.mi .meet{background:var(--sun);border-radius:14px;padding:18px;text-align:center}.mi .meet b{display:block;font-size:60px;line-height:1.2}.mi .meet h2{margin:0 0 4px}.mi .meet p{margin:0 0 10px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -103,5 +104,6 @@ const help = () => el("p", { class: "help" }, "혼자 견디기 버거운 날이
   document.addEventListener("visibilitychange", () => { if (run) run.p = performance.now(); }); sea(); hold($("#side")); size(); wake();
 })();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

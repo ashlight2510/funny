@@ -31,6 +31,7 @@
 .send label{display:flex;gap:8px;align-items:center;min-height:36px;width:100%;font-size:15px}.send li.done{background:rgba(22,184,146,.25)}.send li.done b{text-decoration:line-through}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -117,5 +118,6 @@ $("#copy").onclick=()=>{copy(text(),"복사했어요. 단톡방에 붙여 넣으
 $("#reset").onclick=()=>{S={t:"",u:S.u,p:S.p,r:[{n:"1차",a:0,y:0,w:S.p.map(()=>1)}]};$("#ttl").value="";shared=false;history.replaceState(null,"",location.pathname);done.clear();me=-1;$("#shared").hidden=true;const c=$("#shared + .ppl");if(c)c.remove();all()};
 all();hist();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

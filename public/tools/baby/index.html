@@ -29,6 +29,7 @@
 .bb .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 28px;margin:0}.bb .facts div{border-top:2px solid var(--ink);padding:12px 0 18px}.bb .facts dt{font-size:16px}.bb .facts dd{margin:0;font:800 30px/1.25 var(--font-latin)}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -93,5 +94,6 @@ function cls() { const y = +$("#by").value, v = B[y - Y0], n = Math.round(30 * B
 $("#by").onchange = cls; $("#bs").onclick = () => { const y = $("#by").value; share(y + "년에 태어난 사람은 " + man(B[y - Y0]) + ". 2025년에 태어난 아이는 25.4만 명이래. 네가 태어난 해는 몇 명일까?"); };
 cls(); new ResizeObserver(size).observe(cv); document.fonts?.ready.then(draw);
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

@@ -40,6 +40,7 @@ ${[files[g.js], ...deps[g.js]].map((f) => `  <link rel="modulepreload" href="/as
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/play/play.css?v=${cssV}" />
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -83,6 +84,7 @@ ${[files[g.js], ...deps[g.js]].map((f) => `  <link rel="modulepreload" href="/as
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="${SITE}/">← FunnyFunny Cloud</a> · <a href="${SITE}/games/">놀이 전체 보기</a></div>
 <script type="module" src="/assets/play/${files[g.js]}"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>
 `;

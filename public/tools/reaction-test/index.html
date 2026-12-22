@@ -24,6 +24,7 @@
 #ruler{position:relative;height:64px;border-bottom:3px solid var(--ink);margin:34px 0 34px}#ruler i{position:absolute;bottom:0;width:2px;height:14px;background:var(--ink)}#ruler span{position:absolute;top:70px;transform:translateX(-50%);font-size:14px;white-space:nowrap}#ruler b{position:absolute;bottom:4px;transform:translateX(-50%);font-size:34px;transition:left .8s cubic-bezier(.2,.8,.3,1)}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -62,5 +63,6 @@ document.addEventListener("visibilitychange", () => { if (document.hidden && (st
 $("#again").onclick = () => { st = "idle"; hit(); D.scrollIntoView({ block: "center" }); D.focus({ preventScroll: true }); }; $("#share").onclick = () => { const a = $("#res").dataset.a; share("내 반응속도는 " + a + "ms. 나보다 빨리 뽑을 수 있어?", location.origin + location.pathname + "?t=" + a); };
 bars(); const b = store.get(KEY); if (b) $("#best").textContent = "내 최고 기록: " + b + "ms"; if (rival > 50 && rival < 2000) say("친구의 기록은 " + rival + "ms", "누르면 결투 시작");
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

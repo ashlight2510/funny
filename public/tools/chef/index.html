@@ -24,6 +24,7 @@
 #cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;text-align:center;background:rgba(255,246,222,.9)}#cover p{margin:0}#coverT{font:400 30px/1.25 var(--font-display)}#cover .btn{min-width:210px}
 #rank{font:400 clamp(30px,7vw,40px)/1.2 var(--font-display);color:var(--sun);margin:0}#pts{font:800 26px var(--font-latin),var(--font-play);margin:0 0 8px}#line{font:400 20px/1.5 var(--font-play)}@media(max-width:480px){.k{padding-top:16px}}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -95,5 +96,6 @@ const SCENE = "/tools/chef/kitchen.js?v=dfd4aaca";
   const ready = () => { $("#go").disabled = false; $("#go").textContent = "영업 시작"; place(); }; const no3d = () => { view = flat; box.classList.add("flat"); ready(); };
   import(SCENE).then((m) => { snd = m; $("#mute").textContent = m.sound.on ? "소리 끄기" : "소리 켜기"; try { view = m.kitchen($("#stage")); setTimeout(ready, 80); } catch { no3d(); } }).catch(no3d); window.__chef = () => on ? S.p.map((q) => q.k ? q.h : -1) : null;
 })();</script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

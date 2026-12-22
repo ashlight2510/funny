@@ -20,6 +20,7 @@
 <style>.k .lede{margin-bottom:12px}#gym{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}#tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}#tabs button{min-height:50px;border:0;border-right:2px solid var(--ink);background:var(--paper-2);color:var(--ink);font:400 16px/1.2 var(--font-play);cursor:pointer;padding:4px}#tabs button:last-child{border:0}#tabs button[aria-pressed=true]{background:var(--coral);color:var(--ink)}#sc{position:relative;background:#f0b765}#sc svg{display:block;width:100%;height:230px}#clock{position:absolute;left:18px;top:12px;font:800 56px/1 var(--font-latin);font-variant-numeric:tabular-nums}#ed{padding:14px 18px 18px}#ed h2{margin:0 0 4px}#eh{min-height:6.6em;margin:0 0 10px}#say{min-height:28px;margin:8px 0 0;font:400 18px var(--font-play);text-align:center}#toe{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#toe .btn{padding:6px 2px;font-size:16px}.cn{display:grid;grid-template-columns:56px 1fr 56px 1.2fr;gap:8px}.cn .btn{padding:4px}.cn input{width:100%;min-height:50px;text-align:center;border:1.5px solid var(--ink)!important;border-radius:9px;font:800 24px var(--font-latin);background:var(--paper-2);color:var(--ink)}
 #sheet{background:#fffdf6;border:2px solid var(--ink);padding:20px 18px;position:relative}#sheet h2{text-align:center;letter-spacing:.2em;border-bottom:4px double var(--ink);padding-bottom:10px}#sheet .v{font:800 21px var(--font-latin),var(--font-play)}#stamp{display:grid;place-items:center;width:max-content;min-height:46px;margin:14px 0 0 auto;padding:6px 16px;border:3px dashed var(--muted-on-paper);border-radius:8px;font:400 18px var(--font-play);color:var(--muted-on-paper)}#stamp.on{border:4px solid #c22a15;color:#c22a15;transform:rotate(-8deg);font-size:22px}@media(max-width:480px){.k{padding-top:16px}#sc svg{height:200px}#eh{min-height:8.2em;font-size:15px}}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -88,5 +89,6 @@
   $$("#tabs button").forEach((b) => b.onclick = () => { open(b.dataset.k); $("#say").textContent = ""; }); document.addEventListener("visibilitychange", () => { if (document.hidden && (phase === "run" || phase === "count")) { open(mode); $("#say").textContent = "화면을 벗어나서 멈췄어요."; } });
   { const r = R.find((x) => x.d === today()); if (r) for (const k in now) now[k] = r[k] ?? null; } open("leg"); card(); log(); window.__skip = (s) => { t0 -= s * 1000; };
 })();</script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

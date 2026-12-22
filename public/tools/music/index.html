@@ -21,6 +21,7 @@
   <style>.k{padding-top:24px}.k .lede{margin-bottom:18px}.k .btn.on{background:var(--ink);color:var(--paper)}.k .btn.sm{min-height:44px;font-size:16px;padding:6px 14px}.k .chips{display:flex;flex-wrap:wrap;gap:8px}.k .chips .btn{flex:1 1 auto}.k .fname{margin:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k .big{overflow-wrap:normal}.k #toast{margin:0;min-height:0}.k #toast:not(:empty){position:fixed;z-index:20;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--paper);border:2px solid var(--sun);font-size:15px}.win{position:relative;border:10px solid #8a5a34;border-radius:12px;overflow:hidden;background:#0e2230}.win canvas{display:block;width:100%;height:300px}.sill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;background:var(--ink);color:var(--paper);border-radius:12px;margin-top:10px}.sill p{margin:0}.sill .ti{font:400 22px/1.35 var(--font-display);color:var(--sun)}.sill .tm{font-size:15px}.k .sill .btn{min-width:62px;min-height:62px;padding:0 14px}
 .moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.k .moods .btn{padding:4px;font-size:16px}.mix{display:grid;gap:4px}.mix div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.mix label{font:400 16px var(--font-play)}.k .mix input{min-height:44px;margin:0}@media(min-width:820px){.win canvas{height:420px}}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -54,5 +55,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <noscript><p style="padding:16px">이 도구는 자바스크립트를 켜야 쓸 수 있어요.</p></noscript><script type="module" src="/tools/music/app.js?v=4c9bbcdd"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

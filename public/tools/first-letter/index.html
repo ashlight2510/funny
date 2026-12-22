@@ -23,6 +23,7 @@
 #miss{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -68,5 +69,6 @@ $("#skip").onclick = () => { if (host() && st === "rest") { $("#skip").textConte
 $("#share").onclick = () => share("초성 퀴즈 " + C.name + " " + score + "점! 같은 문제로 붙어 볼래?", location.origin + location.pathname + "?c=" + C.id + "&s=" + seed);
 const p = new URLSearchParams(location.search), pc = CATS.find((c) => c.id === p.get("c")); if (pc) { $(`input[name=c][value="${pc.id}"]`).checked = true; $("#cat").textContent = pc.icon + " " + pc.name; } tiles("초성퀴즈"); const ps = p.get("s"); if (pc && /^\d{1,10}$/.test(ps || "")) { $("#go").textContent = "친구가 보낸 문제 풀기"; $("#go").onclick = () => { begin(+ps); $("#go").onclick = () => begin(); }; } const b0 = Object.values(store.get(KEY, {}) || {}); if (b0.length) $("#bs").textContent = "내 최고 점수 " + Math.max(...b0).toLocaleString() + "점";
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

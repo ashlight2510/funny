@@ -47,6 +47,7 @@
 .gs.cover .card{visibility:hidden}.info{display:flex;gap:8px 14px;align-items:center;font:400 16px/1.3 var(--font-play);margin-bottom:8px;flex-wrap:wrap}.info #tm{font:700 18px var(--font-latin);font-variant-numeric:tabular-nums}.info span:last-child{margin-left:auto}
 .acts{display:flex;gap:8px;margin-top:10px}.acts .btn{flex:1;padding:6px}#tip{position:absolute;z-index:4;left:14px;right:14px;bottom:14px;margin:0 auto!important;max-width:460px;text-align:center;font-size:16px;line-height:1.4;padding:9px 12px;background:var(--paper-2);border:2px solid var(--ink);border-radius:10px;pointer-events:none}#tip:empty,.gs[data-state=idle] #tip,.gs[data-state=over] #tip{display:none}.sheet .big{font-size:36px}.gs[data-state=idle] #cards{opacity:.9}#auto{background:var(--mint)}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -79,5 +80,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <script type="module" src="/tools/solhwatu/app.js?v=2cdce81d"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

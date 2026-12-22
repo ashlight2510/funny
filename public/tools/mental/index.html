@@ -35,6 +35,7 @@
 @media(min-width:900px){.mt.play{max-width:720px;margin:0 auto}}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -106,5 +107,6 @@ function finish() {
 }
 run();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

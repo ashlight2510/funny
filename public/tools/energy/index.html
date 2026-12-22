@@ -31,6 +31,7 @@
 .en .swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:var(--ink);color:var(--paper);border-radius:14px;padding:18px}.en .swap small{font-size:14px}.en .swap b{display:block;font:400 21px var(--font-play);color:var(--sun)}.en .swap>span{font-size:28px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -90,5 +91,6 @@ function finish() {
 }
 begin(0);
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

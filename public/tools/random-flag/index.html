@@ -25,6 +25,7 @@
 #say{min-height:54px;margin:12px 0 0!important}.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;list-style:none;padding:0;margin:0}.mini li{font:400 15px/1.4 var(--font-play);text-align:center}.mini svg{margin-bottom:5px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -72,5 +73,6 @@ const card = (f) => el("li", {}, draw(f), f[0]); function wrong() { const w = (s
 $("#again").onclick = () => { begin(); $("#wall").scrollIntoView({ block: "center" }); }; $("#share").onclick = () => share("국기 퀴즈 " + (mode() === "paint" ? "색칠하기 " : "") + pt + "점! 너는 몇 개나 알아?"); $$("input[type=radio]").forEach((x) => { x.onchange = begin; });
 $("#all").append(...[...F].sort((a, b) => a[0].localeCompare(b[0], "ko")).map(card)); wrong(); begin(); window.__flag = { F, parts, same, get cur() { return cur; } };
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

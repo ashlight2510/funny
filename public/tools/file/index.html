@@ -23,6 +23,7 @@
 .cmp:focus-within{outline:3px solid var(--sun);outline-offset:3px}.cmp b{position:absolute;top:10px;padding:3px 10px;border-radius:6px;background:var(--ink);color:var(--paper);font:400 15px var(--font-play);pointer-events:none}.cmp .l{left:10px}.cmp .r{right:10px;background:var(--sun);color:var(--ink)}
 .save-sum .big{font-size:clamp(28px,7.4vw,42px)}.save-sum p{margin:0}.save-sum .row{margin-top:16px}.geo{padding:12px 14px;border-radius:9px;background:var(--sun)}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -66,5 +67,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <noscript><p style="padding:16px">이 도구는 자바스크립트를 켜야 쓸 수 있어요.</p></noscript><script type="module" src="/tools/file/app.js?v=32ff78f0"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

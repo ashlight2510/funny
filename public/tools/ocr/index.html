@@ -23,6 +23,7 @@
 .k .f textarea#text{min-height:260px;font:400 17px/1.75 var(--font-body);resize:vertical}.found{display:flex;flex-wrap:wrap;gap:8px}.found .btn{font-size:16px;font-family:var(--font-latin);min-height:44px;padding:6px 14px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px}.tabs button{flex:none;width:64px;height:64px;padding:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper);cursor:pointer}.tabs img{width:100%;height:100%;object-fit:cover;display:block}.tabs button[aria-current=true]{outline:3px solid var(--coral);outline-offset:1px}</style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -63,5 +64,6 @@
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
 <noscript><p style="padding:16px">이 도구는 자바스크립트를 켜야 쓸 수 있어요.</p></noscript><script type="module" src="/tools/ocr/app.js?v=a2db86a7"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

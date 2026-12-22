@@ -39,6 +39,7 @@
 .me dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#17384a;color:var(--paper)}.me dialog[open]{display:grid;place-content:center;justify-items:center;gap:26px;text-align:center}.me .lung{width:220px;height:220px;border-radius:50%;background:#2aa9e0;display:grid;place-items:center;font:400 26px var(--font-play);color:var(--ink);transform:scale(.55);transition:transform 4s ease-in-out}.me .lung.in{transform:scale(1)}.me .lung.out{transition-duration:6s}.me .lung span{background:var(--paper);border-radius:9px;padding:4px 14px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -100,5 +101,6 @@ $("#bx").onclick = () => $("#br").close(); $("#br").addEventListener("close", ()
 $("#sos").onclick = () => { $("#help").hidden = false; $("#help").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); };
 s1();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

@@ -24,6 +24,7 @@
 #fav{list-style:none;padding:0;margin:0;display:grid;gap:8px}#fav li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}#fav span{flex:1;font:400 18px var(--font-play);min-width:0}#fav .btn{min-height:44px;padding:4px 12px;font-size:15px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -61,5 +62,6 @@ $("#go").after(el("p", { id: "toast2", class: "hint", role: "status" })); $("#go
 $("#cp").onclick = () => copy(full(), full() + " 복사했어요."); $("#hv").onclick = () => { store.set(KEY, [full(), ...favs().filter((x) => x !== full())].slice(0, 20)); fav(); beep(880, .12); }; $("#vote").onclick = () => { const f = [...new Set([full(), ...favs()])].slice(0, 4); share(f.length > 1 ? "내 닉네임 골라 줘!\n" + f.map((x, i) => i + 1 + ". " + x).join("\n") : "나 이제 '" + full() + "'로 불러 줘. 너도 하나 지어 볼래?"); };
 draw(false); fav(); window.__nk = { V, options };
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

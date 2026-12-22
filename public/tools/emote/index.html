@@ -29,6 +29,7 @@
 .k .slip h2{font-size:38px;margin:4px 0 6px;outline:0}.k .slip .tag{display:inline-block;padding:3px 12px;border-radius:4px;background:var(--c);color:var(--t);font:400 15px var(--font-play)}.k .slip .df{padding:10px 14px;background:#fff0c4;border-radius:8px}.k .slip .say{background:#ffe27a;border-radius:16px 16px 4px 16px;padding:14px 18px;font:400 19px/1.5 var(--font-play);margin:0 0 12px}.k .slip .help{margin-bottom:14px}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -88,5 +89,6 @@ const help = () => el("p", { class: "help" }, "혼자 견디기 버거운 날이
   const jump = () => { const h = new URLSearchParams(location.hash.slice(1)).get("w"), i = W.findIndex((w) => w[0] === h); if (i >= 0) { history.replaceState(null, "", location.pathname); open(i); } }; addEventListener("hashchange", jump); jump();
 })();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

@@ -29,6 +29,7 @@
 @media(max-width:480px){.nx .chk li{grid-template-columns:1fr}}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -96,5 +97,6 @@ function result(x) { const c = el("canvas"); print(c, x.p, x.open, x.name, x.a);
   fill($("#app"), el("div", { class: "cols" }, c, el("div", { class: "stack" }, m ? el("div", { class: "dark" }, el("p", {}, "예언 점수"), el("p", { class: "big" }, m.score + "점"), el("p", {}, Q.length + "개 중 " + m.hit + "개를 맞혔어요. " + (m.score >= 80 ? "나를 아주 잘 알고 있었네요." : m.score >= 65 ? "반은 알고 반은 놀랐네요." : "예상 밖의 한 해였어요. 그것도 뉴스죠."))) : null, m ? el("button", { type: "button", class: "btn main wide", onclick: () => share("1년 전 내가 찍은 신문을 채점했더니 " + m.score + "점, " + Q.length + "개 중 " + m.hit + "개 적중.\n너도 1년 뒤를 예언해 봐.") }, "채점 결과 보내기") : null, el("button", { type: "button", class: "btn wide", onclick: () => savePic(c, "내일신문-" + x.open, "내 신문") }, "신문 그림 저장"), el("button", { type: "button", class: "btn wide", onclick: () => { p = []; i = 0; ask(true); top(); } }, "새 신문 만들기")))); top(); }
 shelf(); const due = all.find((x) => !x.a && left(x.open) <= 0); due ? grade(due) : ask();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

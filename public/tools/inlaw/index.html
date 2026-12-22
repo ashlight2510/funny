@@ -27,6 +27,7 @@
 .il .half{border-left:6px solid var(--coral);padding:4px 0 4px 14px}.il .safe{padding:14px 16px;border-radius:12px;background:#ffe3dd}.il .safe a{color:#8f1f10;font-weight:700}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -79,5 +80,6 @@ $("#onion").onclick = $("#peel").onclick = peel; for (const r of $$("[name=c]"))
 $("#q").addEventListener("input", (e) => { const v = e.target.value.trim(), bad = /때리|때렸|맞았|죽여|죽이|폭행|협박|욕을|던졌|감금|스토킹/.test(v), m = bad ? -1 : match(v, S); $("#safe").hidden = !bad; if (m < 0) { $("#qm").textContent = bad ? "이 말은 풀이하지 않을게요. 안전이 먼저예요." : v ? "아직 비슷한 상황을 못 찾았어요. 조금 더 적거나 아래에서 골라 보세요." : "적으면 가장 비슷한 상황을 찾아 줘요. 저장하지 않아요."; if (own) { own = ""; n = 0; draw(); } return; } cur = m; own = v; n = 0; $("#qm").textContent = "비슷한 상황: “" + S[m][1] + "”"; draw(); });
 draw(); list("visit");
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

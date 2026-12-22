@@ -23,6 +23,7 @@
 #wrap:fullscreen,#wrap.big{position:fixed;inset:0;z-index:70;background:var(--paper-2);padding:10px;display:flex;flex-direction:column}#wrap:fullscreen #bd,#wrap.big #bd{flex:1}#wrap:fullscreen #bd .n,#wrap.big #bd .n{font-size:min(44vw,62vh)}#wrap:fullscreen #mid,#wrap.big #mid{margin-bottom:0}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -60,5 +61,6 @@ const W = $("#wrap"); $("#full").onclick = async () => { const on = document.ful
 addEventListener("keydown", (e) => { if (/INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "radio") return; const k = e.key.toLowerCase(); if (k === "a" || k === "ㅁ") add(0, 1); else if (k === "l" || k === "ㅣ") add(1, 1); else if (k === "z" || k === "ㅋ") $("#undo").click(); else if (k === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); $("#play").click(); } else if (k === "escape") { W.classList.remove("big"); lab(); } });
 $("#share").onclick = () => share(S.n[0] + " 대 " + S.n[1] + "\n" + (S.sets.length ? "세트 " + S.s.join(" : ") + " (" + S.sets.map((x) => x.join("-")).join(", ") + ")\n" : "") + "지금 " + S.p.join(" : ")); paint(); clock();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

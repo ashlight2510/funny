@@ -32,6 +32,7 @@
 .pk .cd{margin-top:18px;background:#fffdf6;border:2px solid var(--ink);border-radius:8px;padding:16px 18px;background-image:repeating-linear-gradient(transparent 0 37px,rgba(42,169,224,.28) 37px 38px)}.pk .cd li{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}.pk .cd ul{list-style:none;margin:0;padding:0}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -94,5 +95,6 @@ const help = () => el("p", { class: "help" }, "혼자 견디기 버거운 날이
   addEventListener("hashchange", boot); shelf(); boot();
 })();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

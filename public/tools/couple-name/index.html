@@ -23,6 +23,7 @@
 #tb{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px;list-style:none;padding:0;margin:0}#tb li{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 2px;font:400 17px var(--font-play)}#tb b{font:700 15px var(--font-latin);margin-left:5px;color:#b52d1b}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -61,5 +62,6 @@ $("#fm").onsubmit = (e) => { e.preventDefault(); const a = $("#a").value.trim(),
 $("#flip").onclick = () => { [$("#a").value, $("#b").value] = [$("#b").value, $("#a").value]; go($("#a").value, $("#b").value); }; $("#share").onclick = () => share("이름 궁합 " + $("#r2").textContent + " (" + $("#stamp").textContent + ")\n" + $("#r1").textContent);
 $("#tb").append(...Object.entries({ ...C, ...V }).map(([k, v]) => el("li", {}, k, el("b", {}, v + "획")))); const demo = calc("이서연", "김도윤"); $("#tri").append(el("div", {}, ...demo.s.map((x) => el("span", { class: x[1] + " on" }, x[0]))), el("div", {}, ...demo.rows[0].map((x) => el("span", { class: "on" }, String(x)))), el("p", { style: "margin:20px 20px 0;text-align:center" }, "획수를 적고, 이웃한 수를 더해 끝자리만 남겨요."));
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

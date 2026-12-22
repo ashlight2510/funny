@@ -78,6 +78,7 @@ for (const t of tools) {
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/money/money.css?v=${ver("money.css")}" />
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -117,6 +118,7 @@ for (const t of tools) {
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="${SITE}/">← FunnyFunny Cloud</a> · <a href="${SITE}/games/">3D로 놀기</a></div>
 <script type="module" src="/assets/money/app.js?v=${ver("app.js")}"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>
 `;

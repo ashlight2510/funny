@@ -24,6 +24,7 @@
 #cal{display:flex;gap:6px;flex-wrap:wrap}#cal span{width:44px;height:50px;border:1.5px solid var(--ink);border-radius:9px;display:grid;place-items:center;font:600 14px/1.2 var(--font-latin);text-align:center;background:var(--paper)}#cal .d{background:#16b892}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -60,5 +61,6 @@ function result(pt, log) { const ok = log.filter((x) => x[0]).length, sure = log
 function cal() { const s = store.get(KEY, {}) || {}, W = [..."일월화수목금토"]; const A = []; for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); const v = s[today(d)]; A.push(el("span", { class: v ? "d" : "", title: today(d) }, W[d.getDay()], el("br"), v ? String(v.pt) : "·")); } $("#cal").replaceChildren(...A); let n = 0; const d = new Date(); if (!s[today(d)]) d.setDate(d.getDate() - 1); while (s[today(d)]) { n++; d.setDate(d.getDate() - 1); } $("#sk").textContent = n > 1 ? n + "일째 이어 가는 중" : "상식 출석"; }
 $("#more").onclick = () => { start(true); $("#card").scrollIntoView({ block: "center" }); }; cal(); const t0 = (store.get(KEY, {}) || {})[today()]; if (t0) result(t0.pt, t0.log); else start(false); window.__sq = { deck, Q, get cur() { return D[i]; } };
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

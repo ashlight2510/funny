@@ -29,6 +29,7 @@
 .mo .ed{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:12px;padding:12px;margin-top:12px}.mo .ed .chips button{padding:5px 10px}.mo .ed .chips button::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:1.5px solid currentColor;margin-right:6px;vertical-align:-2px}@media(max-width:819px){.mo .panel{padding:16px 10px}}
 </style>
   <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
 </head>
 <body>
 <!-- ff-ticket-chrome -->
@@ -103,5 +104,6 @@ const help = () => el("p", { class: "help" }, "혼자 견디기 버거운 날이
   hold($("#lf")); yarn(); grid(); draw(); document.fonts.load('34px "Jua"', "이렇게 쌓여요줄").then(draw).catch(() => {}); if (ok(log[T])) after(log[T][0]);
 })();
 </script>
+<script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>
