@@ -47,7 +47,7 @@ const pickOf = (ids, n) => { const a = shelves.filter((s) => ids.includes(s.id))
 const todays = (n) => [["오늘의 놀이", pickOf(["play", "games"], n)], ["오늘의 테스트", pickOf(["egg", "me"], n * 3 + 1)], ["오늘의 이야기", pickOf(["whatif", "fortune"], n * 5 + 2)]];
 // 자주 필요한 계산과 운세. 12월부터 2월까지는 새해 이야기로 바꿔 보여 준다
 const NEED = [["saju", "🐑", "2027년 띠별 운세", "쥐띠부터 돼지띠까지, 삼재도 확인"], ["salary-tax", "💸", "2027년 내 월급", "연봉에서 얼마를 떼고 받을까"], ["tax", "🧾", "5월에 돌려받을 세금", "프리랜서와 부업 직장인"], ["severance", "🎁", "퇴직금 얼마일까", "입사일과 월급만 넣으면 끝"], ["unemployment", "🛟", "실업급여 계산", "하루 금액과 받는 기간"], ["birth", "🎂", "내 만 나이", "다음 생일까지 며칠 남았을까"]];
-const DUEL = [["duel", "오늘은 모두 같은 문제"], ["eraser", "일꾼을 누가 더 적게 부르나"], ["color-random", "몇 단계까지 보이나"], ["reaction-test", "0.001초 싸움"], ["murim", "오늘 상대는 모두 같아요"], ["typing", "누가 더 빠를까"], ["couple-name", "우리 이름 점수는"], ["chat-style", "답을 비교하면 케미가 나와요"]];
+const DUEL = [["duel", "오늘은 모두 같은 문제"], ["eraser", "쉼터가 차기 전에 다 지우기"], ["color-random", "몇 단계까지 보이나"], ["reaction-test", "0.001초 싸움"], ["murim", "오늘 상대는 모두 같아요"], ["typing", "누가 더 빠를까"], ["couple-name", "우리 이름 점수는"], ["chat-style", "답을 비교하면 케미가 나와요"]];
 
 export function Home() {
   const [q, setQ] = useState(""), [day, setDay] = useState(null), [recent, setRecent] = useState([]), [tk, setTk] = useState(null);

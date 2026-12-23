@@ -15,82 +15,418 @@
   {
    "name": "딸기",
    "s": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppgppppppppppppppppppppgppgpggpppppppppppppppppggggggppppppppppppppppggggggggggpppppppppppppggggggggggggppppppppppprggggggggggggrppppppppprrrrrrrrrrrrrrrrpppppppprrrrrrrrrrrrrrrrpppppppprrrrrrryrrrrrrrrpppppppprrryrrryrrryrrrrppppppppprrrrrrrrrrrrrrpppppppppprrrrrrrrrrrrrrppppppppppprrryrrryrrrrpppppppppppprrrrrrrrrrrrppppppppppppprrrrrrrrrrppppppppppppppprrryrrrrppppppppppppppppprrrrrrpppppppppppppppppppprrppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
-   "par": 5
+   "d": {
+    "l": [
+     "g45 p40 p30 p30 p27 p40",
+     "r30 r35 p45 p45 p45",
+     "p30 p55 r40 y7 r32"
+    ],
+    "seats": 4,
+    "par": 18,
+    "seq": "221003010021011322",
+    "p": 0.68
+   },
+   "h": {
+    "l": [
+     "p25 y7 r30 r30 p35 p25 p30",
+     "p25 r30 r25 r22 p35 p22 p30",
+     "g25 p35 g20 p25 p35 p30 p35"
+    ],
+    "seats": 3,
+    "par": 26,
+    "seq": "01000001501311212122222543",
+    "p": 0.085
+   }
   },
   {
    "name": "노을 돛단배",
    "s": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyyyyyyyyyywoyyyyyyyyyyyyyyyyyyyyyywoyyyrryyyyyyyyyyyyyyyywwoyrrrrrryyyyyyyyyyyyyywwoprrrrrrryyyyyyyyyyyywwwopprrrrrryyyyyyyyyyyywwwopprrrrrryyyyyyyyyyywwwwoppprrrrryyyyyyyyyywwwwwoppprrrrryyyyyyyyyywwwwwopppprrryyyyyyyyyywwwwwwopppppyyyyyyyyyyyywwwwwwopppppyyyyyyyyyyyyyyyyyyoyyyyyyyyyyynnnnnnoooooooooooonnnnnnnnnnnnnooooooooooonnnnnnnnnnnnnooooooooooonnnnnnnnnnnnnnooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnwwwwwwnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnwwwwwnnnnnnnnnnnnnnnnnnnnnnnnnn",
-   "par": 6
+   "d": {
+    "l": [
+     "r40 y32 y30 o27 y45 n25",
+     "o30 n43 y40 p25 w49",
+     "n45 y45 y40 y35 n25"
+    ],
+    "seats": 4,
+    "par": 16,
+    "seq": "2111200021221000",
+    "p": 1
+   },
+   "h": {
+    "l": [
+     "w25 p25 n25 y35 y32 y25 y20",
+     "o35 o22 y30 n35 n20 n25 y40",
+     "w24 n33 r40 y25 y35 y25"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "011111414100400320220222",
+    "p": 0.102
+   }
   },
   {
    "name": "노란 고양이",
    "s": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbybbbbbbbbbbbbbbbbbbbbbbbyyybbbbbbbbbbyybbbbbbbbbyyyyybrrrbbyyyybbbbbbbbbyyppyyrrryyyppybbbbbbbbbyypyyyyyyyyyypybbbbbbbbbyyyyyyyyyyyyyyybbbbbbbbbyyyyyyyyyyyyyyybbbbbbbbbyyyykkyyyykkyyybbbbbbbbbyyyykkyyyykkyyybbbbbbbbbyyyykkyyyykkyyybbbbbbbbbbyyyyywwwwyyyyybbbbbbbbbbyyywwwppwwyyyybbbbbbbbbbyyywwwkwwwwyyybbbbbbbbbbbyyywwkwwwyyybbbbbbbbbbbbyyyywwwwyyyybbbbbbbbbbbbbbyyyyyyyybbbbbbbbbbbbbbrrrrrrrrrrrrbbbbbbbbbbbbrrrrrrrrrrrrbbbbbbbbbbbbrrrrrrrrrrrrbbbbbbbbbbbbrrrrrrrrrrrrbbbbbb",
-   "par": 6
+   "d": {
+    "l": [
+     "y35 w25 y30 y39 b45 b40",
+     "p8 b35 b21 y40 r54 b35",
+     "b35 b45 b40 k14 b35"
+    ],
+    "seats": 4,
+    "par": 22,
+    "seq": "2220111111300054002243",
+    "p": 0.557
+   },
+   "h": {
+    "l": [
+     "p8 w25 b35 y35 b30 y30 b35",
+     "k14 r25 b30 b30 y30 b25 b25",
+     "y25 y24 b21 b30 b35 r29 b35"
+    ],
+    "seats": 3,
+    "par": 26,
+    "seq": "22222242300000105011133111",
+    "p": 0.081
+   }
   },
   {
    "name": "선인장",
    "s": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyypppyyyyyyyyyyyyyyyyyyyyppppppyyyyyyyyyyyyyyyyyyppppppyyyyyyyyyyyyyyyyyypgggppyyyyyyyyyyyyyyyyyyggggggyyygyyyyyyyyyyyyyyggggggyygggyyyyyyyyygyyyggggggyygggyyyyyyyygggyyggggggyygggyyyyyyyygggyygkggkggggggyyyyyyyygggyygggggggggggyyyyyyyygggggggggggggggyyyyyyyyygggggggggggyyyyyyyyyyyyygggggggggggyyyyyyyyyyyyyyyyyyggggggyyyyyyyyyyyyyyyrrrrrrrrrrrryyyyyyyyyyyyrrrrrrrrrrrryyyyyyyyyyyyyrrrrrrrrrryyyyyyyyyyyyyyyrrrrrrrryyyyyyyyoooooooorrrrrrrroooooooooooooooorrrrrrrroooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
-   "par": 6
+   "d": {
+    "l": [
+     "g25 p18 g35 y45 y35 o50",
+     "k2 y40 y50 g50 y30 r33",
+     "r25 o30 y30 y35 y43"
+    ],
+    "seats": 3,
+    "par": 20,
+    "seq": "00111320222200301311",
+    "p": 0.519
+   },
+   "h": {
+    "l": [
+     "k2 g25 g35 y30 o30 y40 o20",
+     "y25 g20 y30 r28 y25 o30 y30",
+     "r30 p18 g30 y35 y30 y33 y30"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "120222200002200111134311",
+    "p": 0.064
+   }
   },
   {
    "name": "수박 한 조각",
    "s": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyywwwwyyyyywwwwyyyyyyyyyyywwwwyyyyywwwwyyyyyyyyyyywwwwyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyrrrrrrrrrrrrrrrrrrrrryyyygwrrrrrrrrrrrrrrrrwgyyyygwrrrrrrrkrrrrrrrrwgyyyygwrrrkrrrkrrrkrrrrwgyyyygwwrrkrrrrrrrkrrrwwgyyyygwwrrrrrrrrrrrrrrwggyyyyggwrrrrkrrrkrrrrwwggyyyyygwwrrrkrrrkrrrrwggyyyyyyggwwrrrrkrrrrrwwggyyyyyyyggwwrrrkrrrrwwggyyyyyyyygggwwwwwwwwwgggyyyyyyyyyyggggwwwwwggggyyyyyyyyyyyyygggggggggyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-   "par": 6
+   "d": {
+    "l": [
+     "y45 y40 w36 g49 y25 y31",
+     "y35 y45 y35 w25 k12 y25",
+     "r28 r25 r30 y45 r45"
+    ],
+    "seats": 3,
+    "par": 19,
+    "seq": "0011100320201221123",
+    "p": 0.511
+   },
+   "h": {
+    "l": [
+     "r25 y20 y26 y30 r40 y35 w30",
+     "y35 y25 y25 w31 r25 y25 y35",
+     "r38 y35 k12 g25 g24 y35"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "111222211300001422100330",
+    "p": 0.091
+   }
   },
   {
    "name": "열기구",
    "s": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbywwybbbbbbbbbbbbbbbbbbryywwyyrbbbbbbbbbbbbbbbrryywwyyrrbbbbbbbbbbbbbrrryywwyyrrrbbbbbbbbbbbbrrryywwyyrrrrwwwwbbbbbbrrryyywwyyrrrrwwwwbbbbbbrrryyywwyyyrrrbbbbbbbbbbrrryyywwyyyrrrbbbbbbbbbbrrryyywwyyyrrrbbbbbbbbbbrrryyywwyyrrrrbbbbbbbbbbrrrryywwyyrrrrbbbbbbbbbbbrrryywwyyrrrbbbbbbbbbbbbrrryywwyyrrrbbbbbbbbbbbbbrryywwyyrrbbbbbbbbbbbbbbbrrywwyrrbbbbbbbbbbbbbbbbbbyrwybbbbbbbbbbbwwwwbbbbbkbbkbbbbbbbbbbbwwwwwbbbbkbbkbbbbbbbbbbbbwwwbbbboooooobbbbbbbbbbbbbbbbbboooooobbbwwwwwbbbbbbbbbboooooobbbwwwwwbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-   "par": 7
+   "d": {
+    "l": [
+     "b30 w40 y30 b35 b27 o18",
+     "w21 b45 b25 r40 k4 r40",
+     "b30 b40 b45 y36 b40 b30"
+    ],
+    "seats": 3,
+    "par": 21,
+    "seq": "202211110000014222143",
+    "p": 0.407
+   },
+   "h": {
+    "l": [
+     "b30 k4 b30 b25 r25 r20 w25",
+     "w36 b20 o18 b30 b35 b25 r35",
+     "y30 y36 b25 b37 b30 b30 b30"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "011222222110143201100300",
+    "p": 0.105
+   }
   },
   {
    "name": "새해 양",
    "s": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbyyybbbbbbbbbbbbbbbbbbbbbyyybbbbbbbbbbwwwwbwwwbbbyyybbbbbbbbbwwwwwwwwwwbbyyybbbbbbbwbwwwwwwwwwwbbbbbbbbbbbwwwwwwwwwwwwwwwwbbbbbbbwwwwwwwwwwwwwwwwwwbbbbbbwwwwwwppppppwwwwwwbbbbbbwwwwwpppppppwwwwwwbbbbbbbwwooppkppkppoowwwbbbbbbbwwooppkppkppoowwbbbbbbbbwwwwppppppppwwwwbbbbbbbbwwwwppppppppwwwwbbbbbbbbwwwwwppppppwwwwbbbbbgggggwwwwpppppwwwwwgggggggggggwwwwwwwwwwwwggggggggggggggkkwwwwkkggggggggggggggggkkggggkkggggggggggggggggkkggggkkggggggggggggggggkkggggkkgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-   "par": 7
+   "d": {
+    "l": [
+     "p52 g25 y12 w30 g40 b30",
+     "o8 b30 w40 k20 g40 b25",
+     "w45 w29 b40 b45 g25 g40"
+    ],
+    "seats": 3,
+    "par": 22,
+    "seq": "2112212223000033131010",
+    "p": 0.389
+   },
+   "h": {
+    "l": [
+     "w30 g30 w39 g30 w25 w25 g30 g30",
+     "p30 k20 p22 b25 b30 b30 b35",
+     "y12 w25 g25 b30 b20 o8 g25"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "1111112032100002222423000",
+    "p": 0.081
+   }
   },
   {
    "name": "소프트콘",
    "s": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvppvvvvvvvvvvvvvvvvvvvvvvppvrrvvvvvvvvvvvvvvvvvvpppprvvvvvvvvvvvvvvvvvvwppppwvvvvvvvvvvvvvvvvvvwwwwwwvvvvvvvvvvvvvvvvvvwwwwwwvvvvvvvvvvvvvvvvvppwwwwppvvvvvvvvvvvvvvvppppppppppvvvvvvvvvvvvvvvppppppppvvvvvvvvvvvvvvvwwppppppwwvvvvvvvvvvvvvwwrwwwwwwrwwvvvvvvvvvvvvwwwwwrwwwwwwvvvvvvvvvvvvvwwwwwwwwwwvvvvvvvvvvvvvvvoyooooyovvvvvvvvvvvvvvvvyyooooyvvvvvvvvvvvvvvvvvvyoooyyvvvvvvvvvvvvvvvvvvyyooyyvvvvvvvvvvvvvvvvvvvyooyvvvvvvvvvvvvvvvvvvvvyooyvvvvvvvvvvvvvvvvvvvvoooovvvvvvvvvvvvvvvvvvvvvoovvvvvvvvvvvvvvvvvvvvvvoovvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-   "par": 7
+   "d": {
+    "l": [
+     "v25 v35 w35 v30 v40 o27 v30",
+     "p40 v25 v40 y16 v35 v30",
+     "w18 r6 v40 v39 v25 v40"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "000001112001511322222343",
+    "p": 0.405
+   },
+   "h": {
+    "l": [
+     "w23 y16 v25 p40 v25 v30 v25",
+     "r6 w30 v35 v35 o27 v30 v35",
+     "v25 v25 v29 v35 v40 v40"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "2222220131111110050000333",
+    "p": 0.079
+   }
   },
   {
    "name": "로켓",
    "s": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkrrkkkkkkkkkkkkkkkkkkkkkkrrkkkkkkkkkkkkkykkkkkkkrrrrkkkkkkkkkkkkkkkkkkkrrrrrrkkkkkykkkkkkkkkkkkrrrrrrkkkkkkkkkkkkkkkkkkwwwwwwkkkkkkkkkkkkkkkkkwwwnnwwkkkkkkkkkkkkkkykkwwnbnnwwkkkkkkkkkkkkkkkkwwnbbnwwkkkkkkkkkkkkkkkkwwnbbnwwkkykkkkkkkkkkkkkwwnnnnwwkkkkkkkkkkkkkkkkwwwwwwwwkkkkkkkkkkkkkkkrwwwwwwwwrkkkkkkkkkykkkrrwwwwwwwwrrkkkkkkkkkkkkrrwwwwwwwwrrkkkkkkkkkkkrrrrywrryyrrrrkkkkkkkkkkrrkkyyrryykrrrkkkkkkkkkrkkkkyyrryykkkrkkkkkkkkkkkkkkyyrryykkkkkkkkkkkkkkkkkkkyyyykkkkkkkkkkkkkkykkkkkyyyykkkkkkkykkkkkkkkkkkkkyykkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-   "par": 7
+   "d": {
+    "l": [
+     "k25 k35 k40 k40 k45 k35 n13",
+     "b5 w35 k30 k35 w25 k30",
+     "y32 r35 k35 k33 r18 k30"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "000000222231131130331212",
+    "p": 0.364
+   },
+   "h": {
+    "l": [
+     "k25 k25 r30 k35 y32 w20 k30",
+     "b5 k30 w40 k20 k30 k35 k30",
+     "r23 k25 n13 k35 k30 k25 k38"
+    ],
+    "seats": 3,
+    "par": 27,
+    "seq": "001122422224211111500050430",
+    "p": 0.11
+   }
   },
   {
    "name": "버섯집",
    "s": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbrrrrrrrrbbbbbbbbbbbbbbrrrrrrrrrrrrbbbbbbbbbbbrrrrrrwwwrrrrrbbbbbbbbbrrrrrrrwwwwrrrrrbbbbbbbrrrwwrrrrwwrrrrrrrbbbbbbrrrwwwrrrrrrrrwrrrbbbbbbrrrwwwrrrrrrrwwwrrbbbbbrrrrrwrrrrrrrrwwwrrrbbbbrrrrrrrrrrrrrrrwrrrrbbbbbbbbbrwwwwwwwwrbbbbbbbbbbbbbbwwwwwwwwwbbbbbbbbbbbbbbbwwwwwwwyybbbbbbbbbbbbbbbwwwwoowyybbbbbbbbbbbbbbbwwwooowwwbbbbbbbbbbbbbbbwwwooowwwbbbbbbbbbbbbbbbwwwooowwwbbbbbbbbggyygggwwwooowwwwgggbgggggyyggggwwwoowwwgggyyygggggggggggggggggggggyyygggggggggggggggggggggggggggggggggggggggggggggggggg",
-   "par": 8
+   "d": {
+    "l": [
+     "b45 y14 g30 b35 r30 o16 r25",
+     "r30 w25 b25 w26 b39 g25",
+     "w35 r35 b35 g36 b40 b30"
+    ],
+    "seats": 3,
+    "par": 22,
+    "seq": "0200022523221100110113",
+    "p": 0.335
+   },
+   "h": {
+    "l": [
+     "r30 b40 r35 b40 g35 b35 b25",
+     "g31 b29 r20 o16 w30 b20 b20",
+     "w25 y14 r35 w31 b40 g25"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "1112000003040322211421123",
+    "p": 0.092
+   }
   },
   {
    "name": "아기 고래",
    "s": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbyybbbbbbbbbbbbbbbbbbbbbyyyybbbbbbbbwbbbbbbbbbbbyyyybbbbbbbbwwwwwwwbbbbbbyybbbbbbbbbwbbwbbwbbbbbbbbbbbbbbbbbbbbwbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbkkkkkkkkbbbbbbkkbbbbbbkkkkkkkkkkkkbbbbkkkbbbbkkkkkkkkkkkkkkbbbkkkbbbbkkkkkkkkkkkkkkkbkkkkbbbbkkkwkkkkkkkkkkkkkkkkbbbkkkkwkkkkkkkkkkkkkkkkbbbkkkkkkkkkkkkkkkkkkkkkbbbbkkkkkppkkkkkkkkkkkkbbbbbwkkkkkkkkkkkkkkkkkkbbbbbbwwwwwkkkwwwwwkkkkbbbbbbbwwwwwwwwwwwwkkkbbbbbnnnnnnwwwwwwwwkkknnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
-   "par": 8
+   "d": {
+    "l": [
+     "p2 k40 b40 n30 b40 b39",
+     "n29 w45 b40 k25 k40 k29",
+     "y12 b30 b25 b25 k35 n50"
+    ],
+    "seats": 3,
+    "par": 23,
+    "seq": "11113122422212030040003",
+    "p": 0.305
+   },
+   "h": {
+    "l": [
+     "k34 w20 k30 n30 k30 b25 n25 b25",
+     "y12 p2 n19 w25 b45 b25 b45",
+     "k15 k25 k35 b25 b29 b20 n35"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "1111121010240000022032322",
+    "p": 0.085
+   }
   },
   {
    "name": "눈사람",
    "s": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnkkkkkkknnnnnnnnnnnbnnnnnkkkkkkknnnnnnnnnnnnnnnnnrrrrrrrnnnnnnnnnnnnnnnnkkkkkkkkkknnnbnnnnnnnnnnnnwwwwwwnnnnnnnnnnnnnnnnnwwwwwwwwnnnnnnnnnnnnnnnnwwkwwkwwnnnnnnnnnnnnnbnnwwwwyywwnnnnnnnnnnnnnnnnwwwwwwwwnnnnnnnnnnnnnnnnnwwwwwwnnnnbnnnnnnnnnnnnrrrrrrrrnnnnnnnnnnnnnnnnwwwwwwrrnnnnnnnnnnnnnnnwwwwwwwrrwnnnnnnnnnbnnnwwwwwkwwrrwwnnnnnnnnnnnnwwwwwwwwrrwwnnnbnnnnnnnnwwwwwwwwwwwwnnnnnnnnnnnnwwwwwwwwwwwnnnnnnnnnnnnnnwwwwwwwwwwnnnnnnnwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-   "par": 8
+   "d": {
+    "l": [
+     "k27 n25 y2 n40 n30 n30 n25",
+     "n25 b6 w25 w40 n35 n40 w35",
+     "w40 w35 n31 w27 n35 r23"
+    ],
+    "seats": 3,
+    "par": 23,
+    "seq": "12222200211011100540103",
+    "p": 0.268
+   },
+   "h": {
+    "l": [
+     "n25 w22 n35 k27 n35 n35 n35 n25",
+     "n31 y2 n20 w30 n30 w20 w35",
+     "n25 n20 r23 b6 w35 w35 w25"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "2021002222211111000430301",
+    "p": 0.086
+   }
   },
   {
    "name": "성탄 트리",
    "s": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnynnnnnnnnnnnnnnnnnnnnnnnyynnnnnnnnnnnnnnnnnnnnnyyyynnnnnnnnnnnnwnnnnnnnyyyynnnnnnnnnnnnnnnnnnnnyggynnnnnnwnnnnnnnnnnnnggggggnnnnnnnnnnnnnnnnnggggggggnnnnnnnnnnnnnnnggggrrggggnnnnnnnnnnnnnnnnggrrggnnnnnnnnnnnnnnnnngggggggnnnnnnnnnnnnwnnnnggggggyynnnnnnnnnnnnnnnggrggggyygnnnnwnnnnnnnngggrrgggggggnnnnnnnnnnnnnnggggggggnnnnnnnnnnnnnnngggggyygggnnnnnnnnnnnnnggggggyyggggnnnnnnnnnnnggyygggggggrrnnnnnnnnnnggggyggrrggggrggnnnnnnnnnnnnnngrrgnnnnnnnnnnnnnnnnnnnnooonnnnnnnnnnnwwwwwwwwwwooowwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-   "par": 8
+   "d": {
+    "l": [
+     "w30 n22 n25 n40 g30 w43 g40",
+     "y24 g37 n35 n30 n35 n30",
+     "n35 n35 r14 n30 n35 o6"
+    ],
+    "seats": 3,
+    "par": 21,
+    "seq": "022000012112101123023",
+    "p": 0.2
+   },
+   "h": {
+    "l": [
+     "g30 g30 n35 n30 w35 n25 w38",
+     "o6 n40 y24 r14 n30 n25 n27",
+     "n35 n20 g20 g27 n30 n30 n25"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "2211011011001025033232022",
+    "p": 0.068
+   }
   },
   {
    "name": "금붕어 어항",
    "s": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppwwwwwwwwwwwwppppppppppppwwwwwwwwwwwwppppppppppppwwwwwwwwwwwwppppppppppppnnnnnnnnnnnnppppppppppppnnnbbbbbbnnnpppppppppppnnbbbbbbbbbbnnpppppppppnnwwbbbbbbbbbbnnpppppppnnbbbbbbyybbbbbbnpppppppnnwbbrrrrrrbbbrbnnppppppnbbbrrrrrrrrrrrbbnppppppnbbbrrrrrrrrrrrbbnppppppnbbbrrrrrrrbrrrbbnppppppnbbbbrrrrrbbbbrbbnppppppnbbbbbbbbbbbbbgbbnpppppppnbbbbbbbbbbgbgbnppppppppnbbbbbbbbbbgbgbnpppppppppyyyybbbbbbgyyypppppppppppyyyyyyyyyyyypppppppppppppyyyyyyyyypppppppppppppppppppyyppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
-   "par": 8
+   "d": {
+    "l": [
+     "p35 p35 p40 n30 p30 r45 b30",
+     "n17 w39 p32 y32 p35 g6",
+     "p30 b35 b25 p30 p25 b25"
+    ],
+    "seats": 3,
+    "par": 22,
+    "seq": "2000123111122122030003",
+    "p": 0.205
+   },
+   "h": {
+    "l": [
+     "b35 r20 r25 p30 p20 p25 p30",
+     "p35 b25 n17 b20 y32 g6 p40",
+     "b35 p30 p30 p22 p30 w39 n30"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "112222211110030040012302",
+    "p": 0.072
+   }
   },
   {
    "name": "튤립 화분",
    "s": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwrwwwppwwwrwwwwwwwwwwwwwwrrwppppwrrwwwwwwwwwwwwwwrrppppprrrwwwwwwwwwwwwwwrrppppprrrwwwwwwwwwwwwwwrrppppprrrwwwwwwwwwwwwwwrrppppprrrwwwwwwwwwwwwwwwrrpppprrwwwwwwwwwwwwwwwwwrrpprrwwwwwwwwwwwwwwggggwwggwwgggwwwwwwwwwwwwggggwggwggggwwwwwwwwwwwwggggggggggggwwwwwwwwwwwwgggggggggggwwwwwwwwwwwwwwwggggggggwwwwwwwwwwwwwwnnnnnnnnnnnnwwwwwwwwwwwwnnnnnnnnnnnnwwwwwwwwwwwwwnnnnnnnnnnwwwwwwwwwwwwwwnnyyyyyyynwwwwwwwwwwwwwwwnnnnnnnnwwwwwwwwwwwwwwwwnnnnnnnnwwwwwwwwoooooooooooooooooooooooooooooooooooooooooooooooo",
-   "par": 8
+   "d": {
+    "l": [
+     "g30 n28 w30 w25 w30 w35 w25",
+     "g20 w35 y7 w30 w25 p32 w20",
+     "o25 n25 r34 w35 o23 w35 w27"
+    ],
+    "seats": 3,
+    "par": 25,
+    "seq": "2200000013104111222322311",
+    "p": 0.13
+   },
+   "h": {
+    "l": [
+     "w27 n25 w35 w25 w25 w30 g30",
+     "r34 g20 w40 p32 y7 o20 o28",
+     "n28 w30 w20 w35 w35 w20 w30"
+    ],
+    "seats": 3,
+    "par": 23,
+    "seq": "02232222211111101000300",
+    "p": 0.066
+   }
   },
   {
    "name": "꼬마 펭귄",
    "s": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbkkkkbbbbbbbbbbbbbbbbbbkkkkkkkkbbbbbbbbbbbbbbbkkkkkkkkkkbbbbbbbbbbbbbbkkwkkkkwkkbbbbbbbbbbbbbkkwwwwwwwwkkbbbbbbbbbbbbkwwwkwwkwwwkbbbbbbbbbbbkkwwkkwwkwwwkkbbbbbbbbbbkkpwwwyywwwpkkbbbbbbbbbbkkpwwwyywwppkkbbbbbbbbbbkkkwwwwwwwwkkkbbbbbbbbbbkrrrrrrrrrrrkkbbbbbbbbbbkkrrrrrrrrrrkkbbbbbbbbbbkkwwwwwwrrwwkkbbbbbbbbbbbkwwwwwwrrwwkbbbbbbbbbbbbkkwwwwwrrwkkbbbbbbbbbbbbbkwwwwwwwwkbbbbbbbbbbbbbbkkwwwwwwkkbbbbbbbwwwwwwwwkkwwwwkkwwwwwwwwwwwwwwwyyyykkyyyywwwwwwwwwwwwwwyyyywwyyyywwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-   "par": 8
+   "d": {
+    "l": [
+     "w35 b25 p5 r27 k30 y20 k35",
+     "b20 b35 b30 b40 b25 w30 b35",
+     "w24 w30 b40 w35 k23 b32"
+    ],
+    "seats": 3,
+    "par": 24,
+    "seq": "111112110000032240032223",
+    "p": 0.13
+   },
+   "h": {
+    "l": [
+     "b35 w35 k25 w25 b20 b30 w30",
+     "y20 k40 b25 b20 b40 r27 b35",
+     "p5 k23 b37 w25 w39 b40"
+    ],
+    "seats": 3,
+    "par": 26,
+    "seq": "00000013011114112224233232",
+    "p": 0.056
+   }
   }
  ]
 }

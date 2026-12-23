@@ -1,4 +1,5 @@
 // 색깔 일꾼의 그림: 벡터로 그린 장면을 24x24 칸으로 바꾸고, 가장 적은 일꾼 수를 찾아 erase-pics.json 에 적는다.
+// 그림을 고치면 이어서 erase-deal.cjs 를 돌려 줄을 다시 세워야 한다.
 // 실행: node scripts/apps/src/erase-art.cjs <playwright 폴더> [미리보기.png]
 const { chromium } = require(process.argv[2]), fs = require("fs"), path = require("path"), N = 24;
 const C = { k: "#33415c", w: "#fff7e3", r: "#ff5f4a", y: "#ffc93c", g: "#35b98a", b: "#8fd3f4", n: "#3467b4", p: "#ffa6c1", o: "#a86b42", v: "#9d86e0" };
