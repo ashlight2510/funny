@@ -33,7 +33,8 @@ function find(s, seed, size, seats, lo, hi) {
   return seq && { l: best.L.map((x) => x.map(([c, n]) => c + n).join(" ")), seats, par: seq.length, seq: seq.join(""), p: +best.p.toFixed(3) };
 }
 module.exports = { lap, play, rng, N };
-if (!isMainThread) { const { s, i } = workerData, e = i / 15; parentPort.postMessage({ i, d: find(s, 100 + i, 38 - e * 8, i < 3 ? 4 : 3, .55 - e * .47, .67 - e * .53), h: find(s, 900 + i, 30, 3, .05, .11) }); }
+// 노을 돛단배(1)는 색 층이 단순해 쉼터 4자리로는 늘 이긴다. 그래서 일꾼을 잘게 나누고 3자리로 한다
+if (!isMainThread) { const { s, i } = workerData, e = i / 15; parentPort.postMessage({ i, d: find(s, 100 + i, i === 1 ? 30 : 38 - e * 8, i === 0 || i === 2 ? 4 : 3, .55 - e * .47, .67 - e * .53), h: find(s, 900 + i, 30, 3, .05, .11) }); }
 else if (require.main === module) (async () => {
   const file = path.join(__dirname, "erase-pics.json"), J = JSON.parse(fs.readFileSync(file, "utf8")), todo = J.pics.map((p, i) => ({ s: p.s, i }));
   await Promise.all(Array.from({ length: 5 }, async () => { for (let j; (j = todo.shift());) await new Promise((ok, no) => new Worker(__filename, { workerData: j }).on("message", ({ i, d, h }) => { if (!d || !h) return no(Error("판을 못 만듦 " + J.pics[i].name)); Object.assign(J.pics[i], { d, h }); delete J.pics[i].par; ok(); }).on("error", no)); }));

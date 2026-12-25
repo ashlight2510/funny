@@ -43,5 +43,5 @@ make({ slug: "duel", name: "오늘의 대결", cat: "GameApplication", faq, titl
 <div class="gm"><div class="hd"><span id="st"></span><b id="pt"></b></div><div class="tb"><i id="tb"></i></div><div id="box" aria-live="polite"></div><div class="row"><button type="button" class="btn" id="snd"></button></div>${TOAST}</div>
 ${AD}
 <section class="prose"><h2>한 문제라도 더 맞히려면</h2><p>색감은 한 칸씩 훑지 말고 가운데를 멍하니 보세요. 다른 칸이 먼저 튀어 보여요. 초성은 힌트로 나온 주제를 떠올리면서 소리 내어 읽으면 빨라요. 맞춤법은 헷갈리는 말을 본디꼴로 바꿔 보면 답이 보여요. ‘돼’는 ‘되어’로, ‘봬요’는 ‘뵈어요’로 바꿔 보는 식이에요.</p></section>
-${nextList([["eraser", "쓱싹 일꾼", "색깔 일꾼을 불러 그림을 지워요"], ["color-random", "색감 테스트", "몇 단계까지 보이는지 끝까지"], ["spelling-test", "맞춤법 테스트", "알에서 태어나는 내 맞춤법 동물"]])}
+${nextList([["eraser", "싹 다 지워드림", "색깔 일꾼을 불러 그림을 지워요"], ["color-random", "색감 테스트", "몇 단계까지 보이는지 끝까지"], ["spelling-test", "맞춤법 테스트", "알에서 태어나는 내 맞춤법 동물"]])}
 ${faqList(faq)}`, script: run(app, DATA) });

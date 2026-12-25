@@ -43,14 +43,14 @@
    "s": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyyyyyyyyyywoyyyyyyyyyyyyyyyyyyyyyywoyyyrryyyyyyyyyyyyyyyywwoyrrrrrryyyyyyyyyyyyyywwoprrrrrrryyyyyyyyyyyywwwopprrrrrryyyyyyyyyyyywwwopprrrrrryyyyyyyyyyywwwwoppprrrrryyyyyyyyyywwwwwoppprrrrryyyyyyyyyywwwwwopppprrryyyyyyyyyywwwwwwopppppyyyyyyyyyyyywwwwwwopppppyyyyyyyyyyyyyyyyyyoyyyyyyyyyyynnnnnnoooooooooooonnnnnnnnnnnnnooooooooooonnnnnnnnnnnnnooooooooooonnnnnnnnnnnnnnooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnwwwwwwnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnwwwwwnnnnnnnnnnnnnnnnnnnnnnnnnn",
    "d": {
     "l": [
-     "r40 y32 y30 o27 y45 n25",
-     "o30 n43 y40 p25 w49",
-     "n45 y45 y40 y35 n25"
+     "r40 n30 y25 y35 y30 y30 n35",
+     "n25 p25 y35 y22 n25 o32 y35",
+     "w29 o25 n23 y25 y30 w20"
     ],
-    "seats": 4,
-    "par": 16,
-    "seq": "2111200021221000",
-    "p": 1
+    "seats": 3,
+    "par": 23,
+    "seq": "12222200004004011321111",
+    "p": 0.631
    },
    "h": {
     "l": [
