@@ -70,7 +70,7 @@ function app(K, H, D) {
   const { $, el, share, toast, store, calm } = K, KEY = "ghost-server:v1"; const S = Object.assign({ got: {}, hint: {}, t0: 0, end: 0, depth: 0 }, store.get(KEY, {})), save = () => store.set(KEY, S), n = () => Object.keys(S.got).length;
   /** 정답을 그대로 싣지 않고 견줄 값만 싣는다 */
   const code = (s, i) => Math.floor(H.rng(`유령${i}:${s}`)() * 4294967296);
-  const ads = () => { if (navigator.webdriver || $("#adjs")) return; document.head.append(el("script", { id: "adjs", async: true, crossorigin: "anonymous", src: D.ads })); };
+  const ads = () => { if (navigator.webdriver || $("#adjs")) return; document.head.append(el("script", { id: "adjs", async: true, crossorigin: "anonymous", src: D.ads, "data-overlays": "collapsed-bottom" })); };
   const show = (...k) => $("#app").replaceChildren(...k.filter(Boolean)), P = (t, c) => el("p", c ? { class: c } : {}, t), B = (t, f, c = "main huge wide") => el("button", { type: "button", class: "btn " + c, onclick: f }, t);
   const log = (...l) => el("pre", { class: "term" }, l.join("\n"));
   function intro() { show(log("> 새벽 4시 44분", "> 받은 편지 1통", "> 보낸 사람: 없음", "", "“유령상사 서버 일곱 대가 전부 열려 있습니다.", " 한 대에 한 글자씩, 일곱 글자를 모으면", " 금고가 열립니다.”"), P("서버를 돌아다니며 숨은 글자를 찾으세요. 특별한 도구는 필요 없고, 휴대폰만으로 끝까지 풀 수 있어요."), B("접속하기", (e) => { if (!e.isTrusted) return; S.t0 = Date.now(); save(); board(); $("#app").scrollIntoView({ block: "start" }); })); }
@@ -94,4 +94,4 @@ ${AD}
 ${nextList([["murim", "무한회귀 무림", "죽을수록 수첩이 두꺼워지는 기억력 싸움이에요."], ["sudoku", "스도쿠", "이번엔 진짜 답이 있는 문제예요."], ["first-letter", "초성 퀴즈", "첫소리만 보고 낱말을 맞혀요."]])}
 ${faqList(faq)}`,
   script: run(app, { ads: ADS, rooms: ROOMS.map((r, i) => ({ slug: r.slug, id: r.id, name: r.name, hint: r.hint, code: rng1(`유령${i}:${ANSWER[i]}`) })) }) });
-const line = `  <script async src="${ADS}" crossorigin="anonymous"></script>\n`; if (!html.includes(line)) throw Error("광고 줄을 못 찾음"); write(slug, html.replace(line, "")); console.log(slug, "ok, 미끼", ROOMS.length);
+const line = `  <script async src="${ADS}" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>\n`; if (!html.includes(line)) throw Error("광고 줄을 못 찾음"); write(slug, html.replace(line, "")); console.log(slug, "ok, 미끼", ROOMS.length);

@@ -26,7 +26,7 @@ export function page(o) {
   <meta property="og:url" content="${url}" />${og(o.slug, o.image)}
   <link rel="canonical" href="${url}" />
   <link rel="icon" href="/favicon.ico" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="${ver("/assets/kit/kit.css")}" />${o.head ? "\n" + o.head : ""}

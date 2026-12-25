@@ -30,10 +30,13 @@ export function createGame(o) {
   muteButton();
   const show = (...kids) => { ov.replaceChildren(el("div", { class: "sheet" }, ...kids)); ov.hidden = false; };
   const set = (s) => { state = s; host.classList.toggle("on", s === "play"); host.dataset.state = s; if (pb) { pb.disabled = s !== "play" && s !== "pause"; pb.textContent = s === "pause" ? "계속하기" : "잠깐 멈춤"; } };
+  // 화면 아래 붙는 광고가 게임 판을 덮으면 잘못 누르게 된다. 판 아래쪽이 광고 위로 올라오게 스크롤을 맞춘다(광고가 늦게 뜨면 그때 한 번 더).
+  let watch = 0; const floor = () => { const q = $('ins.adsbygoogle[data-anchor-status="displayed"]')?.getBoundingClientRect(); return q && q.height && q.top > innerHeight / 2 ? q.top : innerHeight; };
+  const seat = () => { const r = host.getBoundingClientRect(), f = floor(); if (r.top >= 0 && r.bottom <= f + 4) return; const h = ($(".gt") || host).getBoundingClientRect(); scrollBy({ top: r.bottom - h.top + 8 <= f ? h.top : Math.min(r.top - 4, Math.max(h.top, r.bottom - f + 8)), behavior: "instant" }); };
   const g = {
     host, sound, get state() { return state; }, get playing() { return state === "play"; }, get mode() { return mode; },
     show, hide() { ov.hidden = true; ov.replaceChildren(); },
-    start(m = mode) { mode = m; g.passed = false; sound.unlock(); g.hide(); set("play"); if (o.song) sound.play(o.song); const top = host.getBoundingClientRect(); if (top.top < 0 || top.bottom > innerHeight + 4) ($(".gt") || host).scrollIntoView({ block: "start" }); document.activeElement?.blur?.(); o.start(m); },
+    start(m = mode) { mode = m; g.passed = false; sound.unlock(); g.hide(); set("play"); if (o.song) sound.play(o.song); seat(); clearInterval(watch); if (floor() === innerHeight) watch = setInterval(() => { if (floor() < innerHeight) { clearInterval(watch); if (state === "play") seat(); } }, 700); document.activeElement?.blur?.(); o.start(m); },
     pause(auto) { if (state !== "play") return; set("pause"); sound.halt(); o.pause?.(); show(el("h2", {}, "잠깐 멈췄어요"), auto ? el("p", {}, "화면을 벗어나서 자동으로 멈췄어요.") : null, el("button", { class: "btn main huge wide", type: "button", onclick: g.resume }, "계속하기"), el("button", { class: "btn wide", type: "button", onclick: () => g.start(mode) }, "처음부터 다시")); $("button", ov).focus({ preventScroll: true }); },
     resume() { if (state !== "pause") return; g.hide(); set("play"); if (o.song) sound.play(o.song); o.resume?.(); },
     /** 결과 화면. text 는 공유할 문장 */

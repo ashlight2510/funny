@@ -73,7 +73,7 @@ for (const t of tools) {
   <link rel="canonical" href="${url}" />
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/money/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/money/money.css?v=${ver("money.css")}" />

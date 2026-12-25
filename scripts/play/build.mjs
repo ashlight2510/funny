@@ -35,7 +35,7 @@ for (const g of games) {
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
 ${[files[g.js], ...deps[g.js]].map((f) => `  <link rel="modulepreload" href="/assets/play/${f}" />`).join("\n")}
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/play/play.css?v=${cssV}" />

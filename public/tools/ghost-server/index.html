@@ -82,7 +82,7 @@ const H = (function helpers(K) {
   const { $, el, share, toast, store, calm } = K, KEY = "ghost-server:v1"; const S = Object.assign({ got: {}, hint: {}, t0: 0, end: 0, depth: 0 }, store.get(KEY, {})), save = () => store.set(KEY, S), n = () => Object.keys(S.got).length;
   /** 정답을 그대로 싣지 않고 견줄 값만 싣는다 */
   const code = (s, i) => Math.floor(H.rng(`유령${i}:${s}`)() * 4294967296);
-  const ads = () => { if (navigator.webdriver || $("#adjs")) return; document.head.append(el("script", { id: "adjs", async: true, crossorigin: "anonymous", src: D.ads })); };
+  const ads = () => { if (navigator.webdriver || $("#adjs")) return; document.head.append(el("script", { id: "adjs", async: true, crossorigin: "anonymous", src: D.ads, "data-overlays": "collapsed-bottom" })); };
   const show = (...k) => $("#app").replaceChildren(...k.filter(Boolean)), P = (t, c) => el("p", c ? { class: c } : {}, t), B = (t, f, c = "main huge wide") => el("button", { type: "button", class: "btn " + c, onclick: f }, t);
   const log = (...l) => el("pre", { class: "term" }, l.join("\n"));
   function intro() { show(log("> 새벽 4시 44분", "> 받은 편지 1통", "> 보낸 사람: 없음", "", "“유령상사 서버 일곱 대가 전부 열려 있습니다.", " 한 대에 한 글자씩, 일곱 글자를 모으면", " 금고가 열립니다.”"), P("서버를 돌아다니며 숨은 글자를 찾으세요. 특별한 도구는 필요 없고, 휴대폰만으로 끝까지 풀 수 있어요."), B("접속하기", (e) => { if (!e.isTrusted) return; S.t0 = Date.now(); save(); board(); $("#app").scrollIntoView({ block: "start" }); })); }

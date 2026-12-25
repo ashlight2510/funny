@@ -119,7 +119,7 @@ const arcadeHtml = `<!DOCTYPE html>
   <meta name="description" content="오늘 뭐 먹지, 주사위, 운세, 닉네임 등 랜덤 뽑기를 한곳에서. 모드를 고르고 한 번 뽑으세요." />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/arcade/" />
   <meta name="robots" content="index,follow" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <style>
     :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#8b5cf6;--border:#334155;--chip:#334155;}
     *{box-sizing:border-box;}

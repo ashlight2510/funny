@@ -98,7 +98,7 @@ function buildHtml(tool, accent) {
   <title>${tool.titleKo} | ${tool.descKo} | FunnyFunny Cloud</title>
   <meta name="description" content="${tool.descKo}. 무료로 사용할 수 있습니다." />
   <link rel="canonical" href="${BASE}/tools/${tool.slug}/" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <style>
     :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:${accent};--border:#334155;}
     *{box-sizing:border-box;} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}

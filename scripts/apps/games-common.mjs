@@ -3,7 +3,7 @@ import { page, write, nextList, faqList, AD, ver } from "../kit/shell.mjs";
 import fs from "node:fs"; import path from "node:path"; import { ROOT } from "../kit/shell.mjs";
 export const CSS = `
 .k{padding-top:12px}
-.gt{display:flex;align-items:center;gap:8px;margin-bottom:10px}.gt h1{flex:1;margin:0;font-size:clamp(24px,6vw,36px)}
+.gt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.gt>.google-auto-placed{flex:0 0 100%;min-width:0;order:-1}.gt h1{flex:1;margin:0;white-space:nowrap;font-size:clamp(24px,6vw,36px)}
 .gt button{min-height:44px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper-2);color:var(--ink);font:400 15px/1.2 var(--font-play);cursor:pointer;white-space:nowrap}.gt button:disabled{opacity:.45;cursor:default}
 .gs{position:relative;height:calc(100svh - 172px);min-height:480px;max-height:780px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--bg,#cfe9f3);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;isolation:isolate}
 .gs>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}.gs.on{touch-action:none}
