@@ -2,6 +2,7 @@
 // 홈과 모음 페이지가 함께 쓰는 틀. 목록은 scripts/hub/shelves.mjs 가 만든 shelves.json 에서 온다.
 import { useEffect, useMemo, useState } from "react";
 import data from "../lib/shelves.json";
+import READ from "../lib/readPages.json";
 import "./hub.css";
 const { items, shelves } = data, href = (s) => `/tools/${s}/`, KEY = "ff-hub-recent";
 const NAV = [["/games/", "놀이"], ["/tests/", "테스트"], ["/calculators/", "계산기"], ["/utils/", "도구"]];
@@ -74,7 +75,7 @@ export function Home() {
         <div className="h-in body">
           {hits ? <section className="h-shelf" aria-live="polite"><div className="t"><h2>{hits.length ? `${hits.length}개를 찾았어요` : "딱 맞는 게 없어요"}</h2>{!hits.length && <p>다른 말로 찾거나 아래 모음에서 골라 보세요.</p>}</div>{hits.length ? <ul className="h-rows">{hits.map((s) => <Row key={s} slug={s} />)}</ul> : <p className="links">{NAV.map(([u, t]) => <a key={u} href={u}>{t}</a>)}</p>}</section> : <>
             {recent.length > 0 && <Shelf s={{ id: "recent", name: "최근에 연 것", list: true, slugs: recent }} />}
-            <section className="h-shelf"><div className="t"><h2>{newYear ? "새해맞이로 볼 것" : "이럴 때 꺼내 쓰세요"}</h2><p>{newYear ? "2027년 운세와 새 요율을 담았어요" : "월급날, 퇴사하는 날, 생일에"}</p></div><ul className="h-need">{NEED.map(([s, i, t, d]) => <li key={s}><a href={href(s)} onClick={() => seen(s)}><i aria-hidden="true">{i}</i><span><strong>{t}</strong>{d}</span></a></li>)}</ul></section>
+            <section className="h-shelf"><div className="t"><h2>{newYear ? "새해맞이로 볼 것" : "이럴 때 꺼내 쓰세요"}</h2><p>{newYear ? "2027년 운세와 새 요율을 담았어요" : "월급날, 퇴사하는 날, 생일에"}</p></div><ul className="h-need">{NEED.map(([s, i, t, d]) => <li key={s}><a href={href(s)} onClick={() => seen(s)}><i aria-hidden="true">{i}</i><span><strong>{t}</strong>{d}</span></a></li>)}</ul>{newYear && <p className="links more">{READ.map((r) => <a key={r.slug} href={`/read/${r.slug}/`}>{r.name}</a>)}</p>}</section>
             <Shelf s={byId("play")} /><Shelf s={byId("egg")} />
             <section className="h-duel"><div className="t"><h2>친구한테 이기고 싶을 때</h2><p>먼저 하고 결과 링크를 보내세요. 친구 화면에 내 기록이 떠요.</p></div><ul>{DUEL.map(([s, d]) => <li key={s}><a href={href(s)} onClick={() => seen(s)}><strong>{items[s].name}</strong>{d}</a></li>)}</ul></section>
             <section className="h-big" aria-label="함께 만든 큰 서비스"><a href="https://chess.funnyfunny.cloud/"><strong>말들이싸운다</strong><span>잡으면 한판 쇼가 나는 아레나 체스. 말이 직접 싸워요.</span></a><a href="https://trip.funnyfunny.cloud/explore/"><strong>풍경너머</strong><span>지도와 후기, 거리뷰로 여행지를 먼저 가 봐요.</span></a></section>

@@ -52,5 +52,9 @@ export default function sitemap() {
   const en = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app", "lib", "enPages.json"), "utf8"));
   const enUrls = en.map((s) => ({ url: `${BASE}/en/${s ? s + "/" : ""}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 }));
 
-  return [...staticPages, ...toolUrls, ...enUrls];
+  // 읽을거리 (scripts/read/build.mjs 가 목록을 만든다)
+  const read = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app", "lib", "readPages.json"), "utf8"));
+  const readUrls = read.map((r) => ({ url: `${BASE}/read/${r.slug}/`, lastModified: new Date(r.date), changeFrequency: "monthly", priority: 0.8 }));
+
+  return [...staticPages, ...toolUrls, ...enUrls, ...readUrls];
 }

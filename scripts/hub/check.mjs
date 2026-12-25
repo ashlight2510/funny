@@ -22,4 +22,13 @@ for (const s of EN) {
   for (const m of h.matchAll(/(?:src|href|content)="(?:https:\/\/funnyfunny\.cloud)?(\/(?:assets\/[^"?#]+\.[a-z0-9]+|en\/[a-z-]*))/g)) if (!has(m[1])) no(`없는 주소 ${m[1]}`);
 }
 console.log(`영어판 ${EN.length}쪽`);
+// 읽을거리: 광고 하나, 통계, 공유, 대표 주소, 링크
+const READ = JSON.parse(fs.readFileSync(path.join(PUB, "../app/lib/readPages.json"), "utf8"));
+for (const { slug: s } of READ) {
+  const n = `read/${s}`, no = (m) => bad.push(`${n}: ${m}`); if (!has("read", s, "index.html")) { no("파일 없음"); continue; } const h = read("read", s, "index.html"), t = (h.match(/<title>([^<]*)/) || [])[1] || "";
+  if ((h.match(/<ins\b[^>]*class="adsbygoogle"/g) || []).length !== 1 || !h.includes(`data-ad-slot="${DISPLAY}"`) || !h.includes("collapsed-bottom")) no("광고"); if (!h.includes("/assets/stats.js") || !h.includes("/assets/share.js")) no("통계나 공유 없음"); if (!h.includes(`rel="canonical" href="https://funnyfunny.cloud/read/${s}/"`)) no("대표 주소"); if (titles[t]) no(`제목이 ${titles[t]}와 같음`); titles[t] = n;
+  for (const m of h.matchAll(/href="\/tools\/([a-z0-9-]+)\//g)) if (!items[m[1]]) no(`없는 앱 링크 ${m[1]}`);
+  for (const m of h.matchAll(/(?:src|href|content)="(?:https:\/\/funnyfunny\.cloud)?(\/assets\/[^"?#]+\.[a-z0-9]+)/g)) if (!has(m[1])) no(`파일 없음 ${m[1]}`);
+}
+console.log(`읽을거리 ${READ.length}쪽`);
 console.log(`앱 ${Object.keys(items).length}개, 링크 ${links}개`); if (bad.length) { console.error(bad.join("\n")); process.exit(1); } console.log("모두 통과");

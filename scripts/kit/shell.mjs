@@ -9,9 +9,9 @@ export const nextList = (items, h = "이어서 해 보세요") => `<section><h2>
 export const faqList = (faq) => `<section class="faq"><h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`;
 /** 공유 그림: node scripts/hub/og.cjs 로 만든 카드가 있으면 쓴다 */
 export const og = (slug, image) => { const f = image || `/assets/og/${slug}.jpg`; return image || fs.existsSync(path.join(ROOT, "public", f)) ? `\n  <meta property="og:image" content="${SITE}${f}" />\n  <meta name="twitter:card" content="summary_large_image" />` : ""; };
-/** o: {slug,title,desc,name,cat,faq,head,body,script,image} */
+/** o: {slug,title,desc,name,cat,faq,head,body,script,image,dir,ld} dir 은 tools 가 아닌 곳에 둘 때, ld 는 앱이 아닌 글의 구조화 데이터 */
 export function page(o) {
-  const url = `${SITE}/tools/${o.slug}/`, ld = [{ "@context": "https://schema.org", "@type": "WebApplication", name: o.name, url, description: o.desc, applicationCategory: o.cat || "UtilitiesApplication", operatingSystem: "Web", inLanguage: "ko", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }];
+  const url = `${SITE}/${o.dir || "tools"}/${o.slug}/`, ld = o.ld || [{ "@context": "https://schema.org", "@type": "WebApplication", name: o.name, url, description: o.desc, applicationCategory: o.cat || "UtilitiesApplication", operatingSystem: "Web", inLanguage: "ko", offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" } }];
   if (o.faq?.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: o.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   return `<!DOCTYPE html>
 <html lang="ko" data-ff-renewed="1">
