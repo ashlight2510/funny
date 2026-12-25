@@ -7,7 +7,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "https://funnyfunny.cloud/", title: "오늘은 뭐 하고 놀까요? FunnyFunny Cloud", description: desc, images: ["/assets/hub/og.jpg"], siteName: "FunnyFunny Cloud" },
 };
-const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "FunnyFunny Cloud", alternateName: "펀니펀니 클라우드", url: "https://funnyfunny.cloud/", inLanguage: "ko", description: desc, potentialAction: { "@type": "SearchAction", target: "https://funnyfunny.cloud/?q={search_term_string}", "query-input": "required name=search_term_string" } });
+const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "FunnyFunny Cloud", alternateName: "퍼니퍼니", url: "https://funnyfunny.cloud/", inLanguage: "ko", description: desc, potentialAction: { "@type": "SearchAction", target: "https://funnyfunny.cloud/?q={search_term_string}", "query-input": "required name=search_term_string" } });
 
 export default function HomePage() {
   return (

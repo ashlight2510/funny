@@ -1,7 +1,7 @@
 import * as T from "three";
 import { createStage, canvasTex, roundBox, free, FONT } from "./stage.js";
 import { boot } from "./ui.js";
-import { randInt, rnd, ease, COL } from "./util.js";
+import { randInt, rnd, ease, COL, L } from "./util.js";
 
 const COLORS = ["#ff4b33", "#ffb81c", "#fff6de", "#2aa9e0", "#ff8fa8", "#8fd14f"];
 const PIP = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
@@ -15,7 +15,7 @@ function order(fs) { // 마주보는 면의 합이 면 수 + 1 이 되게 번호
   const N = fs.length; let k = 1; for (const f of fs) if (!f.v) { f.v = k; const o = fs.find((x) => x.n.dot(f.n) < -.99); if (o) o.v = N + 1 - k; k++; } return fs;
 }
 boot((st, ui) => {
-  let dice = [];
+  let dice = [], before = null;
   const cache = {};
   const spec = (s) => cache[s] ??= (() => { const geo = s === 6 ? roundBox(1.5, 1.5, 1.5, .24) : s === 8 ? new T.OctahedronGeometry(R[8]) : s === 12 ? new T.DodecahedronGeometry(R[12]) : new T.IcosahedronGeometry(R[20]); return { geo, fs: order(faces(s === 6 ? new T.BoxGeometry(1.5, 1.5, 1.5) : geo)) }; })();
   const slots = (n) => ({ 1: [[0, 0]], 2: [[-1.4, 0], [1.4, 0]], 3: [[-1.5, .9], [1.5, .9], [0, -1.4]], 4: [[-1.4, -1.3], [1.4, -1.3], [-1.4, 1.3], [1.4, 1.3]], 5: [[-2.1, -1.3], [2.1, -1.3], [0, 0], [-2.1, 1.5], [2.1, 1.5]], 6: [[-2.4, -1.2], [0, -1.2], [2.4, -1.2], [-2.4, 1.4], [0, 1.4], [2.4, 1.4]] })[n];
@@ -32,12 +32,12 @@ boot((st, ui) => {
   }
   function rest(d, v, yaw) { const f = d.fs.find((x) => x.v === v); return { q: new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), yaw).multiply(new T.Quaternion().setFromUnitVectors(f.n, new T.Vector3(0, 1, 0))), y: f.d }; }
   function build() {
-    dice.forEach((d) => free(d.g)); const s = +ui.opt("sides"), n = +ui.opt("count"); ui.clear(); st.eye.set(...(s === 6 ? [0, 11, 6.5] : [0, 12.7, 1.2])); st.setWide(n < 3 ? 6.2 : n < 5 ? 7 : 8.4);
+    before = null; ui.hint(""); dice.forEach((d) => free(d.g)); const s = +ui.opt("sides"), n = +ui.opt("count"); ui.clear(); st.eye.set(...(s === 6 ? [0, 11, 6.5] : [0, 12.7, 1.2])); st.setWide(n < 3 ? 6.2 : n < 5 ? 7 : 8.4);
     dice = slots(n).map(([x, z], i) => { const d = make(s, i), r = rest(d, s === 6 ? 6 : s, rnd(-.4, .4)); d.x = x; d.z = z; d.g.position.set(x, r.y, z); d.g.quaternion.copy(r.q); return d; });
   }
-  ui.onOpt("sides", build); ui.onOpt("count", build); build();
+  ui.onOpt("sides", build); ui.onOpt("count", build); build(); ui.onOpt("call", (v) => ui.hint(v === "none" ? "" : before === null ? L("먼저 한 번 던져 기준 숫자를 만드세요.", "Roll once to set the number to beat.") : L(`방금 합계는 ${before}. 다음은 어떨까요?`, `Last total: ${before}. What comes next?`)));
   ui.onGo(async () => {
-    ui.lock(true, "굴러가는 중"); ui.clear(); ui.sound.whoosh();
+    ui.lock(true, L("굴러가는 중", "Rolling")); ui.clear(); ui.sound.whoosh();
     const vals = dice.map((d) => 1 + randInt(d.s));
     await Promise.all(dice.map(async (d, i) => {
       const r = rest(d, vals[i], rnd(-.7, .7)), axis = new T.Vector3(rnd(-1, 1), rnd(-.4, .4), rnd(-1, 1)).normalize(), turns = rnd(2.5, 4) * Math.PI * 2, sx = rnd(-7, -5), sz = 7 + rnd(0, 2), q = new T.Quaternion(); let last = 9;
@@ -48,9 +48,9 @@ boot((st, ui) => {
         const e = ease.out(t); d.g.position.set(sx + (d.x - sx) * e, r.y + h, sz + (d.z - sz) * e); d.g.quaternion.copy(q.setFromAxisAngle(axis, (1 - e) * turns)).multiply(r.q);
       }, ease.line);
     }));
-    const sum = vals.reduce((a, b) => a + b, 0), all = vals.length > 1 && new Set(vals).size === 1;
-    ui.result(String(sum), vals.length > 1 ? `${vals.join(" + ")}${all ? ", 전부 같은 숫자!" : ""}` : `${dice[0].s}면체`, { mood: all || (vals.length === 1 && vals[0] === dice[0].s) ? "win" : "ding" });
+    const sum = vals.reduce((a, b) => a + b, 0), all = vals.length > 1 && new Set(vals).size === 1, call = ui.opt("call"), on = call && call !== "none", called = on && before !== null ? ui.guess(sum === before ? null : (sum > before) === (call === "up")) : "", parts = vals.length > 1 ? vals.join(" + ") : "";
+    ui.result(String(sum), [parts, called, !called && all ? L("전부 같은 숫자!", "All the same!") : "", !parts && !called ? L(`${dice[0].s}면체`, `${dice[0].s}-sided die`) : ""].filter(Boolean).join(" · "), { mood: all || (vals.length === 1 && vals[0] === dice[0].s) ? "win" : "ding" });
     if (all || (vals.length === 1 && vals[0] === dice[0].s)) st.burst([0, 1, 0]);
-    ui.lock(false, "다시 던지기");
+    before = sum; ui.hint(on ? L(`방금 합계는 ${sum}. 다음은 이보다 높을까요, 낮을까요?`, `You rolled ${sum}. Will the next one be higher or lower?`) : ""); ui.lock(false, L("다시 던지기", "Roll again"));
   });
 }, { bg: "#0f7f68", cam: [0, 11, 6.5], look: [0, .3, 0], wide: 8.4 }, createStage);

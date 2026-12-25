@@ -48,5 +48,9 @@ export default function sitemap() {
     priority: slug === "arcade" ? 0.9 : 0.85,
   }));
 
-  return [...staticPages, ...toolUrls];
+  // 영어판 뽑기 (scripts/play/build.mjs 가 목록을 만든다)
+  const en = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app", "lib", "enPages.json"), "utf8"));
+  const enUrls = en.map((s) => ({ url: `${BASE}/en/${s ? s + "/" : ""}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 }));
+
+  return [...staticPages, ...toolUrls, ...enUrls];
 }

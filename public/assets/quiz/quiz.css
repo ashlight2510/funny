@@ -35,3 +35,24 @@
 .dg .pets .q{display:grid;place-items:center;aspect-ratio:1;border:2px dashed var(--ink);border-radius:12px;margin-bottom:6px;font:400 44px var(--font-play);background:var(--paper)}
 .dg .count{font:800 40px/1.1 var(--font-latin)}
 .z .friend p{margin:4px 0 0}.z .chem{display:block;font:400 30px/1.2 var(--font-display)}.z .friend .btn{margin-top:10px;background:var(--paper-2)}.z .friend summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.z .df b,.z .df span{display:block}.z .df b{font:400 17px/1.4 var(--font-play)}
+
+/* 답하는 방식 */
+.z .chat{margin-top:12px;padding:12px;border:2px solid var(--ink);border-radius:14px;background:#cfe6ee;display:grid;gap:8px;justify-items:start}
+.z .chat p{margin:0}.z .who{font:400 15px var(--font-play)}.z .who span{margin-right:6px}
+.z #ask .bub{margin:0;max-width:86%;padding:9px 14px;border-radius:4px 16px 16px 16px;background:#fffdf6;font:400 19px/1.4 var(--font-play);animation:bub .3s cubic-bezier(.2,1.4,.4,1)}
+.z #ask .bub.me{justify-self:end;border-radius:16px 4px 16px 16px;background:var(--sun)}.z #ask .old{font-size:15px;padding:6px 12px;animation:none}
+@keyframes bub{from{transform:translateY(10px) scale(.9);opacity:0}}
+.z .replies{margin-top:10px;justify-items:end}.z .replies .opt{width:92%;border-radius:18px 4px 18px 18px;text-align:right}
+.z .clock{position:relative;margin:12px 0 0;padding-bottom:16px;border-bottom:2px dashed rgba(14,34,48,.35)}.z .clock b{font:400 27px/1.2 var(--font-display)}
+.z .clock .sun{position:absolute;bottom:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--coral);border:2px solid var(--ink)}
+.z .deck{grid-template-columns:1fr 1fr}.z .deck .opt{display:grid;gap:4px;align-content:center;justify-items:center;min-height:104px;padding:10px 8px;text-align:center;font-size:16px;animation:deal .35s calc(var(--n)*60ms) backwards cubic-bezier(.2,1.2,.4,1)}.z .deck .em{font-size:32px;line-height:1.1}.z .deck .picked{transform:translateY(-6px) rotate(-2deg)}
+@keyframes deal{from{transform:translateY(-26px) rotate(7deg);opacity:0}}
+.z .tray{margin:10px 0 0;font:400 16px var(--font-play)}.z .tray span{font-size:21px;letter-spacing:2px}
+.z .tube{display:flex;align-items:center;gap:10px;margin-top:12px;font:400 15px var(--font-play)}.z .tube i{flex:1;height:16px;border:2px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--paper)}.z .tube b{display:block;height:100%;background:var(--coral)}
+.z .bars{grid-template-columns:repeat(4,1fr);align-items:end}.z .bars .opt{display:grid;align-content:end;gap:8px;min-height:150px;padding:8px 4px 10px;text-align:center;font-size:15px;line-height:1.3}.z .bars .opt i{display:block;margin:0 auto;width:26px;border:2px solid var(--ink);border-radius:13px;background:var(--coral);height:22px}.z .bars .lv0 i{background:var(--paper-2)}.z .bars .lv1 i{height:40px;background:var(--sun)}.z .bars .lv2 i{height:60px;background:#f58a3c}.z .bars .lv3 i{height:82px}
+.z .race{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:44px;font:400 18px var(--font-play)}.z .race label{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;cursor:pointer}.z .race input{width:20px;height:20px;accent-color:var(--coral)}.z .combo{padding:2px 10px;border-radius:8px;background:var(--coral);color:var(--ink)}
+.z .fuse{height:10px;border-radius:6px;background:rgba(14,34,48,.16);overflow:hidden}.z .fuse[hidden]{display:none}.z .fuse i{display:block;height:100%;background:var(--mint)}.z .fuse .hurry{background:var(--coral)}
+.z .slow{padding:12px 14px;border-radius:10px;background:var(--paper)}.z .slow strong{display:block;font:400 18px var(--font-play)}
+@media(prefers-reduced-motion:reduce){.z #ask .bub,.z .deck .opt{animation:none}}
+/* 보기 네 개가 휴대폰 한 화면에 들어오게 알을 조금 작게 */
+@media(max-height:900px){.z:is(.m-chat,.m-day,.m-cards,.m-race):has(#res[hidden]) #stage{height:clamp(128px,20vh,240px)}.z.m-chat:has(#res[hidden]) #intro,.z.m-cards:has(#res[hidden]) #intro{font-size:15px}.z:is(.m-chat,.m-day,.m-race) .opt{min-height:46px;padding-block:7px}.z .deck .opt{min-height:94px}}

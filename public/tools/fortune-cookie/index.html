@@ -9,18 +9,22 @@
   <meta property="og:title" content="포춘쿠키 깨기 | 오늘의 한마디와 행운의 숫자" />
   <meta property="og:description" content="바삭한 3D 포춘쿠키를 깨서 오늘의 한마디와 행운의 숫자를 확인하세요. 결과를 친구에게 보낼 수 있는 무료 포춘쿠키입니다." />
   <meta property="og:url" content="https://funnyfunny.cloud/tools/fortune-cookie/" />
+  <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/fortune-cookie.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#16a583" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/fortune-cookie/" />
+  <link rel="alternate" hreflang="ko" href="https://funnyfunny.cloud/tools/fortune-cookie/" />
+  <link rel="alternate" hreflang="en" href="https://funnyfunny.cloud/en/fortune-cookie/" />
+  <link rel="alternate" hreflang="x-default" href="https://funnyfunny.cloud/en/fortune-cookie/" />
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
-  <link rel="modulepreload" href="/assets/play/cookie-L6PNNW32.js" />
-  <link rel="modulepreload" href="/assets/play/chunk-F7RL5EMM.js" />
+  <link rel="modulepreload" href="/assets/play/cookie-5B6GXGEJ.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-S74IM746.js" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 포춘쿠키","url":"https://funnyfunny.cloud/tools/fortune-cookie/","description":"바삭한 3D 포춘쿠키를 깨서 오늘의 한마디와 행운의 숫자를 확인하세요. 결과를 친구에게 보낼 수 있는 무료 포춘쿠키입니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"하루에 몇 번 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"마음에 드는 말이 나올 때까지 깨도 됩니다."}},{"@type":"Question","name":"문구는 누가 썼나요?","acceptedAnswer":{"@type":"Answer","text":"펀니펀니 클라우드에서 직접 만든 문구입니다."}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 포춘쿠키","url":"https://funnyfunny.cloud/tools/fortune-cookie/","description":"바삭한 3D 포춘쿠키를 깨서 오늘의 한마디와 행운의 숫자를 확인하세요. 결과를 친구에게 보낼 수 있는 무료 포춘쿠키입니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"하루에 몇 번 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"마음에 드는 말이 나올 때까지 깨도 됩니다."}},{"@type":"Question","name":"내가 쓴 말은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"링크 안에만 담기고 서버로 보내지 않아요. 링크를 받은 사람은 누구나 읽을 수 있습니다."}},{"@type":"Question","name":"문구는 누가 썼나요?","acceptedAnswer":{"@type":"Answer","text":"퍼니퍼니에서 직접 만든 문구입니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/play/play.css?v=fe7faf98" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=96edc385" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -48,19 +52,20 @@
   <div class="ctl">
     <p id="hint"></p>
     <button type="button" id="go">쿠키 깨기</button>
+    <div class="names gift"><label for="wish">쿠키에 넣을 말</label><input type="text" id="wish" maxlength="40" autocomplete="off" placeholder="예: 오늘 발표 잘할 거야"><button type="button" id="send" class="ghost">이 말을 넣어 친구에게 보내기</button><p id="sent" role="status"></p></div>
     <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
     <div id="histbox" hidden><h2>내 기록</h2><p id="rec"></p><div id="bookbox" hidden><h3 id="bookt"></h3><ul id="book"></ul></div><ol id="hist"></ol><button type="button" id="recdel" class="ghost">기록 지우기</button></div>
   </div>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <div class="txt">
     <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/tarot-single/" style="--c:#102b3a;--t:#fff6de"><strong>🃏 3D 타로</strong>펼쳐진 22장 중 마음이 가는 카드를 골라요.</a></li><li><a href="/tools/lottery-six/" style="--c:#17384a;--t:#fff6de"><strong>🔮 3D 로또 추첨기</strong>공 45개를 섞어 번호 여섯 개를 뽑아요.</a></li><li><a href="/tools/dinner-picker/" style="--c:#ffd98a;--t:#0e2230"><strong>🕹️ 오늘 뭐 먹지? 인형뽑기</strong>집게로 캡슐을 뽑으면 오늘 메뉴가 나와요.</a></li></ul></section>
-    <section><h2>이렇게 해요</h2><p>쿠키 깨기를 누르면 쿠키가 반으로 갈라지고 쪽지가 나옵니다. 쪽지마다 행운의 숫자 세 개가 함께 적혀 있어요.</p></section>
+    <section><h2>이렇게 해요</h2><p>쿠키 깨기를 누르면 쿠키가 반으로 갈라지고 쪽지가 나옵니다. 쪽지마다 행운의 숫자 세 개가 함께 적혀 있어요.</p><p>내 말을 넣은 쿠키도 보낼 수 있어요. 40자까지 적고 보내면 친구가 쿠키를 깨서 읽습니다.</p></section>
     <section><h2>이럴 때 써 보세요</h2><ul><li>단톡방에 오늘의 한마디 보내기</li><li>회의 시작 전에 한 명씩 깨기</li><li>생일 축하 메시지에 곁들이기</li></ul></section>
-    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>하루에 몇 번 할 수 있나요?</summary><p>마음에 드는 말이 나올 때까지 깨도 됩니다.</p></details><details><summary>문구는 누가 썼나요?</summary><p>펀니펀니 클라우드에서 직접 만든 문구입니다.</p></details></section>
+    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>하루에 몇 번 할 수 있나요?</summary><p>마음에 드는 말이 나올 때까지 깨도 됩니다.</p></details><details><summary>내가 쓴 말은 어디에 저장되나요?</summary><p>링크 안에만 담기고 서버로 보내지 않아요. 링크를 받은 사람은 누구나 읽을 수 있습니다.</p></details><details><summary>문구는 누가 썼나요?</summary><p>퍼니퍼니에서 직접 만든 문구입니다.</p></details></section>
   </div>
 </main>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
-<script type="module" src="/assets/play/cookie-L6PNNW32.js"></script>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a> · <a href="https://funnyfunny.cloud/en/fortune-cookie/" hreflang="en">English</a></div>
+<script type="module" src="/assets/play/cookie-5B6GXGEJ.js"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

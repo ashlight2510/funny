@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"구독료 계산기","url":"https://funnyfunny.cloud/tools/subscription-yearly/","description":"영상, 음악, 배달, 클라우드 구독료를 모두 더해 1년 금액을 보여드립니다. 하나를 줄였을 때 10년 뒤 모이는 돈도 확인하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"무료 체험은 어떻게 관리하나요?","acceptedAnswer":{"@type":"Answer","text":"가입한 날 바로 해지 예약을 해 두면 체험 기간은 대부분 그대로 쓸 수 있습니다. 서비스마다 다르니 안내를 확인하세요."}},{"@type":"Question","name":"입력한 내용이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 서버로 보내지 않고 저장하지도 않습니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,7 +41,7 @@
   <div class="m-calc">
     <form id="m-form" data-tool="subscription-yearly" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="two"><div class="f"><label for="s1">영상 (OTT)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s1" name="s1" value="32,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-s1">3만 2,000원</small></div><div class="f"><label for="s2">음악</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s2" name="s2" value="11,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-s2">1만 1,000원</small></div></div>
+      <div class="two"><div class="f"><label for="s1">영상 (OTT)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s1" name="s1" value="32,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="s1" min="1000" max="96000" step="1000" value="32000" aria-label="영상 밀어서 바꾸기"><small id="h-s1">3만 2,000원</small></div><div class="f"><label for="s2">음악</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s2" name="s2" value="11,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-s2">1만 1,000원</small></div></div>
       <div class="two"><div class="f"><label for="s3">쇼핑·배달</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s3" name="s3" value="8,000" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="s4">클라우드·AI</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s4" name="s4" value="30,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-s4">3만원</small></div></div>
       <div class="two"><div class="f"><label for="s5">운동·배움</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s5" name="s5" value="0" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="s6">그 밖</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="s6" name="s6" value="5,000" data-money><span class="u" aria-hidden="true">원</span></div></div></div>
       <div class="two"><div class="f"><label for="count">구독 개수</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="count" name="count" value="7"><span class="u" aria-hidden="true">개</span></div></div><div class="f"><label for="cut">한 달에 줄일 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="cut" name="cut" value="17,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-cut">1만 7,000원</small></div></div>
@@ -49,10 +49,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">1년 구독료</p><p class="m-value">1,032,000원</p><p class="m-note">한 달 86,000원, 하루 2,827원</p><dl><div><dt>영상</dt><dd>32,000원</dd></div><div><dt>클라우드·AI</dt><dd>30,000원</dd></div><div><dt>음악</dt><dd>11,000원</dd></div><div><dt>쇼핑·배달</dt><dd>8,000원</dd></div><div><dt>그 밖</dt><dd>5,000원</dd></div></dl><dl class="m-total"><div><dt>한 달 17,000원 줄이면 1년에</dt><dd>204,000원</dd></div></dl><p class="m-pile" aria-hidden="true">📺📺📺📺📺📺📺</p><p class="m-pk">한 달에 빠져나가는 구독: 📺 7</p><p class="m-tip">그 돈을 연 4%로 10년 모으면 약 250만원이 됩니다.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>영상이 달라지면</h2><p>다른 값은 그대로 두고 영상만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;s1&quot;,&quot;label&quot;:&quot;영상&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1000,&quot;max&quot;:96000,&quot;step&quot;:1000}"><table><thead><tr><th scope="col">영상</th><th scope="col">1년 구독료</th></tr></thead><tbody><tr><th scope="row">1만 6,000원</th><td>840,000원</td></tr><tr><th scope="row">2만 4,000원</th><td>936,000원</td></tr><tr class="here"><th scope="row">3만 2,000원 (지금)</th><td>1,032,000원</td></tr><tr><th scope="row">4만원</th><td>1,128,000원</td></tr><tr><th scope="row">4만 8,000원</th><td>1,224,000원</td></tr><tr><th scope="row">6만 4,000원</th><td>1,416,000원</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/fee-per-use/" data-next="fee-per-use"><strong>🏋️ 본전 계산기</strong>한 달에 두 번 간 헬스장, 한 번에 얼마였을까요?</a></li><li><a href="/tools/nospend/" data-next="nospend"><strong>🐖 안 산 것 저금통</strong>참은 소비가 저금통에 쌓여요.</a></li><li><a href="/tools/phone-compare/" data-next="phone-compare"><strong>📱 휴대폰 구매 비교 계산기</strong>공짜폰이 정말 쌀까요? 2년 총비용으로 비교해 보세요.</a></li></ul></section>
   
@@ -62,7 +64,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

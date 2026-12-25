@@ -6,7 +6,11 @@ const faq = [
   ["청소년도 이 표로 보면 되나요?", "아니에요. 만 18세까지는 자라는 중이라 나이와 성별에 맞춘 성장도표로 봐요. 질병관리청 소아청소년 성장도표를 쓰거나 소아청소년과에 물어보세요."],
   ["이 숫자로 건강한지 알 수 있나요?", "알 수 없어요. BMI는 근육과 지방을 구별하지 못하고, 임신 중이거나 근육이 많은 사람, 어르신에게는 잘 맞지 않아요. 몸에 걱정되는 변화가 있으면 숫자와 상관없이 병원에서 상담해 주세요."],
 ];
-const css = `<style>
+const hs = Array.from({ length: 10 }, (_, i) => 148 + i * 4), f1 = (n) => n.toFixed(1);
+const table = `<section id="std"><h2>키별 표준체중과 정상 범위 몸무게</h2><p>정상 범위는 BMI 18.5에서 22.9 사이, 표준체중은 키(m)를 두 번 곱하고 남성은 22, 여성은 21을 곱한 값이에요. 표준체중은 병원 식단을 짤 때 쓰는 기준값이지 목표 몸무게가 아니에요.</p><div style="overflow-x:auto"><table class="std"><thead><tr><th scope="col">키</th><th scope="col">정상 범위</th><th scope="col">남성 표준</th><th scope="col">여성 표준</th></tr></thead><tbody>${hs.map((h) => { const m = (h / 100) ** 2; return `<tr><th scope="row">${h}cm</th><td>${f1(18.5 * m)}~${f1(22.9 * m)}kg</td><td>${f1(22 * m)}kg</td><td>${f1(21 * m)}kg</td></tr>`; }).join("")}</tbody></table></div></section>`;
+faq.splice(1, 0, ["표준체중과 정상 체중은 다른가요?", "정상 체중은 BMI 18.5에서 22.9 사이의 넓은 범위이고, 표준체중은 그 안에서 고른 한 점이에요. 키 165cm 여성이라면 표준체중은 57.2kg이고 정상 범위는 50.4~62.3kg이에요. 범위 안이면 표준체중과 달라도 괜찮아요."]);
+const css = `<style>.std{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}.std th,.std td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-size:15px}.std tr>:first-child{text-align:left}.std thead th{border-bottom:2px solid var(--ink)}
+
 .k #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:16px}.k #toast:empty{display:none}
 .k h1{margin-bottom:16px}#map{width:100%;aspect-ratio:1/.86;border:2px solid var(--ink);border-radius:14px;display:block;touch-action:pan-y;cursor:crosshair}
 .ctl{display:grid;gap:12px}.ctl .f{display:grid;grid-template-columns:1fr 118px;gap:2px 12px;align-items:center}.ctl label{grid-column:1/-1;margin:0!important}.ctl .in input{min-height:48px!important;padding-right:38px!important;font-size:19px!important}
@@ -26,6 +30,7 @@ const body = `<h1>BMI 계산기</h1>
 </div></div>
 <section><h2>내 BMI 그대로 키가 바뀐다면?</h2><div class="cols"><div class="stack"><div class="zoo" id="zoo" aria-hidden="true"></div><input type="range" id="zr" min="0" max="100" value="82" aria-label="상상 속 키"></div><div class="stack"><p style="font-size:21px;font-family:var(--font-play)" id="zt" aria-live="polite"></p><p>키가 2배가 되면 같은 BMI의 몸무게는 4배가 돼요. 그런데 실제 몸은 가로, 세로, 두께가 함께 커져서 8배에 가까워져요. 그래서 BMI는 아주 크거나 작은 사람에게 잘 맞지 않아요. 원래 사람들의 무리를 비교하려고 만든 계산식이에요.</p></div></div></section>
 ${AD}
+${table}
 <section class="prose"><h2>BMI가 모르는 것</h2>
 <p><b>근육인지 지방인지.</b> 운동선수는 체지방이 적어도 BMI가 높게 나와요.</p><p><b>어디에 있는지.</b> 같은 BMI라도 허리둘레가 다르면 의미가 달라요. 그래서 건강검진에서는 허리둘레와 혈압, 혈액 검사를 함께 봐요.</p><p><b>나의 하루.</b> 잠, 식사, 움직임, 기분은 이 숫자에 들어 있지 않아요. 숫자 때문에 마음이 무겁거나 먹는 일이 힘들다면 혼자 버티지 말고 병원이나 상담 기관에 이야기해 주세요. 많이 힘들 때는 109에서 24시간 전화를 받아요.</p></section>
 <section class="prose src"><h2>기준과 출처</h2><p>구간 이름은 대한비만학회 기준(18.5 미만, 18.5~22.9, 23~24.9, 25~29.9, 30~34.9, 35 이상)이에요. <a href="https://www.kdca.go.kr/bbs/kdca/42/310049/download.do" target="_blank" rel="noopener">질병관리청 국민건강영양조사</a>도 저체중 18.5 미만, 비만 25 이상을 써요. 만 19세 이상 성인에게만 쓰는 기준이고, 임신 중에는 맞지 않아요. 2026-12-22에 확인했어요.</p></section>
@@ -59,4 +64,4 @@ $("#h").oninput=e=>{h=parseFloat(e.target.value)||0;draw("h")};$("#w").oninput=e
 cv.onclick=e=>{const r=cv.getBoundingClientRect();h=Math.round(cl(H0+(e.clientX-r.left-P[0])/(r.width-P[0]-P[2])*(H1-H0),H0,H1));w=Math.round(cl(W0+(r.bottom-P[3]-e.clientY)/(r.height-P[1]-P[3])*(W1-W0),W0,W1));draw()};
 $("#zr").oninput=zoo;$("#share").onclick=()=>share("내가 5m 기린만큼 크면 같은 BMI로 "+Math.round(bmi(h,w)*25).toLocaleString()+"kg이래. 너는?");new ResizeObserver(map).observe(cv);draw();
 </script>`.replace(/^const animals=.*\n/m, "");
-write("bmi", page({ slug: "bmi", title: "BMI 계산기, 키 몸무게로 보는 BMI 지도와 구간표", name: "BMI 계산기", cat: "HealthApplication", desc: "키와 몸무게로 BMI를 계산하고 지도 위에서 내 위치를 봐요. 대한비만학회 구간별 몸무게와 BMI가 알려 주지 못하는 것까지 쉽게 설명해요. 입력값은 저장하지 않아요.", faq, head: css, body, script }));
+write("bmi", page({ slug: "bmi", title: "BMI 계산기, 키별 표준체중표와 정상 범위 몸무게", name: "BMI 계산기", cat: "HealthApplication", desc: "키와 몸무게로 BMI를 계산하고 지도 위에서 내 위치를 봐요. 키별 표준체중표와 정상 범위 몸무게, 대한비만학회 구간, BMI가 알려 주지 못하는 것까지 쉽게 설명해요. 입력값은 저장하지 않아요.", faq, head: css, body, script }));

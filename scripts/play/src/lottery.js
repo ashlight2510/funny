@@ -4,7 +4,13 @@ import { boot } from "./ui.js";
 import { shuffle, rnd, ease, randInt } from "./util.js";
 const col = (n) => n <= 10 ? "#ffb81c" : n <= 20 ? "#2aa9e0" : n <= 30 ? "#ff4b33" : n <= 40 ? "#a9b2b5" : "#7cc342";
 const draw6 = () => shuffle(Array.from({ length: 45 }, (_, i) => i + 1)).slice(0, 6);
+/** 같은 번호로 매주 한 게임씩 20년. 4등 5만원과 5등 5천원은 정해진 금액이라 더하고, 1~3등은 횟수만 센다 */
+function twenty(pick6) {
+  const s = new Set(pick6), hit = [0, 0, 0, 0, 0, 0]; for (let w = 0; w < 1040; w++) { const d = shuffle(Array.from({ length: 45 }, (_, i) => i + 1)).slice(0, 7), m = d.slice(0, 6).filter((x) => s.has(x)).length, r = m === 6 ? 1 : m === 5 ? (s.has(d[6]) ? 2 : 3) : m === 4 ? 4 : m === 3 ? 5 : 0; if (r) hit[r]++; }
+  const back = hit[4] * 5e4 + hit[5] * 5e3, big = [1, 2, 3].filter((r) => hit[r]).map((r) => `${r}등 ${hit[r]}번`); return `20년 동안 104만원어치를 샀어요. 5등 ${hit[5]}번, 4등 ${hit[4]}번으로 ${back.toLocaleString("ko-KR")}원을 돌려받았어요. ${big.length ? `그리고 ${big.join(", ")}! 아주 드문 일이에요.` : "3등 이상은 한 번도 없었어요."}`;
+}
 boot((st, ui) => {
+  let mine = null; const sim = ui.$("#sim"), simout = ui.$("#simout"); sim.addEventListener("click", () => { if (mine && !ui.busy) simout.textContent = twenty(mine); });
   const C = new T.Vector3(0, 4.6, 0), R = 2.7, r = .36, balls = [], geo = new T.SphereGeometry(r, 24, 16); let blow = .35;
   for (let n = 1; n <= 45; n++) {
     const tex = canvasTex(256, 128, (g, w, h) => { g.fillStyle = col(n); g.fillRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "middle"; for (const x of [64, 192]) { g.fillStyle = "#fffdf6"; g.beginPath(); g.ellipse(x, 64, 30, 33, 0, 0, 7); g.fill(); g.fillStyle = "#0e2230"; g.font = `42px ${FONT}`; g.fillText(n, x, 67); } });
@@ -26,7 +32,7 @@ boot((st, ui) => {
   // 구 텍스처에서 u=.25 지점이 +z 를 향한다
   const face = tilt.clone().multiply(front);
   ui.onGo(async () => {
-    ui.lock(true, "공을 섞는 중"); ui.clear(); ui.$("#games").replaceChildren(); balls.forEach((b) => { if (!b.in) { b.in = true; b.p.set(rnd(-.5, .5), 1.5, rnd(-.5, .5)); b.v.set(0, 0, 0); } });
+    ui.lock(true, "공을 섞는 중"); ui.clear(); ui.$("#games").replaceChildren(); sim.hidden = true; simout.textContent = ""; balls.forEach((b) => { if (!b.in) { b.in = true; b.p.set(rnd(-.5, .5), 1.5, rnd(-.5, .5)); b.v.set(0, 0, 0); } });
     const nums = draw6(); blow = 1; const hum = setInterval(() => ui.sound.motor(), 90);
     try {
       await st.wait(1.8);
@@ -37,6 +43,6 @@ boot((st, ui) => {
     } finally { clearInterval(hum); blow = .35; }
     const s = [...nums].sort((a, b) => a - b); await st.wait(.4); ui.result(s.join("  "), "행운을 빌어요", { log: "big" }); st.burst([0, 4, 3]); const extra = +ui.opt("games") - 1;
     if (extra > 0) ui.$("#games").replaceChildren(...[s, ...Array.from({ length: extra }, () => draw6().sort((a, b) => a - b))].map((g, i) => { const li = document.createElement("li"); li.append(Object.assign(document.createElement("b"), { textContent: "ABCDE"[i] })); g.forEach((n) => { const e = Object.assign(document.createElement("i"), { textContent: n }); e.style.background = col(n); li.append(e); }); return li; }));
-    ui.lock(false, "다시 추첨하기");
+    mine = s; sim.hidden = false; ui.lock(false, "다시 추첨하기");
   });
 }, { bg: "#17384a", cam: [0, 5.2, 14], look: [0, 3.6, 0], wide: 7.2 }, createStage);

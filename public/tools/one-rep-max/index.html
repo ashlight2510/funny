@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"1RM 계산기","url":"https://funnyfunny.cloud/tools/one-rep-max/","description":"들어 올린 무게와 횟수로 한 번 들 수 있는 최대 무게를 계산합니다. 근육 키우기, 힘 기르기에 맞는 훈련 중량까지 알려드립니다.","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"초보자도 1RM을 재야 하나요?","acceptedAnswer":{"@type":"Answer","text":"직접 한 번에 최대로 들어 볼 필요는 없습니다. 8회쯤 바르게 든 무게로 계산하면 됩니다."}},{"@type":"Question","name":"얼마나 자주 올려야 하나요?","acceptedAnswer":{"@type":"Answer","text":"정한 횟수를 바른 자세로 두 번 연속 채우면 2.5kg을 올려 보세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,16 +41,18 @@
   <div class="m-calc">
     <form id="m-form" data-tool="one-rep-max" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="two"><div class="f"><label for="w">든 무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="w" name="w" value="60"><span class="u" aria-hidden="true">kg</span></div></div><div class="f"><label for="r">든 횟수</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="r" name="r" value="8"><span class="u" aria-hidden="true">회</span></div></div></div>
+      <div class="two"><div class="f"><label for="w">든 무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="w" name="w" value="60"><span class="u" aria-hidden="true">kg</span></div><input type="range" class="slide" data-slide="w" min="1" max="180" step="1" value="60" aria-label="든 무게 밀어서 바꾸기"></div><div class="f"><label for="r">든 횟수</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="r" name="r" value="8"><span class="u" aria-hidden="true">회</span></div></div></div>
       <div class="f"><label for="kg">내 몸무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="kg" name="kg" value="70"><span class="u" aria-hidden="true">kg</span></div></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">한 번 들 수 있는 최대 무게</p><p class="m-value">75.2kg</p><p class="m-note">내 몸무게의 1.07배</p><dl><div><dt>힘 기르기 (3~5회)</dt><dd>65~70kg</dd></div><div><dt>근육 키우기 (8~12회)</dt><dd>52.5~60kg</dd></div><div><dt>지구력 (15회 이상)</dt><dd>45kg 아래</dd></div></dl><dl class="m-total"><div><dt>몸풀기 시작 무게</dt><dd>30kg</dd></div></dl><p class="m-pile" aria-hidden="true">🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱🐱</p><p class="m-pk">4.5kg짜리 고양이를 드는 셈: 🐱 17</p><p class="m-tip">최대 무게에 직접 도전할 때는 안전바를 걸고 봐 주는 사람과 함께 하세요.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>든 무게가 달라지면</h2><p>다른 값은 그대로 두고 든 무게만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;w&quot;,&quot;label&quot;:&quot;든 무게&quot;,&quot;money&quot;:false,&quot;unit&quot;:&quot;kg&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1,&quot;max&quot;:180,&quot;step&quot;:1}"><table><thead><tr><th scope="col">든 무게</th><th scope="col">한 번 들 수 있는 최대 무게</th></tr></thead><tbody><tr><th scope="row">30kg</th><td>37.6kg</td></tr><tr><th scope="row">45kg</th><td>56.4kg</td></tr><tr class="here"><th scope="row">60kg (지금)</th><td>75.2kg</td></tr><tr><th scope="row">75kg</th><td>94.1kg</td></tr><tr><th scope="row">90kg</th><td>112.9kg</td></tr><tr><th scope="row">120kg</th><td>150.5kg</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/tdee/" data-next="tdee"><strong>🍚 하루 칼로리 계산기</strong>내 몸은 하루에 밥 몇 공기를 쓸까요?</a></li><li><a href="/tools/body-fat-est/" data-next="body-fat-est"><strong>📏 체지방률 계산기</strong>인바디가 없어도 줄자 하나면 어림할 수 있어요.</a></li><li><a href="/tools/calorie-burn/" data-next="calorie-burn"><strong>🏃 운동 칼로리 계산기</strong>라면 한 그릇을 걸어서 태우려면 몇 분이 걸릴까요?</a></li></ul></section>
   
@@ -60,7 +62,7 @@
   <section class="src"><p>건강 정보를 어림해 보는 계산기이며 진단이나 처방을 대신하지 않습니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

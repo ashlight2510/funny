@@ -58,3 +58,12 @@
 @media(max-width:520px){.ff-chrome .ff-links{flex-wrap:nowrap;gap:5px}.ff-chrome .ff-links a{padding:5px 8px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#res.in,.flash.on{animation:none}.next a{transition:none}}
 .ctl #rec{margin:0 0 6px;text-align:left}#histbox h3{font:400 16px/1.4 var(--font-play);margin:10px 0 6px}#book{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto}#book li{border:1.5px dashed rgba(14,34,48,.4);border-radius:8px;padding:3px 9px;min-width:32px;text-align:center;font-size:14px;color:#5d5546}#book .on{border:1.5px solid var(--ink);background:var(--sun);color:var(--ink)}#recdel{margin-top:10px;padding:6px 16px;width:auto}
+
+.names input[type=text]{width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--ink)!important;border-radius:11px;background:var(--paper-2);color:var(--ink);font:400 18px var(--font-body)}.names input[type=range]{width:100%;height:44px;accent-color:var(--coral)}
+.gift{gap:8px;padding:14px;border:2px dashed var(--ink);border-radius:14px}.gift #send{background:var(--sun)}#sent:empty,#simout:empty,#teams:empty{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.presets button{padding:4px 14px;min-height:44px;font-size:16px}
+#teams{list-style:none;margin:0;padding:0;display:grid;gap:8px}#teams li{padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper)}#teams b{display:block;font:400 18px var(--font-play)}
+#simout{padding:12px 14px;border-radius:12px;background:var(--paper);text-align:left!important}
+.nk{padding-bottom:20px}#list,#keep{list-style:none;margin:14px auto 0;max-width:1100px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}#keep{padding:0;margin:0}
+#list li,#keep li{display:flex;border:2px solid var(--ink);border-radius:12px;background:var(--paper-2);overflow:hidden;color:var(--ink)}.nm,.st{border:0;background:none;color:inherit;cursor:pointer;min-height:50px;font:400 20px var(--font-play)}.nm{flex:1;min-width:0;padding:6px 14px;text-align:left;overflow-wrap:anywhere}.st{width:52px;font-size:24px}.nm:hover,.st:hover{background:var(--sun)}#list .none{padding:14px}
+.nk .top h1{font-size:clamp(26px,6vw,44px)}.txt h1{font:400 clamp(32px,8vw,52px)/1.1 var(--font-display);margin:0 0 10px}

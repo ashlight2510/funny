@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"축의금 계산기","url":"https://funnyfunny.cloud/tools/wedding-cost/","description":"관계와 참석 여부, 식대를 넣으면 무난한 축의금을 알려드립니다. 예전에 받은 금액과 한 해 결혼식 횟수까지 함께 계산해 보세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"받은 금액보다 적게 해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"오래전에 받았거나 형편이 달라졌다면 괜찮습니다. 직접 가서 축하하는 것도 큰 선물입니다."}},{"@type":"Question","name":"3만원은 실례인가요?","acceptedAnswer":{"@type":"Answer","text":"예전에는 많이 냈지만 요즘은 식대가 올라 참석할 때는 5만원부터 내는 사람이 많습니다. 학생이라면 부담 갖지 마세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -43,16 +43,18 @@
       <p id="m-carried" hidden></p>
       <fieldset class="f"><legend>누구의 결혼식인가요?</legend><div class="seg"><label><input type="radio" name="rel" value="face"><span>얼굴만 아는 사이</span></label><label><input type="radio" name="rel" value="work" checked><span>직장 동료</span></label><label><input type="radio" name="rel" value="friend"><span>친구</span></label><label><input type="radio" name="rel" value="best"><span>절친</span></label><label><input type="radio" name="rel" value="family"><span>가까운 가족</span></label></div></fieldset>
       <fieldset class="f"><legend>참석하나요?</legend><div class="seg"><label><input type="radio" name="go" value="one" checked><span>혼자 가요</span></label><label><input type="radio" name="go" value="two"><span>둘이 가요</span></label><label><input type="radio" name="go" value="no"><span>못 가요</span></label></div></fieldset>
-      <div class="two"><div class="f"><label for="meal">한 사람 식대</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="meal" name="meal" value="70,000" data-money aria-describedby="d-meal"><span class="u" aria-hidden="true">원</span></div><small id="h-meal">7만원</small><small id="d-meal">모르면 그대로 두세요.</small></div><div class="f"><label for="got">예전에 받은 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="got" name="got" value="0" data-money><span class="u" aria-hidden="true">원</span></div></div></div>
+      <div class="two"><div class="f"><label for="meal">한 사람 식대</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="meal" name="meal" value="70,000" data-money aria-describedby="d-meal"><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="meal" min="1000" max="210000" step="1000" value="70000" aria-label="한 사람 식대 밀어서 바꾸기"><small id="h-meal">7만원</small><small id="d-meal">모르면 그대로 두세요.</small></div><div class="f"><label for="got">예전에 받은 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="got" name="got" value="0" data-money><span class="u" aria-hidden="true">원</span></div></div></div>
       <div class="f"><label for="count">한 해 결혼식</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="count" name="count" value="5"><span class="u" aria-hidden="true">번</span></div></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">이 정도면 무난해요</p><p class="m-value">10만원</p><dl><div><dt>관계로 본 금액</dt><dd>10만원</dd></div><div><dt>식대</dt><dd>70,000원</dd></div></dl><dl class="m-total"><div><dt>한 해에 결혼식 5번이면</dt><dd>50만원</dd></div></dl><p class="m-pile" aria-hidden="true">💌💌</p><p class="m-pk">봉투 하나에 5만원: 💌 2</p><p class="m-tip">정답은 없어요. 무리한 금액보다 와 준 마음이 오래 남습니다. 부담되면 한 단계 낮춰도 괜찮아요.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>한 사람 식대가 달라지면</h2><p>다른 값은 그대로 두고 한 사람 식대만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;meal&quot;,&quot;label&quot;:&quot;한 사람 식대&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1000,&quot;max&quot;:210000,&quot;step&quot;:1000}"><table><thead><tr><th scope="col">한 사람 식대</th><th scope="col">이 정도면 무난해요</th></tr></thead><tbody><tr><th scope="row">3만 5,000원</th><td>5만원</td></tr><tr><th scope="row">5만 3,000원</th><td>10만원</td></tr><tr class="here"><th scope="row">7만원 (지금)</th><td>10만원</td></tr><tr><th scope="row">8만 8,000원</th><td>10만원</td></tr><tr><th scope="row">10만 5,000원</th><td>15만원</td></tr><tr><th scope="row">14만원</th><td>15만원</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/n/" data-next="n"><strong>🍻 N빵 계산기</strong>1차와 2차를 따로 나눠 정산해요.</a></li><li><a href="/tools/friend-role/" data-next="friend-role"><strong>🎉 친구 모임 역할 테스트</strong>모임에서 나는 어떤 존재일까요.</a></li><li><a href="/tools/savings-goal/" data-next="savings-goal"><strong>🐷 목표 저축 계산기</strong>돼지 20마리를 채우면 목표 달성입니다.</a></li></ul></section>
   
@@ -62,7 +64,7 @@
   <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

@@ -12,4 +12,14 @@ for (const s of Object.keys(items)) {
   for (const m of h.matchAll(/(?:src|href)="(\/(?:assets|tools)\/[^"?#]+\.[a-z0-9]+)/g)) if (!has(m[1])) no(`파일 없음 ${m[1]}`);
 }
 for (const s of fs.readdirSync(path.join(PUB, "tools"))) { if (!has("tools", s, "index.html")) continue; const h = read("tools", s, "index.html"); if (h.includes("data-decoy") && (/adsbygoogle/.test(h) || !h.includes("noindex"))) bad.push(`${s}: 미끼 서버에는 광고를 넣지 않고 noindex 여야 함`); }
+// 영어판: 광고, 통계, 짝이 되는 한국어 주소, 한글이 남지 않았는지
+const EN = JSON.parse(fs.readFileSync(path.join(PUB, "../app/lib/enPages.json"), "utf8"));
+for (const s of EN) {
+  const n = `en/${s}`, no = (m) => bad.push(`${n}: ${m}`); if (!has("en", s, "index.html")) { no("파일 없음"); continue; } const h = read("en", s, "index.html"), url = `https://funnyfunny.cloud/en/${s ? s + "/" : ""}`, t = (h.match(/<title>([^<]*)/) || [])[1] || "";
+  if ((h.match(/<ins\b[^>]*class="adsbygoogle"/g) || []).length !== 1 || !h.includes(`data-ad-slot="${DISPLAY}"`) || !h.includes("collapsed-bottom")) no("광고"); if (!h.includes("/assets/stats.js") || !h.includes("/assets/share.js")) no("통계나 공유 없음"); if (!h.includes('<html lang="en"') || !h.includes(`rel="canonical" href="${url}"`)) no("언어나 대표 주소");
+  if (titles[t]) no(`제목이 ${titles[t]}와 같음`); titles[t] = n; if (/[가-힣]/.test(h.replace(/<!--[\s\S]*?-->/g, "").replace(/한국어/g, ""))) no("한글이 남아 있음");
+  for (const m of h.matchAll(/hreflang="ko" href="https:\/\/funnyfunny\.cloud(\/[^"]*)"/g)) if (m[1] !== "/" && !read(m[1], "index.html").includes(`hreflang="en" href="${url}"`)) no("한국어 쪽에서 이어지지 않음");
+  for (const m of h.matchAll(/(?:src|href|content)="(?:https:\/\/funnyfunny\.cloud)?(\/(?:assets\/[^"?#]+\.[a-z0-9]+|en\/[a-z-]*))/g)) if (!has(m[1])) no(`없는 주소 ${m[1]}`);
+}
+console.log(`영어판 ${EN.length}쪽`);
 console.log(`앱 ${Object.keys(items).length}개, 링크 ${links}개`); if (bad.length) { console.error(bad.join("\n")); process.exit(1); } console.log("모두 통과");

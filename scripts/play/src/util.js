@@ -4,6 +4,8 @@ export function randInt(n) {
   do crypto.getRandomValues(a); while (a[0] >= lim);
   return a[0] % n;
 }
+/** 영어판(/en/)은 같은 파일을 쓰고 글자만 바꾼다 */
+export const EN = document.documentElement.lang === "en", L = (ko, en) => EN ? en : ko;
 export const pick = (a) => a[randInt(a.length)];
 export function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 export const rnd = (a, b) => a + Math.random() * (b - a);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 알 깨기 테스트 생성: node scripts/quiz/build.mjs (scripts/play 에서 npm install 먼저). 동물 그림은 shots.cjs 로 다시 찍는다.
 import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
-import { page, write, AD, nextList, faqList, ver, esc, ROOT, SITE } from "../kit/shell.mjs"; import { tests } from "./data.mjs";
+import { page, write, AD, nextList, faqList, ver, esc, ROOT, SITE } from "../kit/shell.mjs"; import { tests } from "./data.mjs"; import { scenes } from "./scenes.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT, "public/assets/quiz"), esbuild = createRequire(path.join(HERE, "../play/package.json"))("esbuild");
 fs.mkdirSync(path.join(OUT, "pets"), { recursive: true });
 await esbuild.build({ entryPoints: [path.join(HERE, "src/quiz.js")], bundle: true, format: "esm", minify: true, target: "es2022", outfile: path.join(OUT, "quiz.js"), nodePaths: [path.join(HERE, "../play/node_modules")], legalComments: "none" });
@@ -9,7 +9,8 @@ fs.copyFileSync(path.join(HERE, "quiz.css"), path.join(OUT, "quiz.css"));
 const by = Object.fromEntries(tests.map((t) => [t.slug, t])), css = `<link rel="stylesheet" href="${ver("/assets/quiz/quiz.css")}" />`, total = tests.length * 4;
 const kindText = { type: "질문 8개에 답하면 가장 많이 고른 성향의 동물이 태어납니다. 수가 같으면 나중에 고른 쪽을 따릅니다.", level: "문장 9개에 0점부터 3점까지 매겨 더한 점수로 네 단계를 나눕니다. 7점, 14점, 21점이 경계입니다.", quiz: "10문제 가운데 맞힌 개수로 네 단계를 나눕니다. 4개, 7개, 9개가 경계입니다." };
 for (const t of tests) {
-  const spot = t.bg === "#ffb81c" ? "#ff4b33" : "#ffb81c", data = { slug: t.slug, type: t.type, name: t.name, bg: t.bg, spot, q: t.q, r: t.r, area: t.area, care: t.care, total, all: tests.map((x) => [x.slug, x.name, x.icon]) };
+  const sc = scenes[t.slug]; if (!sc || (sc.e && (sc.e.length !== t.q.length || sc.e.some((r) => r.length !== 4))) || (sc.at && (sc.at.length !== t.q.length || sc.sky.length !== t.q.length))) throw Error(t.slug + " 장면");
+  const spot = t.bg === "#ffb81c" ? "#ff4b33" : "#ffb81c", data = { slug: t.slug, type: t.type, name: t.name, bg: t.bg, spot, q: t.q, r: t.r, area: t.area, care: t.care, scene: scenes[t.slug], total, all: tests.map((x) => [x.slug, x.name, x.icon]) };
   const faq = [[t.type === "quiz" ? "문제는 누가 만들었나요?" : "이 테스트는 과학적인 검사인가요?", t.type === "quiz" ? "FunnyFunny Cloud에서 직접 만들었습니다. 틀린 내용을 찾으면 알려 주세요." : "아니요. 재미로 나를 돌아보는 테스트입니다. 전문 검사나 진단을 대신하지 않습니다."], ["결과는 어떻게 정해지나요?", kindText[t.type]], ["내 답이 어딘가에 저장되나요?", `답은 저장하거나 서버로 보내지 않습니다. 어떤 동물을 만났는지만 도감을 위해 이 기기에 저장합니다.${t.type === "type" ? " 친구에게 보내기를 누르면 케미를 견줄 수 있게 고른 답이 링크 안에 담깁니다." : t.type === "quiz" ? " 친구에게 보내기를 누르면 맞힌 개수가 링크 안에 담깁니다." : ""}`]];
   write(t.slug, page({ slug: t.slug, title: t.title, desc: t.desc, name: t.name, cat: "EntertainmentApplication", faq, image: `/assets/quiz/pets/${t.slug}-og.jpg`, head: css,
     body: `<div class="z" style="display:contents"></div><div class="head"><h1>${t.icon} ${t.name}</h1><button type="button" id="mute">소리 켜짐</button></div>
@@ -19,7 +20,7 @@ ${AD}
 ${nextList([...t.next.map((s) => [s, `${by[s].icon} ${by[s].name}`, by[s].intro.split(/(?<=[.])/)[0]]), ["dogam", "🥚 알 도감", `지금까지 만난 동물 친구를 모아 보세요. 모두 ${total}마리예요.`]], "다음 알 깨러 가기")}
 ${t.src ? `<p class="src sec">참고: <a href="${t.src[1]}">${t.src[0]}</a></p>` : ""}
 ${faqList(faq)}`.replace('<div class="z" style="display:contents"></div>', ""),
-    script: `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n<script type="module" src="${ver("/assets/quiz/quiz.js")}"></script>` }).replace('<main class="k">', `<main class="k z" style="--stage:${t.bg}">`));
+    script: `<script type="application/json" id="data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n<script type="module" src="${ver("/assets/quiz/quiz.js")}"></script>` }).replace('<main class="k">', `<main class="k z m-${sc.k}" style="--stage:${t.bg}">`));
   // 친구에게 보내는 주소: 미리보기에 내 동물이 보이고, 열면 테스트로 간다
   t.r.forEach((r, i) => { const d = path.join(ROOT, "public/tools", t.slug, String(i + 1)), u = `${SITE}/tools/${t.slug}/`; fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), `<!DOCTYPE html>
 <html lang="ko" data-ff-renewed="1"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${esc(r.name)} | ${esc(t.name)}</title><meta name="robots" content="noindex" /><meta name="description" content="“${esc(r.say)}” 내 알에서는 누가 태어날까요?" /><meta property="og:title" content="내 알에서 태어난 친구: ${esc(r.name)}" /><meta property="og:description" content="“${esc(r.say)}” 너도 ${esc(t.name)} 해 봐." /><meta property="og:image" content="${SITE}/assets/quiz/pets/${t.slug}-${i + 1}.jpg" /><meta property="og:url" content="${u}${i + 1}/" /><link rel="canonical" href="${u}" /><script>location.replace("../#f=${i + 1}"+(/^#a=[0-3s]\\d{0,7}$/.test(location.hash)?"&"+location.hash.slice(1):""))</script></head><body><p><a href="../#f=${i + 1}">${esc(t.name)} 하러 가기</a></p></body></html>\n`); });

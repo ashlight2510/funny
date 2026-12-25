@@ -5,7 +5,7 @@
   if (window.ffShare) return;
   // 다른 사이트(체스 게임)에서는 ffShareConfig = { manual: true, slug } 로 창만 빌려 쓴다. 그때는 페이지와 navigator.share 를 건드리지 않는다.
   var CFG = window.ffShareConfig || {}, MANUAL = !!CFG.manual, slug = CFG.slug || location.pathname.split("/")[2] || "", D = document;
-  function L(ko, en) { return MANUAL && /^en/.test(D.documentElement.lang) ? en : ko; }
+  function L(ko, en) { return /^en/.test(D.documentElement.lang) ? en : ko; }
   var PRIVATE = "image audio video wav vocal mr heic ocr pdfimg imtranslate hwp snaptrail file qrcode emojicon meta hand time charcount".split(" ").indexOf(slug) >= 0;
   var native = navigator.share ? navigator.share.bind(navigator) : null, can = navigator.canShare ? navigator.canShare.bind(navigator) : null;
   var touch = matchMedia("(pointer:coarse)").matches, card = null, seq = 0, dlg, now = {};
@@ -60,7 +60,7 @@
     if (shot) {
       var g = x.createLinearGradient(0, 0, 0, S); g.addColorStop(0, "rgba(10,20,28,.62)"); g.addColorStop(.2, "rgba(10,20,28,0)"); g.addColorStop(.58, "rgba(10,20,28,0)"); g.addColorStop(1, "rgba(10,20,28,.82)"); x.fillStyle = g; x.fillRect(0, 0, S, S);
       put(fit(x, font, n, 940, 1, 64, 36), 104, "#fff", "#10222e");
-      o = fit(x, font, res || "나도 해보기", 960, 3, 150, 52); put(o, 966 - (o.l.length - 1) * o.s * 1.18, "#fff", "#10222e");
+      o = fit(x, font, res || L("나도 해보기", "Try it"), 960, 3, 150, 52); put(o, 966 - (o.l.length - 1) * o.s * 1.18, "#fff", "#10222e");
       put({ l: [link], s: 38 }, 1036, "#ffb71b", "#10222e");
     } else {
       x.fillStyle = "#fffdf6"; x.fillRect(0, 0, S, S);
@@ -68,8 +68,8 @@
       if (im) cover(x, im, im.width, im.height, 0, 0, S, T); else { x.fillStyle = "#10222e"; x.fillRect(0, 0, S, T); put(fit(x, font, n, 940, 2, 120, 56), 310, "#fffdf6"); }
       ["#ff4b33", "#ffb71b", "#16b890"].forEach(function (k, i, a) { x.fillStyle = k; for (var q = i; q < 18; q += a.length) x.fillRect(q * 60, T, 60, 16); });
       if (res && im) put(fit(x, font, n, 940, 1, 50, 32), 662, "#5b6b74");
-      o = fit(x, font, res || (D.querySelector('script[src*="/assets/money/"]') ? "내 건 얼마일까?" : "너도 해 볼래?"), 960, 1, 124, 84); if (/…$/.test(o.l[0]) || o.l.length > 1) o = fit(x, font, res, 960, 3, 90, 44); var hgt = (o.l.length - 1) * o.s * 1.18; put(o, 808 - hgt / 2 + o.s * .36, "#10222e");
-      x.fillStyle = "#ffb71b"; x.beginPath(); if (x.roundRect) x.roundRect(190, 948, 700, 92, 46); else x.rect(190, 948, 700, 92); x.fill(); put({ l: ["나도 해보기 → " + link], s: 40 }, 1008, "#10222e");
+      o = fit(x, font, res || (D.querySelector('script[src*="/assets/money/"]') ? "내 건 얼마일까?" : L("너도 해 볼래?", "Your turn")), 960, 1, 124, 84); if (/…$/.test(o.l[0]) || o.l.length > 1) o = fit(x, font, res, 960, 3, 90, 44); var hgt = (o.l.length - 1) * o.s * 1.18; put(o, 808 - hgt / 2 + o.s * .36, "#10222e");
+      x.fillStyle = "#ffb71b"; x.beginPath(); if (x.roundRect) x.roundRect(190, 948, 700, 92, 46); else x.rect(190, 948, 700, 92); x.fill(); put({ l: [L("나도 해보기", "Try it") + " → " + link], s: 40 }, 1008, "#10222e");
     }
     return new Promise(function (ok) { c.toBlob(ok, "image/png"); });
   }
@@ -112,7 +112,7 @@
   async function open(o) {
     o = o || {}; if (dlg && !dlg.open && dlg._l !== L("ko", "en")) { dlg.remove(); dlg = null; } if (!dlg) { build(); dlg._l = L("ko", "en"); } if (dlg.open) return; var my = ++seq, res = result(o.text), short = clean(res, 24), base = o.url || location.origin + location.pathname;
     now.url = !MANUAL && short && base.indexOf("#") < 0 ? base + "#ff=" + pack(short) : base;
-    dlg.querySelector("textarea").value = (o.text && String(o.text).trim() !== D.title ? String(o.text).replace(/https?:\/\/\S+/g, "").trim().slice(0, 180) : name()) + (res ? friend ? "\n(친구는 " + friend + ")" : L("\n너는 어때?", "\nYour turn?") : "");
+    dlg.querySelector("textarea").value = (o.text && String(o.text).trim() !== D.title ? String(o.text).replace(/https?:\/\/\S+/g, "").trim().slice(0, 180) : name()) + (res ? friend ? L("\n(친구는 ", "\n(My friend got ") + friend + ")" : L("\n너는 어때?", "\nYour turn?") : "");
     var pic = dlg.querySelector(".pic"); pic.removeAttribute("src"); card = null; say(L("그림을 만들고 있어요.", "Making the picture.")); if (dlg._big) dlg._big.hidden = true;
     var job = o.file ? Promise.resolve(o.file) : draw(clean(res, 60)); // 창이 화면을 덮기 전에 찍는다
     dlg.showModal(); track("open", "share_open");
@@ -130,8 +130,8 @@
   try { Object.defineProperty(navigator, "share", { configurable: true, value: share }); if (!can) Object.defineProperty(navigator, "canShare", { configurable: true, value: function () { return false; } }); } catch (e) {}
 
   function ready() {
-    var links = D.querySelector(".ff-links"); if (links && !links.querySelector(".ffs-open")) { var b = mk("button", "ffs-open", "공유"); b.type = "button"; b.addEventListener("click", function () { open({ text: window.ffShareText ? window.ffShareText() : "" }); }); links.append(b); }
-    var main = D.querySelector("main"); if (friend && main) { var p = mk("p", "ffs-friend"), s = mk("span", "", "친구 결과: " + friend); p.append(s, mk("span", "", "나는 어떨까요?")); main.prepend(p); track("friend", "share_visit"); }
+    var links = D.querySelector(".ff-links"); if (links && !links.querySelector(".ffs-open")) { var b = mk("button", "ffs-open", L("공유", "Share")); b.type = "button"; b.addEventListener("click", function () { open({ text: window.ffShareText ? window.ffShareText() : "" }); }); links.append(b); }
+    var main = D.querySelector("main"); if (friend && main) { var p = mk("p", "ffs-friend"), s = mk("span", "", L("친구 결과: ", "Your friend got: ") + friend); p.append(s, mk("span", "", L("나는 어떨까요?", "What will you get?"))); main.prepend(p); track("friend", "share_visit"); }
   }
   D.readyState === "loading" ? D.addEventListener("DOMContentLoaded", ready) : ready();
 })();

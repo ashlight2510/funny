@@ -96,3 +96,11 @@
 #m-carried button{min-height:44px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:9px;background:var(--paper-2);color:var(--ink);font:400 15px var(--font-play);cursor:pointer}
 /* 글꼴이 바뀌어도 줄 수가 그대로이게: 버튼이 4개 이상이면 폰에서 칸을 고정한다 */
 @media(max-width:520px){.seg:has(>:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.seg:has(>:nth-child(5)){grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.seg:has(>:nth-child(4)) span{padding:6px 4px;white-space:normal;text-align:center;line-height:1.25}}
+
+/* 밀어 보는 막대, 값이 달라지면 표, 담아 둔 결과 */
+.m .f input.slide{display:block;width:100%;height:44px;min-height:0;margin:4px 0 0;padding:0;border:0!important;background:none;accent-color:var(--coral);cursor:pointer;touch-action:pan-y}
+.wi table{max-width:620px;min-width:0}.wi .here>*{background:var(--sun);font-weight:700}
+#m-keep{flex-basis:100%!important}
+#m-kept{list-style:none;padding:0;margin:0;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+#m-kept li{margin:0;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--paper)}#m-kept span{display:block;font-size:14px}#m-kept b{display:block;font:800 23px/1.3 var(--font-latin)}#m-kept p{margin:4px 0 8px;font-size:15px}
+#m-kept button{min-height:44px;padding:4px 12px;margin-right:6px;border:1.5px solid var(--ink);border-radius:9px;background:var(--paper-2);color:var(--ink);font:400 15px var(--font-play);cursor:pointer}

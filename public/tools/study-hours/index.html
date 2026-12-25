@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"공부 계획 계산기","url":"https://funnyfunny.cloud/tools/study-hours/","description":"시험일과 남은 분량을 넣으면 하루에 몇 쪽, 몇 시간을 공부해야 하는지 나옵니다. 복습 날을 비워 두고 하루 미루면 늘어나는 양도 보세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"강의로 공부하면 어떻게 넣나요?","acceptedAnswer":{"@type":"Answer","text":"전체 분량에 강의 수, 한 시간에 보는 양에 한 시간 동안 들을 강의 수를 넣으세요."}},{"@type":"Question","name":"속도를 모르겠어요.","acceptedAnswer":{"@type":"Answer","text":"오늘 30분만 공부해 보고 본 쪽수에 2를 곱하세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -43,17 +43,19 @@
       <p id="m-carried" hidden></p>
       <div class="f"><label for="today">오늘</label><input type="date" id="today" name="today" value="2026-12-22" data-today></div>
       <div class="f"><label for="exam">시험일</label><input type="date" id="exam" name="exam" value="2027-04-10"></div>
-      <div class="two"><div class="f"><label for="total">전체 분량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="total" name="total" value="900"><span class="u" aria-hidden="true">쪽</span></div></div><div class="f"><label for="done">끝낸 분량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="done" name="done" value="120"><span class="u" aria-hidden="true">쪽</span></div></div></div>
+      <div class="two"><div class="f"><label for="total">전체 분량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="total" name="total" value="900"><span class="u" aria-hidden="true">쪽</span></div><input type="range" class="slide" data-slide="total" min="10" max="2700" step="10" value="900" aria-label="전체 분량 밀어서 바꾸기"></div><div class="f"><label for="done">끝낸 분량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="done" name="done" value="120"><span class="u" aria-hidden="true">쪽</span></div></div></div>
       <div class="two"><div class="f"><label for="speed">한 시간에 보는 양</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="speed" name="speed" value="8"><span class="u" aria-hidden="true">쪽</span></div></div><div class="f"><label for="week">일주일에 공부하는 날</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="week" name="week" value="5"><span class="u" aria-hidden="true">일</span></div></div></div>
       <div class="f"><label for="review">마지막 복습일</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="review" name="review" value="7"><span class="u" aria-hidden="true">일</span></div></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">공부하는 날마다</p><p class="m-value">12쪽</p><p class="m-note">하루 1시간 24분, 시험까지 D-109</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.1333"></i><i class="c1" style="flex-grow:0.8667"></i></div><p class="m-key"><span class="c0">끝낸 분량 13.3%</span><span class="c1">남은 분량 86.7%</span></p><dl><div><dt>진도 나가는 날</dt><dd>70일</dd></div><div><dt>복습하는 날</dt><dd>7일</dd></div><div><dt>남은 분량</dt><dd>780쪽</dd></div></dl><dl class="m-total"><div><dt>하루 미루면</dt><dd>날마다 0.2쪽씩 늘어요</dd></div></dl><p class="m-pile" aria-hidden="true">🍅🍅🍅</p><p class="m-pk">25분 집중 토마토, 하루에: 🍅 3</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>전체 분량이 달라지면</h2><p>다른 값은 그대로 두고 전체 분량만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;total&quot;,&quot;label&quot;:&quot;전체 분량&quot;,&quot;money&quot;:false,&quot;unit&quot;:&quot;쪽&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:10,&quot;max&quot;:2700,&quot;step&quot;:10}"><table><thead><tr><th scope="col">전체 분량</th><th scope="col">공부하는 날마다</th></tr></thead><tbody><tr><th scope="row">450쪽</th><td>5쪽</td></tr><tr><th scope="row">680쪽</th><td>8쪽</td></tr><tr class="here"><th scope="row">900쪽 (지금)</th><td>12쪽</td></tr><tr><th scope="row">1,130쪽</th><td>15쪽</td></tr><tr><th scope="row">1,350쪽</th><td>18쪽</td></tr><tr><th scope="row">1,800쪽</th><td>24쪽</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/day/" data-next="day"><strong>💕 디데이 계산기</strong>100일, 200일, 1주년을 한 번에 봐요.</a></li><li><a href="/tools/delay-type/" data-next="delay-type"><strong>⏳ 미루기 유형 테스트</strong>내가 일을 미루는 이유를 찾아보세요.</a></li><li><a href="/tools/spelling-test/" data-next="spelling-test"><strong>✏️ 맞춤법 테스트</strong>며칠일까요, 몇일일까요.</a></li></ul></section>
   
@@ -64,7 +66,7 @@
   <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

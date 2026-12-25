@@ -1,9 +1,9 @@
-import { views as money, render, renderTable, korean, sane } from "./views.js";
+import { views as money, render, renderTable, korean, sane, whatIf, renderWhatIf } from "./views.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const form = $("#m-form"), out = $("#m-out"), slug = form.dataset.tool, KEY = "ff-money-carry";
 const raw = (s) => { const n = parseFloat(String(s).replace(/[^\d.]/g, "")); return Number.isFinite(n) ? n : 0; };
 const views = form.dataset.set === "calc" ? (await import("./calc.js")).calc : money;
-const fields = $$("input,select", form);
+const fields = $$("input:not([data-slide]),select", form), slide = $("[data-slide]", form), wi = $("#m-whatif"), WO = wi && JSON.parse(wi.dataset.o);
 const mini = $("#m-mini");
 const SAVE = "ff-money-in:" + slug, first = {};
 let last = null, started = Date.now();
@@ -30,10 +30,13 @@ function update() {
   last = sane(views[slug](v));
   out.innerHTML = render(last);
   mini.textContent = last ? `${last.label} ` : ""; if (last) mini.append(Object.assign(document.createElement("b"), { textContent: last.value }));
+  if (slide && document.activeElement !== slide) { const x = raw(document.getElementById(slide.dataset.slide).value); if (x > +slide.max) slide.max = x; slide.value = x; }
+  if (wi) { const t = whatIf(views[slug], v, WO); wi.closest("section").hidden = !t || !!form.querySelector(`[name="${WO.name}"]`)?.closest("[hidden]"); if (t) wi.innerHTML = renderWhatIf(t); }
   const live = $("#m-schedule"); if (live) live.innerHTML = last?.table ? renderTable(last.table) : "";
   const t = $("#m-ticker"); if (t) t.hidden = !last?.ticker;
 }
 form.addEventListener("input", (ev) => {
+  if (ev.target === slide) { set(slide.dataset.slide, slide.value); update(); keep(); return; }
   const e = ev.target;
   if (e.dataset.money !== undefined) {
     const digits = e.value.slice(0, e.selectionStart).replace(/\D/g, "").length, s = e.value.replace(/\D/g, "").slice(0, 13);
@@ -85,10 +88,34 @@ async function copy(text, msg) {
   try { await navigator.clipboard.writeText(text); t.textContent = msg; } catch { t.textContent = "복사하지 못했어요. 주소창의 링크를 복사해 주세요."; }
   setTimeout(() => { t.textContent = ""; }, 2500);
 }
+// 담아 둔 결과: 조건을 바꿔 가며 네 개까지 나란히 본다. 이 기기에만 남는다
+const BOX = "ff-money-box:" + slug, box = $("#m-box"); let kept = [];
+try { const k = JSON.parse(localStorage.getItem(BOX)); if (Array.isArray(k)) kept = k.filter((x) => x && x.v); } catch {}
+const nameOf = (e) => (e.type === "radio" ? e.closest("fieldset").querySelector("legend") : form.querySelector(`label[for="${e.id}"]`))?.textContent || e.name;
+const say = (e, x) => e.type === "radio" ? fields.find((y) => y.name === e.name && y.value === x)?.nextElementSibling.textContent || x : e.dataset.money !== undefined ? korean(raw(x)) || "0원" : x + (e.parentElement.querySelector(".u")?.textContent || "");
+function paintBox() {
+  box.hidden = !kept.length; const F = fields.filter((e, i) => fields.findIndex((x) => x.name === e.name) === i);
+  const diff = F.filter((e) => new Set(kept.map((k) => String(k.v[e.name]))).size > 1), show = kept.length > 1 ? diff : F.slice(0, 2);
+  $("#m-kept").replaceChildren(...kept.map((k, i) => {
+    const li = document.createElement("li"), mk = (t, x) => li.appendChild(Object.assign(document.createElement(t), { textContent: x }));
+    mk("span", k.label); mk("b", k.value); mk("p", show.filter((e) => k.v[e.name] !== undefined).map((e) => `${nameOf(e)} ${say(e, String(k.v[e.name]))}`).join(", "));
+    const back = mk("button", "다시 불러오기"), out1 = mk("button", "빼기"); back.type = out1.type = "button";
+    back.addEventListener("click", () => { for (const [a, b] of Object.entries(k.v)) set(a, String(b)); update(); keep(); form.scrollIntoView({ block: "start" }); });
+    out1.addEventListener("click", () => { kept.splice(i, 1); saveBox(); }); return li;
+  }));
+}
+function saveBox() { try { localStorage.setItem(BOX, JSON.stringify(kept)); } catch {} paintBox(); }
+$("#m-keep").addEventListener("click", () => {
+  const t = $("#m-toast"), v = read(), same = kept.some((k) => JSON.stringify(k.v) === JSON.stringify(v)); clearTimeout(t._t); t._t = setTimeout(() => { t.textContent = ""; }, 4000);
+  if (!last) { t.textContent = "먼저 값을 넣어 주세요."; return; }
+  if (!same) { kept.push({ v, label: last.label, value: last.value }); if (kept.length > 4) kept.shift(); saveBox(); }
+  t.textContent = same ? "이미 담은 결과예요. 값을 바꿔서 하나 더 담아 보세요." : kept.length > 1 ? `${kept.length}개를 담았어요. 아래에서 비교해 보세요.` : "담았어요. 값을 바꿔서 하나 더 담으면 나란히 비교돼요.";
+});
+paintBox();
 const base = location.origin + location.pathname;
 $("#m-share").addEventListener("click", async () => {
   window.amplitude?.track?.("share_click", { method: navigator.share ? "native" : "copy", tool: slug });
-  if (navigator.share) { try { await navigator.share({ title: document.title, url: base }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  if (navigator.share) { try { await navigator.share({ title: document.title, text: last ? `${last.label} ${last.value}` : document.title, url: base }); return; } catch (e) { if (e.name === "AbortError") return; } }
   copy(base, "계산기 링크를 복사했어요.");
 });
 $("#m-share-result").addEventListener("click", () => copy(base + "#" + new URLSearchParams(read()), "입력한 금액이 담긴 링크를 복사했어요."));

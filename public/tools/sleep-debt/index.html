@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"수면 부채 계산기","url":"https://funnyfunny.cloud/tools/sleep-debt/","description":"평일과 주말에 잔 시간으로 이번 주에 모자란 잠을 계산합니다. 내일 일어날 시각에 맞춰 오늘 누울 시간도 알려드립니다.","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"나에게 필요한 잠은 몇 시간인가요?","acceptedAnswer":{"@type":"Answer","text":"어른은 7시간 이상이 권장됩니다. 알람 없이 일어나는 휴가 며칠째의 수면 시간이 내게 맞는 시간에 가깝습니다."}},{"@type":"Question","name":"많이 자도 피곤하면요?","acceptedAnswer":{"@type":"Answer","text":"코를 심하게 골거나 낮에 참기 어려울 만큼 졸린 날이 이어지면 병원에서 상담해 보세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,17 +41,19 @@
   <div class="m-calc">
     <form id="m-form" data-tool="sleep-debt" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="two"><div class="f"><label for="week">평일에 자는 시간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="week" name="week" value="6"><span class="u" aria-hidden="true">시간</span></div></div><div class="f"><label for="end">주말에 자는 시간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="end" name="end" value="8.5"><span class="u" aria-hidden="true">시간</span></div></div></div>
+      <div class="two"><div class="f"><label for="week">평일에 자는 시간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="week" name="week" value="6"><span class="u" aria-hidden="true">시간</span></div><input type="range" class="slide" data-slide="week" min="4" max="11" step="1" value="6" aria-label="평일에 자는 시간 밀어서 바꾸기"></div><div class="f"><label for="end">주말에 자는 시간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="end" name="end" value="8.5"><span class="u" aria-hidden="true">시간</span></div></div></div>
       <div class="f"><label for="need">나에게 필요한 잠</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="need" name="need" value="7.5" aria-describedby="d-need"><span class="u" aria-hidden="true">시간</span></div><small id="d-need">어른은 하루 7시간 이상이 권장됩니다.</small></div>
       <div class="f"><label for="wake">내일 일어날 시각</label><input type="time" id="wake" name="wake" value="07:00"></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">이번 주에 모자란 잠</p><p class="m-value">5시간 30분</p><p class="m-note">하루 평균 47분씩 모자라요</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.8952"></i><i class="c1" style="flex-grow:0.1048"></i></div><p class="m-key"><span class="c0">잔 시간 89.5%</span><span class="c1">모자란 시간 10.5%</span></p><dl><div><dt>1주 동안 잔 시간</dt><dd>47시간</dd></div><div><dt>평일과 주말의 차이</dt><dd>2시간 30분</dd></div></dl><dl class="m-total"><div><dt>오전 7:00에 일어나려면 오늘은</dt><dd>오후 11:15에 눕기</dd></div></dl><p class="m-pile" aria-hidden="true">🎬🎬🎬</p><p class="m-pk">2시간짜리 영화로 바꾸면: 🎬 3</p><p class="m-tip">잠드는 데 15분이 걸린다고 봤어요. 주말에 몰아 자기보다 평일에 30분씩 일찍 눕는 쪽이 리듬을 덜 흔듭니다.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>평일에 자는 시간이 달라지면</h2><p>다른 값은 그대로 두고 평일에 자는 시간만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;week&quot;,&quot;label&quot;:&quot;평일에 자는 시간&quot;,&quot;money&quot;:false,&quot;unit&quot;:&quot;시간&quot;,&quot;mults&quot;:[0.6,0.8,1,1.15,1.3],&quot;min&quot;:4,&quot;max&quot;:11,&quot;step&quot;:1}"><table><thead><tr><th scope="col">평일에 자는 시간</th><th scope="col">이번 주에 모자란 잠</th></tr></thead><tbody><tr><th scope="row">4시간</th><td>15시간 30분</td></tr><tr><th scope="row">5시간</th><td>10시간 30분</td></tr><tr class="here"><th scope="row">6시간 (지금)</th><td>5시간 30분</td></tr><tr><th scope="row">7시간</th><td>30분</td></tr><tr><th scope="row">8시간</th><td>이번 주 잠은 충분해요</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/sleep-type/" data-next="sleep-type"><strong>🌙 잠 유형 테스트</strong>알에서 나를 닮은 잠꾸러기 동물이 나와요.</a></li><li><a href="/tools/burnout-test/" data-next="burnout-test"><strong>🌡️ 번아웃 온도계</strong>지금 내 마음 온도는 몇 도일까요.</a></li><li><a href="/tools/rest/" data-next="rest"><strong>📝 휴식 신청서</strong>쉬어도 된다는 도장을 찍어 드려요.</a></li></ul></section>
   
@@ -61,7 +63,7 @@
   <section class="src"><p>건강 정보를 어림해 보는 계산기이며 진단이나 처방을 대신하지 않습니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인: <a href="https://www.cdc.gov/sleep/about/index.html" rel="noopener">미국 CDC 수면 권장 시간</a></p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

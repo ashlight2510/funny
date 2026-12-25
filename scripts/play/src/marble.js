@@ -1,7 +1,7 @@
 import * as T from "three";
 import { createStage, label, canvasTex } from "./stage.js";
 import { boot } from "./ui.js";
-import { shuffle, rnd, clamp, COL } from "./util.js";
+import { shuffle, rnd, clamp, L } from "./util.js";
 const PAL = ["#ff4b33", "#ffb81c", "#16b892", "#2aa9e0", "#ff8fa8", "#8fd14f", "#f27b21", "#fff6de", "#9fd8ff", "#c8553d"];
 boot((st, ui) => {
   // 코스는 (x, y) 평면의 2차원 물리로 돌리고 3차원으로 그린다. 아래로 갈수록 y 가 작다.
@@ -46,12 +46,14 @@ boot((st, ui) => {
   }
   const board2 = ui.$("#ranks"); const rank = () => { board2.hidden = !order.length; board2.replaceChildren(...order.map((m) => Object.assign(document.createElement("li"), { textContent: m.name }))); };
   st.onTick((dt) => { for (let i = 0; i < 6; i++) { if (racing) step(dt / 6); else for (const s of spins) s.a += s.w * dt / 6; } for (const s of spins) s.g.rotation.z = s.a; if (racing) { paint(); const lead = ms.filter((m) => !m.done).sort((a, b) => ui.opt("mode") === "last" ? b.y - a.y : a.y - b.y)[0]; if (lead) { const k = 1 - Math.exp(-dt * 4), y = clamp(lead.y, END + 3, 0); st.at.y += (y - 1 - st.at.y) * k; st.eye.y += (y + 1.6 - st.eye.y) * k; st.eye.z += (14 - st.eye.z) * k; st.sun.position.y = st.at.y + 12; st.sun.target.position.y = st.at.y; } } });
+  /** 도착 순서를 지그재그로 나눠 빠른 구슬이 한 팀에 몰리지 않게 한다 */
+  function teams(a, n = 2) { const u = ui.$("#teams"); if (!u) return; const g = Array.from({ length: n }, () => []); a.forEach((x, i) => { const r = Math.floor(i / n), k = i % n; g[r % 2 ? n - 1 - k : k].push(x); }); u.replaceChildren(...(a.length ? g : []).filter((t) => t.length).map((t, i) => { const li = document.createElement("li"); li.append(Object.assign(document.createElement("b"), { textContent: L(`${i + 1}팀`, `Team ${i + 1}`) }), t.join(", ")); return li; })); }
   place(); ui.onNames(() => { if (!racing) { place(); ui.clear(); rank(); } }); ui.onOpt("mode", () => { if (!racing) ui.clear(); });
   ui.onGo(async () => {
-    if (ui.names().length < 2) { ui.result("이름이 2개 이상 필요해요", "아래 목록에 한 줄에 하나씩 적어 주세요", { log: false, mood: null }); return; }
-    ui.lock(true, "준비"); ui.clear(); place(); rank(); st.sun.position.y = 12; st.sun.target.position.y = 0; for (const c of [3, 2, 1]) { ui.go.textContent = c; ui.sound.tick(.6); await st.wait(.55); }
-    gate.visible = false; ui.go.textContent = "달리는 중"; ui.sound.whoosh(); racing = true; T0 = 0; const last = ui.opt("mode") === "last", need = () => last ? order.length >= ms.length - 1 : order.length >= 1; let shown = false;
-    await new Promise((ok) => { const off = st.onTick((dt) => { T0 += dt; if (T0 > 75) { ms.filter((m) => !m.done).sort((a, b) => a.y - b.y).forEach((m) => { m.done = true; order.push(m); }); rank(); } if (!shown && need()) { shown = true; const w = last ? ms.find((m) => !m.done) || order.at(-1) : order[0]; ui.result(w.name, last ? "꼴찌 당첨!" : "1등으로 들어왔어요", { log: "big", mood: last ? "lose" : "win" }); st.burst([0, END + 4, 2]); } if (order.length >= ms.length - (last ? 1 : 0)) { off(); ok(); } }); });
-    if (last) { const m = ms.find((x) => !x.done); if (m) { m.done = true; order.push(m); rank(); } } racing = false; ui.lock(false, "다시 달리기");
+    if (ui.names().length < 2) { ui.result(L("이름이 2개 이상 필요해요", "Add at least 2 names"), L("아래 목록에 한 줄에 하나씩 적어 주세요", "One per line in the list below"), { log: false, mood: null }); return; }
+    ui.lock(true, L("준비", "Ready")); ui.clear(); teams([]); place(); rank(); st.sun.position.y = 12; st.sun.target.position.y = 0; for (const c of [3, 2, 1]) { ui.go.textContent = c; ui.sound.tick(.6); await st.wait(.55); }
+    gate.visible = false; ui.go.textContent = L("달리는 중", "Racing"); ui.sound.whoosh(); racing = true; T0 = 0; const last = ui.opt("mode") === "last", need = () => last ? order.length >= ms.length - 1 : order.length >= 1; let shown = false;
+    await new Promise((ok) => { const off = st.onTick((dt) => { T0 += dt; if (T0 > 75) { ms.filter((m) => !m.done).sort((a, b) => a.y - b.y).forEach((m) => { m.done = true; order.push(m); }); rank(); } if (!shown && need()) { shown = true; const w = last ? ms.find((m) => !m.done) || order.at(-1) : order[0]; ui.result(w.name, last ? L("꼴찌 당첨!", "Last place!") : L("1등으로 들어왔어요", "First across the line"), { log: "big", mood: last ? "lose" : "win" }); st.burst([0, END + 4, 2]); } if (order.length >= ms.length - (last ? 1 : 0)) { off(); ok(); } }); });
+    if (last) { const m = ms.find((x) => !x.done); if (m) { m.done = true; order.push(m); rank(); } } racing = false; const tn = +ui.opt("teams") || 0; if (tn) teams(order.map((m) => m.name), tn); ui.lock(false, L("다시 달리기", "Race again"));
   });
 }, { bg: "#ffb81c", cam: [0, 0, 15], look: [0, -2.6, 0], floor: null, wide: 11 }, createStage);

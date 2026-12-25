@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"보조배터리 계산기","url":"https://funnyfunny.cloud/tools/battery-life/","description":"보조배터리 용량으로 내 휴대폰을 몇 번 충전할 수 있는지 계산합니다. mAh를 Wh로 바꿔 비행기에 들고 탈 수 있는지도 확인하세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"비행기에 들고 타도 되나요?","acceptedAnswer":{"@type":"Answer","text":"100Wh 이하는 보통 들고 탈 수 있고, 100~160Wh는 항공사 승인이 필요합니다. 규정이 자주 바뀌니 타기 전에 항공사 안내를 확인하세요."}},{"@type":"Question","name":"Wh는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"mAh × 3.7 ÷ 1,000입니다. 제품 뒷면에 적힌 Wh가 있으면 그 값이 우선입니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,17 +41,19 @@
   <div class="m-calc">
     <form id="m-form" data-tool="battery-life" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="f"><label for="bank">보조배터리 용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="bank" name="bank" value="20000"><span class="u" aria-hidden="true">mAh</span></div></div>
+      <div class="f"><label for="bank">보조배터리 용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="bank" name="bank" value="20000"><span class="u" aria-hidden="true">mAh</span></div><input type="range" class="slide" data-slide="bank" min="1000" max="60000" step="1000" value="20000" aria-label="보조배터리 용량 밀어서 바꾸기"></div>
       <div class="f"><label for="phone">휴대폰 배터리</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="phone" name="phone" value="4500"><span class="u" aria-hidden="true">mAh</span></div></div>
       <div class="f"><label for="eff">충전 효율</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="eff" name="eff" value="70" aria-describedby="d-eff"><span class="u" aria-hidden="true">%</span></div><small id="d-eff">열과 전압 변환으로 보통 60~80%만 쓸 수 있어요.</small></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">내 휴대폰을 꽉 채우는 횟수</p><p class="m-value">3번</p><dl><div><dt>보조배터리 용량</dt><dd>74Wh</dd></div><div><dt>실제로 쓸 수 있는 전기</dt><dd>51.8Wh</dd></div></dl><dl class="m-total"><div><dt>비행기에 들고 타기</dt><dd>100Wh 이하</dd></div></dl><p class="m-pile" aria-hidden="true">🔋🔋🔋</p><p class="m-pk">완전 충전: 🔋 3</p><p class="m-tip">보조배터리는 부치는 짐에 넣을 수 없습니다. 개수와 보관 방법은 항공사마다 다르니 타기 전에 확인하세요.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>보조배터리 용량이 달라지면</h2><p>다른 값은 그대로 두고 보조배터리 용량만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;bank&quot;,&quot;label&quot;:&quot;보조배터리 용량&quot;,&quot;money&quot;:false,&quot;unit&quot;:&quot;mAh&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1000,&quot;max&quot;:60000,&quot;step&quot;:1000}"><table><thead><tr><th scope="col">보조배터리 용량</th><th scope="col">내 휴대폰을 꽉 채우는 횟수</th></tr></thead><tbody><tr><th scope="row">10,000mAh</th><td>1.5번</td></tr><tr><th scope="row">15,000mAh</th><td>2.2번</td></tr><tr class="here"><th scope="row">20,000mAh (지금)</th><td>3번</td></tr><tr><th scope="row">25,000mAh</th><td>3.7번</td></tr><tr><th scope="row">30,000mAh</th><td>4.5번</td></tr><tr><th scope="row">40,000mAh</th><td>6번</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/timezone-diff/" data-next="timezone-diff"><strong>🌍 시차 계산기</strong>지금 전화해도 될까요? 서로 깨어 있는 시간을 찾아 드려요.</a></li><li><a href="/tools/phone-compare/" data-next="phone-compare"><strong>📱 휴대폰 구매 비교 계산기</strong>공짜폰이 정말 쌀까요? 2년 총비용으로 비교해 보세요.</a></li><li><a href="/tools/drain/" data-next="drain"><strong>🔌 내 배터리 사용량</strong>오늘 내 기운은 어디에 쓰였을까요.</a></li></ul></section>
   
@@ -61,7 +63,7 @@
   <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인: <a href="https://www.faa.gov/hazmat/packsafe/lithium-batteries" rel="noopener">미국 연방항공청 배터리 안내</a></p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

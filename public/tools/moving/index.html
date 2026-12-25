@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"이사 트럭 계산기","url":"https://funnyfunny.cloud/tools/moving/","description":"침대, 옷장, 냉장고, 상자 수를 넣으면 짐 부피와 알맞은 트럭 크기를 어림합니다. 원룸 이사 견적을 받기 전에 확인하세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이사 비용도 나오나요?","acceptedAnswer":{"@type":"Answer","text":"날짜, 층수, 거리에 따라 차이가 커서 믿을 만한 값을 드리기 어려워 뺐습니다. 트럭 크기를 알면 견적을 비교하기 쉽습니다."}},{"@type":"Question","name":"손 없는 날은 비싼가요?","acceptedAnswer":{"@type":"Answer","text":"찾는 사람이 많아 비싼 편입니다. 월말과 주말도 피하면 더 싸게 할 수 있습니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,7 +41,7 @@
   <div class="m-calc">
     <form id="m-form" data-tool="moving" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="two"><div class="f"><label for="bed">침대</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="bed" name="bed" value="1"><span class="u" aria-hidden="true">개</span></div></div><div class="f"><label for="closet">옷장</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="closet" name="closet" value="1"><span class="u" aria-hidden="true">개</span></div></div></div>
+      <div class="two"><div class="f"><label for="bed">침대</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="bed" name="bed" value="1"><span class="u" aria-hidden="true">개</span></div><input type="range" class="slide" data-slide="bed" min="1" max="3" step="1" value="1" aria-label="침대 밀어서 바꾸기"></div><div class="f"><label for="closet">옷장</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="closet" name="closet" value="1"><span class="u" aria-hidden="true">개</span></div></div></div>
       <div class="two"><div class="f"><label for="fridge">냉장고</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="fridge" name="fridge" value="1"><span class="u" aria-hidden="true">대</span></div></div><div class="f"><label for="washer">세탁기·건조기</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="washer" name="washer" value="1"><span class="u" aria-hidden="true">대</span></div></div></div>
       <div class="two"><div class="f"><label for="sofa">소파</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="sofa" name="sofa" value="0"><span class="u" aria-hidden="true">개</span></div></div><div class="f"><label for="table">책상·식탁</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="table" name="table" value="1"><span class="u" aria-hidden="true">개</span></div></div></div>
       <div class="f"><label for="box">상자 (라면 상자 두 배 크기)</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="box" name="box" value="15"><span class="u" aria-hidden="true">개</span></div></div>
@@ -49,10 +49,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">이 짐에는</p><p class="m-value">2.5톤 트럭</p><p class="m-note">짐 부피 약 7.2㎥</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.5538"></i><i class="c1" style="flex-grow:0.4462"></i></div><p class="m-key"><span class="c0">내 짐 55.4%</span><span class="c1">빈 자리 44.6%</span></p><dl><div><dt>침대 1개</dt><dd>1.4㎥</dd></div><div><dt>옷장 1개</dt><dd>1.5㎥</dd></div><div><dt>냉장고 1개</dt><dd>1.2㎥</dd></div><div><dt>세탁기·건조기 1개</dt><dd>0.6㎥</dd></div><div><dt>책상·식탁 1개</dt><dd>0.7㎥</dd></div><div><dt>상자 15개</dt><dd>1.8㎥</dd></div></dl><dl class="m-total"><div><dt>짐칸이 차는 정도</dt><dd>55%</dd></div></dl><p class="m-pile" aria-hidden="true">📦📦📦📦📦📦📦📦📦📦📦📦📦📦📦</p><p class="m-pk">싸야 할 상자: 📦 15</p><p class="m-tip">차 크기는 어림값이에요. 사다리차, 층수, 짐 싸는 범위에 따라 값이 크게 달라지니 두세 곳에서 방문 견적을 받으세요.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/realtor-fee/" data-next="realtor-fee"><strong>🏢 중개수수료 계산기</strong>법으로 정한 복비 상한을 계산합니다.</a></li><li><a href="/tools/rent/" data-next="rent"><strong>🏠 전월세 전환 계산기</strong>전세와 월세 중 매달 나가는 돈이 적은 쪽을 비교해 보세요.</a></li><li><a href="/tools/space/" data-next="space"><strong>🏠 평수 계산기</strong>평과 ㎡를 바꾸고 3D 방으로 크기를 봐요.</a></li></ul></section>
   
@@ -62,7 +64,7 @@
   <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

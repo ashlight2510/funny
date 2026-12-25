@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"가스요금 계산기","url":"https://funnyfunny.cloud/tools/gas/","description":"도시가스 사용량(㎥)을 열량으로 바꿔 한 달 난방비를 계산합니다. 우리 지역 단가를 고지서에서 찾아 넣으면 더 정확해집니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"처음 들어 있는 단가는 어디 것인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 9월 경기도 삼천리 주택용 단가를 정리한 글에서 가져온 값입니다. 다른 지역은 고지서의 값을 넣으세요."}},{"@type":"Question","name":"실제 고지서와 다른 이유는요?","acceptedAnswer":{"@type":"Answer","text":"온도와 압력을 맞추는 보정계수, 계량기 교체비가 더해질 수 있습니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,17 +41,19 @@
   <div class="m-calc">
     <form id="m-form" data-tool="gas" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="f"><label for="m3">이번 달 사용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="m3" name="m3" value="90"><span class="u" aria-hidden="true">㎥</span></div></div>
+      <div class="f"><label for="m3">이번 달 사용량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="m3" name="m3" value="90"><span class="u" aria-hidden="true">㎥</span></div><input type="range" class="slide" data-slide="m3" min="1" max="270" step="1" value="90" aria-label="이번 달 사용량 밀어서 바꾸기"></div>
       <div class="two"><div class="f"><label for="unit">1MJ 단가</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="unit" name="unit" value="22.6226" aria-describedby="d-unit"><span class="u" aria-hidden="true">원</span></div><small id="d-unit">2026년 9월 경기 삼천리 기준</small></div><div class="f"><label for="heat">1㎥ 열량</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="heat" name="heat" value="42.7" aria-describedby="d-heat"><span class="u" aria-hidden="true">MJ</span></div><small id="d-heat">고지서의 평균열량을 넣으세요.</small></div></div>
       <div class="f"><label for="base">기본요금</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="base" name="base" value="1,250" data-money aria-describedby="d-base"><span class="u" aria-hidden="true">원</span></div><small id="d-base">지역마다 달라요.</small></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">이번 달 예상 가스요금</p><p class="m-value">97,000원</p><dl><div><dt>쓴 열량</dt><dd>3,843MJ</dd></div><div><dt>사용요금</dt><dd>86,939원</dd></div><div><dt>기본요금</dt><dd>1,250원</dd></div><div><dt>부가세</dt><dd>8,819원</dd></div></dl><dl class="m-total"><div><dt>사용량을 10% 줄이면</dt><dd>-9,560원</dd></div></dl><p class="m-pile" aria-hidden="true">🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥</p><p class="m-pk">불꽃 하나가 5㎥: 🔥 18</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>이번 달 사용량이 달라지면</h2><p>다른 값은 그대로 두고 이번 달 사용량만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;m3&quot;,&quot;label&quot;:&quot;이번 달 사용량&quot;,&quot;money&quot;:false,&quot;unit&quot;:&quot;㎥&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1,&quot;max&quot;:270,&quot;step&quot;:1}"><table><thead><tr><th scope="col">이번 달 사용량</th><th scope="col">이번 달 예상 가스요금</th></tr></thead><tbody><tr><th scope="row">45㎥</th><td>49,190원</td></tr><tr><th scope="row">68㎥</th><td>73,630원</td></tr><tr class="here"><th scope="row">90㎥ (지금)</th><td>97,000원</td></tr><tr><th scope="row">113㎥</th><td>121,440원</td></tr><tr><th scope="row">135㎥</th><td>144,820원</td></tr><tr><th scope="row">180㎥</th><td>192,640원</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/electric/" data-next="electric"><strong>⚡ 전기요금 계산기</strong>난로를 하루 세 시간 더 틀면 요금이 얼마나 오를까요?</a></li><li><a href="/tools/savings-goal/" data-next="savings-goal"><strong>🐷 목표 저축 계산기</strong>돼지 20마리를 채우면 목표 달성입니다.</a></li><li><a href="/tools/rent/" data-next="rent"><strong>🏠 전월세 전환 계산기</strong>전세와 월세 중 매달 나가는 돈이 적은 쪽을 비교해 보세요.</a></li></ul></section>
   
@@ -61,7 +63,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 확인: <a href="https://tilnote.io/pages/6b22d1c967b64f837709b177" rel="noopener">도시가스 고지서 계산법</a>, <a href="https://glasswallet.com/blog/samchully-city-gas-bill-guide" rel="noopener">삼천리 도시가스 단가 정리</a></p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

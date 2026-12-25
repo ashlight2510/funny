@@ -9,18 +9,22 @@
   <meta property="og:title" content="주사위 굴리기 | 3D 주사위 1~6개·20면체" />
   <meta property="og:description" content="3D 주사위를 최대 6개까지 굴리고 합계를 바로 확인하세요. 6면체, 8면체, 12면체, 20면체를 지원해 보드게임과 TRPG에 쓸 수 있습니다." />
   <meta property="og:url" content="https://funnyfunny.cloud/tools/dice/" />
+  <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/dice.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0f7f68" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/dice/" />
+  <link rel="alternate" hreflang="ko" href="https://funnyfunny.cloud/tools/dice/" />
+  <link rel="alternate" hreflang="en" href="https://funnyfunny.cloud/en/roll-dice/" />
+  <link rel="alternate" hreflang="x-default" href="https://funnyfunny.cloud/en/roll-dice/" />
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
-  <link rel="modulepreload" href="/assets/play/dice-JPFTE4NP.js" />
-  <link rel="modulepreload" href="/assets/play/chunk-F7RL5EMM.js" />
+  <link rel="modulepreload" href="/assets/play/dice-YXTY64DS.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-S74IM746.js" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 주사위","url":"https://funnyfunny.cloud/tools/dice/","description":"3D 주사위를 최대 6개까지 굴리고 합계를 바로 확인하세요. 6면체, 8면체, 12면체, 20면체를 지원해 보드게임과 TRPG에 쓸 수 있습니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"숫자가 고르게 나오나요?","acceptedAnswer":{"@type":"Answer","text":"결과는 버튼을 누를 때 브라우저의 암호용 난수로 정합니다. 누구도 미리 알거나 바꿀 수 없어요."}},{"@type":"Question","name":"두 개를 던지면 어떤 합이 잘 나오나요?","acceptedAnswer":{"@type":"Answer","text":"6면체 두 개라면 7이 가장 자주 나옵니다. 36가지 중 6가지라 약 16.7%입니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/play/play.css?v=fe7faf98" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=96edc385" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -48,20 +52,20 @@
   <div class="ctl">
     <p id="hint"></p>
     <button type="button" id="go">던지기</button>
-    <fieldset data-seg><legend>주사위 개수</legend><div class="seg"><label><input type="radio" name="count" value="1" data-lock><span>1</span></label><label><input type="radio" name="count" value="2" data-lock checked><span>2</span></label><label><input type="radio" name="count" value="3" data-lock><span>3</span></label><label><input type="radio" name="count" value="4" data-lock><span>4</span></label><label><input type="radio" name="count" value="5" data-lock><span>5</span></label><label><input type="radio" name="count" value="6" data-lock><span>6</span></label></div></fieldset><fieldset data-seg><legend>면 수</legend><div class="seg"><label><input type="radio" name="sides" value="6" data-lock checked><span>6면</span></label><label><input type="radio" name="sides" value="8" data-lock><span>8면</span></label><label><input type="radio" name="sides" value="12" data-lock><span>12면</span></label><label><input type="radio" name="sides" value="20" data-lock><span>20면</span></label></div></fieldset>
+    <fieldset data-seg><legend>주사위 개수</legend><div class="seg"><label><input type="radio" name="count" value="1" data-lock><span>1</span></label><label><input type="radio" name="count" value="2" data-lock checked><span>2</span></label><label><input type="radio" name="count" value="3" data-lock><span>3</span></label><label><input type="radio" name="count" value="4" data-lock><span>4</span></label><label><input type="radio" name="count" value="5" data-lock><span>5</span></label><label><input type="radio" name="count" value="6" data-lock><span>6</span></label></div></fieldset><fieldset data-seg><legend>면 수</legend><div class="seg"><label><input type="radio" name="sides" value="6" data-lock checked><span>6면</span></label><label><input type="radio" name="sides" value="8" data-lock><span>8면</span></label><label><input type="radio" name="sides" value="12" data-lock><span>12면</span></label><label><input type="radio" name="sides" value="20" data-lock><span>20면</span></label></div></fieldset><fieldset data-seg><legend>높을까 낮을까</legend><div class="seg"><label><input type="radio" name="call" value="none" data-lock checked><span>그냥 던지기</span></label><label><input type="radio" name="call" value="up" data-lock><span>더 높다</span></label><label><input type="radio" name="call" value="down" data-lock><span>더 낮다</span></label></div></fieldset>
     <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
     <div id="histbox" hidden><h2>내 기록</h2><p id="rec"></p><div id="bookbox" hidden><h3 id="bookt"></h3><ul id="book"></ul></div><ol id="hist"></ol><button type="button" id="recdel" class="ghost">기록 지우기</button></div>
   </div>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <div class="txt">
     <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/coin-flip/" style="--c:#d93f2a;--t:#fff6de"><strong>🪙 3D 동전 던지기</strong>앞이냐 뒤냐, 5개까지 한 번에 던져요.</a></li><li><a href="/tools/spin-wheel/" style="--c:#1b86b8;--t:#fff6de"><strong>🎡 3D 돌림판</strong>항목을 적고 돌리면 바늘이 하나를 골라요.</a></li><li><a href="/tools/order-random/" style="--c:#ffb81c;--t:#0e2230"><strong>🏁 구슬 레이스</strong>이름표를 단 구슬이 굴러가며 순서를 정해요.</a></li></ul></section>
-    <section><h2>이렇게 해요</h2><p>개수와 면 수를 고르고 던지기를 누르세요. 컴퓨터에서는 스페이스바로도 던질 수 있습니다.</p><p>최근 결과 10개가 아래에 남아서 보드게임 중에 지난 값을 확인하기 좋아요.</p></section>
+    <section><h2>이렇게 해요</h2><p>개수와 면 수를 고르고 던지기를 누르세요. 컴퓨터에서는 스페이스바로도 던질 수 있습니다.</p><p>최근 결과 10개가 아래에 남아서 보드게임 중에 지난 값을 확인하기 좋아요.</p><p>높을까 낮을까를 켜면 다음 합계가 방금보다 높을지 낮을지 맞히는 놀이가 됩니다. 몇 번 연속으로 맞히는지 세어 드려요.</p></section>
     <section><h2>이럴 때 써 보세요</h2><ul><li>보드게임 주사위를 잃어버렸을 때</li><li>TRPG: 20면체 하나로 판정하기</li><li>술자리: 같은 숫자가 나오면 한 번 더</li></ul></section>
     <section class="faq"><h2>자주 묻는 질문</h2><details><summary>숫자가 고르게 나오나요?</summary><p>결과는 버튼을 누를 때 브라우저의 암호용 난수로 정합니다. 누구도 미리 알거나 바꿀 수 없어요.</p></details><details><summary>두 개를 던지면 어떤 합이 잘 나오나요?</summary><p>6면체 두 개라면 7이 가장 자주 나옵니다. 36가지 중 6가지라 약 16.7%입니다.</p></details></section>
   </div>
 </main>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
-<script type="module" src="/assets/play/dice-JPFTE4NP.js"></script>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a> · <a href="https://funnyfunny.cloud/en/roll-dice/" hreflang="en">English</a></div>
+<script type="module" src="/assets/play/dice-YXTY64DS.js"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

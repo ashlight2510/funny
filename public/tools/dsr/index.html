@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"DSR 계산기","url":"https://funnyfunny.cloud/tools/dsr/","description":"연소득과 다른 빚, 새 대출 조건으로 DSR을 계산하고 한도 안에서 빌릴 수 있는 최대 금액을 어림합니다. 스트레스 금리도 넣어 보세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"은행 결과와 왜 다른가요?","acceptedAnswer":{"@type":"Answer","text":"은행은 신용대출의 만기를 정해진 규칙으로 바꾸고 상품과 지역마다 다른 스트레스 금리를 씁니다. LTV와 대출 규제도 함께 봅니다."}},{"@type":"Question","name":"마이너스통장도 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"네. 쓴 돈이 없어도 한도 금액을 기준으로 들어갈 수 있으니 은행에 확인하세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,7 +41,7 @@
   <div class="m-calc">
     <form id="m-form" data-tool="dsr" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="f"><label for="income">연소득 (세전)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="income" name="income" value="60,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-income">6,000만원</small><div class="chips"><button type="button" data-for="income" data-add="10000000">+1천만</button><button type="button" data-for="income" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="income">연소득 (세전)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="income" name="income" value="60,000,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="income" min="1000000" max="180000000" step="1000000" value="60000000" aria-label="연소득 밀어서 바꾸기"><small id="h-income">6,000만원</small><div class="chips"><button type="button" data-for="income" data-add="10000000">+1천만</button><button type="button" data-for="income" data-add="0">지우기</button></div></div>
       <div class="f"><label for="principal">새로 빌릴 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="principal" name="principal" value="300,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-principal">3억원</small><div class="chips"><button type="button" data-for="principal" data-add="10000000">+1천만</button><button type="button" data-for="principal" data-add="100000000">+1억</button><button type="button" data-for="principal" data-add="0">지우기</button></div></div>
       <div class="two"><div class="f"><label for="rate">금리</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="rate" name="rate" value="4.5"><span class="u" aria-hidden="true">%</span></div></div><div class="f"><label for="years">기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="years" name="years" value="30"><span class="u" aria-hidden="true">년</span></div></div></div>
       <div class="f"><label for="other">다른 빚 한 달 상환액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="other" name="other" value="300,000" data-money aria-describedby="d-other"><span class="u" aria-hidden="true">원</span></div><small id="h-other">30만원</small><small id="d-other">신용대출, 차 할부의 원금과 이자</small></div>
@@ -50,10 +50,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">내 DSR</p><p class="m-value">42%</p><p class="m-note">한도 40%를 넘어요</p><p class="m-warn">이 조건이면 심사에서 금액이 줄거나 거절될 수 있어요.</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.4197"></i><i class="c1" style="flex-grow:0.5803"></i></div><p class="m-key"><span class="c0">갚는 돈 42%</span><span class="c1">남는 돈 58%</span></p><dl><div><dt>새 대출 1년 상환액</dt><dd>21,583,819원</dd></div><div><dt>다른 빚 1년 상환액</dt><dd>3,600,000원</dd></div><div><dt>월급에서 나가는 돈</dt><dd>한 달 2,098,652원</dd></div></dl><dl class="m-total"><div><dt>이 조건으로 빌릴 수 있는 최대</dt><dd>2억 8,350만원</dd></div></dl></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>연소득이 달라지면</h2><p>다른 값은 그대로 두고 연소득만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;income&quot;,&quot;label&quot;:&quot;연소득&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1000000,&quot;max&quot;:180000000,&quot;step&quot;:1000000}"><table><thead><tr><th scope="col">연소득</th><th scope="col">내 DSR</th></tr></thead><tbody><tr><th scope="row">3,000만원</th><td>83.9%</td></tr><tr><th scope="row">4,500만원</th><td>56%</td></tr><tr class="here"><th scope="row">6,000만원 (지금)</th><td>42%</td></tr><tr><th scope="row">7,500만원</th><td>33.6%</td></tr><tr><th scope="row">9,000만원</th><td>28%</td></tr><tr><th scope="row">1억 2,000만원</th><td>21%</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/loancalc/" data-next="loancalc"><strong>💰 대출 이자 계산기</strong>매달 갚을 돈과 총 이자를 보여드려요.</a></li><li><a href="/tools/rent/" data-next="rent"><strong>🏠 전월세 전환 계산기</strong>전세와 월세 중 매달 나가는 돈이 적은 쪽을 비교해 보세요.</a></li><li><a href="/tools/realtor-fee/" data-next="realtor-fee"><strong>🏢 중개수수료 계산기</strong>법으로 정한 복비 상한을 계산합니다.</a></li></ul></section>
   
@@ -63,7 +65,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

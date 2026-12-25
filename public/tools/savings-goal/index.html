@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"목표 저축 계산기","url":"https://funnyfunny.cloud/tools/savings-goal/","description":"목표 금액과 지금 모은 돈, 매달 저축액으로 걸리는 시간을 계산합니다. 날짜를 정하고 한 달에 얼마를 모아야 하는지도 볼 수 있습니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이자는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"모인 돈에 매달 이자가 붙는다고 봤습니다. 세금은 넣지 않았으니 세후 금리를 넣으면 더 정확합니다."}},{"@type":"Question","name":"집을 살 때도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 목표 금액에 집값에서 대출을 뺀 금액과 취득세, 중개보수를 더해 넣으세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -42,7 +42,7 @@
     <form id="m-form" data-tool="savings-goal" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
       <fieldset class="f"><legend>무엇을 알고 싶나요?</legend><div class="seg"><label><input type="radio" name="mode" value="time" checked><span>언제 모일까</span></label><label><input type="radio" name="mode" value="monthly"><span>한 달에 얼마씩</span></label></div></fieldset>
-      <div class="f"><label for="goal">목표 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="goal" name="goal" value="100,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-goal">1억원</small><div class="chips"><button type="button" data-for="goal" data-add="1000000">+100만</button><button type="button" data-for="goal" data-add="10000000">+1천만</button><button type="button" data-for="goal" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="goal">목표 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="goal" name="goal" value="100,000,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="goal" min="10000000" max="300000000" step="10000000" value="100000000" aria-label="목표 금액 밀어서 바꾸기"><small id="h-goal">1억원</small><div class="chips"><button type="button" data-for="goal" data-add="1000000">+100만</button><button type="button" data-for="goal" data-add="10000000">+1천만</button><button type="button" data-for="goal" data-add="0">지우기</button></div></div>
       <div class="f"><label for="have">지금 모은 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="have" name="have" value="15,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-have">1,500만원</small></div>
       <div data-show="mode=time"><div class="f"><label for="monthly">한 달 저축</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="monthly" name="monthly" value="1,200,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-monthly">120만원</small><div class="chips"><button type="button" data-for="monthly" data-add="100000">+10만</button><button type="button" data-for="monthly" data-add="0">지우기</button></div></div></div>
       <div data-show="mode=monthly" hidden><div class="f"><label for="months">기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="months" name="months" value="60"><span class="u" aria-hidden="true">개월</span></div></div></div>
@@ -51,10 +51,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">목표까지 걸리는 시간</p><p class="m-value">5년 4개월</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.1500"></i><i class="c1" style="flex-grow:0.8500"></i></div><p class="m-key"><span class="c0">모은 돈 15%</span><span class="c1">모을 돈 85%</span></p><dl><div><dt>남은 금액</dt><dd>85,000,000원</dd></div><div><dt>내가 더 넣을 돈</dt><dd>76,800,000원</dd></div></dl><dl class="m-total"><div><dt>한 달 10만원 더 모으면</dt><dd>4개월 빨라져요</dd></div></dl><p class="m-pile" aria-hidden="true">🐷🐷🐷</p><p class="m-pk">돼지 20마리가 모이면 목표 달성: 🐷 3</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>목표 금액이 달라지면</h2><p>다른 값은 그대로 두고 목표 금액만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;goal&quot;,&quot;label&quot;:&quot;목표 금액&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:10000000,&quot;max&quot;:300000000,&quot;step&quot;:10000000}"><table><thead><tr><th scope="col">목표 금액</th><th scope="col">목표까지 걸리는 시간</th></tr></thead><tbody><tr><th scope="row">5,000만원</th><td>2년 4개월</td></tr><tr><th scope="row">8,000만원</th><td>4년 2개월</td></tr><tr class="here"><th scope="row">1억원 (지금)</th><td>5년 4개월</td></tr><tr><th scope="row">1억 3,000만원</th><td>7년</td></tr><tr><th scope="row">1억 5,000만원</th><td>8년 1개월</td></tr><tr><th scope="row">2억원</th><td>10년 8개월</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/saving/" data-next="saving"><strong>🐷 예금 적금 이자 계산기</strong>세금을 뺀 진짜 이자를 계산합니다.</a></li><li><a href="/tools/compound-interest/" data-next="compound-interest"><strong>⛄ 복리 계산기</strong>작은 눈덩이를 오래 굴리면 얼마나 커지는지 보세요.</a></li><li><a href="/tools/nospend/" data-next="nospend"><strong>🐖 안 산 것 저금통</strong>참은 소비가 저금통에 쌓여요.</a></li></ul></section>
   
@@ -64,7 +66,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

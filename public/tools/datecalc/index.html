@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"날짜 계산기","url":"https://funnyfunny.cloud/tools/datecalc/","description":"두 날짜 사이가 며칠인지, 오늘부터 100일 뒤나 30영업일 뒤가 언제인지 계산합니다. 주말을 뺀 영업일과 주차도 함께 확인하세요.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공휴일은 자동으로 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 임시공휴일이 해마다 달라져서, 사이에 낀 평일 공휴일 수를 직접 넣게 했습니다."}},{"@type":"Question","name":"영업일 3일 이내는 언제까지인가요?","acceptedAnswer":{"@type":"Answer","text":"보통 다음 영업일을 1일로 셉니다. 금요일에 신청하면 다음 주 수요일입니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -49,10 +49,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">두 날짜 사이</p><p class="m-value">99일</p><p class="m-note">시작일도 세면 100일</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.7200"></i><i class="c1" style="flex-grow:0.2800"></i></div><p class="m-key"><span class="c0">영업일 72%</span><span class="c1">쉬는 날 28%</span></p><dl><div><dt>몇 주</dt><dd>14주 1일</dd></div><div><dt>주말</dt><dd>28일</dd></div></dl><dl class="m-total"><div><dt>영업일 (양 끝 포함)</dt><dd>72일</dd></div></dl></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/day/" data-next="day"><strong>💕 디데이 계산기</strong>100일, 200일, 1주년을 한 번에 봐요.</a></li><li><a href="/tools/due-date/" data-next="due-date"><strong>👶 출산 예정일 계산기</strong>언제 만날 수 있을까요? 오늘 몇 주인지도 알려드려요.</a></li><li><a href="/tools/study-hours/" data-next="study-hours"><strong>🍅 공부 계획 계산기</strong>시험까지 하루 몇 쪽이면 될까요? 미루면 얼마나 늘까요?</a></li></ul></section>
   
@@ -62,7 +64,7 @@
   <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

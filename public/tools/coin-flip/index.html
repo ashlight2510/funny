@@ -9,18 +9,22 @@
   <meta property="og:title" content="동전 던지기 | 3D 앞면 뒷면 뽑기" />
   <meta property="og:description" content="3D 동전을 던져 앞면과 뒷면을 정하세요. 한 번에 5개까지 던지고, 앞뒤 횟수와 연속 기록까지 확인하는 무료 동전 던지기입니다." />
   <meta property="og:url" content="https://funnyfunny.cloud/tools/coin-flip/" />
+  <meta property="og:locale" content="ko_KR" />
   <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/coin-flip.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#d93f2a" />
   <link rel="canonical" href="https://funnyfunny.cloud/tools/coin-flip/" />
+  <link rel="alternate" hreflang="ko" href="https://funnyfunny.cloud/tools/coin-flip/" />
+  <link rel="alternate" hreflang="en" href="https://funnyfunny.cloud/en/flip-a-coin/" />
+  <link rel="alternate" hreflang="x-default" href="https://funnyfunny.cloud/en/flip-a-coin/" />
   <link rel="icon" href="/favicon.ico" />
   <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
-  <link rel="modulepreload" href="/assets/play/coin-UYZUMSNT.js" />
-  <link rel="modulepreload" href="/assets/play/chunk-F7RL5EMM.js" />
+  <link rel="modulepreload" href="/assets/play/coin-DMIXIBS7.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-S74IM746.js" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"3D 동전 던지기","url":"https://funnyfunny.cloud/tools/coin-flip/","description":"3D 동전을 던져 앞면과 뒷면을 정하세요. 한 번에 5개까지 던지고, 앞뒤 횟수와 연속 기록까지 확인하는 무료 동전 던지기입니다.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"앞면이 계속 나오면 다음은 뒷면인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 앞이 다섯 번 나왔어도 다음에 뒤가 나올 확률은 여전히 50%입니다."}},{"@type":"Question","name":"결과를 믿어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"결과는 버튼을 누를 때 브라우저의 암호용 난수로 정합니다. 누구도 미리 알거나 바꿀 수 없어요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/play/play.css?v=fe7faf98" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=96edc385" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -48,20 +52,20 @@
   <div class="ctl">
     <p id="hint"></p>
     <button type="button" id="go">던지기</button>
-    <fieldset data-seg><legend>동전 개수</legend><div class="seg"><label><input type="radio" name="count" value="1" data-lock checked><span>1</span></label><label><input type="radio" name="count" value="2" data-lock><span>2</span></label><label><input type="radio" name="count" value="3" data-lock><span>3</span></label><label><input type="radio" name="count" value="5" data-lock><span>5</span></label></div></fieldset>
+    <fieldset data-seg><legend>동전 개수</legend><div class="seg"><label><input type="radio" name="count" value="1" data-lock checked><span>1</span></label><label><input type="radio" name="count" value="2" data-lock><span>2</span></label><label><input type="radio" name="count" value="3" data-lock><span>3</span></label><label><input type="radio" name="count" value="5" data-lock><span>5</span></label></div></fieldset><fieldset data-seg><legend>맞혀 보기</legend><div class="seg"><label><input type="radio" name="call" value="none" data-lock checked><span>그냥 던지기</span></label><label><input type="radio" name="call" value="h" data-lock><span>앞면</span></label><label><input type="radio" name="call" value="t" data-lock><span>뒷면</span></label></div></fieldset>
     <button type="button" id="share" class="ghost">결과 공유하기</button><p id="toast" role="status"></p>
     <div id="histbox" hidden><h2>내 기록</h2><p id="rec"></p><div id="bookbox" hidden><h3 id="bookt"></h3><ul id="book"></ul></div><ol id="hist"></ol><button type="button" id="recdel" class="ghost">기록 지우기</button></div>
   </div>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <div class="txt">
     <section><h2>다음엔 이거 해 볼까요</h2><ul class="next"><li><a href="/tools/dice/" style="--c:#0f7f68;--t:#fff6de"><strong>🎲 3D 주사위</strong>1개부터 6개까지 굴리고 합계를 알려줘요.</a></li><li><a href="/tools/order-random/" style="--c:#ffb81c;--t:#0e2230"><strong>🏁 구슬 레이스</strong>이름표를 단 구슬이 굴러가며 순서를 정해요.</a></li><li><a href="/tools/tarot-single/" style="--c:#102b3a;--t:#fff6de"><strong>🃏 3D 타로</strong>펼쳐진 22장 중 마음이 가는 카드를 골라요.</a></li></ul></section>
-    <section><h2>이렇게 해요</h2><p>던지기를 누르면 동전이 돌다가 앞이나 뒤로 떨어집니다. 확률은 정확히 반반이에요.</p><p>같은 면이 세 번 넘게 이어지면 그 확률도 알려드립니다.</p></section>
+    <section><h2>이렇게 해요</h2><p>던지기를 누르면 동전이 돌다가 앞이나 뒤로 떨어집니다. 확률은 정확히 반반이에요.</p><p>같은 면이 세 번 넘게 이어지면 그 확률도 알려드립니다.</p><p>맞혀 보기에서 앞이나 뒤를 고르면 연속으로 몇 번 맞히는지 셉니다. 동전이 여러 개면 더 많이 나온 쪽으로 맞혀요.</p></section>
     <section><h2>이럴 때 써 보세요</h2><ul><li>둘 중 하나를 못 고를 때</li><li>선공과 후공 정하기</li><li>삼세판: 동전 3개를 한 번에</li></ul></section>
     <section class="faq"><h2>자주 묻는 질문</h2><details><summary>앞면이 계속 나오면 다음은 뒷면인가요?</summary><p>아니요. 앞이 다섯 번 나왔어도 다음에 뒤가 나올 확률은 여전히 50%입니다.</p></details><details><summary>결과를 믿어도 되나요?</summary><p>결과는 버튼을 누를 때 브라우저의 암호용 난수로 정합니다. 누구도 미리 알거나 바꿀 수 없어요.</p></details></section>
   </div>
 </main>
-<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a></div>
-<script type="module" src="/assets/play/coin-UYZUMSNT.js"></script>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">놀이 전체 보기</a> · <a href="https://funnyfunny.cloud/en/flip-a-coin/" hreflang="en">English</a></div>
+<script type="module" src="/assets/play/coin-DMIXIBS7.js"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

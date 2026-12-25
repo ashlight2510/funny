@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"하루 칼로리 계산기","url":"https://funnyfunny.cloud/tools/tdee/","description":"키와 몸무게, 나이, 활동량으로 기초대사량과 하루에 쓰는 열량을 계산합니다. 감량과 증량에 맞춘 열량과 단백질 양도 확인하세요.","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"물은 얼마나 마셔야 하나요?","acceptedAnswer":{"@type":"Answer","text":"정해진 정답은 없습니다. 목이 마르기 전에 나눠 마시고, 소변 색이 진하면 조금 더 드세요. 콩팥이나 심장 질환이 있으면 의사의 안내를 따르세요."}},{"@type":"Question","name":"누가 쓰면 안 되나요?","acceptedAnswer":{"@type":"Answer","text":"임신이나 수유 중이거나 성장기, 섭식 문제를 겪고 있다면 이 값으로 식사를 줄이지 말고 전문가와 상의하세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -42,7 +42,7 @@
     <form id="m-form" data-tool="tdee" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
       <fieldset class="f"><legend>성별</legend><div class="seg"><label><input type="radio" name="sex" value="f" checked><span>여성</span></label><label><input type="radio" name="sex" value="m"><span>남성</span></label></div></fieldset>
-      <div class="two"><div class="f"><label for="cm">키</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="cm" name="cm" value="163"><span class="u" aria-hidden="true">cm</span></div></div><div class="f"><label for="kg">몸무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="kg" name="kg" value="58"><span class="u" aria-hidden="true">kg</span></div></div></div>
+      <div class="two"><div class="f"><label for="cm">키</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="cm" name="cm" value="163"><span class="u" aria-hidden="true">cm</span></div></div><div class="f"><label for="kg">몸무게</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="kg" name="kg" value="58"><span class="u" aria-hidden="true">kg</span></div><input type="range" class="slide" data-slide="kg" min="35" max="104" step="1" value="58" aria-label="몸무게 밀어서 바꾸기"></div></div>
       <div class="f"><label for="age">나이</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="age" name="age" value="32"><span class="u" aria-hidden="true">세</span></div></div>
       <fieldset class="f"><legend>활동량</legend><div class="seg"><label><input type="radio" name="act" value="1.2"><span>거의 앉아 있어요</span></label><label><input type="radio" name="act" value="1.375" checked><span>주 1~3일 운동</span></label><label><input type="radio" name="act" value="1.55"><span>주 3~5일 운동</span></label><label><input type="radio" name="act" value="1.725"><span>거의 매일 운동</span></label></div></fieldset>
       <fieldset class="f"><legend>목표</legend><div class="seg"><label><input type="radio" name="goal" value="lose"><span>천천히 감량</span></label><label><input type="radio" name="goal" value="keep" checked><span>유지</span></label><label><input type="radio" name="goal" value="gain"><span>근육 늘리기</span></label></div></fieldset>
@@ -50,10 +50,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">하루에 쓰는 열량</p><p class="m-value">1,757kcal</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.7273"></i><i class="c1" style="flex-grow:0.2727"></i></div><p class="m-key"><span class="c0">기초대사량 72.7%</span><span class="c1">활동 27.3%</span></p><dl><div><dt>가만히 있어도 쓰는 열량</dt><dd>1,278kcal</dd></div><div><dt>움직이며 쓰는 열량</dt><dd>479kcal</dd></div><div><dt>단백질 (체중 1kg당 1.2~1.6g)</dt><dd>70~93g</dd></div></dl><dl class="m-total"><div><dt>밥 한 공기(300kcal)로 치면</dt><dd>5.9공기</dd></div></dl><p class="m-pile" aria-hidden="true">🍚🍚🍚🍚🍚🍚</p><p class="m-pk">하루 먹을 양을 밥으로만 채우면: 🍚 6</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>몸무게가 달라지면</h2><p>다른 값은 그대로 두고 몸무게만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;kg&quot;,&quot;label&quot;:&quot;몸무게&quot;,&quot;money&quot;:false,&quot;unit&quot;:&quot;kg&quot;,&quot;mults&quot;:[0.85,0.9,1,1.1,1.2],&quot;min&quot;:35,&quot;max&quot;:104,&quot;step&quot;:1}"><table><thead><tr><th scope="col">몸무게</th><th scope="col">하루에 쓰는 열량</th></tr></thead><tbody><tr><th scope="row">49kg</th><td>1,633kcal</td></tr><tr><th scope="row">52kg</th><td>1,674kcal</td></tr><tr class="here"><th scope="row">58kg (지금)</th><td>1,757kcal</td></tr><tr><th scope="row">64kg</th><td>1,839kcal</td></tr><tr><th scope="row">70kg</th><td>1,922kcal</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/calorie-burn/" data-next="calorie-burn"><strong>🏃 운동 칼로리 계산기</strong>라면 한 그릇을 걸어서 태우려면 몇 분이 걸릴까요?</a></li><li><a href="/tools/bmi/" data-next="bmi"><strong>⚖️ BMI 계산기</strong>키와 몸무게로 내 자리를 지도에서 찾아요.</a></li><li><a href="/tools/body-fat-est/" data-next="body-fat-est"><strong>📏 체지방률 계산기</strong>인바디가 없어도 줄자 하나면 어림할 수 있어요.</a></li></ul></section>
   
@@ -64,7 +66,7 @@
   <section class="src"><p>건강 정보를 어림해 보는 계산기이며 진단이나 처방을 대신하지 않습니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

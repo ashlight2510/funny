@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"휴대폰 구매 비교 계산기","url":"https://funnyfunny.cloud/tools/phone-compare/","description":"자급제에 알뜰폰, 선택약정 25%, 통신사 지원금 세 가지의 2년 총비용을 비교합니다. 기기값과 요금제만 넣으면 가장 싼 길이 나옵니다.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"데이터 양이 다른데 비교해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"같은 양을 쓰는 요금제로 맞춰 넣어야 공평합니다. 지난 석 달 사용량을 먼저 확인하세요."}},{"@type":"Question","name":"2년 뒤에 휴대폰을 팔면요?","acceptedAnswer":{"@type":"Answer","text":"세 방법 모두 휴대폰이 내 것이니 되판 값은 똑같이 빼면 됩니다. 순위는 바뀌지 않습니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,7 +41,7 @@
   <div class="m-calc">
     <form id="m-form" data-tool="phone-compare" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="f"><label for="price">휴대폰 출고가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="1,250,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-price">125만원</small><div class="chips"><button type="button" data-for="price" data-add="100000">+10만</button><button type="button" data-for="price" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="price">휴대폰 출고가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="1,250,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="price" min="100000" max="3800000" step="100000" value="1250000" aria-label="휴대폰 출고가 밀어서 바꾸기"><small id="h-price">125만원</small><div class="chips"><button type="button" data-for="price" data-add="100000">+10만</button><button type="button" data-for="price" data-add="0">지우기</button></div></div>
       <div class="f"><label for="mvno">알뜰폰 요금제 (한 달)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="mvno" name="mvno" value="25,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-mvno">2만 5,000원</small></div>
       <div class="f"><label for="plan">통신사 요금제 (한 달)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="plan" name="plan" value="69,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-plan">6만 9,000원</small></div>
       <div class="f"><label for="support">통신사 지원금 (합계)</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="support" name="support" value="450,000" data-money aria-describedby="d-support"><span class="u" aria-hidden="true">원</span></div><small id="h-support">45만원</small><small id="d-support">공통지원금과 추가지원금을 더한 금액</small></div>
@@ -49,10 +49,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">2년 동안 가장 싼 길</p><p class="m-value">자급제 + 알뜰폰</p><p class="m-note">모두 1,850,000원, 한 달 77,083원</p><dl><div><dt>자급제 + 알뜰폰</dt><dd>1,850,000원</dd></div><div><dt>통신사 지원금</dt><dd>2,456,000원</dd></div><div><dt>자급제 + 선택약정 25%</dt><dd>2,492,000원</dd></div></dl><dl class="m-total"><div><dt>가장 비싼 방법과 차이</dt><dd>642,000원</dd></div></dl><p class="m-tip">지원금을 받을 때 비싼 요금제를 몇 달 써야 한다면 그 차액도 지원금에서 빼고 넣으세요. 가족 결합 할인은 넣지 않았습니다.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/subscription-yearly/" data-next="subscription-yearly"><strong>📺 구독료 계산기</strong>한 달 만원은 가볍지만 여섯 개가 모이면 다릅니다.</a></li><li><a href="/tools/battery-life/" data-next="battery-life"><strong>🔋 보조배터리 계산기</strong>20,000mAh면 휴대폰을 네 번 넘게 채울 수 있을까요?</a></li><li><a href="/tools/installment/" data-next="installment"><strong>💳 할부 이자 계산기</strong>12개월로 나누면 부담이 없을까요? 더 내는 돈을 보여드려요.</a></li></ul></section>
   
@@ -63,7 +65,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

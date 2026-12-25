@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"마진 계산기","url":"https://funnyfunny.cloud/tools/margin-markup/","description":"원가와 원하는 마진율, 판매 수수료를 넣으면 팔아야 할 가격이 나옵니다. 마진율과 마크업의 차이도 한눈에 비교하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"수수료는 어떻게 반영하나요?","acceptedAnswer":{"@type":"Answer","text":"수수료는 판매가에 붙으므로 원가 ÷ (1 − 마진율 − 수수료율)로 계산합니다."}},{"@type":"Question","name":"부가세는 포함인가요?","acceptedAnswer":{"@type":"Answer","text":"넣지 않았습니다. 과세사업자라면 원가와 판매가를 모두 부가세를 뺀 금액으로 넣으세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -42,7 +42,7 @@
     <form id="m-form" data-tool="margin-markup" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
       <fieldset class="f"><legend>계산 방법</legend><div class="seg"><label><input type="radio" name="mode" value="margin" checked><span>마진율로 판매가 정하기</span></label><label><input type="radio" name="mode" value="price"><span>판매가로 이익 보기</span></label></div></fieldset>
-      <div class="f"><label for="cost">한 개 원가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="cost" name="cost" value="7,000" data-money><span class="u" aria-hidden="true">원</span></div><div class="chips"><button type="button" data-for="cost" data-add="1000">+1천</button><button type="button" data-for="cost" data-add="10000">+1만</button><button type="button" data-for="cost" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="cost">한 개 원가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="cost" name="cost" value="7,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="cost" min="100" max="21000" step="100" value="7000" aria-label="한 개 원가 밀어서 바꾸기"><div class="chips"><button type="button" data-for="cost" data-add="1000">+1천</button><button type="button" data-for="cost" data-add="10000">+1만</button><button type="button" data-for="cost" data-add="0">지우기</button></div></div>
       <div data-show="mode=margin"><div class="f"><label for="margin">원하는 마진율</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="margin" name="margin" value="30" aria-describedby="d-margin"><span class="u" aria-hidden="true">%</span></div><small id="d-margin">판매가에서 이익이 차지하는 비율</small></div></div>
       <div data-show="mode=price" hidden><div class="f"><label for="price">판매가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="12,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-price">1만 2,000원</small></div></div>
       <div class="f"><label for="fee">판매 수수료</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="fee" name="fee" value="10" aria-describedby="d-fee"><span class="u" aria-hidden="true">%</span></div><small id="d-fee">오픈마켓, 카드 수수료를 더해 넣으세요. 없으면 0</small></div>
@@ -50,10 +50,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">이 가격에 파세요</p><p class="m-value">11,667원</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.6000"></i><i class="c1" style="flex-grow:0.1000"></i><i class="c2" style="flex-grow:0.3000"></i></div><p class="m-key"><span class="c0">원가 60%</span><span class="c1">수수료 10%</span><span class="c2">이익 30%</span></p><dl><div><dt>판매가</dt><dd>11,667원</dd></div><div><dt>원가</dt><dd>-7,000원</dd></div><div><dt>판매 수수료</dt><dd>-1,167원</dd></div><div><dt>이익</dt><dd>3,500원</dd></div></dl><dl class="m-total"><div><dt>마진율 / 마크업</dt><dd>30% / 50%</dd></div></dl></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>한 개 원가가 달라지면</h2><p>다른 값은 그대로 두고 한 개 원가만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;cost&quot;,&quot;label&quot;:&quot;한 개 원가&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:100,&quot;max&quot;:21000,&quot;step&quot;:100}"><table><thead><tr><th scope="col">한 개 원가</th><th scope="col">이 가격에 파세요</th></tr></thead><tbody><tr><th scope="row">3,500원</th><td>5,833원</td></tr><tr><th scope="row">5,300원</th><td>8,833원</td></tr><tr class="here"><th scope="row">7,000원 (지금)</th><td>11,667원</td></tr><tr><th scope="row">8,800원</th><td>14,667원</td></tr><tr><th scope="row">1만 500원</th><td>17,500원</td></tr><tr><th scope="row">1만 4,000원</th><td>23,333원</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/break-even/" data-next="break-even"><strong>⚖️ 손익분기점 계산기</strong>가게 문을 열면 하루 몇 개를 팔아야 본전일까요?</a></li><li><a href="/tools/vat/" data-next="vat"><strong>🧾 부가세 계산기</strong>금액 하나만 넣으면 공급가액과 부가세가 나뉩니다.</a></li><li><a href="/tools/platformfee/" data-next="platformfee"><strong>💼 크몽 수수료 계산기</strong>100만원짜리 일을 하면 통장에는 얼마가 들어올까요?</a></li></ul></section>
   
@@ -63,7 +65,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

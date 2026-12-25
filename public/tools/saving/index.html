@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"예금 적금 이자 계산기","url":"https://funnyfunny.cloud/tools/saving/","description":"예금과 적금의 만기금액과 세후 이자를 계산합니다. 이자소득세 15.4%를 빼고 실제 수익률을 비교해 어떤 상품이 유리한지 확인하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이자 세금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"보통 소득세 14%와 지방소득세 1.4%를 더한 15.4%를 뗍니다."}},{"@type":"Question","name":"금융소득이 많으면 세금이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"이자와 배당을 합쳐 1년에 2,000만원을 넘으면 금융소득종합과세 대상이 될 수 있습니다. 이 계산기는 종합과세를 반영하지 않습니다."}},{"@type":"Question","name":"중도에 해지하면요?","acceptedAnswer":{"@type":"Answer","text":"약속한 금리보다 훨씬 낮은 중도해지 금리가 적용됩니다. 가입할 때 상품 설명서를 확인하세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -42,7 +42,7 @@
     <form id="m-form" data-tool="saving" autocomplete="off">
       <p id="m-carried" hidden></p>
       <fieldset class="f"><legend>상품</legend><div class="seg"><label><input type="radio" name="mode" value="saving" checked><span>적금</span></label><label><input type="radio" name="mode" value="deposit"><span>예금</span></label></div></fieldset>
-      <div data-show="mode=saving"><div class="f"><label for="pay">매달 넣을 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="pay" name="pay" value="500,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-pay">50만원</small><div class="chips"><button type="button" data-for="pay" data-add="100000">+10만</button><button type="button" data-for="pay" data-add="1000000">+100만</button><button type="button" data-for="pay" data-add="0">지우기</button></div></div></div>
+      <div data-show="mode=saving"><div class="f"><label for="pay">매달 넣을 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="pay" name="pay" value="500,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="pay" min="10000" max="1500000" step="10000" value="500000" aria-label="매달 넣을 돈 밀어서 바꾸기"><small id="h-pay">50만원</small><div class="chips"><button type="button" data-for="pay" data-add="100000">+10만</button><button type="button" data-for="pay" data-add="1000000">+100만</button><button type="button" data-for="pay" data-add="0">지우기</button></div></div></div>
       <div data-show="mode=deposit" hidden><div class="f"><label for="principal">맡길 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="principal" name="principal" value="10,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-principal">1,000만원</small><div class="chips"><button type="button" data-for="principal" data-add="1000000">+100만</button><button type="button" data-for="principal" data-add="10000000">+1,000만</button><button type="button" data-for="principal" data-add="0">지우기</button></div></div></div>
       <div class="two"><div class="f"><label for="rate">연 이자율</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="rate" name="rate" value="3.5" aria-describedby="d-rate"><span class="u" aria-hidden="true">%</span></div><small id="d-rate">우대금리 포함</small></div><div class="f"><label for="months">기간</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="months" name="months" value="12"><span class="u" aria-hidden="true">개월</span></div></div></div>
       <div class="two"><fieldset class="f"><legend>이자 방식</legend><div class="seg"><label><input type="radio" name="type" value="simple" checked><span>단리</span></label><label><input type="radio" name="type" value="compound"><span>월복리</span></label></div></fieldset><fieldset class="f"><legend>세금</legend><div class="seg"><label><input type="radio" name="tax" value="15.4" checked><span>15.4%</span></label><label><input type="radio" name="tax" value="0"><span>비과세</span></label></div></fieldset></div>
@@ -50,10 +50,12 @@
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">만기에 받는 돈</p><p class="m-value">6,096,240원</p><p class="m-note">세금 떼고 이자 96,240원</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.9842"></i><i class="c1" style="flex-grow:0.0158"></i></div><p class="m-key"><span class="c0">원금 98.4%</span><span class="c1">세후 이자 1.6%</span></p><dl><div><dt>넣은 돈</dt><dd>6,000,000원</dd></div><div><dt>세전 이자</dt><dd>113,750원</dd></div><div><dt>이자소득세</dt><dd>-17,510원</dd></div></dl><dl class="m-total"><div><dt>세후 실제 수익률</dt><dd>1.6%</dd></div></dl><p class="m-tip">같은 금리의 예금에 한꺼번에 넣었다면 세후 이자는 177,660원이에요. 적금은 나중에 넣은 돈일수록 이자가 붙는 기간이 짧습니다.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>매달 넣을 돈이 달라지면</h2><p>다른 값은 그대로 두고 매달 넣을 돈만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;pay&quot;,&quot;label&quot;:&quot;매달 넣을 돈&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:10000,&quot;max&quot;:1500000,&quot;step&quot;:10000}"><table><thead><tr><th scope="col">매달 넣을 돈</th><th scope="col">만기에 받는 돈</th></tr></thead><tbody><tr><th scope="row">25만원</th><td>3,048,125원</td></tr><tr><th scope="row">38만원</th><td>4,633,140원</td></tr><tr class="here"><th scope="row">50만원 (지금)</th><td>6,096,240원</td></tr><tr><th scope="row">63만원</th><td>7,681,255원</td></tr><tr><th scope="row">75만원</th><td>9,144,355원</td></tr><tr><th scope="row">100만원</th><td>12,192,470원</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/loancalc/" data-next="loancalc"><strong>💰 대출 이자 계산기</strong>매달 갚을 돈과 총 이자를 보여드려요.</a></li><li><a href="/tools/salary-tax/" data-next="salary-tax"><strong>🧾 연봉 실수령액 계산기</strong>연봉을 넣으면 4대보험과 세금을 뺀 월급이 바로 나옵니다.</a></li><li><a href="/tools/rent/" data-next="rent"><strong>🏠 전월세 전환 계산기</strong>전세와 월세 중 매달 나가는 돈이 적은 쪽을 비교해 보세요.</a></li></ul></section>
   
@@ -63,7 +65,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

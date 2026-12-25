@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"할인 계산기","url":"https://funnyfunny.cloud/tools/discount/","description":"30%에 20%를 더하면 50% 할인일까요? 중복 할인과 쿠폰을 차례로 적용해 실제로 낼 돈과 진짜 할인율을 계산합니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"두 할인의 순서를 바꾸면 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"비율 할인끼리는 순서를 바꿔도 같습니다. 정액 쿠폰이 섞이면 달라집니다."}},{"@type":"Question","name":"1+1은 몇 % 할인인가요?","acceptedAnswer":{"@type":"Answer","text":"두 개가 모두 필요하다면 50% 할인과 같습니다. 2+1은 약 33% 할인입니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,17 +41,19 @@
   <div class="m-calc">
     <form id="m-form" data-tool="discount" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="f"><label for="price">정가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="89,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-price">8만 9,000원</small><div class="chips"><button type="button" data-for="price" data-add="10000">+1만</button><button type="button" data-for="price" data-add="100000">+10만</button><button type="button" data-for="price" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="price">정가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="89,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="price" min="1000" max="267000" step="1000" value="89000" aria-label="정가 밀어서 바꾸기"><small id="h-price">8만 9,000원</small><div class="chips"><button type="button" data-for="price" data-add="10000">+1만</button><button type="button" data-for="price" data-add="100000">+10만</button><button type="button" data-for="price" data-add="0">지우기</button></div></div>
       <div class="two"><div class="f"><label for="r1">첫 할인</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="r1" name="r1" value="50"><span class="u" aria-hidden="true">%</span></div></div><div class="f"><label for="r2">추가 할인</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="r2" name="r2" value="10"><span class="u" aria-hidden="true">%</span></div></div></div>
       <div class="f"><label for="coupon">정액 쿠폰</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="coupon" name="coupon" value="0" data-money aria-describedby="d-coupon"><span class="u" aria-hidden="true">원</span></div><small id="d-coupon">할인이 끝난 금액에서 뺍니다.</small></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">내가 낼 돈</p><p class="m-value">40,050원</p><p class="m-note">정가에서 48,950원 아꼈어요</p><div class="m-bar" aria-hidden="true"><i class="c0" style="flex-grow:0.4500"></i><i class="c1" style="flex-grow:0.5500"></i></div><p class="m-key"><span class="c0">낼 돈 45%</span><span class="c1">아낀 돈 55%</span></p><dl><div><dt>첫 할인 뒤</dt><dd>44,500원</dd></div><div><dt>추가 할인 뒤</dt><dd>40,050원</dd></div></dl><dl class="m-total"><div><dt>실제 할인율</dt><dd>55%</dd></div></dl><p class="m-tip">50%에 10%를 더해 60% 할인 같지만, 실제로는 55%입니다. 두 번째 할인은 이미 깎인 값에서 빠집니다.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>정가가 달라지면</h2><p>다른 값은 그대로 두고 정가만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;price&quot;,&quot;label&quot;:&quot;정가&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1000,&quot;max&quot;:267000,&quot;step&quot;:1000}"><table><thead><tr><th scope="col">정가</th><th scope="col">내가 낼 돈</th></tr></thead><tbody><tr><th scope="row">4만 5,000원</th><td>20,250원</td></tr><tr><th scope="row">6만 7,000원</th><td>30,150원</td></tr><tr class="here"><th scope="row">8만 9,000원 (지금)</th><td>40,050원</td></tr><tr><th scope="row">11만 1,000원</th><td>49,950원</td></tr><tr><th scope="row">13만 4,000원</th><td>60,300원</td></tr><tr><th scope="row">17만 8,000원</th><td>80,100원</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/unit-price/" data-next="unit-price"><strong>🛒 단가 비교 계산기</strong>대용량이 늘 싼 건 아니에요.</a></li><li><a href="/tools/percent-of/" data-next="percent-of"><strong>％ 퍼센트 계산기</strong>궁금한 모양을 고르고 숫자 두 개만 넣으세요.</a></li><li><a href="/tools/installment/" data-next="installment"><strong>💳 할부 이자 계산기</strong>12개월로 나누면 부담이 없을까요? 더 내는 돈을 보여드려요.</a></li></ul></section>
   
@@ -61,7 +63,7 @@
   <section class="src"><p>참고용 계산입니다. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

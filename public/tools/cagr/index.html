@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"수익률 계산기","url":"https://funnyfunny.cloud/tools/cagr/","description":"산 금액과 지금 금액, 보유한 날만 넣으면 전체 수익률과 1년으로 바꾼 수익률을 계산합니다. 같은 기간 예금과도 비교해 보세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"중간에 돈을 더 넣었다면요?","acceptedAnswer":{"@type":"Answer","text":"이 계산은 한 번에 넣고 그대로 둔 경우입니다. 여러 번 넣었다면 증권사의 금액가중 수익률을 보세요."}},{"@type":"Question","name":"배당은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"받은 배당을 지금 금액에 더해 넣으세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,16 +41,18 @@
   <div class="m-calc">
     <form id="m-form" data-tool="cagr" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="two"><div class="f"><label for="from">산 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="from" name="from" value="10,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-from">1,000만원</small></div><div class="f"><label for="to">지금 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="to" name="to" value="13,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-to">1,300만원</small></div></div>
+      <div class="two"><div class="f"><label for="from">산 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="from" name="from" value="10,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-from">1,000만원</small></div><div class="f"><label for="to">지금 금액</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="to" name="to" value="13,000,000" data-money><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="to" min="1000000" max="39000000" step="1000000" value="13000000" aria-label="지금 금액 밀어서 바꾸기"><small id="h-to">1,300만원</small></div></div>
       <div class="two"><div class="f"><label for="days">보유한 날</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="days" name="days" value="1095"><span class="u" aria-hidden="true">일</span></div></div><div class="f"><label for="bank">비교할 예금 금리</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="bank" name="bank" value="3"><span class="u" aria-hidden="true">%</span></div></div></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">1년으로 바꾼 수익률</p><p class="m-value">9.14%</p><p class="m-note">해마다 이만큼 불어난 셈 (연평균 복리)</p><dl><div><dt>전체 수익률</dt><dd>30%</dd></div><div><dt>번 돈</dt><dd>3,000,000원</dd></div><div><dt>단리로 나누면</dt><dd>연 10%</dd></div></dl><dl class="m-total"><div><dt>연 3% 예금이었다면</dt><dd>10,927,270원</dd></div></dl><p class="m-tip">예금보다 나은 성적이에요. 세금과 수수료를 빼고도 그런지 한 번 더 보세요.</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>지금 금액이 달라지면</h2><p>다른 값은 그대로 두고 지금 금액만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;to&quot;,&quot;label&quot;:&quot;지금 금액&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:1000000,&quot;max&quot;:39000000,&quot;step&quot;:1000000}"><table><thead><tr><th scope="col">지금 금액</th><th scope="col">1년으로 바꾼 수익률</th></tr></thead><tbody><tr><th scope="row">700만원</th><td>-11.21%</td></tr><tr><th scope="row">1,000만원</th><td>0%</td></tr><tr class="here"><th scope="row">1,300만원 (지금)</th><td>9.14%</td></tr><tr><th scope="row">1,600만원</th><td>16.96%</td></tr><tr><th scope="row">2,000만원</th><td>25.99%</td></tr><tr><th scope="row">2,600만원</th><td>37.51%</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/compound-interest/" data-next="compound-interest"><strong>⛄ 복리 계산기</strong>작은 눈덩이를 오래 굴리면 얼마나 커지는지 보세요.</a></li><li><a href="/tools/inflation/" data-next="inflation"><strong>🍜 돈의 가치 계산기</strong>통장의 숫자는 그대로인데 국수 그릇 수는 줄어듭니다.</a></li><li><a href="/tools/investor-type/" data-next="investor-type"><strong>🎢 투자 성향 테스트</strong>나는 회전목마일까요, 롤러코스터일까요.</a></li></ul></section>
   
@@ -60,7 +62,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

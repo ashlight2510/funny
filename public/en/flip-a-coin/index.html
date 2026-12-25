@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-ff-renewed="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flip a Coin: 3D Heads or Tails, Up to 5 Coins | FunnyFunny Cloud</title>
+  <meta name="description" content="Flip a 3D coin online and get heads or tails instantly. Toss up to 5 coins at once, call it in the air, and see how long your guessing streak lasts. Free, no sign-up." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Flip a Coin: 3D Heads or Tails, Up to 5 Coins" />
+  <meta property="og:description" content="Flip a 3D coin online and get heads or tails instantly. Toss up to 5 coins at once, call it in the air, and see how long your guessing streak lasts. Free, no sign-up." />
+  <meta property="og:url" content="https://funnyfunny.cloud/en/flip-a-coin/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://funnyfunny.cloud/assets/play/og/en-flip-a-coin.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#d93f2a" />
+  <link rel="canonical" href="https://funnyfunny.cloud/en/flip-a-coin/" />
+  <link rel="alternate" hreflang="ko" href="https://funnyfunny.cloud/tools/coin-flip/" />
+  <link rel="alternate" hreflang="en" href="https://funnyfunny.cloud/en/flip-a-coin/" />
+  <link rel="alternate" hreflang="x-default" href="https://funnyfunny.cloud/en/flip-a-coin/" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- scripts/play/build.mjs 가 생성한 파일. 직접 고치지 말 것 -->
+  <link rel="modulepreload" href="/assets/play/coin-DMIXIBS7.js" />
+  <link rel="modulepreload" href="/assets/play/chunk-S74IM746.js" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Flip a Coin","url":"https://funnyfunny.cloud/en/flip-a-coin/","description":"Flip a 3D coin online and get heads or tails instantly. Toss up to 5 coins at once, call it in the air, and see how long your guessing streak lasts. Free, no sign-up.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this coin flip really random?","acceptedAnswer":{"@type":"Answer","text":"Each result comes from your browser's cryptographic random number generator the moment you press the button. Nobody can predict or change it."}},{"@type":"Question","name":"If I get heads five times, is tails more likely next?","acceptedAnswer":{"@type":"Answer","text":"No. Every flip is separate, so the next one is still 50% heads and 50% tails."}},{"@type":"Question","name":"How likely is a long streak?","acceptedAnswer":{"@type":"Answer","text":"Calling 5 flips in a row correctly happens about 1 time in 32. Ten in a row is about 1 in 1,024."}}]}]</script>
+  <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
+  <link rel="stylesheet" href="/assets/play/play.css?v=96edc385" />
+  <script defer src="/assets/share.js"></script>
+  <script defer src="/assets/stats.js"></script>
+  <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
+</head>
+<body>
+<!-- ff-ticket-chrome -->
+<div class="ff-awning" data-ff-ticket-chrome="1"></div>
+<div class="ff-chrome" data-ff-ticket-chrome="1">
+  <a class="ff-brand" href="https://funnyfunny.cloud/en/">FUNNYFUNNY <span>CLOUD</span></a>
+  <div class="ff-links">
+    <a href="https://funnyfunny.cloud/en/flip-a-coin/">Coin</a>
+    <a href="https://funnyfunny.cloud/en/spin-the-wheel/">Wheel</a>
+    <a href="https://funnyfunny.cloud/tools/coin-flip/">한국어</a>
+    <a href="https://funnyfunny.cloud/en/">All</a>
+  </div>
+</div>
+<main class="p" style="--stage:#d93f2a;--on:#fff6de">
+  <div class="booth">
+    <div class="top"><h1>Flip a Coin</h1><button type="button" id="mute">Sound on</button></div>
+    <div id="stage" data-game="coin-flip">
+      <p id="nogl" hidden>This browser cannot show the 3D scene. Please try another browser.</p>
+      <div id="res" role="status" hidden></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <p id="hint"></p>
+    <button type="button" id="go">Flip</button>
+    <fieldset data-seg><legend>Number of coins</legend><div class="seg"><label><input type="radio" name="count" value="1" data-lock checked><span>1</span></label><label><input type="radio" name="count" value="2" data-lock><span>2</span></label><label><input type="radio" name="count" value="3" data-lock><span>3</span></label><label><input type="radio" name="count" value="5" data-lock><span>5</span></label></div></fieldset><fieldset data-seg><legend>Call it</legend><div class="seg"><label><input type="radio" name="call" value="none" data-lock checked><span>Just flip</span></label><label><input type="radio" name="call" value="h" data-lock><span>Heads</span></label><label><input type="radio" name="call" value="t" data-lock><span>Tails</span></label></div></fieldset>
+    <button type="button" id="share" class="ghost">Share the result</button><p id="toast" role="status"></p>
+    <div id="histbox" hidden><h2>Your history</h2><p id="rec"></p><div id="bookbox" hidden><h3 id="bookt"></h3><ul id="book"></ul></div><ol id="hist"></ol><button type="button" id="recdel" class="ghost">Clear history</button></div>
+  </div>
+  <aside class="ad" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  <div class="txt">
+    <section><h2>Try these next</h2><ul class="next"><li><a href="/en/fortune-cookie/" style="--c:#16a583;--t:#0e2230"><strong>🥠 Fortune Cookie</strong>Crack it open, or hide a note for a friend.</a></li><li><a href="/en/spin-the-bottle/" style="--c:#0e2f40;--t:#fff6de"><strong>🍾 Spin the Bottle</strong>Whoever it points at gets a truth or a dare.</a></li><li><a href="/en/hot-potato-timer/" style="--c:#e5452f;--t:#fff6de"><strong>💣 Hot Potato Bomb Timer</strong>Say a word, pass it on, and hope it does not blow.</a></li><li><a href="/en/random-nickname-generator/" style="--c:#ff8fa8;--t:#0e2230"><strong>🏷️ Random Nickname Generator</strong>Twelve new names with every tap.</a></li></ul></section>
+    <section><h2>How it works</h2><p>Press Flip and the coin spins, then lands on heads or tails. The chance is exactly 50/50 every time.</p><p>Pick heads or tails under Call it to play the guessing game. Your longest streak is saved on this device. With several coins, the side that shows up more wins.</p></section>
+    <section><h2>Good for</h2><ul><li>Settle who goes first</li><li>Best of three: flip 3 coins at once</li><li>Pick between two options when you are stuck</li></ul></section>
+    <section class="faq"><h2>Questions</h2><details><summary>Is this coin flip really random?</summary><p>Each result comes from your browser's cryptographic random number generator the moment you press the button. Nobody can predict or change it.</p></details><details><summary>If I get heads five times, is tails more likely next?</summary><p>No. Every flip is separate, so the next one is still 50% heads and 50% tails.</p></details><details><summary>How likely is a long streak?</summary><p>Calling 5 flips in a row correctly happens about 1 time in 32. Ten in a row is about 1 in 1,024.</p></details></section>
+  </div>
+</main>
+<div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/en/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/tools/coin-flip/" hreflang="ko">한국어</a> · <a href="https://funnyfunny.cloud/privacy/">Privacy</a></div>
+<script type="module" src="/assets/play/coin-DMIXIBS7.js"></script>
+<script type="module">document.documentElement.classList.add("rd")</script>
+</body>
+</html>

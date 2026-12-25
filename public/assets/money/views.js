@@ -108,3 +108,19 @@ export function render(r) {
   return `<p class="m-label">${esc(r.label)}</p><p class="m-value">${esc(r.value)}</p>${r.note ? `<p class="m-note">${esc(r.note)}</p>` : ""}${r.warn ? `<p class="m-warn">${esc(r.warn)}</p>` : ""}${bar}<dl>${r.rows.map(row).join("")}</dl>${r.total ? `<dl class="m-total">${row(r.total)}</dl>` : ""}${r.pile?.n > 0 ? `<p class="m-pile" aria-hidden="true">${r.pile.icon.repeat(Math.min(60, r.pile.n))}</p><p class="m-pk">${esc(r.pile.unit)}: ${r.pile.icon} ${r.pile.n.toLocaleString("ko-KR")}${r.pile.n > 60 ? " (60개까지만 그렸어요)" : ""}</p>` : ""}${r.tip ? `<p class="m-tip">${esc(r.tip)}</p>` : ""}`;
 }
 export const renderTable = (t) => `<table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+/** 막대로 밀 값의 눈금과, 그 값만 바꿨을 때의 결과 표. 빌드와 브라우저가 같이 쓴다 */
+export const stepOf = (x) => { const s = 10 ** (Math.floor(Math.log10(Math.abs(x) || 1)) - 1); return Number.isInteger(x) ? Math.max(1, s) : +s.toPrecision(1); };
+export function whatIf(view, v, o) {
+  const x = +v[o.name]; if (!(x > 0)) return null; const s = stepOf(x), seen = new Set(), rows = []; let label = "";
+  for (const k of o.mults) {
+    const y = +(k === 1 ? x : Math.round(x * k / s) * s).toFixed(4); if (!(y > 0) || seen.has(y)) continue; seen.add(y);
+    let r = null; try { r = sane(view({ ...v, [o.name]: y })); } catch {}
+    if (!r) continue; if (k === 1) label = r.label;
+    rows.push({ here: k === 1, value: r.value, cells: [o.money ? korean(y) : y.toLocaleString("ko-KR") + o.unit, r.value], label: r.label });
+  }
+  if (rows.length < 3 || !label || new Set(rows.map((r) => r.value)).size < 2) return null;
+  const kinds = new Set(rows.map((r) => r.label)).size, same = kinds <= 2; // 라벨에 넣은 값이 섞여 줄마다 다르면 값만 보여 준다
+  return { head: [o.label, same ? label : "결과"], rows: rows.map((r) => ({ here: r.here, cells: [r.cells[0], !same || r.label === label ? r.value : `${r.label}${/^[\d,.]+원$/.test(r.value) ? "" : " " + r.value}`] })) };
+}
+export const renderWhatIf = (t) => `<table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr${r.here ? ' class="here"' : ""}><th scope="row">${esc(r.cells[0])}${r.here ? " (지금)" : ""}</th><td>${esc(r.cells[1])}</td></tr>`).join("")}</tbody></table>`;

@@ -17,7 +17,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1204894220949193" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"손익분기점 계산기","url":"https://funnyfunny.cloud/tools/break-even/","description":"월세와 인건비, 판매가와 재료비를 넣으면 한 달과 하루에 몇 개를 팔아야 본전인지 알려드립니다. 목표 이익에 필요한 판매량도 확인하세요.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"내 인건비도 넣어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"네. 사장님의 생활비를 빼면 본전이라도 실제로는 손해입니다. 고정비나 벌고 싶은 돈에 넣으세요."}},{"@type":"Question","name":"메뉴가 여러 개면요?","acceptedAnswer":{"@type":"Answer","text":"가장 많이 팔리는 메뉴나 평균 주문 금액과 평균 재료비로 넣으면 됩니다."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
-  <link rel="stylesheet" href="/assets/money/money.css?v=e538acba" />
+  <link rel="stylesheet" href="/assets/money/money.css?v=0d20576c" />
   <script defer src="/assets/share.js"></script>
   <script defer src="/assets/stats.js"></script>
   <style id="ff-rd">html:not(.rd) main>*{visibility:hidden;animation:ff-rd 0s 1.5s forwards}html:not(.rd) main h1,html:not(.rd) main .lede{visibility:visible;animation:none}@keyframes ff-rd{to{visibility:visible}}</style>
@@ -41,17 +41,19 @@
   <div class="m-calc">
     <form id="m-form" data-tool="break-even" data-set="calc" autocomplete="off">
       <p id="m-carried" hidden></p>
-      <div class="f"><label for="fixed">한 달 고정비</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="fixed" name="fixed" value="4,500,000" data-money aria-describedby="d-fixed"><span class="u" aria-hidden="true">원</span></div><small id="h-fixed">450만원</small><small id="d-fixed">월세, 인건비, 공과금</small><div class="chips"><button type="button" data-for="fixed" data-add="100000">+10만</button><button type="button" data-for="fixed" data-add="1000000">+100만</button><button type="button" data-for="fixed" data-add="0">지우기</button></div></div>
+      <div class="f"><label for="fixed">한 달 고정비</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="fixed" name="fixed" value="4,500,000" data-money aria-describedby="d-fixed"><span class="u" aria-hidden="true">원</span></div><input type="range" class="slide" data-slide="fixed" min="100000" max="13500000" step="100000" value="4500000" aria-label="한 달 고정비 밀어서 바꾸기"><small id="h-fixed">450만원</small><small id="d-fixed">월세, 인건비, 공과금</small><div class="chips"><button type="button" data-for="fixed" data-add="100000">+10만</button><button type="button" data-for="fixed" data-add="1000000">+100만</button><button type="button" data-for="fixed" data-add="0">지우기</button></div></div>
       <div class="two"><div class="f"><label for="price">한 개 판매가</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="price" name="price" value="4,500" data-money><span class="u" aria-hidden="true">원</span></div></div><div class="f"><label for="unit">한 개 재료비</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="unit" name="unit" value="1,500" data-money><span class="u" aria-hidden="true">원</span></div></div></div>
       <div class="two"><div class="f"><label for="days">한 달 영업일</label><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="days" name="days" value="26"><span class="u" aria-hidden="true">일</span></div></div><div class="f"><label for="want">벌고 싶은 돈</label><div class="in"><input type="text" inputmode="numeric" autocomplete="off" id="want" name="want" value="3,000,000" data-money><span class="u" aria-hidden="true">원</span></div><small id="h-want">300만원</small></div></div>
     </form>
     <div class="m-side">
       <div class="receipt" id="m-out" aria-live="polite"><p class="m-label">본전이 되는 판매량</p><p class="m-value">한 달 1,500개</p><p class="m-note">영업일 하루 58개</p><dl><div><dt>한 개당 남는 돈</dt><dd>3,000원</dd></div><div><dt>본전 매출</dt><dd>6,750,000원</dd></div></dl><dl class="m-total"><div><dt>300만원 벌려면</dt><dd>한 달 2,500개</dd></div></dl><p class="m-pile" aria-hidden="true">🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾🧾</p><p class="m-pk">하루 판매량: 🧾 58</p></div>
       
-      <div class="m-acts"><button type="button" id="m-share">계산기 공유하기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
+      <div class="m-acts"><button type="button" id="m-keep">이 결과 담아 두고 비교하기</button><button type="button" id="m-share">결과 보내기</button><button type="button" id="m-share-result">입력값 포함 링크 복사</button></div>
       <p id="m-toast" role="status"></p>
     </div>
   </div>
+  <section id="m-box" hidden><h2>담아 둔 결과</h2><ul id="m-kept"></ul></section>
+  <section class="wi"><h2>한 달 고정비가 달라지면</h2><p>다른 값은 그대로 두고 한 달 고정비만 바꿨을 때입니다. 위에 넣은 값에 맞춰 함께 바뀝니다.</p><div id="m-whatif" data-o="{&quot;name&quot;:&quot;fixed&quot;,&quot;label&quot;:&quot;한 달 고정비&quot;,&quot;money&quot;:true,&quot;unit&quot;:&quot;&quot;,&quot;mults&quot;:[0.5,0.75,1,1.25,1.5,2],&quot;min&quot;:100000,&quot;max&quot;:13500000,&quot;step&quot;:100000}"><table><thead><tr><th scope="col">한 달 고정비</th><th scope="col">본전이 되는 판매량</th></tr></thead><tbody><tr><th scope="row">230만원</th><td>한 달 767개</td></tr><tr><th scope="row">340만원</th><td>한 달 1,134개</td></tr><tr class="here"><th scope="row">450만원 (지금)</th><td>한 달 1,500개</td></tr><tr><th scope="row">560만원</th><td>한 달 1,867개</td></tr><tr><th scope="row">680만원</th><td>한 달 2,267개</td></tr><tr><th scope="row">900만원</th><td>한 달 3,000개</td></tr></tbody></table></div></section>
   <aside class="ad" aria-label="광고"><span>광고</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1204894220949193" data-ad-slot="5145068706" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
   <section><h2>이어서 계산해 보세요</h2><ul class="next"><li><a href="/tools/margin-markup/" data-next="margin-markup"><strong>💹 마진 계산기</strong>얼마에 팔아야 남을까요? 수수료까지 빼고 계산해요.</a></li><li><a href="/tools/vat/" data-next="vat"><strong>🧾 부가세 계산기</strong>금액 하나만 넣으면 공급가액과 부가세가 나뉩니다.</a></li><li><a href="/tools/platformfee/" data-next="platformfee"><strong>💼 크몽 수수료 계산기</strong>100만원짜리 일을 하면 통장에는 얼마가 들어올까요?</a></li></ul></section>
   
@@ -61,7 +63,7 @@
   <section class="src"><p>참고용 계산입니다. 실제 금액은 회사, 금융사, 관계 기관에서 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p><p>2026-12-22 작성</p></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/assets/money/app.js?v=ccc470ed"></script>
+<script type="module" src="/assets/money/app.js?v=2acd6b0e"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>
