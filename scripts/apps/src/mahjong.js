@@ -1,20 +1,14 @@
 import { createGame, $, $$, el, share, store, bestOf, days, num, sound, noGL, rng, today, vibrate } from "./games-common.js";
-import { tone, noise } from "./games-sound.js";
+import { tone, noise, loadClip, playClip } from "./games-sound.js";
 import { call } from "./games-3d.js";
-import * as M from "./mahjong-core.js"; import * as A from "./mahjong-ai.js"; import { BOOK, SAME, TOTAL, parse } from "./mahjong-yaku.js"; import { createTable, cell } from "./mahjong-table.js";
+import * as M from "./mahjong-core.js"; import * as A from "./mahjong-ai.js"; import { BOOK, SAME, TOTAL, parse } from "./mahjong-yaku.js"; import { createTable, cell } from "./mahjong-table.js"; import { CH, BASE, createClub } from "./mahjong-chars.js"; import { clubUI } from "./mahjong-club.js";
 const ART = window.__MJ, host = $("#stage"), { kind, isRed } = M;
-// 말투와 그림. 그림 파일은 page 쪽에서 주소를 넣어 준다
-const CH = [
-  { id: "hasom", name: "하솜이", nick: "하솜이", from: "솔바람리", line: "바닷가 마을의 응원꾼. 고르게 잘 둬요.", say: { riichi: "리치! 할머니, 보고 계세요?", ron: "론! 와, 진짜 났어요!", tsumo: "쯔모! 바람이 도와줬어요.", pon: "퐁이요!", chi: "치!", kan: "깡!", win: "오늘은 부침개 파티예요!", lose: "다음엔 꼭 이길 거예요." } },
-  { id: "dok", name: "번개 도깨비", nick: "도깨비", from: "장터 주막", line: "일단 부르고 보는 빠른 손.", say: { riichi: "리치다! 겁나지?", ron: "론! 번쩍했지?", tsumo: "쯔모! 내가 뽑았다!", pon: "퐁! 내 거!", chi: "치, 고맙다!", kan: "깡! 우르릉!", win: "역시 내가 제일 빨라!", lose: "에이, 한 판 더 해!" } },
-  { id: "dosa", name: "달빛 도사", nick: "도사", from: "달맞이 정자", line: "위험한 패는 안 버리는 방패.", say: { riichi: "리치. 달이 찼군요.", ron: "론. 기다리고 있었습니다.", tsumo: "쯔모. 때가 왔군요.", pon: "퐁, 하겠습니다.", chi: "치.", kan: "깡. 구름이 걷히네요.", win: "좋은 밤이었습니다.", lose: "배우고 갑니다." } },
-  { id: "gumi", name: "구미호", nick: "구미호", from: "단풍 고개", line: "작은 손은 거들떠보지 않아요.", say: { riichi: "리치. 도망가 봐요.", ron: "론. 걸려들었네요.", tsumo: "쯔모. 꼬리가 간질간질하더니.", pon: "퐁. 잘 먹을게요.", chi: "치.", kan: "깡. 하나 더 열어 볼까요?", win: "이 정도는 돼야 재밌죠.", lose: "흥, 봐준 거예요." } },
-];
 let table; try { table = createTable($("#tbl"), ART.tiles); } catch (e) { console.error(e); noGL(); throw e; }
-const best = bestOf("ff-mj-best"), dayBest = () => bestOf(`ff-mj-day-${today()}`), streak = days("mahjong"), opt = { coach: true, tap: false, fast: false, quiet: false, me: 0, ...store.get("ff-mj-opt", {}) }, saveOpt = () => store.set("ff-mj-opt", opt), got = () => store.get("ff-mj-yaku", {}) || {}, rec = () => ({ n: 0, first: 0, sum: 0, ...store.get("ff-mj-rec", {}) });
+const best = bestOf("ff-mj-best"), dayBest = () => bestOf(`ff-mj-day-${today()}`), streak = days("mahjong"), opt = { coach: true, tap: false, fast: false, quiet: false, voice: true, me: 0, ...store.get("ff-mj-opt", {}) }, saveOpt = () => store.set("ff-mj-opt", opt), got = () => store.get("ff-mj-yaku", {}) || {}, rec = () => ({ n: 0, first: 0, sum: 0, ...store.get("ff-mj-rec", {}) });
+const club = createClub(store, (i) => !!ART.pic[CH[i].id]); if (!club.has(opt.me)) opt.me = 0;
 const LEN = { one: 0, east: 1, south: 2, daily: 1 }, MODE = { one: "한 국", east: "동풍전", south: "반장전", daily: "오늘의 판" };
 const SONG = { bpm: 84, wave: "sine", lead: [76, 0, 79, 0, 81, 0, 0, 79, 76, 0, 74, 0, 72, 0, 0, 0, 74, 0, 76, 0, 79, 0, 0, 76, 74, 0, 72, 0, 69, 0, 0, 0], bass: [48, 0, 0, 0, 52, 0, 0, 0, 45, 0, 0, 0, 43, 0, 0, 0] };
-let resuming = false, match, rd, mode, seed, chars = [0, 1, 2, 3], token = 0, ask = null, sel = -1, rmode = false, log = [], big = null;
+let resuming = false, match, rd, mode, seed, chars = [0, 1, 2, 3], token = 0, ask = null, sel = -1, rmode = false, log = [], big = null, fresh = 0;
 
 // ── 작은 도구
 export const tileEl = (id, tag = "i", props = {}) => { const c = typeof id === "string" ? 34 + "mps".indexOf(id) : cell(id), t = el(tag, { ...props, class: `mt ${props.class || ""}` }); t.style.setProperty("--x", c % 8); t.style.setProperty("--y", (c / 8) | 0); return t; };
@@ -22,6 +16,7 @@ const kt = (k, c) => tileEl(k * 4 + (k === 4 || k === 13 || k === 22 ? 1 : 0), "
 /** 받침에 맞춰 을/를 등을 붙인다 */
 const jo = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c % 28 ? a : b); };
 const CK = () => { noise(.045, .4, 3200); tone(1500, .035, "triangle", .08, 700); }, sleep = async (ms, my = token) => { let left = ms * (opt.fast ? .45 : 1); while (left > 0 || g.state === "pause") { const t = performance.now(); await new Promise((r) => setTimeout(r, Math.max(16, Math.min(left, 120)))); if (my !== token) throw STOP; if (g.state !== "pause") left -= performance.now() - t; } }, STOP = Symbol();
+const talk = (i, k) => { const v = ART.voice?.[CH[i].id]; if (v && opt.voice && v.m[k]) playClip(v.u, v.m[k], .95); };
 const portrait = (i, win) => ART.pic[CH[i].id]?.[win ? 1 : 0] || "";
 const face = (i, win, cls = "") => { const p = el("span", { class: "ava " + cls }); p.style.backgroundImage = `url(${portrait(i, win)})`; return p; };
 
@@ -30,14 +25,16 @@ const g = createGame({ slug: "mahjong", song: SONG, unit: "점", start: (m) => b
 
 // ── 판 시작과 진행
 function begin(m) {
-  token++; clearUI(); let s = null; const old = resuming; resuming = false; if (old && (s = store.get("ff-mj-save"))) { mode = s.mode; seed = s.seed; match = s.match; chars = s.chars; log = s.log || []; big = s.big || null; }
-  else { mode = m; seed = m === "daily" ? "mj" + today() : String(Math.random()).slice(2); const r = rng(seed + "seat"); chars = [opt.me, ...[0, 1, 2, 3].filter((i) => i !== opt.me).map((i) => [r(), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1])]; match = M.newMatch(LEN[m], Math.floor(r() * 4)); log = []; big = null; }
-  chars.forEach((i) => { new Image().src = portrait(i, true); }); streak.mark(); run(token).catch((e) => { if (e !== STOP) { console.error(e); throw e; } });
+  token++; clearUI(); let s = null; const old = resuming; resuming = false; if (old && (s = store.get("ff-mj-save"))) { mode = s.mode; seed = s.seed; match = s.match; chars = s.chars; log = s.log || []; big = s.big || null; fresh = s.fresh || 0; }
+  else { mode = m; seed = m === "daily" ? "mj" + today() : String(Math.random()).slice(2); const r = rng(seed + "seat"), mix = (l) => l.filter((i) => i !== opt.me).map((i) => [r(), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    // 오늘의 판은 누구에게나 같은 상대. 다른 판은 모은 친구들이 오고, 가끔 아직 못 만난 손님이 한 자리에 앉는다
+    let foes = mix(m === "daily" ? [0, 1, 2, 3] : club.own()).slice(0, 3); if ((m === "east" || m === "south") && club.left().length && r() < .5) foes = mix([...foes.slice(0, 2), mix(club.left())[0]]); chars = [opt.me, ...foes]; match = M.newMatch(LEN[m], Math.floor(r() * 4)); log = []; big = null; fresh = 0; }
+  chars.forEach((i) => { new Image().src = portrait(i, true); const v = ART.voice?.[CH[i].id]; if (v && opt.voice) loadClip(v.u); }); streak.mark(); run(token).catch((e) => { if (e !== STOP) { console.error(e); throw e; } });
 }
 async function run(my) {
   while (!match.over) {
-    store.set("ff-mj-save", { mode, seed, match, chars, log, big, day: today() }); rd = M.roundOf(match, M.shuffleWall(rng(`${seed}-${match.n}`))); rd.no = (match.hand % 4) + 1; closeRes(); sel = -1; rmode = false; seats(); table.zoom(1); table.speed.k = opt.fast ? .6 : 1; hand([]); table.sync(rd); dora();
-    call(`${M.WIND[rd.wind]} ${rd.no}국${rd.honba ? ` ${rd.honba}본장` : ""}`); for (let i = 0; i < 3; i++) { CK(); await sleep(150, my); } hand(); await sleep(600, my);
+    store.set("ff-mj-save", { mode, seed, match, chars, log, big, fresh, day: today() }); rd = M.roundOf(match, M.shuffleWall(rng(`${seed}-${match.n}`))); rd.no = (match.hand % 4) + 1; closeRes(); sel = -1; rmode = false; seats(); table.zoom(1); table.speed.k = opt.fast ? .6 : 1; hand([]); table.sync(rd); dora();
+    call(`${M.WIND[rd.wind]} ${rd.no}국${rd.honba ? ` ${rd.honba}본장` : ""}`); for (let i = 0; i < 3; i++) { CK(); await sleep(150, my); } if (!match.n) { const q = chars.findIndex((i) => !club.has(i)); if (q > 0) { say(q, "hello"); line(`손님 ${jo(CH[chars[q]].name, "이", "가")} 왔어요! 1등을 하면 친구가 돼요.`); await sleep(1500, my); } } hand(); await sleep(600, my);
     while (rd.phase !== "end") { if (rd.phase === "act") await turn(my); else await calls(my); }
     await finish(my); match = M.advance(match, rd);
   }
@@ -105,7 +102,7 @@ function acts(list) { $("#acts").replaceChildren(...list.map(([t, f, c, ids]) =>
 function dora() { $("#dora").replaceChildren(el("small", {}, "도라"), ...rd.dora.map((i) => kt(M.doraOf(kind(i))))); }
 function show() { table.sync(rd); hand(); seats(); }
 function seats() { for (let p = 0; p < 4; p++) { const s = $(`#s${p}`), i = chars[p]; if (s.dataset.c !== String(i)) { s.dataset.c = i; $(".ava", s).replaceWith(face(i)); $("strong", s).textContent = CH[i].nick; } $("em", s).textContent = `${M.WIND[rd.seat(p)]} ${rd.scores[p]}`; s.classList.toggle("on", rd.phase === "act" && rd.turn === p); s.classList.toggle("ri", !!rd.riichi[p]); s.classList.toggle("boss", rd.dealer === p); } }
-function say(p, k) { const b = $(`#s${p} q`); b.textContent = CH[chars[p]].say[k]; b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
+function say(p, k) { const b = $(`#s${p} q`); b.textContent = CH[chars[p]].say[k]; talk(chars[p], k); b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
 async function cut(p, text, my, win) { const c = $("#cut"); c.className = win ? "win" : ""; c.replaceChildren(face(chars[p], true), el("b", {}, text)); void c.offsetWidth; c.classList.add("go"); if (win) { sound.crack(); tone(220, .5, "triangle", .25, 880); table.burst(p, true); vibrate([40, 40, 120]); } else { sound.whoosh(); tone(660, .5, "triangle", .16, 1320, .1); vibrate(60); } await sleep(win ? 1250 : 950, my); c.classList.remove("go"); }
 const clearUI = () => { ask = options = tips = null; closeRes(); acts([]); line(); $("#hand").replaceChildren(); $("#cut").classList.remove("go"); $$(".seat q").forEach((q) => q.classList.remove("go")); };
 
@@ -118,10 +115,10 @@ async function finish(my) {
   if (r.type === "win") {
     for (const [i, w] of r.wins.entries()) {
       const s = w.score, ts = w.from === w.p, melds = rd.melds[w.p], h = rd.hands[w.p].filter((x) => x !== w.id), rank = M.rankName(s), pt = Math.max(...[w.delta[w.p] - (i ? 0 : rd.honba * 300 + stickPts(r, i))]), me = w.p === 0;
-      const line1 = s.yakuman ? rank : `${s.han}판 ${s.fu}부${rank ? " · " + rank : ""}`; let fresh = []; if (me) { const o = got(); for (const y of s.yaku) { const id = SAME[y[2]] || y[2]; if (M.YAKU[id] && !o[id]) { o[id] = today(); fresh.push(y[0]); } } store.set("ff-mj-yaku", o); if (!big || pt > big.pt) big = { pt, rank, hand: [...h, ...melds.flatMap((m) => m.ids), w.id], yaku: s.yaku.map((y) => y[0] + (y[1] > 1 && !s.yakuman && /도라/.test(y[0]) ? ` ${y[1]}` : "")) }; sound.win(); } else if (w.from === 0) sound.lose(); else sound.ding(.8);
+      const line1 = s.yakuman ? rank : `${s.han}판 ${s.fu}부${rank ? " · " + rank : ""}`; let news = []; if (me) { const o = got(); for (const y of s.yaku) { const id = SAME[y[2]] || y[2]; if (M.YAKU[id] && !o[id]) { o[id] = today(); news.push(y[0]); fresh++; } } store.set("ff-mj-yaku", o); if (!big || pt > big.pt) big = { pt, rank, hand: [...h, ...melds.flatMap((m) => m.ids), w.id], yaku: s.yaku.map((y) => y[0] + (y[1] > 1 && !s.yakuman && /도라/.test(y[0]) ? ` ${y[1]}` : "")) }; sound.win(); } else if (w.from === 0) sound.lose(); else sound.ding(.8);
       await next([el("div", { class: "hd" }, face(chars[w.p], true, "lg"), el("div", {}, el("h2", {}, `${me ? "내가" : jo(CH[chars[w.p]].name, "이", "가")} ${ts ? "쯔모" : "론"}`), el("p", {}, ts ? "직접 뽑아서 났어요" : `${w.from ? CH[chars[w.from]].name : "내"}${w.from ? "의" : "가 버린"} 패로 났어요`), el("p", { class: "pt" }, el("b", {}, num(pt)), "점"), el("p", {}, line1))),
         el("div", { class: "row t-row" }, el("span", {}, ...h.map((x) => tileEl(x, "i", { class: "m" }))), ...melds.map((m) => el("span", {}, ...m.ids.map((x) => tileEl(x, "i", { class: "m" })))), el("span", { class: "w" }, tileEl(w.id, "i", { class: "m" }))),
-        el("ol", { class: "yk" }, ...s.yaku.map((y, n) => { const li = el("li", {}, el("span", {}, y[0], fresh.includes(y[0]) ? el("mark", {}, "첫 수집") : null), el("b", {}, s.yakuman ? "역만" : `${y[1]}판`)); li.style.animationDelay = `${.15 + n * .16}s`; return li; })), i === r.wins.length - 1 ? deltaRow(r.delta) : null], i === r.wins.length - 1);
+        el("ol", { class: "yk" }, ...s.yaku.map((y, n) => { const li = el("li", {}, el("span", {}, y[0], news.includes(y[0]) ? el("mark", {}, "첫 수집") : null), el("b", {}, s.yakuman ? "역만" : `${y[1]}판`)); li.style.animationDelay = `${.15 + n * .16}s`; return li; })), i === r.wins.length - 1 ? deltaRow(r.delta) : null], i === r.wins.length - 1);
     }
   } else {
     const t = r.type === "draw" ? [0, 1, 2, 3].filter((p) => r.tenpai[p]) : []; sound.pop(.7);
@@ -135,17 +132,27 @@ const stickPts = (r, i) => { if (i) return 0; const s = r.wins.reduce((a, w) => 
 function over() {
   const o = M.rankOrder(match), me = o.indexOf(0) + 1, pt = match.scores[0], r = rec(), isBest = best.put(pt), dayUp = mode === "daily" && dayBest().put(pt); store.set("ff-mj-rec", { n: r.n + 1, first: r.first + (me === 1), sum: r.sum + me }); if (me === 1) { sound.win(); table.st.burst([0, 3, 0], 120); }
   const text = `솔바람 마작 ${MODE[mode]}${mode === "daily" ? ` (${today().slice(5).replace("-", "/")})` : ""} ${me}등, ${num(pt)}점${big ? `\n제일 큰 손: ${big.yaku.slice(0, 4).join(" ")} ${big.rank || num(big.pt) + "점"}` : ""}`;
-  const win = o[0]; g.over([el("div", { class: "end" }, face(chars[win], true, "xl"), el("div", {}, el("h2", {}, `${me}등이에요`), el("p", {}, win ? `${CH[chars[win]].name}: “${CH[chars[win]].say.win}”` : `“${CH[chars[0]].say.win}”`))), el("ol", { class: "rk" }, ...o.map((p, i) => el("li", { class: p ? "" : "me" }, el("b", {}, i + 1), face(chars[p]), el("span", {}, p ? CH[chars[p]].name : `나 (${CH[chars[0]].name})`), el("em", {}, num(match.scores[p]))))), big ? el("p", {}, `제일 큰 손: ${big.yaku.join(" ")} (${num(big.pt)}점)`) : null, g.rival ? el("p", { class: "rival" }, pt > g.rival.n ? `친구 기록 ${num(g.rival.n)}점을 넘었어요!` : `친구 기록 ${num(g.rival.n)}점까지 ${num(g.rival.n - pt)}점 남았어요.`) : null, isBest && r.n ? el("p", { class: "rival" }, "내 최고 점수예요!") : dayUp ? el("p", {}, "오늘 내 최고 점수로 적었어요.") : null], text, { score: Math.max(0, pt), delay: 700, again: "한 판 더", url: `${location.origin}${location.pathname}#a=1&beat=${Math.max(0, pt)}&m=${mode}${mode === "daily" ? `&d=${today()}` : ""}`, send: (t, u) => sendCard(t, u, endCard(me, pt)) });
+  const win = o[0], gs = chars.findIndex((i) => !club.has(i)), pay = club.settle({ mode, me: chars[0], rank: me, fresh, guest: gs > 0 && LEN[mode] && mode !== "daily" ? chars[gs] : -1 }); setTimeout(() => talk(win ? chars[win] : chars[0], "win"), 900);
+  g.over([el("div", { class: "end" }, face(chars[win], true, "xl"), el("div", {}, el("h2", {}, `${me}등이에요`), el("p", {}, win ? `${CH[chars[win]].name}: “${CH[chars[win]].say.win}”` : `“${CH[chars[0]].say.win}”`))), el("ol", { class: "rk" }, ...o.map((p, i) => el("li", { class: p ? "" : "me" }, el("b", {}, i + 1), face(chars[p]), el("span", {}, p ? CH[chars[p]].name : `나 (${CH[chars[0]].name})`), el("em", {}, num(match.scores[p]))))), big ? el("p", {}, `제일 큰 손: ${big.yaku.join(" ")} (${num(big.pt)}점)`) : null, g.rival ? el("p", { class: "rival" }, pt > g.rival.n ? `친구 기록 ${num(g.rival.n)}점을 넘었어요!` : `친구 기록 ${num(g.rival.n)}점까지 ${num(g.rival.n - pt)}점 남았어요.`) : null, ...ui.reward(pay, chars[0]), isBest && r.n ? el("p", { class: "rival" }, "내 최고 점수예요!") : dayUp ? el("p", {}, "오늘 내 최고 점수로 적었어요.") : null], text, { score: Math.max(0, pt), delay: 700, again: "한 판 더", url: `${location.origin}${location.pathname}#a=1&beat=${Math.max(0, pt)}&m=${mode}${mode === "daily" ? `&d=${today()}` : ""}`, send: (t, u) => sendCard(t, u, endCard(me, pt)) });
 }
 function home(ov) {
   token++; host.classList.remove("held"); clearUI(); rd = null; table.zoom(1.18); table.poster([0, 4, 8, 9, 13, 17, 18, 22, 26, 27, 28, 29, 30, 31, 32, 33].map((k) => k * 4)); const s = store.get("ff-mj-save"), r = rec(), yk = Object.keys(got()).length, d = dayBest().v;
   $("#hi", ov).style.backgroundImage = `url(${portrait(opt.me)})`; const rs = $("#rs", ov); if (s && !s.match?.over && (s.mode !== "daily" || s.day === today())) { rs.hidden = false; rs.textContent = `이어서 하기 (${MODE[s.mode]} ${M.WIND[(s.match.hand >> 2) % 4]} ${(s.match.hand % 4) + 1}국)`; rs.addEventListener("click", () => { resuming = true; g.start(s.mode); }); }
   $("#hb", ov).textContent = [r.n ? `${r.n}판, 평균 ${(r.sum / r.n).toFixed(1)}등, 1등 ${r.first}번` : "", d ? `오늘의 판 ${num(d)}점` : ""].filter(Boolean).join(" · "); $("#ykb", ov).textContent = `족보 도감 ${yk}/${TOTAL}`; $("#ykb", ov).onclick = book; $("#lrn", ov).onclick = learn; $("#qz", ov).onclick = () => quiz(daily());
-  $("#pk", ov).replaceChildren(...CH.map((c, i) => { const b = el("button", { type: "button", "aria-pressed": String(i === opt.me), "aria-label": `${c.name}로 하기`, onclick: () => { opt.me = i; saveOpt(); $$("button", $("#pk")).forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); $("#hi").style.backgroundImage = `url(${portrait(i)})`; $("#who").textContent = `${c.name} · ${c.line}`; } }, face(i)); return b; })); $("#who", ov).textContent = `${CH[opt.me].name} · ${CH[opt.me].line}`; if (!r.n) $("#lrn", ov).classList.add("main");
+  pickRow(ov); if (!r.n) $("#lrn", ov).classList.add("main");
 }
+
+function pickRow(ov = document) {
+  const pk = $("#pk", ov); if (!pk) return; const who = () => { const c = CH[opt.me]; $("#hi", ov).style.backgroundImage = `url(${portrait(opt.me, club.lv(opt.me) > 3)})`; $("#who", ov).textContent = `${c.name} · ${c.line}`; };
+  pk.replaceChildren(...club.own().map((i) => el("button", { type: "button", "aria-pressed": String(i === opt.me), "aria-label": `${CH[i].name}로 하기`, onclick: (e) => { choose(i); e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }); } }, face(i)))); who();
+  const b = $("#clb", ov), go = club.ready(); b.classList.toggle("main", go); b.replaceChildren(go ? "새 친구 만나기" : "친구 도감", el("small", {}, ` ${club.own().length}/${club.all.length} · 솔방울 ${num(club.pine)}`)); b.onclick = () => (club.ready() ? ui.meet() : ui.list()); const on = $("[aria-pressed=true]", pk); if (on) pk.scrollLeft = on.offsetLeft - pk.offsetLeft - 60;
+}
+function choose(i) { opt.me = i; saveOpt(); sound.unlock(); talk(i, "hello"); pickRow(); }
 
 // ── 창: 배우기, 족보, 설정, 문제
 const dlg = $("#dlg"), open = (title, ...kids) => { $("#dt").textContent = title; $("#db").replaceChildren(...kids.filter(Boolean)); if (!dlg.open) dlg.showModal(); $("#db").scrollTop = 0; }; $("#dx").onclick = () => dlg.close(); dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());
+const ui = clubUI({ club, open, face, portrait, talk: (i, k) => { sound.unlock(); talk(i, k); }, choose: (i) => { choose(i); dlg.close(); }, me: () => opt.me, refresh: () => pickRow(), hasVoice: (i) => !!ART.voice?.[CH[i].id],
+  brag: (i) => { dlg.close(); sendCard(`솔바람 마작에서 ${jo(CH[i].name, "을", "를")} 만났어!`, `${location.origin}${location.pathname}#a=1`, friendCard(i)); } });
 const rowOf = (s, c = "m") => el("div", { class: "row t-row" }, ...(s.match(/\d+[mpsz]/g) || []).map((x) => el("span", {}, ...parse(x).map((k) => kt(k, c)))));
 function book() { const o = got(); open(`족보 도감 ${Object.keys(o).length}/${TOTAL}`, el("p", {}, "이 가운데 하나는 있어야 이길 수 있어요. 직접 이기면 도장이 찍혀요."), ...BOOK.map(([t, l]) => el("section", {}, el("h3", {}, t), el("ul", { class: "bk" }, ...l.map(([id, d, h]) => el("li", { class: o[id] ? "got" : "" }, el("strong", {}, M.YAKU[id][0]), el("p", {}, d), h ? rowOf(h, "s") : null)))))); }
 const LESSON = [
@@ -157,7 +164,7 @@ const LESSON = [
   ["치, 퐁은 조심해서", ["남이 버린 패를 가져와 묶음을 만들 수 있어요. 빨라지지만 리치를 못 걸어요. 그때는 탕야오나 백발중 같은 다른 족보가 꼭 있어야 이길 수 있어요."], "555z"],
 ];
 function learn() { let i = 0; const draw = () => { const [t, ps, h] = LESSON[i]; open(`마작 배우기 ${i + 1}/${LESSON.length}`, el("h3", {}, t), h ? rowOf(h) : null, ...ps.map((p) => el("p", {}, p)), el("div", { class: "row" }, i ? el("button", { type: "button", class: "btn", onclick: () => { i--; draw(); } }, "이전") : null, el("button", { type: "button", class: "btn main", onclick: () => { if (++i < LESSON.length) return draw(); dlg.close(); opt.coach = true; saveOpt(); g.start("one"); } }, i < LESSON.length - 1 ? "다음" : "코치랑 한 국 해 보기"))); }; draw(); }
-function setup() { const ck = (k, t, d) => el("label", { class: "ck" }, el("input", { type: "checkbox", ...(opt[k] ? { checked: "" } : {}), onchange: (e) => { opt[k] = e.target.checked; saveOpt(); table.speed.k = opt.fast ? .6 : 1; if (rd && options) { hand(); coach(); } } }), el("span", {}, el("strong", {}, t), d)); open("설정", ck("coach", "코치 켜기", "버릴 패를 추천하고 안전한 패를 알려 줘요."), ck("quiet", "부르기 끄기", "치, 퐁, 깡을 묻지 않아요. 론은 물어봐요."), ck("tap", "한 번 눌러 버리기", "끄면 두 번 눌러야 버려요."), ck("fast", "빠르게", "상대가 더 빨리 둬요."), rd && rd.phase === "act" && rd.turn === 0 && options && !rd.melds[0].length && rd.hands[0].length === 14 ? el("button", { type: "button", class: "btn wide", onclick: () => askFriend(rd.hands[0], rd.dora.map((i) => M.doraOf(kind(i)))) }, "지금 내 손패, 친구에게 물어보기") : null); }
+function setup() { const ck = (k, t, d) => el("label", { class: "ck" }, el("input", { type: "checkbox", ...(opt[k] ? { checked: "" } : {}), onchange: (e) => { opt[k] = e.target.checked; saveOpt(); table.speed.k = opt.fast ? .6 : 1; if (rd && options) { hand(); coach(); } } }), el("span", {}, el("strong", {}, t), d)); open("설정", ck("coach", "코치 켜기", "버릴 패를 추천하고 안전한 패를 알려 줘요."), ck("quiet", "부르기 끄기", "치, 퐁, 깡을 묻지 않아요. 론은 물어봐요."), ck("tap", "한 번 눌러 버리기", "끄면 두 번 눌러야 버려요."), ck("fast", "빠르게", "상대가 더 빨리 둬요."), ART.voice && Object.keys(ART.voice).length ? ck("voice", "목소리 켜기", "캐릭터가 말할 때 소리가 나요.") : null, rd && rd.phase === "act" && rd.turn === 0 && options && !rd.melds[0].length && rd.hands[0].length === 14 ? el("button", { type: "button", class: "btn wide", onclick: () => askFriend(rd.hands[0], rd.dora.map((i) => M.doraOf(kind(i)))) }, "지금 내 손패, 친구에게 물어보기") : null, isFull() ? el("div", { class: "row" }, el("button", { type: "button", class: "btn", onclick: (e) => { $("#mute").click(); e.currentTarget.textContent = $("#mute").textContent; } }, $("#mute").textContent), g.playing ? el("button", { type: "button", class: "btn", onclick: () => { dlg.close(); g.pause(); } }, "잠깐 멈춤") : null) : null); }
 $("#set").onclick = setup; $("#yb").onclick = book;
 
 // 뭐 버릴래: 손패 14장을 링크에 담아 친구에게 묻는다
@@ -174,6 +181,7 @@ async function cardOf(paint) {
 const quizCard = (ids, dk) => cardOf(({ text, tile }) => { text("너라면 뭐 버릴래?", 205, 112); text("도라", 320, 46, "#ffcf33", "#10222e", 480); tile(dk[0] * 4 + (dk[0] === 4 || dk[0] === 13 || dk[0] === 22 ? 1 : 0), 540, 258, 62); ids.forEach((id, i) => tile(id, 72 + (i % 7) * 136, 410 + ((i / 7) | 0) * 212, 120)); text("솔바람 마작", 930, 66, "#ffcf33"); text("funnyfunny.cloud", 996, 38, "#fff6de", null); });
 const endCard = (me, pt) => cardOf(async ({ x, text, tile }) => { const im = await load(portrait(chars[0], me === 1)); if (im) { const h = 640, k = Math.max(460 / im.width, h / im.height); x.save(); x.beginPath(); x.roundRect(80, 90, 460, h, 40); x.fillStyle = "#8fd8c4"; x.fill(); x.clip(); x.drawImage(im, 80 + (460 - im.width * k) / 2, 90, im.width * k, im.height * k); x.restore(); x.strokeStyle = "#10222e"; x.lineWidth = 8; x.beginPath(); x.roundRect(80, 90, 460, h, 40); x.stroke(); }
   text(`${me}등`, 330, 190, me === 1 ? "#ffcf33" : "#fff6de", "#10222e", 790, 420); text(`${num(pt)}점`, 440, 76, "#fff6de", "#10222e", 790, 420); text(MODE[mode], 530, 50, "#8fe0cb", "#10222e", 790, 420); if (big) { text(big.rank || `${num(big.pt)}점`, 630, 62, "#ff9a7a", "#10222e", 790, 420); text(big.yaku.join(" "), 700, 38, "#fff6de", "#10222e", 790, 430); const h = big.hand || []; h.forEach((id, i) => tile(id, 540 - (h.length * 66) / 2 + i * 66, 782, 60, i === h.length - 1)); } else text(CH[chars[0]].say[me === 1 ? "win" : "lose"], 850, 50, "#fff6de"); text("솔바람 마작", 960, 60, "#ffcf33"); text("funnyfunny.cloud", 1018, 34, "#fff6de", null); });
+const friendCard = (i) => cardOf(async ({ x, text }) => { const im = await load(portrait(i, true)); if (im) { const h = 720, w = 620, k = Math.max(w / im.width, h / im.height); x.save(); x.beginPath(); x.roundRect(230, 60, w, h, 44); x.clip(); x.drawImage(im, 230 + (w - im.width * k) / 2, 60, im.width * k, im.height * k); x.restore(); x.strokeStyle = "#10222e"; x.lineWidth = 10; x.beginPath(); x.roundRect(230, 60, w, h, 44); x.stroke(); } text(CH[i].name, 860, 96, "#ffcf33"); text(`“${CH[i].say.hello}”`, 930, 46); text(`솔바람 마작 · 친구 ${club.own().length}/${club.all.length}`, 988, 40, "#8fe0cb"); text("funnyfunny.cloud", 1034, 30, "#fff6de", null); });
 const sendCard = (text, url, file) => (window.ffShare ? window.ffShare({ text, url, file }) : share(text, url));
 const qurl = (ids, dk, a) => `${location.origin}${location.pathname}#a=${a >= 0 ? AB[a] : "-"}&q=${enc(ids)}&d=${dk.map((k) => AB[k]).join("")}`;
 function askFriend(ids, dk, a = -1) { dlg.close(); sendCard(a >= 0 ? `마작 손패 문제, 나는 ${jo(M.tileName(a), "을", "를")} 버린다!` : "마작 하다 막혔어. 여기서 뭘 버릴까?", qurl(ids, dk, a), quizCard(ids, dk)); }
@@ -185,6 +193,10 @@ function quiz({ ids, dk, a = -1, day }) {
   open(day ? "오늘의 한 수" : "친구가 물어봤어요", el("p", {}, day ? "오늘은 모두 같은 손패예요. 한 장 버린다면?" : "이 손패에서 한 장 버린다면?"), el("p", { class: "ln" }, "도라 ", ...dk.map((k) => kt(k, "s"))), el("div", { class: "qh" }, ...ids.map((id) => tileEl(id, "button", { type: "button", "data-id": id, "aria-label": nm(id), onclick: () => pick(id) }))), res);
 }
 
+// ── 전체 화면. 브라우저가 막아 두면(아이폰) 게임만 창 가득 채운다. 아래 붙는 광고는 가리지 않고 그 위까지만 쓴다
+const root = document.documentElement, fsb = $("#fs"), isFull = () => host.classList.contains("full"), ad = () => { const q = $('ins.adsbygoogle[data-anchor-status="displayed"]')?.getBoundingClientRect(); host.style.setProperty("--ad", `${q && q.height && q.top > innerHeight / 2 ? Math.max(0, innerHeight - q.top) : 0}px`); }; let fsT = 0;
+function setFull(on) { if (on === isFull()) return; host.classList.toggle("full", on); root.classList.toggle("mjfull", on); fsb.setAttribute("aria-pressed", String(on)); fsb.setAttribute("aria-label", on ? "전체 화면 끝내기" : "전체 화면"); clearInterval(fsT); if (on) { ad(); fsT = setInterval(ad, 700); try { root.requestFullscreen?.({ navigationUI: "hide" })?.catch(() => {}); } catch {} } else { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); host.scrollIntoView({ block: "end", behavior: "instant" }); } }
+fsb.onclick = () => { setFull(!isFull()); fsb.blur(); }; let wasFs = false; document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) wasFs = true; else if (wasFs) { wasFs = false; setFull(false); } });
 // ── 크기: 넓으면 손패 한 줄, 좁으면 두 줄
 new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; host.classList.toggle("wide", w >= 640); host.style.setProperty("--tw", (w >= 640 ? Math.min(74, (w - 40) / 15, h / 7) : Math.min(66, (w - 10 - 6 * 2) / 7, h / 9.5)) + "px"); }).observe(host);
 document.addEventListener("keydown", (e) => { if (dlg.open) e.stopPropagation(); }, true);

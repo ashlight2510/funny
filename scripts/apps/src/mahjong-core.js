@@ -200,7 +200,7 @@ export const rankOrder = (m) => [0, 1, 2, 3].sort((a, b) => m.scores[b] - m.scor
 export function advance(m, rd) {
   const r = rd.result, stay = r.type === "win" ? r.wins.some((w) => w.p === rd.dealer) : r.type === "abort" || r.tenpai[rd.dealer], n = { ...m, scores: [...rd.scores], sticks: rd.sticks, n: m.n + 1 }; n.honba = r.type === "win" && !stay ? 0 : m.honba + 1; if (!stay) n.hand++;
   const top = Math.max(...n.scores), lastHand = m.len * 4 - 1, order = rankOrder(n);
-  if (m.len === 0 || n.scores.some((x) => x < 0)) n.over = true;
+  if ((m.len === 0 && r.type !== "abort") || n.scores.some((x) => x < 0)) n.over = true;
   else if (m.hand > lastHand && top >= 30000 && r.type !== "abort") n.over = true;
   else if (n.hand > lastHand && !stay && top >= 30000) n.over = true;
   else if (m.hand >= lastHand && stay && r.type !== "abort" && order[0] === rd.dealer && top >= 30000) n.over = true;

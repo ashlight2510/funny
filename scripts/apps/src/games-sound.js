@@ -10,6 +10,10 @@ export function noise(d = .15, v = .2, f = 1200, type = "lowpass", when = 0) {
   if (!on) return; try { const a = ctx(), n = a.sampleRate * d | 0, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = a.createBufferSource(), q = a.createBiquadFilter(), g = a.createGain(); q.type = type; q.frequency.value = f; g.gain.value = v; s.buffer = b; s.connect(q).connect(g).connect(master); s.start(a.currentTime + when); } catch {}
 }
 const hz = (n) => 440 * 2 ** ((n - 69) / 12);
+/** 녹음한 소리: 한 파일에 이어 붙인 것을 받아 두고 [시작, 길이]만큼 튼다 */
+const bufs = new Map(); let talk = null;
+export const loadClip = (url) => { if (!bufs.has(url)) bufs.set(url, fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => ctx().decodeAudioData(b)).catch(() => { bufs.delete(url); return null; })); return bufs.get(url); };
+export async function playClip(url, [from, dur], v = 1) { if (!on) return; const t0 = performance.now(), b = await loadClip(url); if (!b || !on || performance.now() - t0 > 900) return; try { talk?.stop(); } catch {} try { const a = ctx(), s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = v; s.connect(g).connect(master); s.start(0, from, dur); talk = s; } catch {} }
 export const sound = {
   get on() { return on; },
   toggle() { on = !on; try { localStorage.setItem(KEY, on ? "0" : "1"); } catch {} if (!on) this.halt(); else if (song) this.play(song); return on; },

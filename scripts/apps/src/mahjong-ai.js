@@ -3,6 +3,8 @@ import { kind, isRed, isYao, isTerm, suitOf, numOf, doraOf, countOf, shanten, sh
 /** push 밀어붙이기, call 울기, value 큰 손 욕심, slip 가끔 하는 실수 */
 export const STYLE = [
   { name: "하솜이", push: 1, call: .9, value: 1, slip: 0 }, { name: "번개 도깨비", push: 1.7, call: 1.6, value: .5, slip: .05 }, { name: "달빛 도사", push: .55, call: .6, value: 1, slip: .02 }, { name: "구미호", push: 1.05, call: .7, value: 1.9, slip: .03 },
+  { name: "호랑 형님", push: 1.9, call: .5, value: 1.3, slip: .04 }, { name: "해녀 바다", push: 1.1, call: 1.3, value: .7, slip: .03 }, { name: "저승 대리", push: .4, call: .5, value: .8, slip: .01 }, { name: "달토끼 떡메", push: 1.2, call: 2, value: .6, slip: .08 },
+  { name: "솔바람 할머니", push: .9, call: .8, value: 1.15, slip: 0 }, { name: "까치 배달부", push: 1.3, call: 1.9, value: .4, slip: .05 }, { name: "대장장이 쇠리", push: 1.5, call: .5, value: 1.5, slip: .02 }, { name: "용궁 공주 여울", push: 1, call: .4, value: 2.2, slip: .03 },
 ];
 const COACH = STYLE[0];
 /** p 가 볼 수 있는 것만 추린다 */

@@ -32,8 +32,8 @@ export function createTable(host, atlasUrl) {
     const used = new Set(); mark = rd.last?.how === "discard" ? rd.last.id : -1;
     for (let p = 0; p < 4; p++) {
       const h = rd.hands[p], show = open.includes(p), dr = rd.drawn[p];
-      const rest = h.filter((i) => i !== dr); rest.forEach((id, i) => { used.add(id); if (p === 0) send(id, 0, (i - 6) * .9, -1.5, 13, UP, { hop: 0 }); else if (show) send(id, p, -6.6 + i * 1.02, D / 2, 8.3, UP, { hop: .5, wait: i * .02 }); else send(id, p, -6.6 + i * 1.02, H / 2, 8.4, STAND, { hop: .3 }); });
-      if (dr >= 0) { used.add(dr); const x = -6.6 + rest.length * 1.02 + .3; if (p === 0) send(dr, 0, 4, -1.5, 13, UP, { hop: 0 }); else send(dr, p, x, show ? D / 2 : H / 2, show ? 8.3 : 8.4, show ? UP : STAND, { hop: .3 }); }
+      const rest = h.filter((i) => i !== dr); rest.forEach((id, i) => { used.add(id); if (p === 0) send(id, 0, (i - 6) * .9, -4, 21, UP, { hop: 0 }); else if (show) send(id, p, -6.6 + i * 1.02, D / 2, 8.3, UP, { hop: .5, wait: i * .02 }); else send(id, p, -6.6 + i * 1.02, H / 2, 8.4, STAND, { hop: .3 }); });
+      if (dr >= 0) { used.add(dr); const x = -6.6 + rest.length * 1.02 + .3; if (p === 0) send(dr, 0, 4, -4, 21, UP, { hop: 0 }); else send(dr, p, x, show ? D / 2 : H / 2, show ? 8.3 : 8.4, show ? UP : STAND, { hop: .3 }); }
       let x = 8.9; for (const m of rd.melds[p]) {
         const from = m.from === p ? -1 : (m.from - p + 4) % 4, three = m.ids.filter((i) => i !== m.added).slice(0, 3), extra = m.ids.filter((i) => !three.includes(i)); let ids = three;
         if (from > 0) { const got = m.got, o = three.filter((i) => i !== got); ids = three.includes(got) ? (from === 3 ? [got, ...o] : from === 2 ? [o[0], got, ...o.slice(1)] : [...o, got]) : three; if (!three.includes(got) && got !== undefined) ids = [got, ...three.slice(0, 2)], extra.splice(0, extra.length, ...m.ids.filter((i) => !ids.includes(i))); }
