@@ -17,7 +17,7 @@
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"솔바람 마작","url":"https://funnyfunny.cloud/tools/mahjong/","description":"설치 없이 바로 두는 무료 4인 리치마작입니다. 버릴 패를 알려 주는 코치가 있어 처음이어도 할 수 있고, 족보 42개와 동풍전, 반장전, 오늘의 판이 있어요.","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"정말 무료인가요? 뽑기가 있나요?","acceptedAnswer":{"@type":"Answer","text":"네, 무료예요. 뽑기도 결제도 없고 캐릭터 네 명을 처음부터 고를 수 있어요."}},{"@type":"Question","name":"다른 사람과 같이 둘 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지금은 컴퓨터 셋과 둡니다. 대신 ‘오늘의 판’은 그날 모두에게 같은 패가 나와서 친구와 점수를 겨룰 수 있고, 막힌 손패를 링크로 물어볼 수도 있어요."}},{"@type":"Question","name":"컴퓨터가 제 패를 보고 두나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 컴퓨터도 자기 손패와 모두에게 보이는 패만 보고 고릅니다. 패도 미리 섞어 둔 순서 그대로 나와요."}},{"@type":"Question","name":"다 맞췄는데 론이 안 떠요.","acceptedAnswer":{"@type":"Answer","text":"족보가 하나도 없거나, 기다리는 패를 내가 이미 버렸을 때(후리텐) 그래요. 치나 퐁을 불렀다면 특히 족보가 있는지 확인하세요."}}]}]</script>
   <link rel="stylesheet" href="/assets/ticket-booth.css" data-ff-ticket-chrome="1" />
   <link rel="stylesheet" href="/assets/kit/kit.css?v=d434ab4f" />
-  <link rel="modulepreload" href="/tools/mahjong/app.js?v=fcc818ef" />
+  <link rel="modulepreload" href="/tools/mahjong/app.js?v=37a50c43" />
   <style>
 .k{padding-top:12px}
 .gt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.gt>.google-auto-placed{flex:0 0 100%;min-width:0;order:-1}.gt h1{flex:1;margin:0;white-space:nowrap;font-size:clamp(24px,6vw,36px)}
@@ -84,7 +84,7 @@
 <main class="k">
 <div class="gt"><h1>솔바람 마작</h1><button type="button" id="mute" aria-pressed="true">소리 켜짐</button><button type="button" id="pause" disabled>잠깐 멈춤</button></div>
 <div class="gs" id="stage" style="--bg:#cfeee0" data-state="idle">
-<script>window.__MJ={"tiles":"/tools/mahjong/tiles.webp?v=74c2fae1","pic":{"hasom":["/tools/mahjong/hasom.webp?v=51edaedc","/tools/mahjong/hasom.webp?v=51edaedc"],"dok":["/tools/mahjong/dok.webp?v=70e261d4","/tools/mahjong/dok.webp?v=70e261d4"],"dosa":["/tools/mahjong/dosa.webp?v=629ec176","/tools/mahjong/dosa.webp?v=629ec176"],"gumi":["/tools/mahjong/gumi.webp?v=3c062317","/tools/mahjong/gumi.webp?v=3c062317"]}}</script><div id="tbl"></div><div class="seat" id="s0"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div class="seat" id="s1"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div class="seat" id="s2"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div class="seat" id="s3"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div id="dora"></div><div id="tools"><button type="button" id="yb">족보</button><button type="button" id="set">설정</button></div><div id="acts"></div><p id="coach" role="status"></p><div id="hand" role="group" aria-label="내 손패"></div><div id="cut" aria-hidden="true"></div><div id="res" hidden></div>
+<script>window.__MJ={"tiles":"/tools/mahjong/tiles.webp?v=74c2fae1","pic":{"hasom":["/tools/mahjong/hasom.webp?v=51edaedc","/tools/mahjong/hasom2.webp?v=ecb3805d"],"dok":["/tools/mahjong/dok.webp?v=70e261d4","/tools/mahjong/dok2.webp?v=cfc5d0eb"],"dosa":["/tools/mahjong/dosa.webp?v=629ec176","/tools/mahjong/dosa2.webp?v=e74bc3dd"],"gumi":["/tools/mahjong/gumi.webp?v=3c062317","/tools/mahjong/gumi2.webp?v=12caabb1"]}}</script><div id="tbl"></div><div class="seat" id="s0"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div class="seat" id="s1"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div class="seat" id="s2"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div class="seat" id="s3"><span class="ava"></span><div><strong></strong><em></em></div><q></q></div><div id="dora"></div><div id="tools"><button type="button" id="yb">족보</button><button type="button" id="set">설정</button></div><div id="acts"></div><p id="coach" role="status"></p><div id="hand" role="group" aria-label="내 손패"></div><div id="cut" aria-hidden="true"></div><div id="res" hidden></div>
 <div class="call" id="call" aria-hidden="true"></div>
 <div id="ov"></div>
 </div>
@@ -101,7 +101,7 @@
 <section class="faq"><h2>자주 묻는 질문</h2><details><summary>정말 무료인가요? 뽑기가 있나요?</summary><p>네, 무료예요. 뽑기도 결제도 없고 캐릭터 네 명을 처음부터 고를 수 있어요.</p></details><details><summary>다른 사람과 같이 둘 수 있나요?</summary><p>지금은 컴퓨터 셋과 둡니다. 대신 ‘오늘의 판’은 그날 모두에게 같은 패가 나와서 친구와 점수를 겨룰 수 있고, 막힌 손패를 링크로 물어볼 수도 있어요.</p></details><details><summary>컴퓨터가 제 패를 보고 두나요?</summary><p>아니요. 컴퓨터도 자기 손패와 모두에게 보이는 패만 보고 고릅니다. 패도 미리 섞어 둔 순서 그대로 나와요.</p></details><details><summary>다 맞췄는데 론이 안 떠요.</summary><p>족보가 하나도 없거나, 기다리는 패를 내가 이미 버렸을 때(후리텐) 그래요. 치나 퐁을 불렀다면 특히 족보가 있는지 확인하세요.</p></details></section>
 </main>
 <div class="ff-foot" data-ff-ticket-chrome="1"><a href="https://funnyfunny.cloud/">← FunnyFunny Cloud</a> · <a href="https://funnyfunny.cloud/games/">3D로 놀기</a></div>
-<script type="module" src="/tools/mahjong/app.js?v=fcc818ef"></script>
+<script type="module" src="/tools/mahjong/app.js?v=37a50c43"></script>
 <script type="module">document.documentElement.classList.add("rd")</script>
 </body>
 </html>

@@ -32,7 +32,7 @@ const g = createGame({ slug: "mahjong", song: SONG, unit: "점", start: (m) => b
 function begin(m) {
   token++; clearUI(); let s = null; const old = resuming; resuming = false; if (old && (s = store.get("ff-mj-save"))) { mode = s.mode; seed = s.seed; match = s.match; chars = s.chars; log = s.log || []; big = s.big || null; }
   else { mode = m; seed = m === "daily" ? "mj" + today() : String(Math.random()).slice(2); const r = rng(seed + "seat"); chars = [opt.me, ...[0, 1, 2, 3].filter((i) => i !== opt.me).map((i) => [r(), i]).sort((a, b) => a[0] - b[0]).map((x) => x[1])]; match = M.newMatch(LEN[m], Math.floor(r() * 4)); log = []; big = null; }
-  streak.mark(); run(token).catch((e) => { if (e !== STOP) { console.error(e); throw e; } });
+  chars.forEach((i) => { new Image().src = portrait(i, true); }); streak.mark(); run(token).catch((e) => { if (e !== STOP) { console.error(e); throw e; } });
 }
 async function run(my) {
   while (!match.over) {
