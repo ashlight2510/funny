@@ -40,9 +40,9 @@ export function createGame(o) {
     pause(auto) { if (state !== "play") return; set("pause"); sound.halt(); o.pause?.(); show(el("h2", {}, "잠깐 멈췄어요"), auto ? el("p", {}, "화면을 벗어나서 자동으로 멈췄어요.") : null, el("button", { class: "btn main huge wide", type: "button", onclick: g.resume }, "계속하기"), el("button", { class: "btn wide", type: "button", onclick: () => g.start(mode) }, "처음부터 다시")); $("button", ov).focus({ preventScroll: true }); },
     resume() { if (state !== "pause") return; g.hide(); set("play"); if (o.song) sound.play(o.song); o.resume?.(); },
     /** 결과 화면. text 는 공유할 문장 */
-    over(kids, text, { score, url = score ? beatUrl(score, mode) : undefined, again = "다시 하기", delay = 500 } = {}) {
+    over(kids, text, { score, url = score ? beatUrl(score, mode) : undefined, again = "다시 하기", delay = 500, send = share } = {}) {
       set("over"); sound.stop(); const guard = performance.now() + delay;
-      setTimeout(() => { if (state !== "over") return; show(...kids, el("div", { class: "row" }, el("button", { class: "btn main huge", type: "button", id: "again", onclick: () => performance.now() > guard + 250 && g.start(mode) }, again)), el("div", { class: "row" }, el("button", { class: "btn", type: "button", onclick: () => share(text, url) }, "결과 공유하기"), el("button", { class: "btn", type: "button", onclick: () => { set("idle"); home(); } }, "처음 화면"))); }, delay);
+      setTimeout(() => { if (state !== "over") return; show(...kids, el("div", { class: "row" }, el("button", { class: "btn main huge", type: "button", id: "again", onclick: () => performance.now() > guard + 250 && g.start(mode) }, again)), el("div", { class: "row" }, el("button", { class: "btn", type: "button", onclick: () => send(text, url) }, "결과 공유하기"), el("button", { class: "btn", type: "button", onclick: () => { set("idle"); home(); } }, "처음 화면"))); }, delay);
     },
     home() { set("idle"); home(); },
     /** 점수가 바뀔 때마다 부르면 친구 기록을 넘는 순간을 알려 준다 */
