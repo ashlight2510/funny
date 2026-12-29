@@ -186,7 +186,7 @@ function quiz({ ids, dk, a = -1, day }) {
 }
 
 // ── 크기: 넓으면 손패 한 줄, 좁으면 두 줄
-new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; host.classList.toggle("wide", w >= 640); host.style.setProperty("--tw", (w >= 640 ? Math.min(58, (w - 60) / 15, h / 8) : Math.min(56, (w - 20 - 6 * 4) / 7)) + "px"); }).observe(host);
+new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; host.classList.toggle("wide", w >= 640); host.style.setProperty("--tw", (w >= 640 ? Math.min(74, (w - 40) / 15, h / 7) : Math.min(66, (w - 10 - 6 * 2) / 7, h / 9.5)) + "px"); }).observe(host);
 document.addEventListener("keydown", (e) => { if (dlg.open) e.stopPropagation(); }, true);
 g.ready(); { const h = new URLSearchParams(location.hash.slice(1)), ids = h.get("q") && dec(h.get("q")); if (ids) quiz({ ids, dk: [...(h.get("d") || "A")].slice(0, 1).map((c) => Math.min(33, Math.max(0, AB.indexOf(c)))), a: AB.indexOf(h.get("a") || "?") }); }
 if (location.hostname === "127.0.0.1") window.__mj = { get rd() { return rd; }, get match() { return match; }, set match(m) { match = m; }, get ask() { return ask; }, get options() { return options; }, get tips() { return tips; }, opt, A, M, table, daily, get token() { return token; } };
